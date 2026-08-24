@@ -135,6 +135,10 @@ ORPHAN_PATTERNS = (
     "/opt/ros/jazzy/lib/nav2_",
     "/opt/ros/jazzy/lib/opennav_",
     "/opt/ros/jazzy/lib/ros_gz_bridge/",
+    # ros_gz_sim/create polls for the world list and never exits if the simulator is
+    # unreachable. Two of these survived nine hours of debugging before anyone noticed,
+    # because the sweep listed the bridge but not the spawner.
+    "/opt/ros/jazzy/lib/ros_gz_sim/",
     "/opt/ros/jazzy/lib/robot_state_publisher/",
     "gz sim",
 )
