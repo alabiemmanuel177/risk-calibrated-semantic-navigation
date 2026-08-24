@@ -30,3 +30,9 @@ python3 scripts/validate_map_splits.py --split validation --freeze
 The protected test split must not be frozen by bypassing this guard. Its clean S0
 eligibility procedure must be reconciled with `data/test/DO-NOT-TUNE.md` and recorded
 before G6; no treatment result may be inspected during that procedure.
+
+Protocol-v1.1 finite replacements live under the separate `replacement_routes` key.
+The original failed route remains unchanged under `routes`; a replacement declares
+`replaces_route_id`, so the active balanced set substitutes it without deleting failure
+evidence. `results/derived/route_analysis_sets_v1_1.json` freezes both the balanced and
+original-only route lists.

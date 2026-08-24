@@ -116,9 +116,13 @@ drive the robot. The repository must close those three gaps before G6.
   `results/derived/route_eligibility.json`.
 - Protocol v1.1 predeclares one finite deterministic replacement for each failure. The
   seeds, generator and system hashes, candidate geometry, pass threshold and stopping
-  rule are fixed in `configs/routes/replacements_v1_1.yaml`. All three replacements
-  pass the original static geometric and medium-difficulty checks; none has yet consumed
-  its single eligibility attempt.
+  rule are fixed in `configs/routes/replacements_v1_1.yaml`. At committed revision
+  `ae85012`, all three replacements passed their one allowed clean-S0 attempt without
+  collision. `dev_02`, `dev_05` and `test_01` are now frozen; all twelve maps are frozen.
+- The balanced replacement set contains 30 new development and 18 protected routes.
+  The original-only sensitivity set preserves 28 and 17 respectively. Exact IDs are in
+  `results/derived/route_analysis_sets_v1_1.json`; original failures remain in
+  `results/derived/route_eligibility.json`.
 
 ---
 
@@ -183,14 +187,12 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit protocol v1.1 and its three fixed candidates, then run exactly one clean-S0
-   attempt per `_repl1` route into the separate replacement-eligibility log directory.
-2. Freeze each map whose replacement qualifies. If any replacement fails, apply the
-   frozen stopping rule and continue with the reduced route count.
-3. Replace the procedural G3 surrogate with paired RGB/depth/semantic frames collected
+1. Commit the post-screening minimal evidence and frozen route specifications; do not
+   run any additional protected episode before G6.
+2. Replace the procedural G3 surrogate with paired RGB/depth/semantic frames collected
    from the frozen Gazebo development and validation maps, then retrain and recalibrate.
-4. Implement the live camera/depth-to-risk-grid projection publisher and verify the
+3. Implement the live camera/depth-to-risk-grid projection publisher and verify the
    complete ROS path under navigation.
-5. Run the balanced navigation pilot across systems and planned shift cells, use it for
+4. Run the balanced navigation pilot across systems and planned shift cells, use it for
    power/runtime estimates, freeze thresholds and exclusions, then timestamp G6. Do not
    inspect or run confirmatory held-out test outcomes before that freeze.

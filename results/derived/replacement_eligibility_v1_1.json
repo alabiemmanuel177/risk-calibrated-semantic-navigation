@@ -1,0 +1,58 @@
+{
+  "protocol_version": "1.1",
+  "recorded_at_utc": "2026-08-24T14:22:27.278439+00:00",
+  "source_commit_sha": "ae850127ff9b0d985827b1f54be9bdec1cfb46a3",
+  "attempt_count": 3,
+  "eligible_count": 3,
+  "collision_count": 0,
+  "stopping_rule_exhausted": true,
+  "original_failures_preserved": [
+    "dev_02_r2",
+    "dev_05_r2",
+    "test_01_r3"
+  ],
+  "attempts": [
+    {
+      "split": "development",
+      "map_id": "dev_02",
+      "failed_route_id": "dev_02_r2",
+      "replacement_route_id": "dev_02_r2_repl1",
+      "replacement_seed": 1000004,
+      "candidate_route_sha256": "02def227e7055d79419a9d936dd58828b4c916d65e42f7abfddf3519d1e0e5a1",
+      "run_id": "4fcfc575-9d39-4f52-bdee-b03f2601b4f1",
+      "commit_sha": "ae850127ff9b0d985827b1f54be9bdec1cfb46a3",
+      "terminal_state": "success",
+      "success": true,
+      "collision": false,
+      "eligible": true
+    },
+    {
+      "split": "development",
+      "map_id": "dev_05",
+      "failed_route_id": "dev_05_r2",
+      "replacement_route_id": "dev_05_r2_repl1",
+      "replacement_seed": 1000007,
+      "candidate_route_sha256": "f5a8e32bb4e42824b9f005d8a4683b68da0da21b2a65e809be7a81cd019e2475",
+      "run_id": "dc45bfce-5807-4352-98f8-17b22e85d6f0",
+      "commit_sha": "ae850127ff9b0d985827b1f54be9bdec1cfb46a3",
+      "terminal_state": "success",
+      "success": true,
+      "collision": false,
+      "eligible": true
+    },
+    {
+      "split": "test",
+      "map_id": "test_01",
+      "failed_route_id": "test_01_r3",
+      "replacement_route_id": "test_01_r3_repl1",
+      "replacement_seed": 1002004,
+      "candidate_route_sha256": "2f1126efcff28119aee5b609c0be90965bd8a39b1bdda1357465bc706c3ff717",
+      "run_id": "755a141e-3738-49d5-898d-8dbf76bb2a3e",
+      "commit_sha": "ae850127ff9b0d985827b1f54be9bdec1cfb46a3",
+      "terminal_state": "success",
+      "success": true,
+      "collision": false,
+      "eligible": true
+    }
+  ]
+}

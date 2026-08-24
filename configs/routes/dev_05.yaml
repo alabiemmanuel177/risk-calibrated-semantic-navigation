@@ -2,7 +2,7 @@ map_id: dev_05
 seed: 5
 generated_by: scripts/make_maps.py
 map_hash: 13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697
-frozen: false
+frozen: true
 goal_tolerance_m: 0.25
 goal_tolerance_rad: 0.5
 episode_timeout_s: 240
@@ -109,8 +109,11 @@ replacement_routes:
   shortest_path_m: 9.966
   length_class: medium
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
   replaces_route_id: dev_05_r2
   replacement_protocol_version: '1.1'
   replacement_seed: 1000007
   replacement_generator_slot: 2
+  s0_clean_run_id: dc45bfce-5807-4352-98f8-17b22e85d6f0
+  s0_clean_commit_sha: ae850127ff9b0d985827b1f54be9bdec1cfb46a3
+  s0_clean_terminal_state: success

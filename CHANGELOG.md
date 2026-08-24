@@ -149,3 +149,15 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 - Generated statically valid medium replacements `dev_02_r2_repl1` (seed 1000004),
   `dev_05_r2_repl1` (seed 1000007) and `test_01_r3_repl1` (seed 1002004). Original
   failure rows and route definitions are retained unchanged.
+
+## [0.3.4] - 2026-08-24
+
+### Eligibility evidence
+- At committed protocol v1.1 revision `ae85012`, ran exactly one clean-S0 attempt for
+  each fixed replacement. All three succeeded without collision; no rerun or second
+  replacement was made.
+- Froze `dev_02`, `dev_05` and `test_01`. The complete balanced set is now 30 new
+  development routes and 18 protected test routes; the original-only sensitivity set
+  remains 28 development and 17 protected routes.
+- Kept replacement logs separate under `results/raw/replacement_eligibility_v1_1` and
+  committed only the minimal derived evidence and explicit route-set definitions.
