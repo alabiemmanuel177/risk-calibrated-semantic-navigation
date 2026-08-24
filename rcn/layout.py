@@ -18,9 +18,13 @@ import numpy as np
 
 WALL_HEIGHT_M = 1.2
 WALL_THICKNESS_M = 0.12
-# The robot the layouts must admit. Doorways and obstacle placement are
-# validated against this, not against a point robot.
+# The robot the layouts must admit.
 ROBOT_RADIUS_M = 0.22
+# Nav2's costmap inflation radius. Geometry must be navigable against THIS, not
+# against the inscribed radius: a doorway or a goal that merely clears the robot
+# body still sits in high-cost or lethal costmap space, and the planner reports
+# 'Failed to create plan' for a gap the robot would physically fit through.
+NAV_INFLATION_M = 0.55
 
 
 @dataclass(frozen=True)
@@ -165,8 +169,8 @@ def generate(
     width_m: float = 12.0,
     height_m: float = 10.0,
     resolution: float = 0.05,
-    min_room_m: float = 2.6,
-    door_w: float = 1.3,   # 1.3 m less 0.44 m of inflation leaves 0.86 m clear
+    min_room_m: float = 3.2,
+    door_w: float = 1.8,
     max_depth: int = 4,
     n_obstacles: int = 6,
 ) -> Layout:

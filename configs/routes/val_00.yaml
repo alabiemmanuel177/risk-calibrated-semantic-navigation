@@ -9,73 +9,73 @@ episode_timeout_s: 240
 routes:
 - route_id: val_00_r0
   start:
-    x: 0.175
-    y: 3.125
+    x: -2.875
+    y: 2.975
     yaw: 0.0
   goal:
-    x: 2.975
-    y: 0.125
-  shortest_path_m: 4.687
+    x: -5.725
+    y: -0.325
+  shortest_path_m: 4.51
   length_class: short
   tags: []
   s0_clean_verified: false
 - route_id: val_00_r1
   start:
-    x: 0.175
-    y: 3.125
+    x: -2.875
+    y: 2.975
     yaw: 0.0
   goal:
-    x: -1.875
-    y: 1.375
-  shortest_path_m: 5.799
+    x: 0.225
+    y: 0.875
+  shortest_path_m: 6.141
   length_class: short
   tags: []
   s0_clean_verified: false
 - route_id: val_00_r2
   start:
-    x: 0.175
-    y: 3.125
+    x: -2.875
+    y: 2.975
     yaw: 0.0
   goal:
-    x: -4.775
-    y: -0.025
-  shortest_path_m: 8.338
+    x: 0.375
+    y: 4.025
+  shortest_path_m: 8.65
   length_class: medium
   tags: []
   s0_clean_verified: false
 - route_id: val_00_r3
   start:
-    x: 0.175
-    y: 3.125
+    x: -2.875
+    y: 2.975
     yaw: 0.0
   goal:
-    x: 4.925
-    y: -3.875
-  shortest_path_m: 9.495
+    x: 1.275
+    y: -3.025
+  shortest_path_m: 10.732
   length_class: medium
   tags: []
   s0_clean_verified: false
 - route_id: val_00_r4
   start:
-    x: 0.175
-    y: 3.125
+    x: -2.875
+    y: 2.975
     yaw: 0.0
   goal:
-    x: -2.775
-    y: 3.775
-  shortest_path_m: 11.882
+    x: 5.325
+    y: -2.375
+  shortest_path_m: 13.297
   length_class: long
   tags: []
   s0_clean_verified: false
 - route_id: val_00_r5
   start:
-    x: 0.175
-    y: 3.125
+    x: -2.875
+    y: 2.975
     yaw: 0.0
   goal:
-    x: -0.625
-    y: 3.925
-  shortest_path_m: 13.977
+    x: 6.075
+    y: -4.525
+  shortest_path_m: 15.757
   length_class: long
   tags: []
   s0_clean_verified: false

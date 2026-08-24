@@ -32,6 +32,10 @@ SHAPE = {
     "test":        dict(width_m=16.0, height_m=12.0, max_depth=5, n_obstacles=12),
 }
 ROBOT_RADIUS_M = 0.22
+# Route endpoints must clear Nav2's inflation radius, not merely the robot body.
+# Chosen at 0.22 m, a goal is physically free but sits in costmap space the planner
+# treats as unusable, and every long route fails with 'Failed to create plan'.
+ENDPOINT_CLEARANCE_M = 0.60
 GOAL_TOL_M = 0.25
 
 
@@ -40,10 +44,18 @@ def propose_routes(map_yaml: pathlib.Path, n_routes: int, seed: int) -> list[dic
     blocked, meta = load_map(map_yaml)
     h, w = blocked.shape
     res = float(meta["resolution"])
+    # Two grids, deliberately different.
+    #   `grid`     : inscribed radius. Defines what the robot can physically traverse,
+    #                and is therefore the correct grid for the SPL denominator.
+    #   `endpoints`: inflation radius. Defines where a start or goal may be placed so
+    #                the planner will accept it.
     grid = inflate(blocked, int(round(ROBOT_RADIUS_M / res)))
-    free = np.argwhere(~grid)
+    endpoints = inflate(blocked, int(round(ENDPOINT_CLEARANCE_M / res)))
+    free = np.argwhere(~endpoints)
     if len(free) == 0:
-        raise SystemExit(f"{map_yaml}: no free space after inflation")
+        raise SystemExit(
+            f"{map_yaml}: no cell clears {ENDPOINT_CLEARANCE_M} m; layout is too tight"
+        )
 
     rng = np.random.default_rng(seed)
     # A start near the middle of the free space tends to reach the most of the map.
@@ -68,9 +80,12 @@ def propose_routes(map_yaml: pathlib.Path, n_routes: int, seed: int) -> list[dic
     routes, used = [], set()
     for i, (cls, frac) in enumerate(targets):
         want = dmax * frac
-        cand = np.argwhere(np.isfinite(field) & (np.abs(field - want) < max(0.5, res * 6)))
+        ok = np.isfinite(field) & ~endpoints
+        cand = np.argwhere(ok & (np.abs(field - want) < max(0.5, res * 6)))
         if len(cand) == 0:
-            cand = np.argwhere(np.isfinite(field))
+            cand = np.argwhere(ok)
+            if len(cand) == 0:
+                raise SystemExit(f"{map_yaml}: no reachable endpoint-safe cell")
             cand = cand[np.argsort(np.abs(field[cand[:, 0], cand[:, 1]] - want))][:50]
         pick = None
         for _ in range(200):
