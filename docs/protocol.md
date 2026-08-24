@@ -1,0 +1,615 @@
+# Risk-Calibrated Semantic Navigation Under Distribution Shift
+
+**Researcher:** Emmanuel Alabi Olasubomi
+**Protocol version:** 1.0
+**Prepared:** 24 August 2026
+**Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
+**Target duration:** 12 weeks to a complete preprint
+**Status:** Start-ready working protocol
+**Confidentiality:** Private admissions and research planning document
+
+> **Core claim.** A robot should not treat every semantic prediction as equally trustworthy. Calibrated uncertainty can be converted into navigation cost so that the planner becomes more cautious precisely when perception becomes unreliable.
+
+---
+
+## How to use this protocol
+
+This document removes the ambiguity between having an interesting idea and conducting defensible research. Work through the gates in order. Do not begin the final experiment campaign until the baseline, logging, held-out split and analysis script are frozen.
+
+**First decision.** Use Ubuntu 24.04, ROS 2 Jazzy and Gazebo Harmonic unless an existing working environment gives you a compelling reason not to. This pairing is officially supported. Do not lose the first two weeks to unnecessary platform experimentation.
+
+### The first 72 hours
+
+- **Day 1:** Create the repository, write the protocol into `README` and `docs/protocol.md`, install the supported stack and launch a basic Gazebo world.
+- **Day 2:** Spawn a differential-drive robot with LiDAR, RGB or RGB-D camera, odometry and ground-truth pose. Record and replay a ROS bag.
+- **Day 3:** Complete one deterministic Nav2 episode from a fixed start to a fixed goal and export a machine-readable episode summary.
+
+### Definition of done
+
+The study is complete only when another person can clone the repository, reproduce the environment, execute the frozen experiment manifest and regenerate every result table and figure without manual intervention.
+
+---
+
+## 1. Executive research specification
+
+| Element | Specification |
+| --- | --- |
+| Working title | Risk-Calibrated Semantic Navigation Under Distribution Shift |
+| Primary question | Does calibrated semantic uncertainty reduce navigation failures under visual and environmental distribution shift without unacceptable loss of efficiency? |
+| Independent variables | Navigation system variant; shift family; shift severity |
+| Primary outcomes | Collision rate and task success rate |
+| Secondary outcomes | SPL, path length, time, near collisions, recovery count, ECE, NLL, segmentation mIoU and compute latency |
+| Unit of analysis | One autonomous start-to-goal navigation episode |
+| Primary novelty target | A reusable uncertainty-to-costmap mechanism plus a controlled benchmark connecting perception calibration to robot-level safety outcomes |
+| Evidence standard | Held-out layouts, repeated seeds, preregistered hypotheses, strong baselines, ablations, confidence intervals and complete failure taxonomy |
+| Expected outputs | Open-source ROS 2 stack, experiment dataset and logs, technical report or preprint, video, portfolio case study and reproducibility instructions |
+
+**Novelty warning.** The novelty claim is provisional until the literature review is complete. Do not claim that the method is the first of its kind. Frame the contribution as a specific tested mechanism and benchmark unless prior-art analysis supports a stronger claim.
+
+---
+
+## 2. Motivation and strategic relevance
+
+Semantic perception can give a mobile robot richer information than occupancy alone. A chair, person, glass surface and open doorway should not necessarily receive identical planning treatment. The weakness is that neural predictions can remain confident when the environment changes. A planner that consumes those scores as truth may become unsafe exactly when its perception is least reliable.
+
+This study connects three layers that are often evaluated separately: predictive calibration, environmental representation and navigation performance. The admissions value comes from showing mathematical understanding, systems engineering and experimental discipline in a single coherent artefact. The topic also maps directly to current work in planning under uncertainty, long-term autonomy, robot perception, embodied intelligence and navigation in unfamiliar environments.
+
+### Research contribution ladder
+
+- **Minimum publishable contribution:** a clean benchmark showing how semantic confidence and calibration behave under controlled navigation shifts, with robot-level consequences.
+- **Strong contribution:** an uncertainty-aware costmap layer that reduces collisions or failures under shift while preserving most in-distribution efficiency.
+- **Excellent contribution:** a method that generalises across held-out layouts and shift families, includes an abstention or recovery mechanism, and is validated on a small physical robot.
+- **Do not submit as research:** a single successful demo, screenshots, one environment, no baseline, no repeated trials or results selected manually.
+
+---
+
+## 3. Research questions and hypotheses
+
+### Primary research question
+
+**RQ1.** Can calibrated semantic uncertainty be translated into navigation cost to reduce collisions and mission failures under distribution shift?
+
+### Secondary research questions
+
+- **RQ2:** Which uncertainty estimator provides the best safety, calibration and latency trade-off for mobile navigation?
+- **RQ3:** Does the advantage of uncertainty-aware planning increase as shift severity increases?
+- **RQ4:** Which shift families cause the largest disconnect between perception accuracy and navigation safety?
+- **RQ5:** Can an uncertainty-triggered recovery or abstention policy improve mission completion without producing excessive stops?
+
+### Preregistered hypotheses
+
+| ID | Hypothesis | Primary test | Success criterion |
+| --- | --- | --- | --- |
+| H1 | Post-hoc calibration reduces predictive miscalibration under held-out conditions. | Compare ECE and NLL for raw versus calibrated semantic predictions. | Lower ECE and NLL with 95% confidence intervals that exclude a practically trivial effect. |
+| H2 | Risk-aware semantic navigation reduces collisions under distribution shift. | Compare S0-S3 collision outcomes using a mixed-effects logistic model. | S3 odds of collision are lower than S1, with no data leakage. |
+| H3 | Safety gains do not require unacceptable efficiency loss in-distribution. | Compare SPL and completion time in the no-shift condition. | S3 median SPL is no more than 10% below S0 unless collision reduction justifies it. |
+| H4 | The benefit of calibrated uncertainty increases with shift severity. | Test system-by-severity interaction. | Interaction direction supports increasing relative benefit at higher severity. |
+| H5 | Uncertainty-triggered recovery improves mission completion. | Compare S3 with S4 in a prespecified secondary analysis. | Higher completion with bounded false-stop and recovery rates. |
+
+---
+
+## 4. Scope, assumptions and non-goals
+
+### In scope
+
+- Indoor point-to-point mobile navigation
+- Differential-drive dynamics
+- Semantic segmentation or traversability classification
+- Predictive uncertainty and calibration
+- Nav2 costmap and behaviour-tree integration
+- Controlled simulated distribution shifts
+- Optional small-scale physical validation
+
+### Explicit non-goals
+
+- End-to-end reinforcement learning for navigation
+- General-purpose vision-language-action control
+- Outdoor autonomous driving
+- Formal safety certification
+- Large-scale human-subject studies
+- Claiming simulation performance automatically transfers to the real world
+
+**Scope control.** If the baseline cannot complete at least 90% of clean-condition routes by the end of Week 3, pause all novel-method work and stabilise the navigation stack. Novelty built on an unreliable baseline will produce uninterpretable results.
+
+---
+
+## 5. Technical system design
+
+### Recommended software baseline
+
+| Layer | Recommended choice | Reason | Freeze rule |
+| --- | --- | --- | --- |
+| Operating system | Ubuntu 24.04 LTS | Supported base for the selected ROS and Gazebo combination. | Record image or package versions. |
+| Robot middleware | ROS 2 Jazzy | Active LTS and appropriate for a 2026 research artefact. | Pin package versions in the environment manifest. |
+| Simulation | Gazebo Harmonic | Official pairing with ROS 2 Jazzy; includes RGB-D and segmentation sensors. | Do not switch simulators after pilot data. |
+| Navigation | Nav2 | Provides costmaps, planners, controllers, behaviours and extension interfaces. | Freeze planner/controller after baseline tuning. |
+| Robot | TurtleBot-class differential drive | Simple, reproducible and compatible with later hardware validation. | Freeze footprint, velocity and acceleration limits. |
+| Localisation | AMCL on a known map; ground truth logged only for evaluation | Separates navigation from SLAM instability while preserving localisation error. | Never feed simulator ground truth to the planner. |
+| Perception | Lightweight semantic segmentation model | Supports pixel-level risk projection at practical latency. | Select one architecture before final campaign. |
+| Analysis | Python, pandas, scipy/statsmodels and plotting scripts | Reproducible episode-level statistics. | All paper tables generated from scripts. |
+
+### Robot and sensor specification
+
+- **Drive:** differential drive, maximum linear speed 0.35 m/s, maximum angular speed 1.0 rad/s for the primary campaign.
+- **Range sensing:** 2D LiDAR at 10 Hz for occupancy, emergency stopping and clean classical baseline.
+- **Vision:** RGB or RGB-D camera at 640 x 480 and 10 to 15 Hz. Log native frames and timestamps.
+- **State estimation:** wheel odometry plus IMU through an EKF; AMCL supplies map-frame localisation.
+- **Ground truth:** simulator pose and collision contacts are evaluation-only topics.
+- **Compute:** NVIDIA GPU preferred for training and real-time inference; CPU-only inference may be used if latency remains below the frozen threshold.
+
+---
+
+## 6. Proposed method
+
+### 6.1 Semantic perception
+
+For image pixel `i` and semantic class `k`, the network outputs logits `z(i,k)`. Convert logits to probabilities using softmax. Begin with a compact segmentation model and a restricted class ontology that matters to navigation: traversable floor, wall or fixed obstacle, person or dynamic obstacle, doorway or passage, glass or uncertain surface, and unknown.
+
+**Design rule.** Classes must have an explicit navigation meaning. Do not add visually interesting classes unless they change cost, recovery or evaluation.
+
+### 6.2 Probability calibration
+
+Fit a temperature `T` on a validation set only. Calibrated probabilities are `p(i,k) = softmax(z(i,k) / T)`. Report calibration before and after temperature scaling. If class imbalance is severe, add classwise calibration as a preregistered secondary method rather than selecting it after seeing test results.
+
+### 6.3 Predictive uncertainty
+
+Use deep ensembles as the primary uncertainty method if compute permits. Train M independently initialised models and compute the predictive mean and disagreement. Use M = 3 for pilots and M = 5 for the final study. MC dropout is the lower-cost alternative. Separate predictive entropy from mutual-information-style ensemble disagreement where possible because they capture different effects.
+
+### 6.4 Risk projection into the costmap
+
+Project the semantic probability and uncertainty associated with each observed pixel into the robot frame using depth or camera-LiDAR association. Aggregate observations into a rolling costmap layer. A suitable starting definition is:
+
+> **Risk function.** `R(c) = sum over k of w(k) p(k | c) + lambda_u U(c) + lambda_a A(c)`, where `w(k)` is the semantic hazard weight, `U(c)` is predictive uncertainty and `A(c)` is an age or staleness penalty.
+
+Map `R(c)` monotonically into the Nav2 cost range. Use temporal smoothing and a decay rule so that a single noisy frame does not permanently poison the map. Preserve the original obstacle layer. The semantic layer should supplement hard geometric safety, not replace it.
+
+### 6.5 Planner objective
+
+> **Path objective.** `J(path) = path length + lambda_o x obstacle cost + lambda_s x semantic risk + lambda_u x uncertainty cost + lambda_t x traversal time`. Tune lambdas on validation maps only.
+
+### 6.6 Recovery and abstention
+
+The optional S4 system enters a cautious behaviour when local uncertainty exceeds a frozen threshold for a minimum persistence window. Permitted responses are slow down, rotate to reacquire observations, replan, wait for a dynamic obstacle or declare the route unsafe. Record every trigger so that excessive caution is measurable rather than hidden.
+
+---
+
+## 7. System variants and ablations
+
+| ID | System | Perception input | Uncertainty use | Purpose |
+| --- | --- | --- | --- | --- |
+| S0 | Classical Nav2 | LiDAR occupancy only | None | Establish the standard geometric-navigation baseline. |
+| S1 | Semantic Nav2, raw confidence | Occupancy plus semantic probabilities | Raw maximum-softmax confidence | Test whether naive semantic integration helps or harms. |
+| S2 | Semantic Nav2, calibrated | Occupancy plus temperature-scaled probabilities | Calibration affects semantic cost but no ensemble disagreement | Isolate the value of calibration. |
+| S3 | Risk-calibrated semantic navigation | Occupancy, calibrated semantics and ensemble estimates | Uncertainty explicitly adds cost | Primary proposed method. |
+| S4 | S3 plus uncertainty recovery | Same as S3 | Uncertainty can trigger slowdown, sensing motion or replanning | Secondary extension and recovery analysis. |
+
+### Mandatory ablations
+
+- S3 without calibration but with ensemble variance.
+- S3 without the uncertainty term, equivalent to `lambda_u = 0`.
+- S3 without temporal smoothing.
+- S3 using MC dropout instead of a deep ensemble.
+- S3 with semantic classes collapsed to traversable versus non-traversable.
+- S4 without recovery persistence, to expose sensitivity to noisy triggers.
+
+**Baseline fairness.** All systems must use identical maps, routes, velocity limits, localisation, planner family and controller family. Only the prespecified treatment component may change.
+
+---
+
+## 8. Environment and dataset design
+
+### Map split
+
+| Split | Maps | Use | Permitted decisions |
+| --- | --- | --- | --- |
+| Development | 6 | Build and debug the system. | Any engineering change; never report these as final evidence. |
+| Validation | 3 | Fit temperature, risk weights and thresholds. | Hyperparameter selection and power-pilot estimates. |
+| Held-out test | 3 | Final confirmatory evaluation. | No tuning, map edits or route replacement after unblinding. |
+
+Each map should contain corridors, intersections, rooms, doorways, narrow passages, static objects and at least one route where a semantically risky region offers a shorter path than a safer alternative. Geometry, textures and object arrangements must differ across splits.
+
+### Route design
+
+- Select six start-goal routes per held-out map for the final confirmatory campaign.
+- Stratify routes by short, medium and long shortest-path length.
+- Include at least one narrow-passage route and one dynamic-obstacle route per map.
+- Validate that S0 can complete each route in the clean condition before freezing it.
+- Publish route coordinates and shortest-path length in the experiment manifest.
+
+### Synthetic perception data
+
+Gazebo Sim supports segmentation cameras that produce label maps. Use paired RGB and semantic frames to generate synthetic training data at scale. Keep the label camera as an offline ground-truth source. The runtime navigation system must consume the learned model output, not perfect simulator labels.
+
+- Randomise texture, lighting, object pose and camera noise during training data generation.
+- Store scene identifier, random seed, camera intrinsics and class map for every frame.
+- Prevent near-duplicate frames from crossing train, validation and test layout splits.
+- Inspect class balance and report the proportion of pixels and instances per class.
+- Create a small manually reviewed quality-control set to catch incorrect simulator labels.
+
+---
+
+## 9. Distribution-shift benchmark
+
+Each shift has a clean level 0 and three frozen severity levels. Choose exact parameter ranges during validation, then publish them before running the held-out test campaign.
+
+| Shift family | Level 1 | Level 2 | Level 3 | Main failure mechanism |
+| --- | --- | --- | --- | --- |
+| Lighting | Mild intensity or colour-temperature change | Low light plus local shadows | Severe low light, glare or mixed illumination | Visual features and confidence calibration degrade. |
+| Texture and appearance | Alternative floor or wall textures | Unseen material families | Photorealistic or strongly stylised domain change | Appearance changes without corresponding geometry change. |
+| Camera corruption | Light Gaussian noise or blur | Motion blur plus exposure error | Partial dropout, severe blur or lens occlusion | Input quality becomes unreliable. |
+| Semantic novelty | Familiar objects in new poses | Unseen object instances from known classes | Unknown objects occupying traversable-looking regions | The model is forced beyond training support. |
+| Dynamic obstacles | One slow actor | Multiple actors with route crossings | Dense or adversarial crossings | Planning must react to changing local risk. |
+| Layout shift | Rearranged furniture | New topology with narrow passages | Combined unseen topology and deceptive shortcuts | Generalisation beyond memorised routes. |
+
+**Factorial discipline.** Run single-family shifts for the confirmatory analysis. Reserve combined shifts for a clearly labelled stress-test appendix. Otherwise the source of failure becomes impossible to identify.
+
+---
+
+## 10. Experimental protocol
+
+### Episode sequence
+
+1. Reset the simulator, robot pose, actors and random-number generators.
+2. Load the map, route, system variant, shift family and severity from an immutable manifest.
+3. Wait for localisation convergence and required sensors.
+4. Begin logging before sending the goal.
+5. Terminate on success, collision, timeout, planner failure or unrecoverable localisation failure.
+6. Write one immutable summary record and retain the full ROS bag for failed episodes and a sampled subset of successes.
+7. Do not manually rerun or remove an episode. Mark infrastructure-invalid episodes using prespecified rules.
+
+### Recommended confirmatory episode budget
+
+| Component | Calculation | Episodes |
+| --- | --- | --- |
+| Clean reference | 4 primary systems x 3 maps x 6 routes x 5 seeds | 360 |
+| Single-family shifts | 4 systems x 6 shifts x 3 severities x 3 maps x 6 routes x 5 seeds | 6,480 |
+| S4 recovery extension | 1 system x selected 3 shifts x 3 severities x 3 maps x 6 routes x 5 seeds | 810 |
+| **Total maximum** | Full confirmatory plus recovery extension | **7,650** |
+
+This is the ideal full campaign and may be computationally heavy. Use a two-stage design. First run a balanced pilot with two seeds and three routes per map. Use that pilot only to verify variance, runtime and feasibility. Then determine the final seed and route count before unblinding held-out results. If resources are limited, preserve maps and seeds before preserving every secondary shift.
+
+### Invalid episode rules
+
+- Simulator crash or missing mandatory topic before the goal begins.
+- Incorrect map, system variant, seed or shift configuration relative to the manifest.
+- Logging failure that prevents primary-outcome reconstruction.
+- Robot spawned in collision or outside the permitted start tolerance.
+- External process interruption unrelated to navigation performance.
+
+Planner timeout, perception node failure, localisation divergence and resource exhaustion caused by the tested system are outcomes, not invalid episodes.
+
+---
+
+## 11. Metrics and measurement definitions
+
+| Metric | Definition | Role | Reporting |
+| --- | --- | --- | --- |
+| Task success | Robot reaches the goal tolerance before timeout without a disqualifying collision. | Co-primary outcome | Rate, 95% CI and mixed-effects odds ratio. |
+| Collision | Any simulator contact or penetration beyond the frozen contact filter. | Co-primary safety outcome | Episode rate and collision count per 100 m. |
+| Near collision | Minimum obstacle distance below the frozen safety threshold. | Secondary safety outcome | Events per episode and minimum clearance. |
+| SPL | Success x shortest path / max(shortest path, executed path). | Efficiency outcome | Mean, median and hierarchical bootstrap CI. |
+| Completion time | Elapsed time from accepted goal to terminal state. | Efficiency outcome | Median and distribution among successful episodes. |
+| Recovery burden | Number and duration of recovery behaviours. | Caution-cost outcome | Triggers per episode, false triggers and time cost. |
+| mIoU | Mean intersection-over-union across semantic classes. | Perception accuracy | By class, shift family and severity. |
+| ECE | Weighted gap between confidence and empirical accuracy across bins. | Calibration outcome | Before and after calibration, with bin sensitivity. |
+| NLL | Negative log-likelihood of the true class. | Proper scoring rule | Mean by condition with bootstrap CI. |
+| Uncertainty discrimination | Ability of uncertainty to separate correct from incorrect predictions. | Diagnostic | AUROC or AUPRC at pixel, region and episode level. |
+| Inference latency | Wall-clock perception processing time. | Deployability | Median, p95 and missed-frame rate. |
+
+### Metric formulas
+
+- **SPL.** For episode `i`: `SPL(i) = S(i) x L(i) / max(P(i), L(i))`, where `S` is success, `L` is the shortest feasible path and `P` is the executed path length.
+- **ECE.** `ECE = sum over bins b of (n_b / n) x |accuracy(b) - confidence(b)|`. Report the binning rule and at least one sensitivity analysis.
+- **Brier score.** For multiclass prediction `p` and one-hot target `y`: `Brier = sum over classes k of (p_k - y_k)^2`. Include it as a robust secondary calibration metric.
+
+### Failure taxonomy
+
+| Code | Category | Operational definition |
+| --- | --- | --- |
+| F-PER | Perception | Incorrect or unstable semantic output materially changes the local risk representation. |
+| F-CAL | Calibration | Confidence or uncertainty is inconsistent with observed prediction correctness. |
+| F-LOC | Localisation | Pose error exceeds threshold or AMCL becomes unrecoverable. |
+| F-PLN | Planning | No valid plan, unsafe plan or repeated plan oscillation. |
+| F-CTL | Control | Controller cannot track a valid path or produces oscillation. |
+| F-DYN | Dynamic interaction | Collision or deadlock involving an actor. |
+| F-REC | Recovery | Recovery fails, loops or triggers excessively. |
+| F-SYS | System | Compute, message or process failure attributable to the tested stack. |
+
+---
+
+## 12. Logging and data management
+
+### Episode summary schema
+
+| Field group | Required fields |
+| --- | --- |
+| Identity | run_id, commit_sha, container_digest, timestamp, system_id, map_id, route_id, seed |
+| Treatment | shift_family, severity, exact parameters, perception checkpoint, calibration checkpoint, risk configuration |
+| Outcome | terminal_state, success, collision, timeout, invalid_reason, duration_s, path_length_m, shortest_path_m, SPL |
+| Safety | minimum_clearance_m, near_collision_count, collision_count, emergency_stop_count |
+| Perception | mIoU, ECE, NLL, Brier, mean_uncertainty, p95_uncertainty, inference_latency_ms |
+| Navigation | planning_failures, replans, recoveries, recovery_time_s, localisation_error summary |
+| Provenance | host, GPU, ROS distribution, Gazebo version, package lock hash, manifest hash |
+
+### ROS topics to record
+
+| Purpose | Example topics |
+| --- | --- |
+| Sensors | `/scan`, `/camera/image_raw`, `/camera/depth`, `/imu`, `/odom` |
+| Transforms and localisation | `/tf`, `/tf_static`, `/amcl_pose`, `/particle_cloud` |
+| Navigation | `/plan`, `/local_plan`, `/cmd_vel`, `/behavior_tree_log`, costmap topics |
+| Semantic method | `/semantic/classes`, `/semantic/confidence`, `/semantic/uncertainty`, `/semantic/risk_grid` |
+| Safety and outcome | `/collision_event`, `/minimum_clearance`, `/recovery_event`, `/episode_state` |
+| Evaluation only | `/ground_truth_pose`, simulator contacts and segmentation label map |
+
+### Data retention policy
+
+- Retain the summary record for every attempted episode.
+- Retain full bags for every failure and a deterministic sample of successful episodes.
+- Store large bags outside Git; publish manifests, checksums and a small example dataset.
+- Never overwrite raw logs. Derived tables must be regenerated into a separate directory.
+- Record exclusions in one append-only exclusions file with rule, author and timestamp.
+
+---
+
+## 13. Statistical analysis plan
+
+### Primary models
+
+- **Collision and success:** mixed-effects logistic regression with fixed effects for system, shift family, severity and prespecified interactions; random intercepts for map and route.
+- **SPL and continuous outcomes:** linear mixed model if residual assumptions are reasonable; otherwise hierarchical bootstrap over maps and routes with robust summaries.
+- **Calibration metrics:** paired comparisons on identical frames or regions, with bootstrap intervals stratified by map and condition.
+- **Count outcomes:** negative-binomial or Poisson mixed models after checking overdispersion.
+- **Latency:** report median, p95 and tail violations rather than relying only on a mean.
+
+### Confirmatory contrasts
+
+- S3 versus S1 under all shifted conditions for collision rate.
+- S3 versus S2 to isolate the additional value of uncertainty cost.
+- S2 versus S1 to isolate post-hoc calibration.
+- S3 versus S0 in the clean condition for the efficiency non-inferiority check.
+- S4 versus S3 for recovery benefit and caution burden.
+
+### Multiplicity and reporting
+
+Declare H1 and H2 primary. Control false discovery across secondary confirmatory contrasts using Benjamini-Hochberg at `q = 0.05`. Report exact effect sizes and 95% confidence intervals. Do not convert nonsignificant results into claims of equivalence. Report all frozen conditions, including negative results.
+
+### Power and sample-size procedure
+
+1. Run the engineering pilot on development and validation maps only.
+2. Estimate baseline collision and success rates without inspecting held-out test maps.
+3. Define the minimum practically important reduction before calculating sample size.
+4. Account for clustering by map and route using simulation-based power if possible.
+5. Freeze the final number of maps, routes and seeds in a timestamped analysis plan.
+6. Do not stop the final campaign early because results look favourable.
+
+---
+
+## 14. Reproducibility architecture
+
+### Repository structure
+
+```
+risk-calibrated-nav/
+  README.md
+  LICENSE
+  CITATION.cff
+  docs/
+    protocol.md
+    preregistration.md
+    data_dictionary.md
+  docker/
+    Dockerfile
+    compose.yaml
+  src/
+    robot_description/
+    simulation_worlds/
+    semantic_perception/
+    uncertainty_estimation/
+    risk_costmap_layer/
+    experiment_controller/
+    episode_logger/
+  configs/
+    systems/
+    shifts/
+    routes/
+  manifests/
+    pilot.csv
+    confirmatory.csv
+  analysis/
+    01_validate_logs.py
+    02_compute_metrics.py
+    03_fit_models.py
+    04_make_tables.py
+    05_make_figures.py
+  tests/
+  results/
+    derived/
+```
+
+### Automation requirements
+
+- One command builds or pulls the environment.
+- One command runs a smoke-test episode.
+- One command generates a manifest and launches the campaign.
+- One command validates logs and reports missing or duplicated runs.
+- One command regenerates every table and figure from derived data.
+- Continuous integration executes unit tests and at least one headless simulation smoke test.
+
+### Tests that matter
+
+| Test | Failure caught |
+| --- | --- |
+| Cost monotonicity | Increasing uncertainty must never lower risk cost for otherwise identical cells. |
+| Projection consistency | Known 3D points project into the expected map cells. |
+| Calibration split integrity | Test samples cannot enter temperature fitting or model selection. |
+| Manifest determinism | Same manifest row and software version reproduce identical treatment parameters. |
+| Episode terminal logic | Exactly one terminal state is written for every run. |
+| Metric fixture | Hand-calculated synthetic trajectories match computed SPL, collisions and timing. |
+| Config provenance | Every result row resolves to committed configuration and checkpoint hashes. |
+
+---
+
+## 15. Twelve-week execution plan
+
+| Week | Primary objective | Required evidence before advancing |
+| --- | --- | --- |
+| 1 | Install stack, create repository and run basic simulation. | Reproducible setup script; robot topics and TF tree validated. |
+| 2 | Complete stable S0 baseline and episode logger. | Ten clean routes run unattended; summaries match bag inspection. |
+| 3 | Build map splits, route manifest and clean-condition benchmark. | At least 90% S0 success on eligible clean routes; splits frozen. |
+| 4 | Generate semantic dataset and train initial model. | Dataset card, class distribution, validation mIoU and example errors. |
+| 5 | Implement calibration and uncertainty estimators. | Reliability diagrams, ECE/NLL table and inference-latency profile. |
+| 6 | Implement semantic projection and S1/S2 costmap variants. | Visual overlay tests and deterministic costmap fixtures pass. |
+| 7 | Implement S3 risk layer and tune on validation maps. | Risk monotonicity tests; clean-condition efficiency within target range. |
+| 8 | Create and freeze distribution shifts and pilot manifest. | Severity ranges documented; no hidden-test inspection. |
+| 9 | Run balanced pilot and finalise power and analysis plan. | Runtime estimate, failure audit and timestamped preregistration. |
+| 10 | Run confirmatory campaign. | Manifest completion report and immutable raw results. |
+| 11 | Analyse results and run mandatory ablations. | All tables regenerate from scripts; negative findings retained. |
+| 12 | Write preprint, create video and package release. | Manuscript, repository release, dataset manifest and portfolio page. |
+
+### Weekly operating rhythm
+
+- **Monday:** freeze the week objective and acceptance check.
+- **Tuesday to Thursday:** implementation and experiments with daily lab notes.
+- **Friday:** reproduce the week result from a clean environment and write the research log.
+- **Weekend:** literature synthesis, figure cleanup and manuscript drafting.
+
+Never postpone writing until Week 12. Update Methods and Results notes continuously.
+
+---
+
+## 16. Acceptance gates
+
+| Gate | Pass condition | If it fails |
+| --- | --- | --- |
+| G0: Environment | Fresh setup launches a headless smoke test. | Fix setup before feature work. |
+| G1: Baseline | S0 achieves at least 90% success on eligible clean validation routes. | Tune and debug Nav2; do not change the research question. |
+| G2: Logging | Every run has complete provenance and terminal state. | Block all campaign execution. |
+| G3: Perception | Model outperforms trivial baseline and calibration can be evaluated. | Simplify ontology or improve data. |
+| G4: Integration | Risk cost responds monotonically and preserves hard obstacle safety. | Fix projection and plugin tests. |
+| G5: Pilot | Campaign runs unattended and analysis detects injected fixtures. | Reduce instability before test unblinding. |
+| G6: Confirmatory freeze | Manifest, hypotheses, exclusions and analysis plan are timestamped. | Do not run held-out test data. |
+| G7: Release | Independent rerun regenerates key result table. | Treat the artefact as incomplete. |
+
+---
+
+## 17. Risks and mitigations
+
+| Risk | Early warning | Mitigation |
+| --- | --- | --- |
+| Simulation engineering consumes the schedule | No stable S0 by end of Week 2 | Reduce robot complexity, use known-map localisation and postpone hardware. |
+| Semantic model performs too well synthetically but fails under shift | Large clean-to-shift mIoU drop | Increase domain randomisation and make this gap an explicit result. |
+| Risk-aware planner simply stops everywhere | High safety with poor success and excessive recovery | Add caution-burden metrics; tune only on validation maps. |
+| LiDAR baseline is already nearly collision-free | Ceiling effect in simple maps | Introduce visually ambiguous hazards, dynamic actors and semantic shortcut choices without sabotaging fairness. |
+| Compute budget cannot support ensembles | Training or inference misses schedule | Use three-member ensemble for primary and MC dropout as resource baseline. |
+| Too many factors make results hard to interpret | Sparse cells or long campaign runtime | Keep single-family shifts confirmatory; combined shifts are exploratory. |
+| Test leakage | Repeated tuning after viewing held-out outcomes | Hash and lock test manifests; separate development and analysis permissions if collaborating. |
+| No academic supervisor | Weak framing or undetected methodological error | Seek a robotics or ML faculty mentor early; schedule two formal protocol reviews. |
+| Physical robot unavailable | No sim-to-real evidence | Do not delay the preprint. Mark hardware validation as a future extension. |
+
+**Academic ethics.** Keep a dated lab notebook, preserve negative runs, cite reused code, document AI assistance and follow the disclosure rules of any venue or university. Never imply external supervision, peer review or publication that has not occurred.
+
+---
+
+## 18. Paper and portfolio packaging
+
+### Suggested manuscript outline
+
+1. **Abstract:** problem, method, benchmark, primary result and significance.
+2. **Introduction:** why semantic confidence is insufficient under distribution shift.
+3. **Related work:** semantic navigation, uncertainty estimation, calibration, risk-aware planning and robotics benchmarks.
+4. **Method:** semantic model, calibration, uncertainty estimator, projection, risk layer and recovery.
+5. **Experimental design:** maps, splits, shifts, baselines, metrics and statistics.
+6. **Results:** calibration, safety, efficiency, severity trends, ablations and latency.
+7. **Failure analysis:** representative successes, failures and limits.
+8. **Limitations and ethics:** simulation gap, coverage limits and absence of formal safety guarantees.
+9. **Reproducibility statement:** code, manifests, checkpoints and data access.
+
+### Minimum figures
+
+- System architecture and uncertainty-to-costmap diagram.
+- Example RGB image, semantic prediction, uncertainty map and resulting risk costmap.
+- Reliability diagram before and after calibration.
+- Collision and success results by shift family and severity.
+- Safety-efficiency Pareto plot.
+- Ablation plot for uncertainty, calibration and temporal smoothing.
+- Failure taxonomy distribution and three qualitative case studies.
+
+### Portfolio presentation
+
+The portfolio page should lead with the research question and one result, not a list of technologies. Include a 90-second video, interactive or static result figures, a concise methodology summary, the paper, code, reproducibility instructions and an honest limitations section. Link the work to the broader programme on dependable embodied intelligence.
+
+---
+
+## 19. Supervisor review checklist
+
+- Is the claimed contribution genuinely distinct from prior work?
+- Are the hypotheses falsifiable and declared before held-out testing?
+- Are S0-S3 fair comparisons?
+- Do the shift severities resemble plausible robot failures rather than arbitrary image corruption?
+- Are collision and success operational definitions unambiguous?
+- Is the held-out split protected from tuning?
+- Are map and route effects handled statistically?
+- Can an independent person reproduce the principal result?
+- Are negative results, system failures and limitations presented honestly?
+
+---
+
+## 20. Immediate setup checklist
+
+### Environment
+
+- [ ] Install Ubuntu 24.04 in a native machine, dual boot or suitable Linux workstation.
+- [ ] Install ROS 2 Jazzy, Gazebo Harmonic and Nav2 from official instructions.
+- [ ] Create a version-controlled workspace and environment manifest.
+- [ ] Confirm GPU drivers, container access and headless simulation.
+
+### Baseline
+
+- [ ] Launch one world and robot.
+- [ ] Validate TF, odometry, LiDAR and camera timestamps.
+- [ ] Create a map and localise with AMCL.
+- [ ] Send a Nav2 goal and record one complete episode.
+- [ ] Export run_id, outcome, time and path length to a CSV or Parquet row.
+
+### Research controls
+
+- [ ] Create development, validation and test directories immediately.
+- [ ] Place a visible warning in the test directory: no tuning.
+- [ ] Create `docs/lab-notes` with one file per work session.
+- [ ] Add a CHANGELOG for changes affecting results.
+- [ ] Schedule the first supervisor or expert-methodology review before Week 4.
+
+**Start today.** Your first deliverable is not the uncertainty model. It is a reproducible S0 episode with complete provenance. Once that exists, every later contribution has a trustworthy foundation.
+
+---
+
+## 21. Reading order and references
+
+Read the official platform documentation first, then the uncertainty and calibration papers, then the lab-alignment material.
+
+1. Gazebo. *Installing Gazebo with ROS.* https://gazebosim.org/docs/latest/ros_installation/
+2. Nav2. *Navigation Concepts.* https://docs.nav2.org/concepts/
+3. Nav2. *Navigation Plugins.* https://docs.nav2.org/plugins/
+4. Nav2. *First-Time Robot Setup Guide.* https://ros-navigation.github.io/mkdocs.nav2.org/rolling/configuration_and_development/first_time_robot_setup_guide/
+5. Gazebo Sensors. *Segmentation Camera in Gazebo.* https://gazebosim.org/api/sensors/8/segmentationcamera_igngazebo.html
+6. Nav2. *Collision Monitor Node.* https://docs.nav2.org/configuration/packages/collision_monitor/configuring-collision-monitor-node.html
+7. Guo, C., Pleiss, G., Sun, Y., and Weinberger, K. Q. 2017. *On Calibration of Modern Neural Networks.* ICML. https://proceedings.mlr.press/v70/guo17a.html
+8. Gal, Y., and Ghahramani, Z. 2016. *Dropout as a Bayesian Approximation.* ICML. https://proceedings.mlr.press/v48/gal16.html
+9. Lakshminarayanan, B., Pritzel, A., and Blundell, C. 2017. *Simple and Scalable Predictive Uncertainty Estimation Using Deep Ensembles.* NeurIPS. https://proceedings.neurips.cc/paper_files/paper/2017/file/9ef2ed4b7fd2c810847ffa5fa85bce38-Paper.pdf
+10. Angelopoulos, A. N., and Bates, S. 2022. *A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification.* https://arxiv.org/abs/2107.07511
+11. Anderson, P. et al. 2018. *Vision-and-Language Navigation.* CVPR. https://openaccess.thecvf.com/content_cvpr_2018/html/Anderson_Vision-and-Language_Navigation_Interpreting_CVPR_2018_paper.html
+12. Oxford Robotics Institute. *Goal-Oriented Long-Lived Systems Lab.* https://ori.ox.ac.uk/groups/goals
+13. Carnegie Mellon Robotics Institute. *Online Learning Techniques for Improving Robot Navigation in Unfamiliar Domains.* https://publications.ri.cmu.edu/online-learning-techniques-for-improving-robot-navigation-in-unfamiliar-domains
+14. UCL Centre for Artificial Intelligence. *Robot Perception and Learning research.* https://www.ucl.ac.uk/engineering/research/centres-institutes-and-labs/ucl-centre-artificial-intelligence/research
+
+### Protocol change control
+
+| Version | Date | Status | Required update |
+| --- | --- | --- | --- |
+| 1.0 | 24 Aug 2026 | Issued | Initial start-ready protocol. |
+| 1.1 | After Week 3 | Planned | Freeze map, route and ontology design. |
+| 1.2 | After Week 9 | Planned | Freeze confirmatory manifest, power assumptions and analysis plan. |
+| 2.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
+
+**Final principle.** The admissions signal comes from research judgement, not project size. A smaller study with protected test data, fair baselines, honest negative results and full reproducibility is stronger than a visually impressive robot demo with weak evidence.
