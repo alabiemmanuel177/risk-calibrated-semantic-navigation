@@ -231,6 +231,15 @@ def run(req: EpisodeRequest) -> dict:
     planning_failures = 0
 
     try:
+        # rclpy is initialised ONCE, here, and torn down once in the finally block.
+        #
+        # Preflight used to bring the context up and down on its own before the monitor
+        # was created. Re-initialising after a shutdown leaves the default context in a
+        # state where new subscriptions are created without error and never deliver a
+        # message, which presented as "AMCL did not converge" while AMCL was in fact
+        # converged to within 2 cm. One context for the whole episode.
+        rclpy.init()
+
         # --- 1. simulator, at the route's start pose -------------------
         stack.launch("sim", [
             "ros2", "launch", "simulation_worlds", "sim.launch.py",
@@ -256,7 +265,6 @@ def run(req: EpisodeRequest) -> dict:
             f"params_file:={REPO / 'configs' / 'nav2' / 'nav2_common.yaml'}",
         ])
 
-        rclpy.init()
         monitor = EpisodeMonitor()
         executor = SingleThreadedExecutor()
         executor.add_node(monitor)

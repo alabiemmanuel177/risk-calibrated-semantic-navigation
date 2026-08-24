@@ -124,7 +124,12 @@ class PreflightNode(Node):
 
 
 def check(spec: dict, duration_s: float = 6.0) -> PreflightResult:
-    """Observe `spec` topics for `duration_s` and report measured rates."""
+    """Observe `spec` topics for `duration_s` and report measured rates.
+
+    Only tears the rclpy context down if it brought it up. A caller that already holds a
+    context keeps it: shutting down a context another part of the episode is using
+    silently breaks every subscription created afterwards.
+    """
     owns_context = not rclpy.ok()
     if owns_context:
         rclpy.init()
