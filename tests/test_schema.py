@@ -20,6 +20,7 @@ def make(**over):
         emergency_stop_count=0,
         planning_failures=0, replans=1, recoveries=0, recovery_time_s=0.0,
         localisation_error_mean_m=0.05, localisation_error_max_m=0.2,
+        goal_distance_gt_m=0.12,
         host="ws", gpu="cpu", ros_distro="jazzy", gazebo_version="harmonic",
         package_lock_hash="lock", manifest_hash="mhash",
     )
@@ -86,7 +87,7 @@ def test_every_field_is_documented():
 
 def test_schema_field_count_is_stable():
     # Changing the schema is allowed, but it must be a deliberate, recorded act.
-    assert len(dataclasses.fields(EpisodeSummary)) == 48
+    assert len(dataclasses.fields(EpisodeSummary)) == 49
 
 
 def test_spl_is_consistent_with_the_stored_path_length():
@@ -100,4 +101,20 @@ def test_spl_is_consistent_with_the_stored_path_length():
     executed = round(2.8000123456, 4)
     row = make(path_length_m=executed, shortest_path_m=2.75,
                spl=compute_spl(True, 2.75, executed))
+    assert row.validate() == []
+
+
+def test_false_arrival_cannot_be_a_success():
+    """Nav2 reporting arrival while ground truth disagrees is its own outcome.
+
+    Recording it as success would reward a system for being confidently wrong, which is
+    the failure mode the whole study is built to detect.
+    """
+    p = make(terminal_state="false_arrival", success=True, timeout=False).validate()
+    assert any("false_arrival cannot be a success" in x for x in p)
+
+
+def test_false_arrival_with_success_false_is_valid():
+    row = make(terminal_state="false_arrival", success=False, timeout=False,
+               spl=0.0, goal_distance_gt_m=3.4)
     assert row.validate() == []

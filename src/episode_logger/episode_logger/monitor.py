@@ -91,6 +91,8 @@ class EpisodeMonitor(Node):
         self.m = EpisodeMeasurements()
         self._lock = threading.Lock()
         self._last_gt: tuple[float, float] | None = None
+        self._last_gt_yaw: float | None = None
+        self._last_amcl_yaw: float | None = None
         self._last_amcl: tuple[float, float] | None = None
         # (stamp_seconds, x, y) history, so AMCL is compared against the ground truth
         # at ITS OWN timestamp rather than against the newest sample.
@@ -129,13 +131,20 @@ class EpisodeMonitor(Node):
     def _stamp_s(msg) -> float:
         return msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
 
+    @staticmethod
+    def _yaw(q) -> float:
+        return math.atan2(2.0 * (q.w * q.z + q.x * q.y),
+                          1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+
     def _on_gt(self, msg: PoseStamped) -> None:
         p = (msg.pose.position.x, msg.pose.position.y)
+        yaw = self._yaw(msg.pose.orientation)
         t = self._stamp_s(msg)
         with self._lock:
             self.m.gt_count += 1
             self._gt_stamps.append(t)
             self._gt_hist.append(p)
+            self._last_gt_yaw = yaw
             if self._active:
                 if self._last_gt is not None:
                     self.m.path_length_m += math.dist(p, self._last_gt)
@@ -165,9 +174,11 @@ class EpisodeMonitor(Node):
 
     def _on_amcl(self, msg: PoseWithCovarianceStamped) -> None:
         a = (msg.pose.pose.position.x, msg.pose.pose.position.y)
+        ayaw = self._yaw(msg.pose.pose.orientation)
         t = self._stamp_s(msg)
         with self._lock:
             self._last_amcl = a
+            self._last_amcl_yaw = ayaw
             if not self._active:
                 return
             gt = self._gt_at(t)
@@ -207,14 +218,32 @@ class EpisodeMonitor(Node):
         with self._lock:
             return self.m
 
-    def amcl_converged(self, threshold_m: float = 0.5) -> bool:
-        """True once AMCL has published and agrees with ground truth to `threshold_m`.
+    def distance_to(self, x: float, y: float) -> float:
+        """Ground-truth distance from the robot to a world point."""
+        with self._lock:
+            if self._last_gt is None:
+                return float("inf")
+            return math.dist(self._last_gt, (x, y))
 
-        Ground truth is used here only as a readiness gate before the goal is sent, never
-        as an input to navigation and never as an outcome. An episode that begins with a
-        badly diverged filter is a setup failure, not a navigation result.
+    def amcl_converged(self, threshold_m: float = 0.5,
+                       threshold_rad: float = 0.35) -> bool:
+        """True once AMCL agrees with ground truth in BOTH position and heading.
+
+        Checking position alone is not enough. A filter seeded at the right spot facing
+        the wrong way passes a distance test immediately, then diverges by metres as
+        soon as the robot moves, because every scan is matched against the map from the
+        wrong bearing. That failure presents as bad localisation during navigation
+        rather than as a setup error, which is where it actually belongs.
+
+        Ground truth is used only as a readiness gate before the goal is dispatched. It
+        is never an input to navigation and never an outcome.
         """
         with self._lock:
-            if self._last_amcl is None or self._last_gt is None:
+            if (self._last_amcl is None or self._last_gt is None
+                    or self._last_amcl_yaw is None or self._last_gt_yaw is None):
                 return False
-            return math.dist(self._last_amcl, self._last_gt) <= threshold_m
+            if math.dist(self._last_amcl, self._last_gt) > threshold_m:
+                return False
+            dyaw = abs(math.atan2(math.sin(self._last_amcl_yaw - self._last_gt_yaw),
+                                  math.cos(self._last_amcl_yaw - self._last_gt_yaw)))
+            return dyaw <= threshold_rad

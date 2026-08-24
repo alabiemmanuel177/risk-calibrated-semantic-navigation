@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import pathlib
 import signal
@@ -253,6 +254,7 @@ def run(req: EpisodeRequest) -> dict:
     duration = 0.0
     measurements = None
     planning_failures = 0
+    goal_distance_gt = None
 
     try:
         # An episode must start from a clean machine. A surviving node from a previous
@@ -317,11 +319,21 @@ def run(req: EpisodeRequest) -> dict:
 
         # --- 4. seed AMCL and wait for convergence ---------------------
         pub = monitor.create_publisher(PoseWithCovarianceStamped, "/initialpose", 10)
+        # Seed AMCL with the pose the robot was actually SPAWNED at, heading included.
+        #
+        # This previously hard-coded orientation.w = 1.0 while the spawn yaw came from
+        # the route, so the filter was initialised facing the wrong way by up to pi
+        # radians. Every scan was then matched against the map from the wrong bearing
+        # and the estimate diverged by metres within the first few seconds. The old
+        # convergence gate compared position only, so it reported a converged filter and
+        # the episode proceeded.
+        start_yaw = float(route["start"].get("yaw", 0.0))
         init = PoseWithCovarianceStamped()
         init.header.frame_id = "map"
         init.pose.pose.position.x = float(route["start"]["x"])
         init.pose.pose.position.y = float(route["start"]["y"])
-        init.pose.pose.orientation.w = 1.0
+        init.pose.pose.orientation.z = math.sin(start_yaw / 2.0)
+        init.pose.pose.orientation.w = math.cos(start_yaw / 2.0)
         init.pose.covariance[0] = 0.25
         init.pose.covariance[7] = 0.25
         init.pose.covariance[35] = 0.068
@@ -355,7 +367,12 @@ def run(req: EpisodeRequest) -> dict:
         goal.pose.header.stamp = monitor.get_clock().now().to_msg()
         goal.pose.pose.position.x = float(route["goal"]["x"])
         goal.pose.pose.position.y = float(route["goal"]["y"])
-        goal.pose.pose.orientation.w = 1.0
+        # Approach heading: continue in the direction of travel rather than demanding a
+        # fixed final orientation the route never specified.
+        gyaw = math.atan2(float(route["goal"]["y"]) - float(route["start"]["y"]),
+                          float(route["goal"]["x"]) - float(route["start"]["x"]))
+        goal.pose.pose.orientation.z = math.sin(gyaw / 2.0)
+        goal.pose.pose.orientation.w = math.cos(gyaw / 2.0)
 
         send = nav_client.send_goal_async(goal)
         while not send.done() and time.time() - t0 < timeout_s:
@@ -390,6 +407,8 @@ def run(req: EpisodeRequest) -> dict:
         else:
             handle.cancel_goal_async()
 
+        goal_distance_gt = monitor.distance_to(
+            float(route["goal"]["x"]), float(route["goal"]["y"]))
         raise EpisodeFinished()
 
     except EpisodeFinished:
@@ -403,6 +422,9 @@ def run(req: EpisodeRequest) -> dict:
         except Exception:  # noqa: BLE001
             duration = 0.0
         try:
+            if goal_distance_gt is None:
+                goal_distance_gt = monitor.distance_to(  # noqa: F821
+                    float(route["goal"]["x"]), float(route["goal"]["y"]))
             measurements = monitor.snapshot()  # noqa: F821
             monitor.stop()  # noqa: F821
         except Exception:  # noqa: BLE001
@@ -418,10 +440,22 @@ def run(req: EpisodeRequest) -> dict:
 
     # --- 8. one immutable row ------------------------------------------
     m = measurements
-    success = terminal == "success"
     collided = bool(m.collision) if m else False
+
+    # Success is decided by ground truth, never by the navigation stack.
+    #
+    # Nav2 reports SUCCEEDED when its own pose estimate lands inside the goal
+    # tolerance. If localisation has diverged, the robot reports arrival from metres
+    # away. Recording that as success would let a system be rewarded for being
+    # confidently wrong, which is the exact failure mode this study exists to measure.
+    claimed = terminal == "success"
+    gt_distance = goal_distance_gt if goal_distance_gt is not None else float("inf")
+    reached = gt_distance <= goal_tol
+    success = claimed and reached
+
+    if claimed and not reached:
+        terminal = "false_arrival"
     if collided and success:
-        # Ground truth wins over the action server's opinion.
         success, terminal = False, "collision"
 
     shortest = float(route.get("shortest_path_m") or 0.0)
@@ -463,6 +497,7 @@ def run(req: EpisodeRequest) -> dict:
         recovery_time_s=0.0,
         localisation_error_mean_m=round(m.localisation_error_mean_m, 4) if m else 0.0,
         localisation_error_max_m=round(m.localisation_error_max_m, 4) if m else 0.0,
+        goal_distance_gt_m=round(gt_distance, 4) if gt_distance != float('inf') else -1.0,
         host=prov["host"],
         gpu=prov["gpu"],
         ros_distro=prov["ros_distro"],

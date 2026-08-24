@@ -14,6 +14,11 @@ TERMINAL_STATES = (
     "timeout",
     "planner_failure",
     "localisation_failure",
+    # The navigation stack reported arrival but ground truth says the robot is outside
+    # the goal tolerance. A confidently wrong arrival is a distinct outcome from a
+    # planner that gave up, and conflating the two would hide precisely the behaviour
+    # this study measures.
+    "false_arrival",
     "invalid",
 )
 
@@ -91,6 +96,7 @@ class EpisodeSummary:
     recovery_time_s: float
     localisation_error_mean_m: float
     localisation_error_max_m: float
+    goal_distance_gt_m: float
 
     # --- provenance ---
     host: str
@@ -126,6 +132,8 @@ class EpisodeSummary:
             p.append("clean must have severity 0 and severity 0 must be clean")
 
         # Exactly one terminal state, consistently reflected in the boolean flags.
+        if self.terminal_state == "false_arrival" and self.success:
+            p.append("false_arrival cannot be a success")
         if self.success and self.terminal_state != "success":
             p.append("success=True but terminal_state is not 'success'")
         if self.terminal_state == "success" and not self.success:

@@ -30,8 +30,8 @@ One row per attempted navigation episode. Written by `episode_logger`. Immutable
 
 | Field | Type | Description |
 | --- | --- | --- |
-| terminal_state | str | success, collision, timeout, planner_failure, localisation_failure, invalid |
-| success | bool | Goal tolerance reached before timeout with no disqualifying collision |
+| terminal_state | str | success, collision, timeout, planner_failure, localisation_failure, false_arrival, invalid |
+| success | bool | GROUND TRUTH within goal tolerance before timeout, no disqualifying collision. Never the navigation stack's own claim. |
 | collision | bool | At least one disqualifying contact |
 | timeout | bool | Episode time limit reached |
 | invalid_reason | str | Empty unless terminal_state is invalid; see protocol section 10 |
@@ -73,6 +73,7 @@ One row per attempted navigation episode. Written by `episode_logger`. Immutable
 | recovery_time_s | float | Total time spent in recovery |
 | localisation_error_mean_m | float | Mean AMCL-to-ground-truth position error |
 | localisation_error_max_m | float | Maximum position error |
+| goal_distance_gt_m | float | Ground-truth distance from the robot to the goal at termination; -1 if unknown |
 
 ## Provenance
 
