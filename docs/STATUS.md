@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated: 2026-08-24, after 19 commits.
+Last updated: 2026-08-24, following G1 closure.
 Working tree clean, 92 tests passing.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
