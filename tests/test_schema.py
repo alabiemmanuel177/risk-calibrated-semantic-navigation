@@ -87,3 +87,17 @@ def test_every_field_is_documented():
 def test_schema_field_count_is_stable():
     # Changing the schema is allowed, but it must be a deliberate, recorded act.
     assert len(dataclasses.fields(EpisodeSummary)) == 48
+
+
+def test_spl_is_consistent_with_the_stored_path_length():
+    """The row must be internally consistent under recomputation.
+
+    Regression: SPL was computed from a full-precision path length while the row stored
+    a rounded one, so recomputing SPL from the stored fields disagreed in the seventh
+    decimal place and every otherwise-successful episode was refused at write time.
+    """
+    from rcn.metrics import spl as compute_spl
+    executed = round(2.8000123456, 4)
+    row = make(path_length_m=executed, shortest_path_m=2.75,
+               spl=compute_spl(True, 2.75, executed))
+    assert row.validate() == []

@@ -386,7 +386,10 @@ def run(req: EpisodeRequest) -> dict:
         success, terminal = False, "collision"
 
     shortest = float(route.get("shortest_path_m") or 0.0)
-    executed = float(m.path_length_m) if m else 0.0
+    # Round BEFORE computing SPL. The row must be internally consistent: a reader who
+    # recomputes SPL from the stored path length has to get the stored SPL back, or the
+    # schema check rightly rejects the row as untrustworthy.
+    executed = round(float(m.path_length_m) if m else 0.0, 4)
     summary = EpisodeSummary(
         run_id=run_id,
         commit_sha=prov["commit_sha"],
@@ -408,7 +411,7 @@ def run(req: EpisodeRequest) -> dict:
         timeout=terminal == "timeout",
         invalid_reason=invalid_reason if terminal == "invalid" else "",
         duration_s=round(duration, 3),
-        path_length_m=round(executed, 4),
+        path_length_m=executed,
         shortest_path_m=shortest,
         spl=compute_spl(success, shortest, executed) if terminal != "invalid" else 0.0,
         minimum_clearance_m=round(m.final_clearance, 4) if m else 0.0,
