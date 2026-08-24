@@ -1,8 +1,8 @@
 map_id: val_00
 seed: 1000
 generated_by: scripts/make_maps.py
-map_hash: null
-frozen: false
+map_hash: cc7e9f8776930bbd7ae7a519459d051107b1ef0cd3d89cf1f84c82e87f69c893
+frozen: true
 goal_tolerance_m: 0.25
 goal_tolerance_rad: 0.5
 episode_timeout_s: 240

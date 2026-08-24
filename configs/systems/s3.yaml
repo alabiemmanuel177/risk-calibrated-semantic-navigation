@@ -2,14 +2,14 @@ system_id: S3
 description: Risk-calibrated semantic navigation. Primary proposed method.
 perception:
   enabled: true
-  checkpoint: null
+  checkpoint: models/semantic/g3_numpy_ensemble
   ontology: configs/ontology.yaml
 calibration:
   method: temperature_scaling
-  temperature: null
+  temperature: 1.6035198663
 uncertainty:
   method: deep_ensemble
-  members: 5                  # 3 for pilots, 5 for the final study
+  members: 3                  # pilot; increase to 5 before the final freeze
   report: [predictive_entropy, mutual_information]
 costmap:
   layers: [static_layer, obstacle_layer, semantic_risk_layer, inflation_layer]
@@ -17,12 +17,12 @@ costmap:
 risk:
   # R(c) = sum_k w_k p(k|c) + lambda_u U(c) + lambda_a A(c)
   class_weights: configs/ontology.yaml   # w_k lives with the ontology
-  lambda_u: null              # tune on VALIDATION maps only
-  lambda_a: null
+  lambda_u: 0.25              # engineering pilot starting point; not final-frozen
+  lambda_a: 0.10
   temporal_smoothing:
     enabled: true
-    alpha: null
-    decay_half_life_s: null
+    alpha: 0.4
+    decay_half_life_s: 2.0
   cost_range: [0, 252]        # 253-255 reserved by Nav2 for lethal / inscribed / unknown
 planner:
   global: nav2_navfn_planner::NavfnPlanner

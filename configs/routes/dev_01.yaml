@@ -1,0 +1,81 @@
+map_id: dev_01
+seed: 1
+generated_by: scripts/make_maps.py
+map_hash: c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b
+frozen: false
+goal_tolerance_m: 0.25
+goal_tolerance_rad: 0.5
+episode_timeout_s: 240
+routes:
+- route_id: dev_01_r0
+  start:
+    x: 4.075
+    y: 0.675
+    yaw: -2.809166
+  goal:
+    x: -0.125
+    y: -0.775
+  shortest_path_m: 4.859
+  length_class: short
+  tags: []
+  s0_clean_verified: false
+- route_id: dev_01_r1
+  start:
+    x: 4.075
+    y: 0.675
+    yaw: -2.348321
+  goal:
+    x: 0.925
+    y: -2.525
+  shortest_path_m: 5.471
+  length_class: short
+  tags: []
+  s0_clean_verified: false
+- route_id: dev_01_r2
+  start:
+    x: 4.075
+    y: 0.675
+    yaw: 2.800817
+  goal:
+    x: -2.975
+    y: 3.175
+  shortest_path_m: 8.086
+  length_class: medium
+  tags: []
+  s0_clean_verified: false
+- route_id: dev_01_r3
+  start:
+    x: 4.075
+    y: 0.675
+    yaw: 2.888872
+  goal:
+    x: -5.025
+    y: 3.025
+  shortest_path_m: 10.073
+  length_class: medium
+  tags: []
+  s0_clean_verified: false
+- route_id: dev_01_r4
+  start:
+    x: 4.075
+    y: 0.675
+    yaw: -2.824689
+  goal:
+    x: -5.225
+    y: -2.375
+  shortest_path_m: 12.724
+  length_class: long
+  tags: []
+  s0_clean_verified: false
+- route_id: dev_01_r5
+  start:
+    x: 4.075
+    y: 0.675
+    yaw: -2.55359
+  goal:
+    x: -2.825
+    y: -3.925
+  shortest_path_m: 13.984
+  length_class: long
+  tags: []
+  s0_clean_verified: false

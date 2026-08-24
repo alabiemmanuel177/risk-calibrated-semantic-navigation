@@ -2,11 +2,11 @@ system_id: S2
 description: Semantic Nav2 with temperature-scaled probabilities. Isolates calibration.
 perception:
   enabled: true
-  checkpoint: null
+  checkpoint: models/semantic/g3_numpy_ensemble
   ontology: configs/ontology.yaml
 calibration:
   method: temperature_scaling
-  temperature: null           # fit on VALIDATION maps only
+  temperature: 1.6035198663   # validation calibration scenes 0-14
 uncertainty:
   method: none
 costmap:

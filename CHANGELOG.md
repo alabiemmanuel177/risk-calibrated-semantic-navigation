@@ -73,3 +73,55 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
   The sole boundary false arrival, `val_00_r5`, succeeded on its bag-recorded rerun.
 - Both `dev_00` routes passed after the fix. No Nav2, robot, route geometry or map
   generator parameters changed.
+
+## [0.3.0] - 2026-08-24
+
+### Added
+- Deterministic procedural semantic dataset generator, diagonal-Gaussian pixel
+  ensemble, temperature scaling and held-out calibration evaluator.
+- Functional `risk_costmap_layer` subscription, temporal smoothing, monotonic risk
+  conversion and max fusion with Nav2 hard-obstacle costs.
+- System-specific costmap-layer injection for S1-S4 while leaving S0 unchanged.
+- Unattended 180-cell component pilot and validator with injected duplicate and
+  hard-obstacle-safety fixtures.
+- Native C++ and Python regression coverage for risk monotonicity, safety preservation,
+  calibration, pilot validation and Nav2 parameter generation.
+
+### Passed
+- G3 engineering check: mIoU 0.8088 versus 0.0959 trivial baseline; temperature-scaled
+  held-out NLL 0.2833.
+- G4 integration invariants: risk cost is monotonic and max fusion preserves lethal and
+  unknown obstacle cells.
+- G5 component pilot: all 180 planned cells completed unattended and both injected
+  corruption fixtures were detected.
+
+### Limitations
+- G3 uses procedural raster scenes rather than paired Gazebo RGB-D frames.
+- G4 does not yet include the live RGB-D-to-risk-grid ROS publisher.
+- G5 is a perception/risk component campaign, not the balanced navigation pilot. These
+  gaps must be closed before G6 and no confirmatory claim is made.
+
+## [0.3.1] - 2026-08-24
+
+### Added
+- Generated `dev_01`-`dev_05` and protected `test_00`-`test_02`, each with six
+  deterministic short/medium/long route candidates.
+- Added split validation that recomputes route reachability and SPL denominators,
+  raster-compares generated Gazebo collision geometry with occupancy maps, records
+  deterministic map hashes, and refuses to freeze S0-unverified routes.
+
+### Fixed
+- Corrected the two legacy `dev_00` development-only SPL denominators from 2.750 and
+  4.078 m to 3.000 and 4.504 m under the current frozen robot-radius calculation.
+  Validation G1 evidence is unaffected.
+
+### Frozen
+- `dev_00` and `val_00`-`val_02`, whose routes already carry clean S0 verification.
+- The remaining development and protected test route files have recorded map hashes
+  but remain deliberately unfrozen pending their clean S0 eligibility checks.
+
+### Protocol clarification
+- Reconciled the route-selection requirement with held-out protection by predeclaring a
+  one-attempt, S0-only clean eligibility procedure. It exposes only the binary route
+  decision, forbids reruns and tuning, and does not permit treatment execution before
+  G6.

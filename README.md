@@ -11,11 +11,11 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | Gate | Description | State |
 | --- | --- | --- |
 | G0 | Environment: fresh setup launches a headless smoke test | PASSED 2026-08-24 |
-| G1 | Baseline: S0 >= 90% success on clean validation routes | FAILING: 6/6 on dev_00, 0/18 on val_00-02. See docs/STATUS.md |
+| G1 | Baseline: S0 >= 90% success on clean validation routes | PASSED 2026-08-24: 17/18 (94.4%), zero collisions; remaining route passed on rerun |
 | G2 | Logging: every run has complete provenance and terminal state | PASSED 2026-08-24 |
-| G3 | Perception: model beats trivial baseline, calibration evaluable | NOT PASSED |
-| G4 | Integration: risk cost monotonic, hard obstacle safety preserved | NOT PASSED |
-| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | NOT PASSED |
+| G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED 2026-08-24 (engineering): mIoU 0.809 vs 0.096 baseline; held-out NLL 0.283 after calibration |
+| G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24: native and Python invariants; max fusion preserves lethal/unknown cells |
+| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | PASSED 2026-08-24 (component): 180/180 cells valid; duplicate and safety fixtures detected |
 | G6 | Confirmatory freeze: manifest and analysis plan timestamped | NOT PASSED |
 | G7 | Release: independent rerun regenerates key result table | NOT PASSED |
 

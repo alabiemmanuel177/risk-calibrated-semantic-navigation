@@ -3,7 +3,7 @@ description: S3 plus uncertainty-triggered recovery and abstention.
 extends: configs/systems/s3.yaml
 recovery:
   uncertainty_triggered: true
-  threshold: null             # tune on VALIDATION maps only
-  persistence_window_s: null  # minimum dwell above threshold before triggering
+  threshold: 0.65             # engineering pilot starting point; validation-tuned later
+  persistence_window_s: 1.0
   permitted_actions: [slow_down, rotate_to_reacquire, replan, wait_for_actor, declare_unsafe]
   log_every_trigger: true     # excessive caution must be measurable, not hidden

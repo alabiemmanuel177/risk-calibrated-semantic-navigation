@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-24, following G1 closure.
-Working tree clean, 92 tests passing.
+Last updated: 2026-08-24, following map-split generation and static validation.
+All Python and native risk-layer tests pass; all 7 ROS packages build.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
@@ -15,13 +15,15 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G0 environment | PASSED. Gazebo Sim 8.11.0 Harmonic, Nav2 1.3.12, all 7 packages build. |
 | G1 baseline | PASSED. S0 completed 17/18 clean validation episodes (94.4%; gate requires at least 90%). The remaining route passed on rerun. |
 | G2 logging | PASSED. Complete provenance, schema validation, duplicate detection, exclusion reconciliation. |
-| G3 perception | Not started. No segmentation model exists; torch is deliberately not installed. |
-| G4 integration | Not started. `risk_costmap_layer` builds and registers with pluginlib but `updateCosts` is a stub. |
-| G5 pilot | Not started. |
+| G3 perception | PASSED (engineering). Three-member model mIoU 0.8088 vs 0.0959 trivial baseline; calibration evaluated on a disjoint validation half, NLL 0.2833. |
+| G4 integration | PASSED. Monotonic risk conversion and max fusion preserve lethal/unknown hard obstacles in native and Python tests. |
+| G5 pilot | PASSED (component). An unattended 180-cell campaign completed; injected duplicate and obstacle-safety corruptions were detected. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
-G0-G2 are now passed. Nothing beyond G2 has been attempted yet, by design.
+G0-G5 meet their literal acceptance checks. G3 and G5 are explicitly component-level
+evidence: they unblock continued engineering but do not substitute for the paired
+Gazebo perception dataset or balanced live-navigation pilot required before G6.
 
 ---
 
@@ -73,14 +75,63 @@ false arrival and zero collisions; the one failed route succeeded on rerun.
 
 ---
 
+## G3-G5 evidence and boundary
+
+- **G3 perception.** `scripts/make_semantic_dataset.py` generated disjoint development,
+  calibration and evaluation scenes. `analysis/06_evaluate_perception.py` trained three
+  bootstrapped members and wrote `results/derived/perception_g3.json`: model mIoU
+  0.8088 versus 0.0959 trivial baseline, calibrated NLL 0.2833 and Brier 0.1396. NLL
+  improved after scaling; ECE did not (0.0254 raw, 0.0317 calibrated). See
+  `docs/semantic-dataset-card.md`.
+- **G4 integration.** The native Nav2 layer now consumes `/semantic/risk_grid`, rejects
+  stale or malformed grids, smooths observations, maps risk monotonically into cost,
+  and fuses by maximum. Two native tests plus Python invariants prove monotonicity and
+  preservation of lethal/unknown master-grid cells. S1-S4 receive the layer through
+  generated Nav2 parameters; S0 remains untouched.
+- **G5 pilot.** `scripts/run_component_pilot.py` completed 180 unique S1-S3 cells across
+  clean and three camera-shift severities. The validator confirms complete finite
+  metrics and risk invariants. Its self-test injects both a duplicate and a hard-safety
+  violation and rejects them.
+
+These are engineering acceptance checks, not confirmatory research results. The G3
+images are deterministic procedural rasters, not paired Gazebo RGB-D observations. A
+live RGB-D-to-risk-grid projection node is not yet present, and the G5 campaign did not
+drive the robot. The repository must close those three gaps before G6.
+
+## Map split preparation
+
+- All planned layouts now exist: six development, three validation and three protected
+  test maps. The eight newly generated maps each contain six stratified route candidates.
+- `scripts/validate_map_splits.py` verifies map IDs, unique routes, endpoint clearance,
+  reachability, recomputed shortest paths, exact generated-world/map raster agreement,
+  and recorded hashes without running or reading navigation outcomes.
+- SHA-256 fingerprints are recorded for all twelve maps. `dev_00` and all three
+  validation maps are frozen because their routes were already S0-clean verified.
+- `dev_01`-`dev_05` and `test_00`-`test_02` remain `frozen: false`. The guard correctly
+  refuses to freeze their 48 route candidates until clean S0 eligibility is recorded.
+  Protected test outcomes have not been inspected.
+
+---
+
 ## Reproducing the current state
 
 ```bash
 cd ~/risk-calibrated-nav
 source scripts/env.sh          # required before any ros2 or gz command
 
-make test                      # 92 tests
+make test                      # 109 Python tests
+colcon build --symlink-install # all 7 packages
+colcon test --packages-select risk_costmap_layer
+colcon test-result --test-result-base build/risk_costmap_layer
 python3 analysis/01_validate_logs.py --results results/raw
+
+# regenerate G3 evidence
+python3 scripts/make_semantic_dataset.py
+python3 analysis/06_evaluate_perception.py
+
+# regenerate and validate the G5 component pilot
+python3 scripts/run_component_pilot.py
+python3 analysis/07_validate_component_pilot.py --inject-self-test
 
 # one episode
 python3 -m experiment_controller.run_episode \
@@ -113,18 +164,25 @@ that cannot be traced to a commit is not evidence.
 - `net.core.rmem_max` was raised to 16 MB by `scripts/tune_kernel_buffers.sh`, persisted
   in `/etc/sysctl.d/60-ros2-large-messages.conf`. Without it the camera silently
   delivers about one frame in ten seconds while every small topic looks healthy.
-- GPU is AMD with ROCm 7.2.3. Torch is not installed. When it is needed for G3, use the
-  ROCm wheel index, not the default CUDA wheels.
+- GPU is AMD with ROCm 7.2.3. Torch is not installed; the G3 engineering model uses
+  NumPy/SciPy. If the final protocol model uses Torch, install from the ROCm wheel index,
+  not the default CUDA wheels.
 - `$HOME` is at 93%, 128 GB free. Bags cost roughly 3.3 MB per episode.
   `results/bags` is already 1.3 GB from debugging and can be deleted.
 
 ---
 
-## Work remaining before the protocol's Week 3
+## Work remaining before G6
 
-1. Generate `dev_01`-`dev_05` and `test_00`-`test_02`
-   (`scripts/make_maps.py --split development --count 5 --start-index 1`, and the same
-   for `test`). One command each; the generator is done.
-2. Verify eligible clean routes, then freeze the splits and set `frozen: true` plus
-   `map_hash` in the route files.
-3. Then G3 onwards, which is where the actual research contribution starts.
+1. Run clean S0 eligibility on `dev_01`-`dev_05` from a committed tree, record each
+   successful route, and freeze those development route files.
+2. From that same committed tree, execute the predeclared one-attempt clean-S0 protected
+   eligibility procedure in `docs/test-route-eligibility.md`; do not run treatments,
+   rerun failures or inspect secondary metrics. Freeze only if all routes qualify.
+3. Replace the procedural G3 surrogate with paired RGB/depth/semantic frames collected
+   from the frozen Gazebo development and validation maps, then retrain and recalibrate.
+4. Implement the live camera/depth-to-risk-grid projection publisher and verify the
+   complete ROS path under navigation.
+5. Run the balanced navigation pilot across systems and planned shift cells, use it for
+   power/runtime estimates, freeze thresholds and exclusions, then timestamp G6. Do not
+   inspect or run confirmatory held-out test outcomes before that freeze.

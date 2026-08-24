@@ -13,7 +13,7 @@ setup(
         ("share/" + package_name + "/launch", glob("launch/*.py")),
         ("share/" + package_name + "/config", glob("config/*.yaml")),
     ],
-    install_requires=["setuptools"],
+    install_requires=["setuptools", "numpy"],
     zip_safe=True,
     maintainer="Emmanuel Alabi Olasubomi",
     maintainer_email="alabiemmanuel177@gmail.com",

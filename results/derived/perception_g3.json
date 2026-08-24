@@ -1,0 +1,18 @@
+{
+  "model": "diagonal_gaussian_pixel_ensemble",
+  "members": 3,
+  "development_scenes": 60,
+  "calibration_scenes": 15,
+  "evaluation_scenes": 15,
+  "temperature": 1.6035198663234083,
+  "model_miou": 0.8087644726642534,
+  "trivial_miou": 0.09590747974537038,
+  "raw_ece": 0.02542938948043029,
+  "calibrated_ece": 0.031722171083513086,
+  "raw_nll": 0.30301353335380554,
+  "calibrated_nll": 0.2833394706249237,
+  "calibrated_brier": 0.1395549327135086,
+  "mean_predictive_entropy": 0.336449533700943,
+  "mean_mutual_information": 0.004983479622751474,
+  "latency_ms_per_frame": 35.904009333171416
+}

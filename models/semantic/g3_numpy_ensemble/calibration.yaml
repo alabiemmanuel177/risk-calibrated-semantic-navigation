@@ -1,0 +1,3 @@
+method: temperature_scaling
+temperature: 1.6035198663234083
+fit_split: validation scenes [0:15]

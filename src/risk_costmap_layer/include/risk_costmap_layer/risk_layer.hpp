@@ -8,8 +8,11 @@
 #define RISK_COSTMAP_LAYER__RISK_LAYER_HPP_
 
 #include <string>
+#include <mutex>
+#include <optional>
 #include <vector>
 
+#include "nav_msgs/msg/occupancy_grid.hpp"
 #include "nav2_costmap_2d/layer.hpp"
 #include "nav2_costmap_2d/layered_costmap.hpp"
 
@@ -40,7 +43,16 @@ public:
     double lambda_a,
     unsigned char max_cost);
 
+  /// Maximum fusion is the safety invariant: semantic evidence never clears geometry.
+  static unsigned char mergeCost(unsigned char master_cost, unsigned char risk_cost);
+
 private:
+  void riskGridCallback(nav_msgs::msg::OccupancyGrid::SharedPtr msg);
+
+  rclcpp::Subscription<nav_msgs::msg::OccupancyGrid>::SharedPtr risk_subscription_;
+  std::optional<nav_msgs::msg::OccupancyGrid> risk_grid_;
+  rclcpp::Time last_grid_time_{0, 0, RCL_ROS_TIME};
+  std::mutex grid_mutex_;
   double lambda_u_{0.0};
   double lambda_a_{0.0};
   double smoothing_alpha_{1.0};

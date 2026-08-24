@@ -159,7 +159,8 @@ def orphan_count() -> int:
 
 
 def write_episode_params(template: pathlib.Path, dest: pathlib.Path,
-                         x: float, y: float, yaw: float) -> pathlib.Path:
+                         x: float, y: float, yaw: float,
+                         system: dict | None = None) -> pathlib.Path:
     """Copy the Nav2 parameters and seed AMCL's initial pose for this episode.
 
     Only amcl.set_initial_pose and amcl.initial_pose are touched. Every other value is
@@ -170,6 +171,25 @@ def write_episode_params(template: pathlib.Path, dest: pathlib.Path,
     amcl = spec.setdefault("amcl", {}).setdefault("ros__parameters", {})
     amcl["set_initial_pose"] = True
     amcl["initial_pose"] = {"x": x, "y": y, "z": 0.0, "yaw": yaw}
+    if system and system.get("costmap", {}).get("semantic_layer_enabled"):
+        risk = system.get("risk", {})
+        smoothing = risk.get("temporal_smoothing", {})
+        for costmap_name in ("local_costmap", "global_costmap"):
+            params = spec[costmap_name][costmap_name]["ros__parameters"]
+            plugins = params["plugins"]
+            if "semantic_risk_layer" not in plugins:
+                inflation_index = plugins.index("inflation_layer")
+                plugins.insert(inflation_index, "semantic_risk_layer")
+            params["semantic_risk_layer"] = {
+                "plugin": "risk_costmap_layer::RiskLayer",
+                "enabled": True,
+                "lambda_u": float(risk.get("lambda_u") or 0.0),
+                "lambda_a": float(risk.get("lambda_a") or 0.0),
+                "smoothing_alpha": float(smoothing.get("alpha") or 1.0),
+                "decay_half_life_s": float(smoothing.get("decay_half_life_s") or 0.0),
+                "max_cost": int((risk.get("cost_range") or [0, 252])[1]),
+                "risk_grid_topic": "/semantic/risk_grid",
+            }
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(yaml.safe_dump(spec, sort_keys=False))
     return dest
@@ -357,7 +377,7 @@ def run(req: EpisodeRequest) -> dict:
             REPO / "configs" / "nav2" / "nav2_common.yaml",
             log_dir / "nav2_params.yaml",
             float(route["start"]["x"]), float(route["start"]["y"]),
-            float(route["start"].get("yaw", 0.0)),
+            float(route["start"].get("yaw", 0.0)), system,
         )
         stack.launch("nav2", [
             "ros2", "launch", "simulation_worlds", "nav2.launch.py",
