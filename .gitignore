@@ -8,7 +8,12 @@ log/
 *.egg-info/
 bags/
 data/**/raw/
+# Episode outputs are evidence, not source. They are archived by manifest
+# and checksum, never committed. results/logs holds per-episode process logs,
+# which otherwise dirty the tree and cause the next episode to refuse to run.
 results/raw/
+results/logs/
+results/bags/
 results/derived/*.parquet
 results/derived/*.csv
 !results/derived/.gitkeep
