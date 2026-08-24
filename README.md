@@ -1,0 +1,70 @@
+# Risk-Calibrated Semantic Navigation Under Distribution Shift
+
+A robot should not treat every semantic prediction as equally trustworthy. This study
+converts calibrated perception uncertainty into navigation cost so the planner becomes
+more cautious precisely when perception becomes unreliable.
+
+Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing code.
+
+## Status
+
+| Gate | Description | State |
+| --- | --- | --- |
+| G0 | Environment: fresh setup launches a headless smoke test | NOT PASSED |
+| G1 | Baseline: S0 >= 90% success on clean validation routes | NOT PASSED |
+| G2 | Logging: every run has complete provenance and terminal state | NOT PASSED |
+| G3 | Perception: model beats trivial baseline, calibration evaluable | NOT PASSED |
+| G4 | Integration: risk cost monotonic, hard obstacle safety preserved | NOT PASSED |
+| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | NOT PASSED |
+| G6 | Confirmatory freeze: manifest and analysis plan timestamped | NOT PASSED |
+| G7 | Release: independent rerun regenerates key result table | NOT PASSED |
+
+Update this table only when the gate's evidence exists. Do not advance on optimism.
+
+## Quick start
+
+```bash
+./scripts/setup_workstation.sh     # installs Gazebo Harmonic, Nav2, ros_gz (needs sudo)
+make build                         # colcon build
+make smoke                         # one headless S0 episode, writes results/derived/smoke.parquet
+make manifest CAMPAIGN=pilot       # generate manifests/pilot.csv
+make campaign MANIFEST=manifests/pilot.csv
+make validate                      # check logs for missing/duplicate runs
+make analyse                       # regenerate every table and figure
+```
+
+## System variants
+
+| ID | System | Uncertainty use |
+| --- | --- | --- |
+| S0 | Classical Nav2, LiDAR occupancy only | none |
+| S1 | Semantic Nav2, raw max-softmax confidence | uncalibrated |
+| S2 | Semantic Nav2, temperature-scaled | calibrated cost, no ensemble |
+| S3 | Risk-calibrated semantic navigation | calibrated + ensemble disagreement adds cost |
+| S4 | S3 plus uncertainty-triggered recovery | also triggers slowdown / replan / abstain |
+
+All variants share identical maps, routes, velocity limits, localisation, planner family
+and controller family. Only the prespecified treatment component changes.
+
+## Non-negotiables
+
+1. Simulator ground truth is evaluation-only. It never reaches the planner.
+2. Temperature and risk weights are fit on validation maps only.
+3. `data/test/` is never used for tuning. See the warning file in that directory.
+4. No episode is manually rerun or deleted. Invalid episodes follow the frozen rules in
+   the protocol, section 10, and are recorded in `results/exclusions.log`.
+5. Every result row resolves to a committed config hash and model checkpoint hash.
+
+## Layout
+
+```
+docs/          protocol, preregistration, data dictionary, dated lab notes
+docker/        reproducible environment
+src/           ROS 2 packages
+configs/       system variants, shift families, routes
+manifests/     immutable experiment manifests
+analysis/      numbered pipeline, 01 validate -> 05 figures
+tests/         unit tests and metric fixtures
+results/       raw summaries and derived tables
+data/          development / validation / test splits
+```

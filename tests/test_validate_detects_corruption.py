@@ -1,0 +1,90 @@
+"""Gate G5: an analysis pipeline that cannot detect a corrupted run cannot certify a
+clean one. Inject known-bad episodes and confirm validation fails."""
+import csv
+import importlib.util
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+VALIDATE = ROOT / "analysis" / "01_validate_logs.py"
+
+spec = importlib.util.spec_from_file_location("validate_logs", VALIDATE)
+vl = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(vl)
+
+from rcn.schema import FIELD_NAMES  # noqa: E402
+
+GOOD = dict(
+    run_id="r1", commit_sha="abc", container_digest="native:t",
+    timestamp="2026-08-24T00:00:00Z", system_id="S0", map_id="dev_00",
+    route_id="dev_00_r0", seed=0, shift_family="clean", severity=0,
+    shift_params_json="{}", perception_ckpt="none", calibration_ckpt="none",
+    risk_config_hash="dead", terminal_state="success", success=True, collision=False,
+    timeout=False, invalid_reason="", duration_s=42.0, path_length_m=12.0,
+    shortest_path_m=10.0, spl=10.0 / 12.0, minimum_clearance_m=0.4,
+    near_collision_count=0, collision_count=0, emergency_stop_count=0,
+    planning_failures=0, replans=1, recoveries=0, recovery_time_s=0.0,
+    localisation_error_mean_m=0.05, localisation_error_max_m=0.2, host="ws",
+    gpu="cpu", ros_distro="jazzy", gazebo_version="harmonic",
+    package_lock_hash="lock", manifest_hash="mh",
+    miou="", ece="", nll="", brier="", mean_uncertainty="", p95_uncertainty="",
+    inference_latency_ms_median="", inference_latency_ms_p95="", missed_frame_rate="",
+)
+
+
+def write(tmp_path, rows):
+    d = tmp_path / "raw"
+    d.mkdir(parents=True, exist_ok=True)
+    for i, r in enumerate(rows):
+        with (d / f"{i}.csv").open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(FIELD_NAMES))
+            w.writeheader()
+            w.writerow({k: r.get(k, "") for k in FIELD_NAMES})
+    return d
+
+
+def run_validate(results_dir, *extra):
+    return subprocess.run(
+        [sys.executable, str(VALIDATE), "--results", str(results_dir), *extra],
+        capture_output=True, text=True, cwd=ROOT,
+    ).returncode
+
+
+def test_clean_results_pass(tmp_path):
+    d = write(tmp_path, [GOOD])
+    assert run_validate(d) == 0
+
+
+def test_duplicate_treatment_cell_is_rejected(tmp_path):
+    d = write(tmp_path, [GOOD, dict(GOOD, run_id="r2")])
+    assert run_validate(d) != 0
+
+
+def test_impossible_outcome_is_rejected(tmp_path):
+    bad = dict(GOOD, success=True, collision=True, collision_count=1)
+    assert run_validate(write(tmp_path, [bad])) != 0
+
+
+def test_tampered_spl_is_rejected(tmp_path):
+    assert run_validate(write(tmp_path, [dict(GOOD, spl=1.0)])) != 0
+
+
+def test_missing_provenance_is_rejected(tmp_path):
+    assert run_validate(write(tmp_path, [dict(GOOD, commit_sha="")])) != 0
+
+
+def test_unexpected_row_not_in_manifest_is_rejected(tmp_path):
+    d = write(tmp_path, [GOOD])
+    man = tmp_path / "m.csv"
+    with man.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["system_id", "map_id", "route_id",
+                                           "shift_family", "severity", "seed"])
+        w.writeheader()
+        w.writerow(dict(system_id="S3", map_id="dev_00", route_id="dev_00_r0",
+                        shift_family="clean", severity=0, seed=0))
+    assert run_validate(d, "--manifest", str(man)) != 0
+
+
+def test_expected_count_mismatch_is_rejected(tmp_path):
+    assert run_validate(write(tmp_path, [GOOD]), "--expect", "2") != 0

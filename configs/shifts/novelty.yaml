@@ -1,0 +1,11 @@
+family: novelty
+description: The model is forced beyond its training support.
+mechanism: Object identity and placement outside the training distribution.
+severities:
+  1:
+    object_set: null             # familiar objects in new poses
+  2:
+    object_set: null             # unseen instances from known classes
+  3:
+    object_set: null             # unknown objects occupying traversable-looking regions
+    deceptive_placement: true

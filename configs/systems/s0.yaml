@@ -1,0 +1,14 @@
+system_id: S0
+description: Classical Nav2, LiDAR occupancy only. Geometric baseline.
+perception:
+  enabled: false
+uncertainty:
+  method: none
+costmap:
+  layers: [static_layer, obstacle_layer, inflation_layer]
+  semantic_layer_enabled: false
+planner:
+  global: NavfnPlanner
+  local: DWBLocalPlanner
+recovery:
+  uncertainty_triggered: false

@@ -1,0 +1,4 @@
+# Append-only. One line per excluded episode.
+# Format: ISO8601_UTC | run_id | rule | author | note
+# Rules are limited to those in rcn.schema.INVALID_REASONS.
+# An episode is never removed for being inconvenient.

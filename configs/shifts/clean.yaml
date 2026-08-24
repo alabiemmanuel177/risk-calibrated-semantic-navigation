@@ -1,0 +1,4 @@
+family: clean
+description: Reference condition. No perturbation.
+severities:
+  0: {}

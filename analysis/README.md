@@ -1,0 +1,21 @@
+# Analysis pipeline
+
+Numbered, ordered, and the only thing permitted to produce a number that appears in the
+paper. No figure or table is ever edited by hand.
+
+| Script | Purpose |
+| --- | --- |
+| `00_make_manifest.py` | Emit an immutable manifest. Refuses while shift parameters are null or routes unfrozen. |
+| `01_validate_logs.py` | Gate G2. Manifest coverage, duplicates, schema, provenance, exclusion reconciliation. |
+| `02_compute_metrics.py` | Raw summaries to `episodes.parquet` and `by_condition.csv`, with hierarchical bootstrap CIs. |
+| `03_fit_models.py` | Preregistered mixed models and confirmatory contrasts. |
+| `04_make_tables.py` | Tables 1-3 in csv, markdown and LaTeX. |
+| `05_make_figures.py` | Figures 4, 5 and 7. Figures 1-3 and 6 come from bags and the ablation campaign. |
+
+Run the whole chain with `make analyse`.
+
+## Injected-fixture check (gate G5)
+
+Before trusting the pipeline on real data, inject a known-bad episode into a copy of the
+results directory and confirm `01_validate_logs.py` fails. An analysis that cannot detect
+a corrupted run cannot certify a clean one. See `tests/test_validate_detects_corruption.py`.

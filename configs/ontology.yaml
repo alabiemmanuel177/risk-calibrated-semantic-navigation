@@ -1,0 +1,22 @@
+# Semantic classes must have an explicit navigation meaning.
+# Do not add visually interesting classes unless they change cost, recovery or evaluation.
+classes:
+  - id: 0
+    name: traversable_floor
+    hazard_weight: 0.0
+  - id: 1
+    name: wall_or_fixed_obstacle
+    hazard_weight: 1.0
+  - id: 2
+    name: person_or_dynamic_obstacle
+    hazard_weight: 1.0
+  - id: 3
+    name: doorway_or_passage
+    hazard_weight: 0.2
+  - id: 4
+    name: glass_or_uncertain_surface
+    hazard_weight: 0.8
+  - id: 5
+    name: unknown
+    hazard_weight: 0.5
+ignore_index: 255

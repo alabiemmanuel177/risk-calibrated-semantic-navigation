@@ -1,0 +1,14 @@
+family: lighting
+description: Visual features and confidence calibration degrade.
+mechanism: Scene illumination intensity, colour temperature, shadow and glare.
+severities:
+  1:
+    intensity_scale: null        # mild intensity or colour-temperature change
+    colour_temperature_k: null
+  2:
+    intensity_scale: null        # low light plus local shadows
+    shadow_sources: null
+  3:
+    intensity_scale: null        # severe low light, glare or mixed illumination
+    glare_sources: null
+    mixed_illumination: true

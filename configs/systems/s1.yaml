@@ -1,0 +1,18 @@
+system_id: S1
+description: Semantic Nav2 consuming raw max-softmax confidence. Tests naive integration.
+perception:
+  enabled: true
+  checkpoint: null            # set to a committed checkpoint before any campaign
+  ontology: configs/ontology.yaml
+calibration:
+  method: none
+uncertainty:
+  method: none
+costmap:
+  layers: [static_layer, obstacle_layer, semantic_risk_layer, inflation_layer]
+  semantic_layer_enabled: true
+planner:
+  global: NavfnPlanner
+  local: DWBLocalPlanner
+recovery:
+  uncertainty_triggered: false

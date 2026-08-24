@@ -1,0 +1,89 @@
+"""Schema invariants. A malformed row must never reach results/raw."""
+import dataclasses
+
+import pytest
+
+from rcn.schema import EpisodeSummary, FIELD_NAMES
+
+
+def make(**over):
+    base = dict(
+        run_id="r1", commit_sha="abc123", container_digest="native:test",
+        timestamp="2026-08-24T00:00:00Z", system_id="S0", map_id="dev_00",
+        route_id="dev_00_r0", seed=0,
+        shift_family="clean", severity=0, shift_params_json="{}",
+        perception_ckpt="none", calibration_ckpt="none", risk_config_hash="deadbeef",
+        terminal_state="success", success=True, collision=False, timeout=False,
+        invalid_reason="", duration_s=42.0, path_length_m=12.0, shortest_path_m=10.0,
+        spl=10.0 / 12.0,
+        minimum_clearance_m=0.4, near_collision_count=0, collision_count=0,
+        emergency_stop_count=0,
+        planning_failures=0, replans=1, recoveries=0, recovery_time_s=0.0,
+        localisation_error_mean_m=0.05, localisation_error_max_m=0.2,
+        host="ws", gpu="cpu", ros_distro="jazzy", gazebo_version="harmonic",
+        package_lock_hash="lock", manifest_hash="mhash",
+    )
+    base.update(over)
+    return EpisodeSummary(**base)
+
+
+def test_wellformed_row_validates():
+    assert make().validate() == []
+
+
+def test_success_and_collision_are_mutually_exclusive():
+    p = make(collision=True, collision_count=1).validate()
+    assert any("both a success and a disqualifying collision" in x for x in p)
+
+
+def test_terminal_state_must_agree_with_success_flag():
+    assert any("terminal_state" in x for x in make(success=False).validate())
+
+
+def test_timeout_flag_must_agree():
+    assert any("timeout" in x for x in make(timeout=True).validate())
+
+
+def test_spl_must_match_its_definition():
+    assert any("spl" in x for x in make(spl=0.99).validate())
+
+
+def test_clean_implies_severity_zero():
+    p = make(shift_family="clean", severity=2).validate()
+    assert any("clean must have severity 0" in x for x in p)
+
+
+def test_unknown_invalid_reason_rejected():
+    p = make(terminal_state="invalid", success=False, invalid_reason="i_felt_like_it").validate()
+    assert any("invalid_reason" in x for x in p)
+
+
+def test_invalid_reason_on_valid_episode_rejected():
+    assert any("invalid_reason set" in x for x in make(invalid_reason="simulator_crash").validate())
+
+
+def test_s0_must_not_report_perception_metrics():
+    assert any("miou" in x for x in make(miou=0.7).validate())
+
+
+def test_semantic_system_requires_checkpoint():
+    p = make(system_id="S3", perception_ckpt="none").validate()
+    assert any("requires a perception checkpoint" in x for x in p)
+
+
+def test_missing_provenance_rejected():
+    assert any("commit_sha" in x for x in make(commit_sha="").validate())
+
+
+def test_every_field_is_documented():
+    """Gate G2: docs/data_dictionary.md must describe every schema field."""
+    import pathlib
+    doc = pathlib.Path(__file__).resolve().parents[1] / "docs" / "data_dictionary.md"
+    text = doc.read_text()
+    undocumented = [f for f in FIELD_NAMES if f"| {f} |" not in text]
+    assert not undocumented, f"undocumented fields: {undocumented}"
+
+
+def test_schema_field_count_is_stable():
+    # Changing the schema is allowed, but it must be a deliberate, recorded act.
+    assert len(dataclasses.fields(EpisodeSummary)) == 48

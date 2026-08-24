@@ -1,0 +1,19 @@
+system_id: S2
+description: Semantic Nav2 with temperature-scaled probabilities. Isolates calibration.
+perception:
+  enabled: true
+  checkpoint: null
+  ontology: configs/ontology.yaml
+calibration:
+  method: temperature_scaling
+  temperature: null           # fit on VALIDATION maps only
+uncertainty:
+  method: none
+costmap:
+  layers: [static_layer, obstacle_layer, semantic_risk_layer, inflation_layer]
+  semantic_layer_enabled: true
+planner:
+  global: NavfnPlanner
+  local: DWBLocalPlanner
+recovery:
+  uncertainty_triggered: false

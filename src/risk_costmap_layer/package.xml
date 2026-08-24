@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>risk_costmap_layer</name>
+  <version>0.1.0</version>
+  <description>Nav2 costmap layer converting calibrated semantic uncertainty into navigation cost.</description>
+  <maintainer email="alabiemmanuel177@gmail.com">Emmanuel Alabi Olasubomi</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>pluginlib</depend>
+  <depend>sensor_msgs</depend>
+  <depend>tf2_ros</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <nav2_costmap_2d plugin="${prefix}/costmap_plugins.xml" />
+  </export>
+</package>

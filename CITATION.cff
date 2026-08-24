@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Risk-Calibrated Semantic Navigation Under Distribution Shift
+message: If you use this software or benchmark, please cite it.
+type: software
+authors:
+  - given-names: Emmanuel
+    family-names: Alabi Olasubomi
+repository-code: https://github.com/REPLACE_ME/risk-calibrated-nav
+license: MIT
+version: 0.1.0
+date-released: 2026-08-24
+keywords:
+  - robotics
+  - semantic navigation
+  - uncertainty calibration
+  - distribution shift
+  - ROS 2

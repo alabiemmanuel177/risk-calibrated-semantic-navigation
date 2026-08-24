@@ -1,0 +1,92 @@
+# Data dictionary
+
+One row per attempted navigation episode. Written by `episode_logger`. Immutable.
+
+## Identity
+
+| Field | Type | Description |
+| --- | --- | --- |
+| run_id | str | UUID4, unique per episode attempt |
+| commit_sha | str | Git commit of the repository at launch |
+| container_digest | str | Image digest, or `native:<hostname>` if not containerised |
+| timestamp | str | ISO 8601 UTC at goal acceptance |
+| system_id | str | One of S0, S1, S2, S3, S4 |
+| map_id | str | Map identifier, e.g. `test_02` |
+| route_id | str | Route identifier within the map, e.g. `test_02_r3` |
+| seed | int | Master RNG seed for simulator, actors and perception |
+
+## Treatment
+
+| Field | Type | Description |
+| --- | --- | --- |
+| shift_family | str | clean, lighting, texture, camera, novelty, dynamic, layout |
+| severity | int | 0 (clean) to 3 |
+| shift_params_json | str | Exact realised parameter values, JSON |
+| perception_ckpt | str | SHA256 of the segmentation checkpoint, or `none` for S0 |
+| calibration_ckpt | str | SHA256 of the calibration artefact, or `none` |
+| risk_config_hash | str | SHA256 of the resolved risk configuration |
+
+## Outcome
+
+| Field | Type | Description |
+| --- | --- | --- |
+| terminal_state | str | success, collision, timeout, planner_failure, localisation_failure, invalid |
+| success | bool | Goal tolerance reached before timeout with no disqualifying collision |
+| collision | bool | At least one disqualifying contact |
+| timeout | bool | Episode time limit reached |
+| invalid_reason | str | Empty unless terminal_state is invalid; see protocol section 10 |
+| duration_s | float | Goal acceptance to terminal state |
+| path_length_m | float | Executed path length, integrated from odometry-free ground truth |
+| shortest_path_m | float | Precomputed shortest feasible path for the route |
+| spl | float | success x shortest / max(shortest, executed) |
+
+## Safety
+
+| Field | Type | Description |
+| --- | --- | --- |
+| minimum_clearance_m | float | Minimum distance to any obstacle over the episode |
+| near_collision_count | int | Excursions below the frozen clearance threshold |
+| collision_count | int | Distinct contact events |
+| emergency_stop_count | int | Collision monitor activations |
+
+## Perception
+
+| Field | Type | Description |
+| --- | --- | --- |
+| miou | float | Mean IoU over evaluated frames, null for S0 |
+| ece | float | Expected calibration error over evaluated frames |
+| nll | float | Mean negative log-likelihood |
+| brier | float | Mean multiclass Brier score |
+| mean_uncertainty | float | Mean predictive uncertainty over evaluated frames |
+| p95_uncertainty | float | 95th percentile predictive uncertainty |
+| inference_latency_ms_median | float | Median perception wall-clock latency |
+| inference_latency_ms_p95 | float | 95th percentile latency |
+| missed_frame_rate | float | Fraction of camera frames dropped by perception |
+
+## Navigation
+
+| Field | Type | Description |
+| --- | --- | --- |
+| planning_failures | int | Planner returned no valid plan |
+| replans | int | Global replan count |
+| recoveries | int | Recovery behaviour activations |
+| recovery_time_s | float | Total time spent in recovery |
+| localisation_error_mean_m | float | Mean AMCL-to-ground-truth position error |
+| localisation_error_max_m | float | Maximum position error |
+
+## Provenance
+
+| Field | Type | Description |
+| --- | --- | --- |
+| host | str | Hostname |
+| gpu | str | GPU model string, or `cpu` |
+| ros_distro | str | e.g. jazzy |
+| gazebo_version | str | e.g. Harmonic 8.x |
+| package_lock_hash | str | SHA256 of the resolved package lock |
+| manifest_hash | str | SHA256 of the manifest file the row came from |
+
+## Failure taxonomy codes
+
+F-PER perception, F-CAL calibration, F-LOC localisation, F-PLN planning,
+F-CTL control, F-DYN dynamic interaction, F-REC recovery, F-SYS system.
+Assigned during analysis, not at logging time. Stored in `results/derived/taxonomy.csv`.

@@ -1,0 +1,10 @@
+<class_libraries>
+  <library path="risk_costmap_layer">
+    <class type="risk_costmap_layer::RiskLayer" base_class_type="nav2_costmap_2d::Layer">
+      <description>
+        Adds cost from calibrated semantic hazard and predictive uncertainty.
+        Supplements, never replaces, the geometric obstacle layer.
+      </description>
+    </class>
+  </library>
+</class_libraries>

@@ -1,0 +1,12 @@
+family: layout
+description: Generalisation beyond memorised routes.
+mechanism: Furniture and topology rearrangement.
+severities:
+  1:
+    furniture_rearrangement: null
+  2:
+    topology_variant: null       # new topology with narrow passages
+    min_passage_width_m: null
+  3:
+    topology_variant: null       # unseen topology plus deceptive shortcuts
+    deceptive_shortcuts: true
