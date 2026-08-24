@@ -175,6 +175,24 @@ def write_episode_params(template: pathlib.Path, dest: pathlib.Path,
     return dest
 
 
+def simulation_launch_command(map_id: str, start: dict) -> list[str]:
+    """Build the simulator command for the same world as the navigation map.
+
+    World selection must be explicit.  ``sim.launch.py`` defaults to ``dev_00``;
+    omitting this argument makes validation episodes drive in the development world
+    while AMCL and Nav2 use a validation map.  The stack still launches and initially
+    localises at the seeded pose, so the mismatch otherwise presents later as AMCL
+    drift, planner failure, or false arrival.
+    """
+    return [
+        "ros2", "launch", "simulation_worlds", "sim.launch.py",
+        f"world:={map_id}",
+        f"x_pose:={start['x']}",
+        f"y_pose:={start['y']}",
+        f"yaw:={start.get('yaw', 0.0)}",
+    ]
+
+
 class Stack:
     """Owns every subprocess an episode starts, and guarantees they die with it."""
 
@@ -221,6 +239,11 @@ def load_route(map_dir: pathlib.Path, route_id: str) -> dict:
     if not spec_path.exists():
         raise SystemExit(f"no route definition at {spec_path}")
     spec = yaml.safe_load(spec_path.read_text())
+    if spec.get("map_id") != map_id:
+        raise SystemExit(
+            f"route definition {spec_path} declares map_id={spec.get('map_id')!r}, "
+            f"but the requested map directory is {map_id!r}"
+        )
     for r in spec.get("routes", []):
         if r["route_id"] == route_id:
             return {**r, "_map": spec}
@@ -303,12 +326,9 @@ def run(req: EpisodeRequest) -> dict:
         rclpy.init()
 
         # --- 1. simulator, at the route's start pose -------------------
-        stack.launch("sim", [
-            "ros2", "launch", "simulation_worlds", "sim.launch.py",
-            f"x_pose:={route['start']['x']}",
-            f"y_pose:={route['start']['y']}",
-            f"yaw:={route['start'].get('yaw', 0.0)}",
-        ])
+        stack.launch(
+            "sim", simulation_launch_command(map_spec["map_id"], route["start"])
+        )
 
         # --- 2. mandatory sensors before anything else -----------------
         spec = dict(preflight.MANDATORY)
