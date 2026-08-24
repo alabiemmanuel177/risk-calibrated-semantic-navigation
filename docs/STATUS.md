@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-24, after the provenance-valid Gazebo G3 recapture.
-The current verification has 126 Python tests passing, all 90 generated
+Last updated: 2026-08-24, after the clean live RGB-D integration check.
+The current verification has 128 Python tests passing, all 90 generated
 worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
 risk-layer tests passing.
 
@@ -18,7 +18,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G1 baseline | PASSED. S0 completed 17/18 clean validation episodes (94.4%; gate requires at least 90%). The remaining route passed on rerun. |
 | G2 logging | PASSED. Complete provenance, schema validation, duplicate detection, exclusion reconciliation. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
-| G4 integration | PASSED. Monotonic risk conversion and max fusion preserve lethal/unknown hard obstacles in native and Python tests. |
+| G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
 | G5 pilot | PASSED (component). An unattended 180-cell campaign completed; injected duplicate and obstacle-safety corruptions were detected. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
@@ -94,22 +94,23 @@ false arrival and zero collisions; the one failed route succeeded on rerun.
   depth, camera intrinsics and TF; it publishes classes, confidence, uncertainty, a
   `map` risk grid for the global costmap and an `odom` grid for the local costmap. It
   resolves S1-S4 ablations explicitly and folds normalized ensemble disagreement into
-  risk exactly once. A dirty-tree no-goal smoke sustained all outputs at 10.7 Hz and
-  confirmed the two frame-correct consumers with no ground-truth input. This is
-  diagnostic only. At commit `2416cf5`, one S3 `dev_00_r0` motion episode succeeded
-  without collision, but expected SIGINT teardown printed a Python traceback. Commit
-  the cleanup-only handler and repeat the validator and motion check before treating
-  the live path as final evidence.
+  risk exactly once. At clean commit `e16227c`, the graph validator sustained all five
+  outputs at 10.72 Hz, confirmed `global_costmap` consumes only the `map` grid and
+  `local_costmap` only the `odom` grid, and found no ground-truth input. A clean S3
+  `dev_00_r0` motion episode then succeeded in 8.507 s without collision, with SPL 1.0,
+  0.1453 m minimum clearance and clean teardown. See
+  `results/derived/live_semantic_smoke.json` and
+  `results/derived/live_navigation_smoke.json`.
 - **G5 pilot.** `scripts/run_component_pilot.py` completed 180 unique S1-S3 cells across
   clean and three camera-shift severities. The validator confirms complete finite
   metrics and risk invariants. Its self-test injects both a duplicate and a hard-safety
   violation and rejects them.
 
-These are engineering acceptance checks, not confirmatory research results. G3 now
-uses paired Gazebo RGB-D observations, but its data-only worlds contain staged primitive
-props. A live RGB-D-to-risk-grid projection node is not yet present, and the G5 campaign
-did not drive the robot. The repository must close those two integration/pilot gaps
-before G6.
+These are engineering acceptance checks, not confirmatory research results. G3 uses
+paired Gazebo RGB-D observations, but its data-only worlds contain staged primitive
+props. G4 now exercises the live RGB-D-to-risk-grid path under motion. The G5 campaign
+still did not drive the robot, so the balanced live-navigation pilot remains the final
+engineering gap before G6.
 
 ## Map split preparation
 
@@ -206,8 +207,7 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the cleanup-only SIGINT handler, then repeat the full-stack validator and one
-   development S3 motion episode from that exact clean revision.
+1. Commit the final live graph and motion evidence reports and documentation.
 2. Run the balanced navigation pilot across systems and planned shift cells, use it for
    power/runtime estimates, freeze thresholds and exclusions, then timestamp G6. Do not
    inspect or run confirmatory held-out test outcomes before that freeze.

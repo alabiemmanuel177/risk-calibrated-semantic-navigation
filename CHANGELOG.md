@@ -208,7 +208,10 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 - Episode SIGINT teardown is handled as normal control flow instead of emitting a
   misleading Python traceback after an otherwise successful run.
 
-### Evidence boundary
-- A no-goal dirty-tree integration smoke produced all five outputs at approximately
-  10.7 Hz, with 464 observed cells, risk range 0-98, no ground-truth input, and correct
-  `global_costmap`/`local_costmap` consumers. Repeat after commit for final evidence.
+### Passed
+- At clean commit `e16227c`, the graph validator observed all five live outputs at
+  approximately 10.72 Hz, 472 observed cells, risk range 0-98, no ground-truth input,
+  and the correct frame-specific global/local costmap consumers.
+- A committed S3 `dev_00_r0` development episode completed in 8.507 s with success,
+  zero collisions, SPL 1.0, 0.1453 m minimum clearance and clean process teardown.
+  This is integration evidence, not a confirmatory treatment result.

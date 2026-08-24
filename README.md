@@ -14,7 +14,7 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | G1 | Baseline: S0 >= 90% success on clean validation routes | PASSED 2026-08-24: 17/18 (94.4%), zero collisions; remaining route passed on rerun |
 | G2 | Logging: every run has complete provenance and terminal state | PASSED 2026-08-24 |
 | G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED 2026-08-24 (paired Gazebo): mIoU 0.777 vs 0.066 baseline; ECE 0.0587 -> 0.0445 and NLL 0.3698 -> 0.3198 |
-| G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24: native and Python invariants; max fusion preserves lethal/unknown cells |
+| G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24 (live): dual-frame grids at 10.72 Hz; correct global/local consumers; committed S3 development route succeeded without collision |
 | G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | PASSED 2026-08-24 (component): 180/180 cells valid; duplicate and safety fixtures detected |
 | G6 | Confirmatory freeze: manifest and analysis plan timestamped | NOT PASSED |
 | G7 | Release: independent rerun regenerates key result table | NOT PASSED |

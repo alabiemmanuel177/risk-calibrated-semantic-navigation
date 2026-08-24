@@ -1,0 +1,62 @@
+{
+  "commit_sha": "e16227cdbc79e7390c9697ccfb9fc22ec48d9690",
+  "dirty_allowed": false,
+  "topics": {
+    "/semantic/classes": {
+      "messages": 68,
+      "rate_hz": 10.720832711951054
+    },
+    "/semantic/confidence": {
+      "messages": 68,
+      "rate_hz": 10.720851204700125
+    },
+    "/semantic/uncertainty": {
+      "messages": 68,
+      "rate_hz": 10.720855133130813
+    },
+    "/semantic/risk_grid": {
+      "messages": 68,
+      "rate_hz": 10.720875394634923
+    },
+    "/semantic/risk_grid_odom": {
+      "messages": 68,
+      "rate_hz": 10.720807046908316
+    }
+  },
+  "semantic_inputs": [
+    "/camera/camera_info",
+    "/camera/depth_image",
+    "/camera/image",
+    "/clock",
+    "/tf",
+    "/tf_static"
+  ],
+  "map_risk_grid_consumers": [
+    "global_costmap"
+  ],
+  "odom_risk_grid_consumers": [
+    "local_costmap"
+  ],
+  "class_ids_seen": [
+    0,
+    1,
+    3,
+    4,
+    5
+  ],
+  "confidence_range": [
+    0.4370594024658203,
+    0.9999935030937195
+  ],
+  "uncertainty_range": [
+    2.265420334879309e-06,
+    0.2137969732284546
+  ],
+  "grid_observed_cells": 472,
+  "grid_nonzero_cells": 362,
+  "grid_risk_range": [
+    0,
+    98
+  ],
+  "ground_truth_input": false
+}
