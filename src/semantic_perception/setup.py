@@ -19,5 +19,9 @@ setup(
     maintainer_email="alabiemmanuel177@gmail.com",
     description="Semantic segmentation inference node publishing class, confidence and uncertainty.",
     license="MIT",
-    entry_points={"console_scripts": []},
+    entry_points={
+        "console_scripts": [
+            "live_risk_node = semantic_perception.live_risk_node:main",
+        ],
+    },
 )

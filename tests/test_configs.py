@@ -82,6 +82,7 @@ def test_orphan_patterns_cover_every_nav2_and_sim_process():
     assert any("gz sim" in p for p in ORPHAN_PATTERNS)
     # The spawner polls forever when the simulator is unreachable.
     assert any("ros_gz_sim" in p for p in ORPHAN_PATTERNS)
+    assert any("semantic_perception" in p for p in ORPHAN_PATTERNS)
 
     nav2_lib = pathlib.Path("/opt/ros/jazzy/lib")
     if nav2_lib.exists():

@@ -1,7 +1,7 @@
 # Status and handoff
 
 Last updated: 2026-08-24, after the provenance-valid Gazebo G3 recapture.
-The final pipeline verification has 119 Python tests passing, all 90 generated
+The current verification has 126 Python tests passing, all 90 generated
 worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
 risk-layer tests passing.
 
@@ -88,11 +88,16 @@ false arrival and zero collisions; the one failed route succeeded on rerun.
   0.0445 and NLL 0.3698 to 0.3198. Machine-readable evidence is in
   `results/derived/semantic_gazebo_dataset.json` and
   `results/derived/perception_g3_gazebo.json`; see `docs/semantic-dataset-card.md`.
-- **G4 integration.** The native Nav2 layer now consumes `/semantic/risk_grid`, rejects
-  stale or malformed grids, smooths observations, maps risk monotonically into cost,
-  and fuses by maximum. Two native tests plus Python invariants prove monotonicity and
-  preservation of lethal/unknown master-grid cells. S1-S4 receive the layer through
-  generated Nav2 parameters; S0 remains untouched.
+- **G4 integration.** The native Nav2 layer consumes frame-specific semantic risk
+  grids, rejects malformed or frame-mismatched inputs, smooths observations, maps risk
+  monotonically into cost, and fuses by maximum. The new live node consumes only RGB,
+  depth, camera intrinsics and TF; it publishes classes, confidence, uncertainty, a
+  `map` risk grid for the global costmap and an `odom` grid for the local costmap. It
+  resolves S1-S4 ablations explicitly and folds normalized ensemble disagreement into
+  risk exactly once. A dirty-tree no-goal smoke sustained all outputs at 10.7 Hz and
+  confirmed the two frame-correct consumers with no ground-truth input. This is
+  diagnostic only; commit and repeat with `scripts/validate_live_semantic.py` before
+  treating the live path as final evidence.
 - **G5 pilot.** `scripts/run_component_pilot.py` completed 180 unique S1-S3 cells across
   clean and three camera-shift severities. The validator confirms complete finite
   metrics and risk invariants. Its self-test injects both a duplicate and a hard-safety
@@ -199,10 +204,9 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the validated G3 checkpoint, calibration, reports and documentation produced
-   from capture revision `7d709cf`.
-2. Implement the live camera/depth-to-risk-grid projection publisher and verify the
-   complete ROS path under navigation.
-3. Run the balanced navigation pilot across systems and planned shift cells, use it for
+1. Commit the live RGB-D projection, dual-frame risk-grid wiring and validator; then
+   repeat the full-stack validation from that clean revision and run one development
+   treatment episode to verify orchestration under motion.
+2. Run the balanced navigation pilot across systems and planned shift cells, use it for
    power/runtime estimates, freeze thresholds and exclusions, then timestamp G6. Do not
    inspect or run confirmatory held-out test outcomes before that freeze.

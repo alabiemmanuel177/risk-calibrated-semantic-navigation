@@ -17,7 +17,7 @@ from rclpy.node import Node
 from rclpy.qos import QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 
 from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
-from nav_msgs.msg import Odometry
+from nav_msgs.msg import OccupancyGrid, Odometry
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import Image, Imu, LaserScan
 
@@ -35,6 +35,14 @@ MANDATORY = {
 PERCEPTION = {
     "/camera/image": (Image, 4.0),
     "/camera/depth_image": (Image, 4.0),
+}
+
+SEMANTIC_OUTPUTS = {
+    "/semantic/classes": (Image, 2.0),
+    "/semantic/confidence": (Image, 2.0),
+    "/semantic/uncertainty": (Image, 2.0),
+    "/semantic/risk_grid": (OccupancyGrid, 2.0),
+    "/semantic/risk_grid_odom": (OccupancyGrid, 2.0),
 }
 
 # Ground truth. Required for measurement, forbidden to the navigation stack.

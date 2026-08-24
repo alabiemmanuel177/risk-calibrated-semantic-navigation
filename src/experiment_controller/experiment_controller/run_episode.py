@@ -115,10 +115,46 @@ def _sha256_file(p: pathlib.Path) -> str:
 
 
 def _config_hash(system_cfg: pathlib.Path) -> str:
-    parts = [_sha256_file(system_cfg),
+    parts = [_sha256_file(path) for path in system_config_chain(system_cfg)] + [
              _sha256_file(REPO / "configs" / "nav2" / "nav2_common.yaml"),
              _sha256_file(REPO / "configs" / "ontology.yaml")]
     return hashlib.sha256("".join(parts).encode()).hexdigest()
+
+
+def _deep_merge(parent: dict, child: dict) -> dict:
+    result = dict(parent)
+    for key, value in child.items():
+        if key == "extends":
+            continue
+        if isinstance(value, dict) and isinstance(result.get(key), dict):
+            result[key] = _deep_merge(result[key], value)
+        else:
+            result[key] = value
+    return result
+
+
+def system_config_chain(
+    path: pathlib.Path, seen: set[pathlib.Path] | None = None,
+) -> list[pathlib.Path]:
+    """Return parent-first config files, rejecting inheritance cycles."""
+    path = path.resolve()
+    seen = set() if seen is None else seen
+    if path in seen:
+        raise ValueError(f"system config inheritance cycle at {path}")
+    seen.add(path)
+    config = yaml.safe_load(path.read_text())
+    if not config.get("extends"):
+        return [path]
+    parent = pathlib.Path(config["extends"])
+    parent = parent if parent.is_absolute() else REPO / parent
+    return system_config_chain(parent, seen) + [path]
+
+
+def load_system_config(path: pathlib.Path) -> dict:
+    result: dict = {}
+    for config_path in system_config_chain(path):
+        result = _deep_merge(result, yaml.safe_load(config_path.read_text()))
+    return result
 
 
 # --------------------------------------------------------------------------
@@ -140,6 +176,7 @@ ORPHAN_PATTERNS = (
     # because the sweep listed the bridge but not the spawner.
     "/opt/ros/jazzy/lib/ros_gz_sim/",
     "/opt/ros/jazzy/lib/robot_state_publisher/",
+    "/semantic_perception/lib/semantic_perception/",
     "gz sim",
 )
 
@@ -183,12 +220,17 @@ def write_episode_params(template: pathlib.Path, dest: pathlib.Path,
             params["semantic_risk_layer"] = {
                 "plugin": "risk_costmap_layer::RiskLayer",
                 "enabled": True,
-                "lambda_u": float(risk.get("lambda_u") or 0.0),
+                # The live publisher already folds normalized ensemble disagreement
+                # into /semantic/risk_grid. Applying lambda_u here counts it twice.
+                "lambda_u": 0.0,
                 "lambda_a": float(risk.get("lambda_a") or 0.0),
                 "smoothing_alpha": float(smoothing.get("alpha") or 1.0),
                 "decay_half_life_s": float(smoothing.get("decay_half_life_s") or 0.0),
                 "max_cost": int((risk.get("cost_range") or [0, 252])[1]),
-                "risk_grid_topic": "/semantic/risk_grid",
+                "risk_grid_topic": (
+                    "/semantic/risk_grid_odom" if costmap_name == "local_costmap"
+                    else "/semantic/risk_grid"
+                ),
             }
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(yaml.safe_dump(spec, sort_keys=False))
@@ -296,7 +338,7 @@ def run(req: EpisodeRequest) -> dict:
     system_cfg = pathlib.Path(req.system)
     if not system_cfg.is_absolute():
         system_cfg = REPO / system_cfg
-    system = yaml.safe_load(system_cfg.read_text())
+    system = load_system_config(system_cfg)
     system_id = system["system_id"]
 
     map_dir = pathlib.Path(req.map_dir)
@@ -430,6 +472,24 @@ def run(req: EpisodeRequest) -> dict:
             raise EpisodeInvalid("AMCL did not converge before the goal")
 
         time.sleep(SETTLE_S)
+
+        # --- 4b. live perception after map localisation exists --------
+        # The global risk grid is published in map coordinates, so the node starts only
+        # after AMCL provides map -> camera TF. A second odom-frame grid feeds the local
+        # costmap. Semantic labels are ground truth and never enter this process.
+        if system.get("perception", {}).get("enabled"):
+            stack.launch("perception", [
+                "ros2", "run", "semantic_perception", "live_risk_node",
+                "--ros-args", "-p", "use_sim_time:=true",
+                "-p", f"repo_root:={REPO}",
+                "-p", f"system_config:={system_cfg}",
+            ])
+            semantic_pf = preflight.wait_until_ready(
+                preflight.SEMANTIC_OUTPUTS, timeout_s=PREFLIGHT_TIMEOUT_S
+            )
+            if not semantic_pf.ok:
+                invalid_reason = "missing_mandatory_topic_before_goal"
+                raise EpisodeInvalid("semantic preflight failed:\n" + semantic_pf.summary())
 
         # --- 5. START LOGGING BEFORE THE GOAL --------------------------
         if req.record_bag:

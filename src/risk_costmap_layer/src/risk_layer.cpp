@@ -66,7 +66,10 @@ void RiskLayer::riskGridCallback(nav_msgs::msg::OccupancyGrid::SharedPtr msg)
   std::lock_guard<std::mutex> lock(grid_mutex_);
   if (risk_grid_ && smoothing_alpha_ < 1.0 &&
     risk_grid_->info.width == msg->info.width && risk_grid_->info.height == msg->info.height &&
-    risk_grid_->info.resolution == msg->info.resolution)
+    risk_grid_->info.resolution == msg->info.resolution &&
+    risk_grid_->header.frame_id == msg->header.frame_id &&
+    risk_grid_->info.origin.position.x == msg->info.origin.position.x &&
+    risk_grid_->info.origin.position.y == msg->info.origin.position.y)
   {
     for (size_t i = 0; i < msg->data.size(); ++i) {
       if (msg->data[i] < 0) {continue;}
@@ -86,6 +89,7 @@ void RiskLayer::updateBounds(
 {
   std::lock_guard<std::mutex> lock(grid_mutex_);
   if (!enabled_ || !risk_grid_) {return;}
+  if (risk_grid_->header.frame_id != layered_costmap_->getGlobalFrameID()) {return;}
   const auto & info = risk_grid_->info;
   const double x0 = info.origin.position.x;
   const double y0 = info.origin.position.y;
@@ -102,6 +106,16 @@ void RiskLayer::updateCosts(
   std::lock_guard<std::mutex> lock(grid_mutex_);
   if (!risk_grid_) {return;}
   const auto & grid = *risk_grid_;
+  if (grid.header.frame_id != layered_costmap_->getGlobalFrameID()) {
+    auto node = node_.lock();
+    if (node) {
+      RCLCPP_WARN_THROTTLE(
+        node->get_logger(), *node->get_clock(), 5000,
+        "Ignoring semantic risk grid in frame '%s'; costmap frame is '%s'",
+        grid.header.frame_id.c_str(), layered_costmap_->getGlobalFrameID().c_str());
+    }
+    return;
+  }
   const auto & info = grid.info;
   auto node = node_.lock();
   double staleness = 0.0;

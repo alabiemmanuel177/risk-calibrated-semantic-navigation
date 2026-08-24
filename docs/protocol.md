@@ -163,6 +163,11 @@ Project the semantic probability and uncertainty associated with each observed p
 
 Map `R(c)` monotonically into the Nav2 cost range. Use temporal smoothing and a decay rule so that a single noisy frame does not permanently poison the map. Preserve the original obstacle layer. The semantic layer should supplement hard geometric safety, not replace it.
 
+Publish frame-matched rolling grids: `/semantic/risk_grid` in `map` for the global
+costmap and `/semantic/risk_grid_odom` in `odom` for the local costmap. A layer must
+refuse a grid whose frame differs from its owning costmap; it must not interpret map
+coordinates numerically as odom coordinates.
+
 ### 6.5 Planner objective
 
 > **Path objective.** `J(path) = path length + lambda_o x obstacle cost + lambda_s x semantic risk + lambda_u x uncertainty cost + lambda_t x traversal time`. Tune lambdas on validation maps only.
@@ -365,7 +370,7 @@ Planner timeout, perception node failure, localisation divergence and resource e
 | Sensors | `/scan`, `/camera/image_raw`, `/camera/depth`, `/imu`, `/odom` |
 | Transforms and localisation | `/tf`, `/tf_static`, `/amcl_pose`, `/particle_cloud` |
 | Navigation | `/plan`, `/local_plan`, `/cmd_vel`, `/behavior_tree_log`, costmap topics |
-| Semantic method | `/semantic/classes`, `/semantic/confidence`, `/semantic/uncertainty`, `/semantic/risk_grid` |
+| Semantic method | `/semantic/classes`, `/semantic/confidence`, `/semantic/uncertainty`, `/semantic/risk_grid` (`map`), `/semantic/risk_grid_odom` (`odom`) |
 | Safety and outcome | `/collision_event`, `/minimum_clearance`, `/recovery_event`, `/episode_state` |
 | Evaluation only | `/ground_truth_pose`, simulator contacts and segmentation label map |
 

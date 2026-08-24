@@ -185,3 +185,28 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 - G3 paired-Gazebo check: mIoU 0.7775 versus 0.0658 trivial baseline; calibration on
   validation scenes 0-14 improved untouched scenes 15-29 from ECE 0.0587 to 0.0445
   and NLL 0.3698 to 0.3198. No protected test asset or treatment episode was used.
+
+## [0.5.0] - 2026-08-24
+
+### Added
+- A live ROS semantic node that synchronizes RGB and depth, applies the frozen S1-S3
+  calibration/ensemble ablations, projects risk through camera intrinsics and TF, and
+  publishes classes, confidence, uncertainty and rolling risk grids.
+- Separate `map` and `odom` risk grids for the global and local Nav2 costmaps, avoiding
+  silent coordinate misuse between their different global frames.
+- A clean-tree live validator requiring valid values and rates, no semantic-label
+  ground-truth input, and the correct Nav2 consumer for each frame-specific grid.
+- Episode-runner system inheritance so S4 actually receives S3 perception, calibration,
+  uncertainty and risk settings before applying its recovery override.
+
+### Fixed
+- Risk-layer temporal smoothing now requires identical frame and origin metadata, so a
+  moving rolling grid cannot blend unrelated cell indices.
+- The native layer refuses a grid whose frame differs from its owning costmap.
+- Ensemble disagreement is folded into the published risk once; the costmap layer no
+  longer applies the configured uncertainty weight a second time.
+
+### Evidence boundary
+- A no-goal dirty-tree integration smoke produced all five outputs at approximately
+  10.7 Hz, with 464 observed cells, risk range 0-98, no ground-truth input, and correct
+  `global_costmap`/`local_costmap` consumers. Repeat after commit for final evidence.
