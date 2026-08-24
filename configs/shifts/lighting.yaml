@@ -1,5 +1,5 @@
 family: lighting
-status: candidate
+status: frozen
 description: Visual features and confidence calibration degrade.
 mechanism: Scene illumination intensity, colour temperature, shadow and glare.
 severities:

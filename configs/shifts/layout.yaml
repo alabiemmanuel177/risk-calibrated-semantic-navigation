@@ -1,5 +1,5 @@
 family: layout
-status: candidate
+status: frozen
 description: Generalisation beyond memorised routes.
 mechanism: Furniture and topology rearrangement.
 severities:

@@ -1,7 +1,7 @@
 # Status and handoff
 
 Last updated: 2026-08-24, after preparing deterministic shift treatments.
-The current verification has 137 Python tests passing, all 90 generated
+The current verification has 140 Python tests passing, all 90 generated
 worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
 risk-layer tests passing.
 
@@ -26,6 +26,12 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 G0-G5 meet their literal acceptance checks. G3 now uses paired Gazebo observations.
 G5 remains explicitly component-level evidence: it does not substitute for the
 balanced live-navigation pilot required before G6.
+
+The pre-pilot shift-treatment check is complete: all 57 immutable S3 cells across the
+three validation maps passed treatment-integrity validation with 45 successes, 12
+ground-truth false arrivals, zero collisions and zero infrastructure-invalid episodes.
+All six severity families are now frozen. See
+`results/derived/shift_validation.json`.
 
 ---
 
@@ -207,14 +213,15 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the candidate shift-treatment implementation. Generate and freeze the
-   57-episode `shift_validation` manifest, then run it once on the three validation maps.
-   Verify visual severity, deterministic replay metadata, dynamic motion, camera
-   corruption and single-family isolation before changing each family from `candidate`
-   to `frozen`.
+1. Commit the shift-validation evidence, validator archive scoping, clean camera
+   teardown and the six frozen severity declarations.
 2. Generate the locked 3,648-episode balanced navigation pilot across the five new
    development maps and three validation maps. It uses four systems, three route slots,
    two seeds, clean plus all 18 single-family severity cells. Approved replacements
    occupy their original failed route slots. Use this pilot for power/runtime estimates,
    freeze thresholds and exclusions, then timestamp G6. Do not inspect or run protected
    test outcomes before that freeze.
+
+At the measured validation throughput of approximately 84 episodes/hour, the balanced
+pilot projects to roughly 43.4 wall-clock hours on this workstation, before allowance
+for unusually long terminal outcomes.

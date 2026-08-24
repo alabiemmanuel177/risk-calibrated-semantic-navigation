@@ -1,6 +1,7 @@
 """Gate G5: an analysis pipeline that cannot detect a corrupted run cannot certify a
 clean one. Inject known-bad episodes and confirm validation fails."""
 import csv
+import hashlib
 import importlib.util
 import pathlib
 import subprocess
@@ -89,3 +90,17 @@ def test_unexpected_row_not_in_manifest_is_rejected(tmp_path):
 
 def test_expected_count_mismatch_is_rejected(tmp_path):
     assert run_validate(write(tmp_path, [GOOD]), "--expect", "2") != 0
+
+
+def test_manifest_hash_scopes_a_shared_results_archive(tmp_path):
+    man = tmp_path / "m.csv"
+    with man.open("w", newline="") as fh:
+        fields = ["system_id", "map_id", "route_id", "shift_family", "severity", "seed"]
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow({key: GOOD[key] for key in fields})
+    digest = hashlib.sha256(man.read_bytes()).hexdigest()
+    matching = dict(GOOD, manifest_hash=digest)
+    historical = dict(GOOD, run_id="old", seed=99, manifest_hash="another-campaign")
+    assert run_validate(write(tmp_path, [matching, historical]),
+                        "--manifest", str(man)) == 0

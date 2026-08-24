@@ -23,6 +23,11 @@ def test_each_shift_has_three_severities():
         assert sorted(spec["severities"]) == [1, 2, 3], p.name
 
 
+def test_all_shift_families_are_frozen_after_validation():
+    for path in SHIFTS.glob("*.yaml"):
+        assert yaml.safe_load(path.read_text())["status"] == "frozen", path.name
+
+
 def test_all_five_systems_exist():
     assert {p.stem for p in SYSTEMS.glob("*.yaml")} == {"s0", "s1", "s2", "s3", "s4"}
 

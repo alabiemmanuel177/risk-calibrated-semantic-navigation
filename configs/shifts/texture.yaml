@@ -1,5 +1,5 @@
 family: texture
-status: candidate
+status: frozen
 description: Appearance changes without corresponding geometry change.
 mechanism: Floor, wall and object material substitution.
 severities:

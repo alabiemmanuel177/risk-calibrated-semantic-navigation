@@ -1,5 +1,5 @@
 family: camera
-status: candidate
+status: frozen
 description: Input quality becomes unreliable.
 mechanism: Sensor-level corruption applied to the RGB stream only.
 severities:

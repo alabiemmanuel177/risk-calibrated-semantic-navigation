@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import pathlib
 import sys
 from collections import Counter
@@ -45,6 +46,15 @@ def main() -> int:
     rows = read_results(results_dir)
     problems: list[str] = []
 
+    # A shared raw archive may contain many immutable campaigns.  Once a manifest is
+    # supplied, validate only rows that explicitly carry that file's byte hash.  This
+    # is the same identity used by the resumable runner and prevents historical
+    # eligibility/smoke rows from appearing as unexpected campaign episodes.
+    if args.manifest:
+        manifest_path = pathlib.Path(args.manifest)
+        manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        rows = [row for row in rows if row.get("manifest_hash") == manifest_hash]
+
     if args.expect is not None and len(rows) != args.expect:
         problems.append(f"expected {args.expect} rows, found {len(rows)}")
 
@@ -79,8 +89,11 @@ def main() -> int:
     # Exclusions must be declared, never silent.
     excl = pathlib.Path("results/exclusions.log")
     n_invalid = sum(1 for r in rows if r.get("terminal_state") == "invalid")
-    n_declared = sum(1 for line in excl.read_text().splitlines()
-                     if line.strip() and not line.startswith("#")) if excl.exists() else 0
+    run_ids = {row.get("run_id") for row in rows}
+    declared_lines = [line for line in excl.read_text().splitlines()
+                      if line.strip() and not line.startswith("#")] if excl.exists() else []
+    n_declared = sum(any(run_id and run_id in line for run_id in run_ids)
+                     for line in declared_lines) if args.manifest else len(declared_lines)
     if n_invalid != n_declared:
         problems.append(
             f"{n_invalid} invalid episodes but {n_declared} entries in results/exclusions.log"

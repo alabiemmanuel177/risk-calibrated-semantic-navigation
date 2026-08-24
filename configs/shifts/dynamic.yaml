@@ -1,5 +1,5 @@
 family: dynamic
-status: candidate
+status: frozen
 description: Planning must react to changing local risk.
 mechanism: Scripted actors crossing and occupying the route.
 severities:

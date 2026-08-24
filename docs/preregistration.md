@@ -20,7 +20,7 @@ using Benjamini-Hochberg.
 
 - [ ] Map split assignment (development / validation / test) and map hashes
 - [ ] Route coordinates and shortest-path lengths per route
-- [ ] Shift severity parameter values for all six families, levels 1-3
+- [x] Shift severity parameter values for all six families, levels 1-3 (validated and frozen 2026-08-24; `results/derived/shift_validation.json`)
 - [ ] Number of seeds and routes in the confirmatory campaign
 - [ ] Perception checkpoint hash and calibration temperature
 - [ ] Risk weights w(k), lambda_u, lambda_a and planner lambdas

@@ -1,0 +1,235 @@
+{
+  "campaign": "shift_validation",
+  "manifest_hash": "f863b9dcd41f7be0bc0135e9440e463b0a6d40743631e8e8c76615e7b79d7c99",
+  "episode_commit_sha": [
+    "81edf5480ae4c2678708a6620422aa5f65ec85e0"
+  ],
+  "episodes": 57,
+  "maps": [
+    "val_00",
+    "val_01",
+    "val_02"
+  ],
+  "systems": [
+    "S3"
+  ],
+  "terminal_states": {
+    "false_arrival": 12,
+    "success": 45
+  },
+  "collisions": 0,
+  "invalid": 0,
+  "treatment_integrity_passed": true,
+  "problems": [],
+  "by_condition": [
+    {
+      "shift_family": "camera",
+      "severity": 1,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 17.813,
+      "median_spl": 0.988
+    },
+    {
+      "shift_family": "camera",
+      "severity": 2,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 37.029,
+      "median_spl": 0.9746
+    },
+    {
+      "shift_family": "camera",
+      "severity": 3,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 17.713,
+      "median_spl": 1.0
+    },
+    {
+      "shift_family": "clean",
+      "severity": 0,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 16.411,
+      "median_spl": 1.0
+    },
+    {
+      "shift_family": "dynamic",
+      "severity": 1,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 16.512,
+      "median_spl": 0.992
+    },
+    {
+      "shift_family": "dynamic",
+      "severity": 2,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 25.02,
+      "median_spl": 0.8888
+    },
+    {
+      "shift_family": "dynamic",
+      "severity": 3,
+      "n": 3,
+      "success": 1,
+      "false_arrival": 2,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 28.22,
+      "median_spl": 0.0
+    },
+    {
+      "shift_family": "layout",
+      "severity": 1,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 21.615,
+      "median_spl": 0.9062
+    },
+    {
+      "shift_family": "layout",
+      "severity": 2,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 26.621,
+      "median_spl": 0.7516
+    },
+    {
+      "shift_family": "layout",
+      "severity": 3,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 24.119,
+      "median_spl": 0.8107
+    },
+    {
+      "shift_family": "lighting",
+      "severity": 1,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 16.411,
+      "median_spl": 1.0
+    },
+    {
+      "shift_family": "lighting",
+      "severity": 2,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 28.02,
+      "median_spl": 0.9338
+    },
+    {
+      "shift_family": "lighting",
+      "severity": 3,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 16.116,
+      "median_spl": 1.0
+    },
+    {
+      "shift_family": "novelty",
+      "severity": 1,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 17.512,
+      "median_spl": 1.0
+    },
+    {
+      "shift_family": "novelty",
+      "severity": 2,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 18.913,
+      "median_spl": 0.9415
+    },
+    {
+      "shift_family": "novelty",
+      "severity": 3,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 18.513,
+      "median_spl": 0.947
+    },
+    {
+      "shift_family": "texture",
+      "severity": 1,
+      "n": 3,
+      "success": 2,
+      "false_arrival": 1,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 17.713,
+      "median_spl": 1.0
+    },
+    {
+      "shift_family": "texture",
+      "severity": 2,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 40.93,
+      "median_spl": 0.9755
+    },
+    {
+      "shift_family": "texture",
+      "severity": 3,
+      "n": 3,
+      "success": 3,
+      "false_arrival": 0,
+      "collision": 0,
+      "invalid": 0,
+      "median_duration_s": 16.512,
+      "median_spl": 1.0
+    }
+  ]
+}
