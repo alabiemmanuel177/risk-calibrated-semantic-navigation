@@ -62,3 +62,31 @@ def test_traversable_floor_is_free():
 
 def test_test_split_carries_a_do_not_tune_warning():
     assert (ROOT / "data" / "test" / "DO-NOT-TUNE.md").exists()
+
+
+def test_orphan_patterns_cover_every_nav2_and_sim_process():
+    """A named-node kill list stops covering nodes upstream adds later.
+
+    Regression: the teardown listed twelve nav2 node names and omitted route_server,
+    waypoint_follower, collision_monitor and opennav_docking. Four orphans survived each
+    episode until a stale lifecycle node aborted the next bringup.
+    """
+    import sys
+    sys.path.insert(0, str(ROOT / "src" / "experiment_controller"))
+    from experiment_controller.run_episode import ORPHAN_PATTERNS
+
+    # Every nav2 and opennav executable ships under these prefixes, so a prefix match
+    # covers nodes that do not exist yet.
+    assert any(p.endswith("/nav2_") for p in ORPHAN_PATTERNS)
+    assert any(p.endswith("/opennav_") for p in ORPHAN_PATTERNS)
+    assert any("gz sim" in p for p in ORPHAN_PATTERNS)
+
+    nav2_lib = pathlib.Path("/opt/ros/jazzy/lib")
+    if nav2_lib.exists():
+        missed = [
+            d.name for d in nav2_lib.iterdir()
+            if d.is_dir() and (d.name.startswith("nav2_") or d.name.startswith("opennav_"))
+            and not any(pat.rstrip("_") in f"/opt/ros/jazzy/lib/{d.name}"
+                        for pat in ORPHAN_PATTERNS)
+        ]
+        assert not missed, f"packages not covered by the orphan sweep: {missed}"

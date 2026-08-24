@@ -123,6 +123,36 @@ def _config_hash(system_cfg: pathlib.Path) -> str:
 # --------------------------------------------------------------------------
 # process management
 # --------------------------------------------------------------------------
+# Matched against full command lines. Deliberately generic: an explicit list of node
+# names silently stops covering a node the moment upstream adds one. An earlier version
+# named twelve nav2 nodes and omitted route_server, waypoint_follower, collision_monitor
+# and opennav_docking, so four orphans survived every episode. The next episode's
+# lifecycle manager then found a stale route_server already registered, failed to
+# transition it, and aborted the entire navigation bringup 0.3 s after launch. Sixteen
+# of eighteen episodes were lost to it.
+ORPHAN_PATTERNS = (
+    "/opt/ros/jazzy/lib/nav2_",
+    "/opt/ros/jazzy/lib/opennav_",
+    "/opt/ros/jazzy/lib/ros_gz_bridge/",
+    "/opt/ros/jazzy/lib/robot_state_publisher/",
+    "gz sim",
+)
+
+
+def sweep_orphans() -> None:
+    """Kill every simulator and navigation process, whoever started it."""
+    for pat in ORPHAN_PATTERNS:
+        subprocess.run(["pkill", "-9", "-f", pat], capture_output=True, check=False)
+
+
+def orphan_count() -> int:
+    n = 0
+    for pat in ORPHAN_PATTERNS:
+        r = subprocess.run(["pgrep", "-f", pat], capture_output=True, text=True)
+        n += len([x for x in r.stdout.split() if x.strip()])
+    return n
+
+
 class Stack:
     """Owns every subprocess an episode starts, and guarantees they die with it."""
 
@@ -156,13 +186,7 @@ class Stack:
                     os.killpg(os.getpgid(p.pid), signal.SIGKILL)
                 except Exception:  # noqa: BLE001
                     pass
-        # Anything orphaned from a previous crashed episode must not survive either.
-        for pat in ("gz sim", "parameter_bridge", "robot_state_publisher",
-                    "controller_server", "planner_server", "bt_navigator",
-                    "amcl", "map_server", "behavior_server", "velocity_smoother",
-                    "smoother_server", "lifecycle_manager"):
-            subprocess.run(["pkill", "-9", "-f", pat],
-                           capture_output=True, check=False)
+        sweep_orphans()
         self.procs.clear()
 
 
@@ -231,6 +255,21 @@ def run(req: EpisodeRequest) -> dict:
     planning_failures = 0
 
     try:
+        # An episode must start from a clean machine. A surviving node from a previous
+        # episode does not merely waste memory: a stale lifecycle node makes the new
+        # bringup fail, and the failure looks like a navigation result.
+        sweep_orphans()
+        for _ in range(20):
+            if orphan_count() == 0:
+                break
+            time.sleep(0.5)
+        if orphan_count() != 0:
+            invalid_reason = "external_interruption"
+            raise EpisodeInvalid(
+                f"{orphan_count()} simulator or navigation processes survived the "
+                "pre-episode sweep; refusing to start on a dirty machine"
+            )
+
         # rclpy is initialised ONCE, here, and torn down once in the finally block.
         #
         # Preflight used to bring the context up and down on its own before the monitor
@@ -434,6 +473,17 @@ def run(req: EpisodeRequest) -> dict:
 
     path = SummaryWriter(out_dir).write(summary)
     print(f"wrote {path}")
+
+    # Protocol section 12: exclusions live in one append-only file with rule, author and
+    # timestamp. An invalid episode that is not declared there is an undeclared
+    # exclusion, which is exactly what the validator refuses to accept.
+    if terminal == "invalid":
+        excl = REPO / "results" / "exclusions.log"
+        excl.parent.mkdir(parents=True, exist_ok=True)
+        with excl.open("a") as fh:
+            fh.write(f"{summary.timestamp} | {run_id} | {invalid_reason} | "
+                     f"{os.environ.get('USER', 'unknown')} | "
+                     f"{system_id} {map_dir.name} {req.route_id} seed={req.seed}\n")
 
     # Retention policy: keep every failure bag, discard successful ones unless asked.
     if req.record_bag and success and not req.keep_bag_on_success and bag_dir.exists():
