@@ -9,8 +9,10 @@ own outcomes using that same confidence.
 """
 from __future__ import annotations
 
+import bisect
 import math
 import threading
+from collections import deque
 from dataclasses import dataclass, field
 
 import rclpy
@@ -45,6 +47,10 @@ FOOTPRINT_RADIUS_M = 0.22
 NEAR_COLLISION_M = 0.10
 # Contacts within this window count as one collision event rather than fifty.
 COLLISION_DEBOUNCE_S = 1.0
+# Ground-truth history kept for timestamp matching against AMCL.
+GT_HISTORY = 600
+# An AMCL pose older than this has no comparable ground truth and is skipped.
+MAX_STAMP_GAP_S = 0.5
 
 
 @dataclass
@@ -86,6 +92,10 @@ class EpisodeMonitor(Node):
         self._lock = threading.Lock()
         self._last_gt: tuple[float, float] | None = None
         self._last_amcl: tuple[float, float] | None = None
+        # (stamp_seconds, x, y) history, so AMCL is compared against the ground truth
+        # at ITS OWN timestamp rather than against the newest sample.
+        self._gt_hist: deque = deque(maxlen=GT_HISTORY)
+        self._gt_stamps: deque = deque(maxlen=GT_HISTORY)
         self._last_collision_t: float | None = None
         self._active = False
 
@@ -115,10 +125,17 @@ class EpisodeMonitor(Node):
             self._active = False
 
     # --- callbacks -------------------------------------------------------
+    @staticmethod
+    def _stamp_s(msg) -> float:
+        return msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+
     def _on_gt(self, msg: PoseStamped) -> None:
         p = (msg.pose.position.x, msg.pose.position.y)
+        t = self._stamp_s(msg)
         with self._lock:
             self.m.gt_count += 1
+            self._gt_stamps.append(t)
+            self._gt_hist.append(p)
             if self._active:
                 if self._last_gt is not None:
                     self.m.path_length_m += math.dist(p, self._last_gt)
@@ -127,12 +144,35 @@ class EpisodeMonitor(Node):
             else:
                 self._last_gt = p
 
+    def _gt_at(self, t: float) -> tuple[float, float] | None:
+        """Ground truth nearest in time to `t`, or None if nothing is close enough.
+
+        AMCL publishes its estimate for the time of the last scan it processed, which
+        lags the newest ground-truth sample. Comparing the two directly charges the
+        filter for the publication delay: at 0.25 m/s that is a constant ~0.2 m of
+        apparent error that has nothing to do with localisation quality.
+        """
+        if not self._gt_stamps:
+            return None
+        i = bisect.bisect_left(self._gt_stamps, t)
+        best, gap = None, float("inf")
+        for j in (i - 1, i, i + 1):
+            if 0 <= j < len(self._gt_stamps):
+                d = abs(self._gt_stamps[j] - t)
+                if d < gap:
+                    best, gap = self._gt_hist[j], d
+        return best if gap <= MAX_STAMP_GAP_S else None
+
     def _on_amcl(self, msg: PoseWithCovarianceStamped) -> None:
         a = (msg.pose.pose.position.x, msg.pose.pose.position.y)
+        t = self._stamp_s(msg)
         with self._lock:
             self._last_amcl = a
-            if self._active and self._last_gt is not None:
-                self.m.localisation_errors.append(math.dist(a, self._last_gt))
+            if not self._active:
+                return
+            gt = self._gt_at(t)
+            if gt is not None:
+                self.m.localisation_errors.append(math.dist(a, gt))
 
     def _on_scan(self, msg: LaserScan) -> None:
         finite = [r for r in msg.ranges

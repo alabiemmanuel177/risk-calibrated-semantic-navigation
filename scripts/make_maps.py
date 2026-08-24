@@ -8,6 +8,7 @@ derive from the map seed, so a split is reproducible from this file alone.
 from __future__ import annotations
 
 import argparse
+import math
 import pathlib
 import sys
 
@@ -98,9 +99,15 @@ def propose_routes(map_yaml: pathlib.Path, n_routes: int, seed: int) -> list[dic
         if pick is None:
             pick = tuple(cand[0])
         gx, gy = cell_to_world(*pick, meta, h)
+        # Face the goal at spawn. A fixed yaw of 0 leaves the robot pointed at whatever
+        # happens to be in front of it, often a wall a few tens of centimetres away.
+        # The controller then has to rotate out of a corner before it can make progress,
+        # and the default progress checker aborts the episode first. That is an artefact
+        # of route generation, not a property of the navigation system under test.
+        start_yaw = round(math.atan2(gy - start_xy[1], gx - start_xy[0]), 4)
         routes.append({
             "route_id": f"{map_yaml.parent.name}_r{i}",
-            "start": {"x": start_xy[0], "y": start_xy[1], "yaw": 0.0},
+            "start": {"x": start_xy[0], "y": start_xy[1], "yaw": start_yaw},
             "goal": {"x": gx, "y": gy},
             "shortest_path_m": round(float(field[pick]), 3),
             "length_class": cls,

@@ -11,7 +11,7 @@ routes:
   start:
     x: -2.875
     y: 2.975
-    yaw: 0.0
+    yaw: -2.2832
   goal:
     x: -5.725
     y: -0.325
@@ -23,7 +23,7 @@ routes:
   start:
     x: -2.875
     y: 2.975
-    yaw: 0.0
+    yaw: -0.5954
   goal:
     x: 0.225
     y: 0.875
@@ -35,7 +35,7 @@ routes:
   start:
     x: -2.875
     y: 2.975
-    yaw: 0.0
+    yaw: 0.3125
   goal:
     x: 0.375
     y: 4.025
@@ -47,7 +47,7 @@ routes:
   start:
     x: -2.875
     y: 2.975
-    yaw: 0.0
+    yaw: -0.9657
   goal:
     x: 1.275
     y: -3.025
@@ -59,7 +59,7 @@ routes:
   start:
     x: -2.875
     y: 2.975
-    yaw: 0.0
+    yaw: -0.5781
   goal:
     x: 5.325
     y: -2.375
@@ -71,7 +71,7 @@ routes:
   start:
     x: -2.875
     y: 2.975
-    yaw: 0.0
+    yaw: -0.6975
   goal:
     x: 6.075
     y: -4.525
