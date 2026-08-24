@@ -33,6 +33,23 @@ def completed_keys(results_dir: pathlib.Path, expected_manifest_hash: str) -> se
     return done
 
 
+def request_from_row(row: dict, results_dir: pathlib.Path):
+    """Construct one complete episode request from an immutable manifest row."""
+    from experiment_controller.run_episode import EpisodeRequest
+
+    split = {"dev": "development", "val": "validation", "test": "test"}[
+        row["map_id"].split("_", 1)[0]
+    ]
+    return EpisodeRequest(
+        system=f"configs/systems/{row['system_id'].lower()}.yaml",
+        map_dir=str(REPO / "data" / split / row["map_id"]),
+        route_id=row["route_id"], shift_family=row["shift_family"],
+        severity=int(row["severity"]), seed=int(row["seed"]),
+        out_dir=str(results_dir), record_bag=True,
+        expected_shift_params_json=row.get("shift_params_json"),
+    )
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--manifest", required=True)
@@ -68,18 +85,11 @@ def main(argv=None) -> int:
     if a.dry_run:
         return 0
 
-    from experiment_controller.run_episode import EpisodeRequest, run
+    from experiment_controller.run_episode import run
 
     t0 = time.time()
     for i, r in enumerate(todo, 1):
-        req = EpisodeRequest(
-            system=f"configs/systems/{r['system_id'].lower()}.yaml",
-            map_dir=str(REPO / "data" / ({"dev": "development", "val": "validation",
-                        "test": "test"}[r["map_id"].split("_", 1)[0]]) / r["map_id"]),
-            shift_family=r["shift_family"], severity=int(r["severity"]),
-            seed=int(r["seed"]), out_dir=str(results_dir), record_bag=True,
-            expected_shift_params_json=r.get("shift_params_json"),
-        )
+        req = request_from_row(r, results_dir)
         try:
             run(req)
         except NotImplementedError:
