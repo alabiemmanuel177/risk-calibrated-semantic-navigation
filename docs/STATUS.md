@@ -234,3 +234,10 @@ with zero collisions, invalid rows, post-run nodes or orphan processes. Worker-s
 ROS and Gazebo log roots were present. Evidence is in
 `results/derived/parallel_worker_smoke.json`; the pilot lock must now be replaced before
 resumption.
+
+The protocol-v1.3 six-worker smoke passed at commit `65c0db5`: six concurrent
+development episodes completed successfully in 34.779 s (621 effective episodes/hour),
+with zero collisions, invalid rows, post-run nodes or orphan processes. All six
+worker-specific ROS and Gazebo roots were present. Evidence is in
+`results/derived/six_worker_smoke.json`; the pilot lock must now be replaced before the
+remaining 3,485 rows resume.

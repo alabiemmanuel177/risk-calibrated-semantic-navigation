@@ -1,0 +1,40 @@
+{
+  "protocol_version": "1.3",
+  "source_commit_sha": "65c0db5f018ef973684895c60b20bd7572450b86",
+  "manifest_tag": "adhoc-parallel-smoke-v2",
+  "workers": 6,
+  "worker_ids": [
+    "pilot-smoke-v2-w0",
+    "pilot-smoke-v2-w1",
+    "pilot-smoke-v2-w2",
+    "pilot-smoke-v2-w3",
+    "pilot-smoke-v2-w4",
+    "pilot-smoke-v2-w5"
+  ],
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "wall_time_s": 34.779,
+  "effective_episodes_per_hour": 621,
+  "episodes": 6,
+  "schema_valid": true,
+  "unique_cells": true,
+  "successes": 6,
+  "collisions": 0,
+  "invalid": 0,
+  "post_run_orphan_count": 0,
+  "post_run_nodes_by_domain": {
+    "60": 0,
+    "61": 0,
+    "62": 0,
+    "63": 0,
+    "64": 0,
+    "65": 0
+  },
+  "runs": [
+    {"run_id": "701d02aa-eb53-4dc5-85c3-a92e6fa49a52", "route_id": "dev_00_r0", "seed": 920, "duration_s": 8.711},
+    {"run_id": "c4049d77-9182-4a22-aa9f-186e1c8f7a8a", "route_id": "dev_00_r1", "seed": 921, "duration_s": 19.918},
+    {"run_id": "99454e07-8eba-4f10-9dd4-097947401cdd", "route_id": "dev_00_r0", "seed": 922, "duration_s": 8.607},
+    {"run_id": "e6801e3c-2f8d-4270-8efd-d8f1acc2a670", "route_id": "dev_00_r1", "seed": 923, "duration_s": 19.816},
+    {"run_id": "f634019d-535a-4117-8476-b5c06bcbf968", "route_id": "dev_00_r0", "seed": 924, "duration_s": 8.510},
+    {"run_id": "1b942feb-1d65-42d6-bd37-167eb7dcd6c2", "route_id": "dev_00_r1", "seed": 925, "duration_s": 20.520}
+  ]
+}
