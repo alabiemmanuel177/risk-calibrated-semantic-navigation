@@ -289,6 +289,23 @@ Each shift has a clean level 0 and three frozen severity levels. Choose exact pa
 6. Write one immutable summary record and retain the full ROS bag for failed episodes and a sampled subset of successes.
 7. Do not manually rerun or remove an episode. Mark infrastructure-invalid episodes using prespecified rules.
 
+### Pilot execution-concurrency amendment (v1.2, 2026-08-24)
+
+The balanced development/validation pilot may execute with exactly three concurrent
+workers on the same frozen host. Workers use ROS domain IDs 60, 61 and 62; Gazebo
+partitions and worker identifiers `pilot-w0`, `pilot-w1` and `pilot-w2`; and separate
+ROS and Gazebo log roots below `/tmp`. Pre-episode and teardown orphan
+checks must be worker-scoped; one worker must never discover, terminate or consume
+another worker's processes or topics. The immutable manifest, row order, systems,
+treatments, maps, routes, seeds, stopping rules and result schema remain unchanged.
+
+Rows completed by the original serial runner remain in the campaign and must not be
+rerun. Parallel workers claim only incomplete manifest rows. Each claim must be atomic,
+and campaign completion still requires exactly one result for every manifest key. A
+three-worker development smoke must demonstrate domain/partition isolation, complete
+teardown and absence of cross-worker topic discovery before the pilot resumes. Worker
+count is fixed at three after that smoke; it must not be tuned based on pilot outcomes.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

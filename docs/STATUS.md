@@ -1,7 +1,7 @@
 # Status and handoff
 
 Last updated: 2026-08-24, after preparing deterministic shift treatments.
-The current verification has 140 Python tests passing, all 90 generated
+The current verification has 144 Python tests passing, all 90 generated
 worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
 risk-layer tests passing.
 
@@ -213,15 +213,17 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the shift-validation evidence, validator archive scoping, clean camera
-   teardown and the six frozen severity declarations.
-2. Generate the locked 3,648-episode balanced navigation pilot across the five new
+1. Commit and smoke-test protocol-v1.2 three-worker isolation. The original serial
+   pilot stopped cleanly after 22/3,648 rows; those rows remain immutable and must not
+   be rerun. After the smoke, replace the pilot configuration lock and resume only the
+   3,626 missing rows with workers `pilot-w0` through `pilot-w2` on ROS domains 60-62.
+2. Complete the locked 3,648-episode balanced navigation pilot across the five new
    development maps and three validation maps. It uses four systems, three route slots,
    two seeds, clean plus all 18 single-family severity cells. Approved replacements
    occupy their original failed route slots. Use this pilot for power/runtime estimates,
    freeze thresholds and exclusions, then timestamp G6. Do not inspect or run protected
    test outcomes before that freeze.
 
-At the measured validation throughput of approximately 84 episodes/hour, the balanced
-pilot projects to roughly 43.4 wall-clock hours on this workstation, before allowance
-for unusually long terminal outcomes.
+The serial pilot measured approximately 94 episodes/hour. Three isolated workers are
+expected to reduce the remaining wall time from roughly 38.5 hours to 13-16 hours,
+subject to shared GPU contention measured by the required smoke.

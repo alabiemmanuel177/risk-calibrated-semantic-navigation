@@ -183,18 +183,42 @@ ORPHAN_PATTERNS = (
 )
 
 
+def _worker_processes(worker_id: str | None = None,
+                      proc_root: pathlib.Path = pathlib.Path("/proc")) -> list[int]:
+    """Return matching process IDs, optionally restricted by inherited worker ID."""
+    matches = []
+    for entry in proc_root.iterdir():
+        if not entry.name.isdigit() or int(entry.name) == os.getpid():
+            continue
+        try:
+            command = (entry / "cmdline").read_bytes().replace(b"\0", b" ").decode(
+                errors="replace"
+            )
+            if not any(pattern in command for pattern in ORPHAN_PATTERNS):
+                continue
+            if worker_id is not None:
+                environment = (entry / "environ").read_bytes().split(b"\0")
+                marker = f"RCN_WORKER_ID={worker_id}".encode()
+                if marker not in environment:
+                    continue
+            matches.append(int(entry.name))
+        except (FileNotFoundError, PermissionError, ProcessLookupError):
+            continue
+    return matches
+
+
 def sweep_orphans() -> None:
-    """Kill every simulator and navigation process, whoever started it."""
-    for pat in ORPHAN_PATTERNS:
-        subprocess.run(["pkill", "-9", "-f", pat], capture_output=True, check=False)
+    """Kill this worker's stale stack, or every stack in legacy serial mode."""
+    worker_id = os.environ.get("RCN_WORKER_ID")
+    for pid in _worker_processes(worker_id):
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
 
 
 def orphan_count() -> int:
-    n = 0
-    for pat in ORPHAN_PATTERNS:
-        r = subprocess.run(["pgrep", "-f", pat], capture_output=True, text=True)
-        n += len([x for x in r.stdout.split() if x.strip()])
-    return n
+    return len(_worker_processes(os.environ.get("RCN_WORKER_ID")))
 
 
 def write_episode_params(template: pathlib.Path, dest: pathlib.Path,
@@ -719,6 +743,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", dest="out_dir", default="results/raw")
     ap.add_argument("--record-bag", action="store_true")
     ap.add_argument("--keep-bag-on-success", action="store_true")
+    ap.add_argument("--expected-shift-params-json")
     a = ap.parse_args(argv)
 
     if (a.shift == "clean") != (a.severity == 0):
@@ -726,7 +751,8 @@ def main(argv=None) -> int:
         return 2
 
     summary = run(EpisodeRequest(a.system, a.map_dir, a.route, a.shift, a.severity,
-                                 a.seed, a.out_dir, a.record_bag, a.keep_bag_on_success))
+                                 a.seed, a.out_dir, a.record_bag, a.keep_bag_on_success,
+                                 a.expected_shift_params_json))
     print(json.dumps({k: summary[k] for k in (
         "run_id", "system_id", "route_id", "terminal_state", "success", "collision",
         "duration_s", "path_length_m", "shortest_path_m", "spl",

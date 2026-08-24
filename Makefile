@@ -2,6 +2,8 @@ SHELL := /bin/bash
 WS := $(CURDIR)
 CAMPAIGN ?= pilot
 MANIFEST ?= manifests/pilot.csv
+WORKERS ?= 1
+DOMAIN_BASE ?= 60
 
 .PHONY: help setup build smoke manifest campaign validate analyse test clean gates
 
@@ -29,7 +31,8 @@ manifest:
 	python3 analysis/00_make_manifest.py --campaign $(CAMPAIGN) --out manifests/$(CAMPAIGN).csv
 
 campaign:
-	python3 -m experiment_controller.run_campaign --manifest $(MANIFEST)
+	python3 -m experiment_controller.run_campaign --manifest $(MANIFEST) \
+		--workers $(WORKERS) --domain-base $(DOMAIN_BASE)
 
 validate:
 	python3 analysis/01_validate_logs.py --manifest $(MANIFEST) --results results/raw
