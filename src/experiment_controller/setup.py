@@ -19,5 +19,9 @@ setup(
     maintainer_email="alabiemmanuel177@gmail.com",
     description="Episode orchestration, manifest execution and deterministic resets.",
     license="MIT",
-    entry_points={"console_scripts": []},
+    entry_points={"console_scripts": [
+        "preflight = experiment_controller.preflight:main",
+        "run_episode = experiment_controller.run_episode:main",
+        "run_campaign = experiment_controller.run_campaign:main",
+    ]},
 )

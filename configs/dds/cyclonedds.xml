@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Host-local DDS discovery.
+
+  This machine's loopback interface has no MULTICAST flag, so the default
+  multicast-based discovery finds nothing and the ROS graph comes up empty. Rather than
+  toggling a kernel flag that does not survive a reboot, discovery is pinned to
+  loopback unicast.
+
+  This is also the correct configuration for an experiment campaign on scientific
+  grounds: no ROS node elsewhere on the network can join the graph part-way through a
+  run and perturb a result. Every episode sees exactly the nodes this repository
+  started, and nothing else.
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface address="127.0.0.1" multicast="false"/>
+      </Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+      <MaxMessageSize>65500B</MaxMessageSize>
+    </General>
+    <Internal>
+      <!--
+        A 640x480 RGB frame is 921,600 bytes and a 32FC1 depth frame is 1,228,800.
+        Both exceed a default-sized UDP receive buffer several times over, so without
+        this the camera topics silently deliver roughly one frame in ten seconds while
+        every small topic looks perfectly healthy. Requesting the buffer here is only
+        half the fix: the kernel ceiling in net.core.rmem_max must also be raised, or
+        Cyclone is capped at whatever the kernel allows. See scripts/tune_kernel_buffers.sh.
+      -->
+      <SocketReceiveBufferSize min="10MB" max="10MB"/>
+      <SocketSendBufferSize min="10MB" max="10MB"/>
+      <FragmentSize>60000B</FragmentSize>
+      <MaxSampleSize>16MB</MaxSampleSize>
+    </Internal>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>60</MaxAutoParticipantIndex>
+      <Peers>
+        <Peer address="localhost"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

@@ -1,0 +1,34 @@
+# FROZEN kinematic and sensor limits. Protocol section 5.
+# Changing any value here invalidates every episode already recorded.
+# If you change one, record it in CHANGELOG.md and rerun the affected campaign in full.
+robot:
+  drive: differential
+  max_linear_velocity_mps: 0.35
+  max_angular_velocity_radps: 1.0
+  max_linear_acceleration_mps2: 1.0
+  max_angular_acceleration_radps2: 2.0
+  wheel_separation_m: 0.287
+  wheel_radius_m: 0.033
+  footprint_radius_m: 0.22
+
+sensors:
+  lidar:
+    rate_hz: 10
+    samples: 360
+    range_max_m: 20.0
+    noise_stddev_m: 0.01
+  camera:
+    width: 640
+    height: 480
+    rate_hz: 10
+    horizontal_fov_rad: 1.047
+    depth_clip_near_m: 0.05
+    depth_clip_far_m: 10.0
+  imu:
+    rate_hz: 200
+
+evaluation_only:
+  # Ground truth. The navigation stack must never subscribe to these.
+  - /ground_truth_pose
+  - /collision_event
+  - /camera/segmentation
