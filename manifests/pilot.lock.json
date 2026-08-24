@@ -1,9 +1,9 @@
 {
   "campaign": "pilot",
-  "frozen_at_utc": "2026-08-24T17:58:18.713196+00:00",
-  "commit_sha": "d1aa194ff962a4728ac2738a1ef6dc55fb100f20",
+  "frozen_at_utc": "2026-08-24T18:36:23.349192+00:00",
+  "commit_sha": "fc64a55e72e845f3ff9a2eac452de1bcdd0caebc",
   "dirty": false,
   "configs_hash": "4f271271eee16023d84babe9e916d287dafd707d9afebe50bcbe826c13b4af4b",
-  "src_hash": "e5aa5f4bdeff440f848719800a70139b637d172aef900d7d3f3396c50451c744",
+  "src_hash": "7956d6c83b90431a95e4d241076a00bb22273eabc537d71059d018aeb921f3bc",
   "analysis_hash": "b5b42d02bf59737cb329deae65c8627ffc56e2db7e61300c0bec6b813cdac38e"
 }
