@@ -39,9 +39,17 @@ def launch_setup(context, *_a, **_kw):
     y = LaunchConfiguration("y_pose").perform(context)
     yaw = LaunchConfiguration("yaw").perform(context)
 
-    world_sdf = _resolve_xacro(
-        os.path.join(pkg, "worlds", f"{world_name}.sdf.xacro"), headless="true"
-    )
+    # Hand-authored worlds are xacro; generated worlds are plain SDF. Both are valid.
+    xacro_path = os.path.join(pkg, "worlds", f"{world_name}.sdf.xacro")
+    plain_path = os.path.join(pkg, "worlds", f"{world_name}.sdf")
+    if os.path.exists(xacro_path):
+        world_sdf = _resolve_xacro(xacro_path, headless="true")
+    elif os.path.exists(plain_path):
+        world_sdf = plain_path
+    else:
+        raise FileNotFoundError(
+            f"no world named {world_name!r} in {os.path.join(pkg, 'worlds')}"
+        )
     robot_sdf = _resolve_xacro(os.path.join(rd, "urdf", "rcn_waffle.sdf.xacro"),
                                namespace="")
 

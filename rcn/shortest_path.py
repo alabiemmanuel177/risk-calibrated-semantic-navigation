@@ -72,19 +72,30 @@ def _read_pgm(path: pathlib.Path) -> np.ndarray:
 
 
 def inflate(blocked: np.ndarray, radius_cells: int) -> np.ndarray:
-    """Grow obstacles by the robot radius so the path is feasible for a real footprint."""
+    """Grow obstacles by the robot radius so the path is feasible for a real footprint.
+
+    Uses a binary dilation with a disk structuring element. The obvious implementation,
+    a Python loop stamping a disk around every occupied cell, is correct but costs
+    seconds per call; layout generation calls this once per candidate obstacle, which
+    made map generation take minutes instead of moments.
+    """
     if radius_cells <= 0:
         return blocked.copy()
-    out = blocked.copy()
-    h, w = blocked.shape
-    ys, xs = np.nonzero(blocked)
     r = int(radius_cells)
-    for y, x in zip(ys, xs):
-        y0, y1 = max(0, y - r), min(h, y + r + 1)
-        x0, x1 = max(0, x - r), min(w, x + r + 1)
-        yy, xx = np.ogrid[y0:y1, x0:x1]
-        out[y0:y1, x0:x1] |= ((yy - y) ** 2 + (xx - x) ** 2) <= r * r
-    return out
+    yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+    disk = (yy * yy + xx * xx) <= r * r
+    try:
+        from scipy.ndimage import binary_dilation
+        return binary_dilation(blocked, structure=disk)
+    except ImportError:      # pragma: no cover - scipy is a declared dependency
+        out = blocked.copy()
+        h, w = blocked.shape
+        for y, x in zip(*np.nonzero(blocked)):
+            y0, y1 = max(0, y - r), min(h, y + r + 1)
+            x0, x1 = max(0, x - r), min(w, x + r + 1)
+            sub = disk[y0 - (y - r):y1 - (y - r), x0 - (x - r):x1 - (x - r)]
+            out[y0:y1, x0:x1] |= sub
+        return out
 
 
 def world_to_cell(x: float, y: float, meta: dict, height: int) -> tuple[int, int]:
@@ -143,3 +154,42 @@ def shortest_path_m(
                 dist[nr, nc] = nd
                 heapq.heappush(pq, (nd, nr, nc))
     raise ValueError("goal is unreachable from start on the inflated grid")
+
+
+def dijkstra_field(
+    grid: np.ndarray, start_rc: tuple[int, int], resolution: float
+) -> np.ndarray:
+    """Distance in metres from `start_rc` to every reachable cell. Unreachable is inf.
+
+    One field answers "how far is everything from here", which is what route proposal
+    needs. Running a separate search per candidate goal would be the same computation
+    repeated once per goal.
+    """
+    h, w = grid.shape
+    dist = np.full((h, w), np.inf)
+    sr, sc = start_rc
+    if grid[sr, sc]:
+        return dist
+    dist[sr, sc] = 0.0
+    pq = [(0.0, sr, sc)]
+    while pq:
+        d, r, c = heapq.heappop(pq)
+        if d > dist[r, c]:
+            continue
+        for dr, dc, step in NEIGHBOURS:
+            nr, nc = r + dr, c + dc
+            if not (0 <= nr < h and 0 <= nc < w) or grid[nr, nc]:
+                continue
+            nd = d + step
+            if nd < dist[nr, nc]:
+                dist[nr, nc] = nd
+                heapq.heappush(pq, (nd, nr, nc))
+    return dist * resolution
+
+
+def cell_to_world(r: int, c: int, meta: dict, height: int) -> tuple[float, float]:
+    res = float(meta["resolution"])
+    ox, oy = float(meta["origin"][0]), float(meta["origin"][1])
+    x = ox + (c + 0.5) * res
+    y = oy + (height - 1 - r + 0.5) * res
+    return (round(x, 3), round(y, 3))
