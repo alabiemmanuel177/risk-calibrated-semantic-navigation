@@ -125,3 +125,27 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
   one-attempt, S0-only clean eligibility procedure. It exposes only the binary route
   decision, forbids reruns and tuning, and does not permit treatment execution before
   G6.
+
+## [0.3.2] - 2026-08-24
+
+### Eligibility evidence
+- Ran all 48 new route candidates once with clean S0 at commit `cacba81`: 45 succeeded,
+  three ended in `false_arrival`, and none collided.
+- Froze fully eligible `dev_01`, `dev_03`, `dev_04`, `test_00` and `test_02`.
+- Retained `dev_02_r2`, `dev_05_r2` and protected `test_01_r3` as failed attempts. Their
+  maps remain unfrozen; none of these episodes was rerun.
+- Added a minimal derived record containing route identity, run ID, source commit,
+  terminal state, success, collision and eligibility only.
+
+## [0.3.3] - 2026-08-24
+
+### Protocol amendment
+- Issued protocol v1.1 before G6: one deterministic `_repl1` candidate is permitted for
+  each of the three retained eligibility failures, with exactly one clean-S0 attempt
+  and no second replacement.
+- Froze the seed formula, three concrete seeds, generator/configuration hashes,
+  candidate slots, pass threshold, stopping rule and balanced/original-only reporting
+  sets before replacement execution.
+- Generated statically valid medium replacements `dev_02_r2_repl1` (seed 1000004),
+  `dev_05_r2_repl1` (seed 1000007) and `test_01_r3_repl1` (seed 1002004). Original
+  failure rows and route definitions are retained unchanged.

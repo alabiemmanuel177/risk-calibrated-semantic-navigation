@@ -18,7 +18,10 @@ routes:
   shortest_path_m: 5.076
   length_class: short
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 26e32f31-8bb5-4571-8132-5abf1b0a41f1
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_02_r1
   start:
     x: -2.875
@@ -30,7 +33,10 @@ routes:
   shortest_path_m: 7.296
   length_class: short
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 238c92bd-48ac-4ea8-987f-40100dbadc8b
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_02_r2
   start:
     x: -2.875
@@ -43,6 +49,9 @@ routes:
   length_class: medium
   tags: []
   s0_clean_verified: false
+  s0_clean_run_id: 5e23913b-1ad1-4420-b687-2983304747e3
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: false_arrival
 - route_id: dev_02_r3
   start:
     x: -2.875
@@ -54,7 +63,10 @@ routes:
   shortest_path_m: 11.847
   length_class: medium
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: b73c5e04-136f-4114-87b0-3cc944f49d03
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_02_r4
   start:
     x: -2.875
@@ -66,7 +78,10 @@ routes:
   shortest_path_m: 15.203
   length_class: long
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 49830d35-e5d2-4a68-93d0-5c9a52d9f76c
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_02_r5
   start:
     x: -2.875
@@ -78,4 +93,24 @@ routes:
   shortest_path_m: 16.906
   length_class: long
   tags: []
+  s0_clean_verified: true
+  s0_clean_run_id: 1e6933ac-8e60-43a9-ae3e-8395aa931112
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
+replacement_routes:
+- route_id: dev_02_r2_repl1
+  start:
+    x: -4.125
+    y: 2.075
+    yaw: -0.703946
+  goal:
+    x: 1.175
+    y: -2.425
+  shortest_path_m: 9.009
+  length_class: medium
+  tags: []
   s0_clean_verified: false
+  replaces_route_id: dev_02_r2
+  replacement_protocol_version: '1.1'
+  replacement_seed: 1000004
+  replacement_generator_slot: 2

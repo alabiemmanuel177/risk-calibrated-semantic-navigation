@@ -1,0 +1,117 @@
+protocol_version: '1.1'
+approved_date: '2026-08-24'
+source_eligibility_commit: cacba81dfe52e38f921a949531da07eee5ba3dc7
+generator:
+  implementation: scripts/make_maps.py::propose_routes
+  implementation_sha256: 5a0db1b6f0f8279b7c2d0bb5d7a207a6cca1729cf94b06a46e6cc24b4f856180
+  n_routes: 6
+  seed_formula: 1000000 + map_seed + original_route_index
+  robot_radius_m: 0.22
+  planning_radius_m: 0.3
+  endpoint_clearance_m: 0.6
+  goal_tolerance_m: 0.25
+frozen_system:
+  system_id: S0
+  system_config: configs/systems/s0.yaml
+  system_config_sha256: 71f9bb8378de082f8cfbff6ecb888c4c5750ed6069133be9219f8bbea6c86153
+  nav2_config_sha256: 0010ce34864fe3993f739ec3f7b4b4568e6621a8f39393cd104823942e798292
+  ontology_sha256: a9d72eb12dbef97b694ea9fee78b11517b0c968e8b6499ddc85a15a94a454072
+eligibility:
+  shift_family: clean
+  severity: 0
+  seed: 0
+  pass_condition:
+    terminal_state: success
+    success: true
+    collision: false
+  attempts_per_replacement: 1
+  stopping_rule: No second replacement if repl1 fails; proceed with reduced route
+    count.
+analysis_sets:
+  balanced: Substitute each eligible repl1 route for its failed original.
+  original_only: Exclude all replacements and use only originally eligible routes.
+replacements:
+- map_id: dev_02
+  split: development
+  map_seed: 2
+  map_hash: a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab
+  failed_route_id: dev_02_r2
+  replacement_route_id: dev_02_r2_repl1
+  original_route_index: 2
+  candidate_slot: 2
+  required_length_class: medium
+  replacement_seed: 1000004
+  candidate_route_sha256: 02def227e7055d79419a9d936dd58828b4c916d65e42f7abfddf3519d1e0e5a1
+  candidate:
+    route_id: dev_02_r2_repl1
+    start:
+      x: -4.125
+      y: 2.075
+      yaw: -0.703946
+    goal:
+      x: 1.175
+      y: -2.425
+    shortest_path_m: 9.009
+    length_class: medium
+    tags: []
+    s0_clean_verified: false
+    replaces_route_id: dev_02_r2
+    replacement_protocol_version: '1.1'
+    replacement_seed: 1000004
+    replacement_generator_slot: 2
+- map_id: dev_05
+  split: development
+  map_seed: 5
+  map_hash: 13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697
+  failed_route_id: dev_05_r2
+  replacement_route_id: dev_05_r2_repl1
+  original_route_index: 2
+  candidate_slot: 2
+  required_length_class: medium
+  replacement_seed: 1000007
+  candidate_route_sha256: f5a8e32bb4e42824b9f005d8a4683b68da0da21b2a65e809be7a81cd019e2475
+  candidate:
+    route_id: dev_05_r2_repl1
+    start:
+      x: 2.175
+      y: -4.225
+      yaw: 1.921364
+    goal:
+      x: -0.275
+      y: 2.475
+    shortest_path_m: 9.966
+    length_class: medium
+    tags: []
+    s0_clean_verified: false
+    replaces_route_id: dev_05_r2
+    replacement_protocol_version: '1.1'
+    replacement_seed: 1000007
+    replacement_generator_slot: 2
+- map_id: test_01
+  split: test
+  map_seed: 2001
+  map_hash: a8da2d97061b1b129461fc79d25976aee36dde647b95a6af3bfc18f2d1a1f96f
+  failed_route_id: test_01_r3
+  replacement_route_id: test_01_r3_repl1
+  original_route_index: 3
+  candidate_slot: 3
+  required_length_class: medium
+  replacement_seed: 1002004
+  candidate_route_sha256: 2f1126efcff28119aee5b609c0be90965bd8a39b1bdda1357465bc706c3ff717
+  candidate:
+    route_id: test_01_r3_repl1
+    start:
+      x: -5.275
+      y: 5.175
+      yaw: -1.585871
+    goal:
+      x: -5.425
+      y: -4.775
+    shortest_path_m: 12.554
+    length_class: medium
+    tags: []
+    s0_clean_verified: false
+    replaces_route_id: test_01_r3
+    replacement_protocol_version: '1.1'
+    replacement_seed: 1002004
+    replacement_generator_slot: 3

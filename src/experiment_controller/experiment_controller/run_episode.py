@@ -264,7 +264,8 @@ def load_route(map_dir: pathlib.Path, route_id: str) -> dict:
             f"route definition {spec_path} declares map_id={spec.get('map_id')!r}, "
             f"but the requested map directory is {map_id!r}"
         )
-    for r in spec.get("routes", []):
+    candidates = (spec.get("routes") or []) + (spec.get("replacement_routes") or [])
+    for r in candidates:
         if r["route_id"] == route_id:
             return {**r, "_map": spec}
     raise SystemExit(f"route {route_id!r} not found in {spec_path}")

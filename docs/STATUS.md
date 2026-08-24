@@ -107,9 +107,18 @@ drive the robot. The repository must close those three gaps before G6.
   and recorded hashes without running or reading navigation outcomes.
 - SHA-256 fingerprints are recorded for all twelve maps. `dev_00` and all three
   validation maps are frozen because their routes were already S0-clean verified.
-- `dev_01`-`dev_05` and `test_00`-`test_02` remain `frozen: false`. The guard correctly
-  refuses to freeze their 48 route candidates until clean S0 eligibility is recorded.
-  Protected test outcomes have not been inspected.
+- The 48 new candidates were each run once with clean S0 at commit `cacba81`: 45
+  succeeded, three ended in `false_arrival`, and none collided. No failed protected
+  episode was rerun and no treatment system was executed.
+- `dev_01`, `dev_03`, `dev_04`, `test_00` and `test_02` are now frozen. `dev_02`,
+  `dev_05` and `test_01` remain unfrozen because `dev_02_r2`, `dev_05_r2` and
+  `test_01_r3` respectively failed eligibility. Minimal evidence is recorded in
+  `results/derived/route_eligibility.json`.
+- Protocol v1.1 predeclares one finite deterministic replacement for each failure. The
+  seeds, generator and system hashes, candidate geometry, pass threshold and stopping
+  rule are fixed in `configs/routes/replacements_v1_1.yaml`. All three replacements
+  pass the original static geometric and medium-difficulty checks; none has yet consumed
+  its single eligibility attempt.
 
 ---
 
@@ -174,11 +183,10 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Run clean S0 eligibility on `dev_01`-`dev_05` from a committed tree, record each
-   successful route, and freeze those development route files.
-2. From that same committed tree, execute the predeclared one-attempt clean-S0 protected
-   eligibility procedure in `docs/test-route-eligibility.md`; do not run treatments,
-   rerun failures or inspect secondary metrics. Freeze only if all routes qualify.
+1. Commit protocol v1.1 and its three fixed candidates, then run exactly one clean-S0
+   attempt per `_repl1` route into the separate replacement-eligibility log directory.
+2. Freeze each map whose replacement qualifies. If any replacement fails, apply the
+   frozen stopping rule and continue with the reduced route count.
 3. Replace the procedural G3 surrogate with paired RGB/depth/semantic frames collected
    from the frozen Gazebo development and validation maps, then retrain and recalibrate.
 4. Implement the live camera/depth-to-risk-grid projection publisher and verify the

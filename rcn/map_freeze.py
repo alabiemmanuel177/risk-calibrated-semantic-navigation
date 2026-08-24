@@ -16,6 +16,16 @@ ROBOT_RADIUS_M = 0.22
 EXPECTED_LENGTH_CLASSES = {"short": 2, "medium": 2, "long": 2}
 
 
+def active_routes(routes: list[dict]) -> list[dict]:
+    """Return the campaign routes after finite replacements substitute failures."""
+    replaced = {
+        route["replaces_route_id"]
+        for route in routes
+        if route.get("replaces_route_id")
+    }
+    return [route for route in routes if route.get("route_id") not in replaced]
+
+
 def map_hash(map_dir: pathlib.Path) -> str:
     """Hash the two files that define a ROS occupancy map, including their names."""
     digest = hashlib.sha256()
@@ -80,13 +90,14 @@ def validate_route_spec(route_path: pathlib.Path, map_dir: pathlib.Path) -> list
     if recorded_hash is not None and recorded_hash != expected_hash:
         errors.append("recorded map_hash does not match map.yaml + map.pgm")
 
-    routes = spec.get("routes") or []
+    routes = (spec.get("routes") or []) + (spec.get("replacement_routes") or [])
+    campaign_routes = active_routes(routes)
     ids = [route.get("route_id") for route in routes]
     if len(ids) != len(set(ids)):
         errors.append("route IDs are not unique")
-    if len(routes) == 6:
+    if len(campaign_routes) == 6:
         counts = {name: 0 for name in EXPECTED_LENGTH_CLASSES}
-        for route in routes:
+        for route in campaign_routes:
             cls = route.get("length_class")
             if cls in counts:
                 counts[cls] += 1
@@ -96,10 +107,17 @@ def validate_route_spec(route_path: pathlib.Path, map_dir: pathlib.Path) -> list
     blocked, meta = load_map(map_dir / "map.yaml")
     resolution = float(meta["resolution"])
     grid = inflate(blocked, math.ceil(ROBOT_RADIUS_M / resolution))
+    original_index = 0
     for index, route in enumerate(routes):
         label = route.get("route_id", f"route[{index}]")
-        if label != f"{map_id}_r{index}":
-            errors.append(f"{label}: unexpected route ID/order")
+        replaced_id = route.get("replaces_route_id")
+        if replaced_id:
+            if replaced_id not in ids or not label.endswith("_repl1"):
+                errors.append(f"{label}: malformed finite replacement linkage")
+        else:
+            if label != f"{map_id}_r{original_index}":
+                errors.append(f"{label}: unexpected original route ID/order")
+            original_index += 1
         try:
             start = world_to_cell(
                 float(route["start"]["x"]), float(route["start"]["y"]), meta,
@@ -131,7 +149,9 @@ def validate_route_spec(route_path: pathlib.Path, map_dir: pathlib.Path) -> list
     if spec.get("frozen"):
         if recorded_hash is None:
             errors.append("frozen spec has no map_hash")
-        unverified = [r.get("route_id") for r in routes if not r.get("s0_clean_verified")]
+        unverified = [
+            r.get("route_id") for r in campaign_routes if not r.get("s0_clean_verified")
+        ]
         if unverified:
             errors.append(f"frozen spec has S0-unverified routes: {', '.join(unverified)}")
     return errors
@@ -149,7 +169,9 @@ def update_freeze_fields(
         spec = yaml.safe_load(text)
         unverified = [
             route.get("route_id")
-            for route in spec.get("routes", [])
+            for route in active_routes(
+                (spec.get("routes") or []) + (spec.get("replacement_routes") or [])
+            )
             if not route.get("s0_clean_verified")
         ]
         if unverified:

@@ -2,7 +2,7 @@ map_id: dev_01
 seed: 1
 generated_by: scripts/make_maps.py
 map_hash: c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b
-frozen: false
+frozen: true
 goal_tolerance_m: 0.25
 goal_tolerance_rad: 0.5
 episode_timeout_s: 240
@@ -18,7 +18,10 @@ routes:
   shortest_path_m: 4.859
   length_class: short
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 23a418f6-1ead-4a11-b8d1-40d7db16a1c1
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_01_r1
   start:
     x: 4.075
@@ -30,7 +33,10 @@ routes:
   shortest_path_m: 5.471
   length_class: short
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 556ae4c5-6470-4fcd-ba9a-062a7b063014
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_01_r2
   start:
     x: 4.075
@@ -42,7 +48,10 @@ routes:
   shortest_path_m: 8.086
   length_class: medium
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 765c5de6-8893-4d35-bcc1-900f4d3d2163
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_01_r3
   start:
     x: 4.075
@@ -54,7 +63,10 @@ routes:
   shortest_path_m: 10.073
   length_class: medium
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 1bd751da-978e-4280-9654-8f4117fbeb95
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_01_r4
   start:
     x: 4.075
@@ -66,7 +78,10 @@ routes:
   shortest_path_m: 12.724
   length_class: long
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: 326e6fb7-66d1-44fd-b5d9-0f1d0514d19c
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success
 - route_id: dev_01_r5
   start:
     x: 4.075
@@ -78,4 +93,7 @@ routes:
   shortest_path_m: 13.984
   length_class: long
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
+  s0_clean_run_id: b9ceb4ed-3ae0-4c6f-b860-ca8567957aa4
+  s0_clean_commit_sha: cacba81dfe52e38f921a949531da07eee5ba3dc7
+  s0_clean_terminal_state: success

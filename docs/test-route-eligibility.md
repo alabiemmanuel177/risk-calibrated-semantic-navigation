@@ -28,3 +28,12 @@ test maps.
 
 This procedure does not authorise confirmatory analysis, route replacement, severity
 tuning or model selection. Any such use invalidates the held-out claim.
+
+## Version 1.1 replacement amendment
+
+The researcher subsequently approved the finite replacement rule in protocol section
+8 before any replacement candidate was generated or executed. It permits one
+deterministic `_repl1` candidate per original failure under the committed seeds and
+configuration in `configs/routes/replacements_v1_1.yaml`. It does not permit a second
+replacement, modification or rerun of an original failure. Replacement eligibility
+logs remain separate from confirmatory results.

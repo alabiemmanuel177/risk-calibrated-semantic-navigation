@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.0
+**Protocol version:** 1.1
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -215,6 +215,33 @@ Each map should contain corridors, intersections, rooms, doorways, narrow passag
 - Include at least one narrow-passage route and one dynamic-obstacle route per map.
 - Validate that S0 can complete each route in the clean condition before freezing it.
 - Publish route coordinates and shortest-path length in the experiment manifest.
+
+#### Protocol amendment 1.1: finite replacement after eligibility failure
+
+Approved 24 August 2026, before G6 and before any replacement was generated or run.
+The original failed candidates remain part of the eligibility record and must never be
+rerun or modified. For each failed eligibility candidate, exactly one replacement may
+be generated with the existing deterministic route generator under the committed
+configuration in `configs/routes/replacements_v1_1.yaml`.
+
+The replacement seed is fixed as `1,000,000 + map_seed + original_route_index`. The
+generator produces its normal six-route candidate set and the replacement takes the
+same slot as the failed route, preserving its short/medium/long difficulty class. The
+candidate must pass the original endpoint-clearance, inflated-grid reachability,
+shortest-path and generated-world/map checks before execution. It receives a new route
+ID ending in `_repl1` and records which failed route it replaces.
+
+Each replacement receives exactly one clean-S0 attempt with severity 0 and seed 0. It
+is eligible only when terminal state is `success`, success is true and collision is
+false. No model, controller, threshold, map, ontology, generator setting or failed route
+may change in response to the original outcome. If a replacement fails, no further
+replacement is permitted and the campaign proceeds with the reduced route count.
+
+Replacement logs are stored separately from protected confirmatory results. Primary
+reporting uses the balanced set in which an eligible replacement substitutes for its
+failed original. A sensitivity analysis uses only originally eligible routes and
+excludes every replacement. This amendment and all seeds, candidate geometry, hashes,
+thresholds and stopping rules must be committed before replacement execution.
 
 ### Synthetic perception data
 
@@ -608,7 +635,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | Version | Date | Status | Required update |
 | --- | --- | --- | --- |
 | 1.0 | 24 Aug 2026 | Issued | Initial start-ready protocol. |
-| 1.1 | After Week 3 | Planned | Freeze map, route and ontology design. |
+| 1.1 | 24 Aug 2026 | Issued | Finite deterministic route-replacement rule frozen before G6. |
 | 1.2 | After Week 9 | Planned | Freeze confirmatory manifest, power assumptions and analysis plan. |
 | 2.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
