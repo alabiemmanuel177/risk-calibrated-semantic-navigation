@@ -1,0 +1,12 @@
+method: temperature_scaling
+temperature: 1.6614911575890858
+fit_split: Gazebo validation scenes [0:15]
+evaluation_split: Gazebo validation scenes [15:30]
+dataset_root: data/semantic_gazebo
+capture_commit_sha: 7d709cf6f946e2a1a9b16ea3c34775e2a03d5053
+development_dataset_sha256: bb2d73202c075f157a1360f557440146f53f2609c742a6c8843725fdbb99ad1b
+validation_dataset_sha256: 29dd65487d852097900cc43ec2b2d44d1e6b21d5c7bdd06e580f952be743232a
+member_sha256:
+- 6c2bed612ddd4dd804640154cc0f1e72083adb27a376e33367e90e6027c40212
+- b42c71f171687b63c4afd4ed97c32c287956743198665efea30c493e12d8a263
+- 17adba2100a46899cdb37f2e6c76674e4cec81f60d0ee516d223435cb9df1285

@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-24, while preparing the provenance-valid Gazebo G3 recapture.
-The pre-commit pipeline verification has 118 Python tests passing, all 90 generated
+Last updated: 2026-08-24, after the provenance-valid Gazebo G3 recapture.
+The final pipeline verification has 119 Python tests passing, all 90 generated
 worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
 risk-layer tests passing.
 
@@ -17,15 +17,15 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G0 environment | PASSED. Gazebo Sim 8.11.0 Harmonic, Nav2 1.3.12, all 7 packages build. |
 | G1 baseline | PASSED. S0 completed 17/18 clean validation episodes (94.4%; gate requires at least 90%). The remaining route passed on rerun. |
 | G2 logging | PASSED. Complete provenance, schema validation, duplicate detection, exclusion reconciliation. |
-| G3 perception | PASSED (engineering). Three-member model mIoU 0.8088 vs 0.0959 trivial baseline; calibration evaluated on a disjoint validation half, NLL 0.2833. |
+| G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED. Monotonic risk conversion and max fusion preserve lethal/unknown hard obstacles in native and Python tests. |
 | G5 pilot | PASSED (component). An unattended 180-cell campaign completed; injected duplicate and obstacle-safety corruptions were detected. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
-G0-G5 meet their literal acceptance checks. G3 and G5 are explicitly component-level
-evidence: they unblock continued engineering but do not substitute for the paired
-Gazebo perception dataset or balanced live-navigation pilot required before G6.
+G0-G5 meet their literal acceptance checks. G3 now uses paired Gazebo observations.
+G5 remains explicitly component-level evidence: it does not substitute for the
+balanced live-navigation pilot required before G6.
 
 ---
 
@@ -79,14 +79,15 @@ false arrival and zero collisions; the one failed route succeeded on rerun.
 
 ## G3-G5 evidence and boundary
 
-- **G3 perception.** The original procedural check remains the currently committed
-  engineering evidence. A replacement pipeline now derives deterministic data-only
-  scenes from frozen `dev_01`-`dev_05` and `val_00`-`val_02`, captures synchronized
-  native 640 x 480 Gazebo RGB/depth/semantic frames, and validates commit/hash/split
-  provenance. A complete 60/30 uncommitted pilot passed capture and model diagnostics,
-  but is explicitly excluded from final evidence. Commit the pipeline, recapture from
-  the clean tree, validate, and rerun `analysis/06_evaluate_perception.py`. See
-  `docs/semantic-dataset-card.md`.
+- **G3 perception.** At committed capture revision `7d709cf`, the replacement pipeline
+  collected 60 development and 30 validation scenes from frozen `dev_01`-`dev_05` and
+  `val_00`-`val_02`. All 90 native 640 x 480 RGB/depth/semantic frames contain all six
+  classes and have 0 ns maximum synchronization delta. The three-member model reached
+  mIoU 0.7775 versus 0.0658 trivial baseline. Temperature 1.6614911575890858, fitted
+  only on validation scenes 0-14, improved untouched scenes 15-29 from ECE 0.0587 to
+  0.0445 and NLL 0.3698 to 0.3198. Machine-readable evidence is in
+  `results/derived/semantic_gazebo_dataset.json` and
+  `results/derived/perception_g3_gazebo.json`; see `docs/semantic-dataset-card.md`.
 - **G4 integration.** The native Nav2 layer now consumes `/semantic/risk_grid`, rejects
   stale or malformed grids, smooths observations, maps risk monotonically into cost,
   and fuses by maximum. Two native tests plus Python invariants prove monotonicity and
@@ -97,10 +98,11 @@ false arrival and zero collisions; the one failed route succeeded on rerun.
   metrics and risk invariants. Its self-test injects both a duplicate and a hard-safety
   violation and rejects them.
 
-These are engineering acceptance checks, not confirmatory research results. The G3
-images are deterministic procedural rasters, not paired Gazebo RGB-D observations. A
-live RGB-D-to-risk-grid projection node is not yet present, and the G5 campaign did not
-drive the robot. The repository must close those three gaps before G6.
+These are engineering acceptance checks, not confirmatory research results. G3 now
+uses paired Gazebo RGB-D observations, but its data-only worlds contain staged primitive
+props. A live RGB-D-to-risk-grid projection node is not yet present, and the G5 campaign
+did not drive the robot. The repository must close those two integration/pilot gaps
+before G6.
 
 ## Map split preparation
 
@@ -197,9 +199,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the provenance-guarded Gazebo semantic pipeline, then recapture its 60
-   development and 30 validation scenes from that clean revision, validate, retrain
-   and recalibrate. Do not use the preserved uncommitted pilot as evidence.
+1. Commit the validated G3 checkpoint, calibration, reports and documentation produced
+   from capture revision `7d709cf`.
 2. Implement the live camera/depth-to-risk-grid projection publisher and verify the
    complete ROS path under navigation.
 3. Run the balanced navigation pilot across systems and planned shift cells, use it for

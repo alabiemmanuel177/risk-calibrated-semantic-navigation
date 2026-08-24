@@ -1,0 +1,63 @@
+{
+  "dataset": "paired_gazebo_rgb_depth_semantic",
+  "model": "diagonal_gaussian_pixel_ensemble",
+  "members": 3,
+  "member_sha256": [
+    "6c2bed612ddd4dd804640154cc0f1e72083adb27a376e33367e90e6027c40212",
+    "b42c71f171687b63c4afd4ed97c32c287956743198665efea30c493e12d8a263",
+    "17adba2100a46899cdb37f2e6c76674e4cec81f60d0ee516d223435cb9df1285"
+  ],
+  "capture_commit_sha": "7d709cf6f946e2a1a9b16ea3c34775e2a03d5053",
+  "development_scenes": 60,
+  "calibration_scenes": 15,
+  "evaluation_scenes": 15,
+  "temperature": 1.6614911575890858,
+  "model_miou": 0.777492727345534,
+  "trivial_miou": 0.06578587962962963,
+  "raw_ece": 0.0587192353538962,
+  "calibrated_ece": 0.04453908998301873,
+  "raw_nll": 0.36978664994239807,
+  "calibrated_nll": 0.31977322697639465,
+  "calibrated_brier": 0.18005415797233582,
+  "mean_predictive_entropy": 0.3074999451637268,
+  "mean_mutual_information": 0.0018758481601253152,
+  "latency_ms_per_frame": 53.78849826665828,
+  "development_maps": [
+    "dev_01",
+    "dev_02",
+    "dev_03",
+    "dev_04",
+    "dev_05"
+  ],
+  "validation_maps": [
+    "val_00",
+    "val_01",
+    "val_02"
+  ],
+  "native_resolution": [
+    480,
+    640
+  ],
+  "training_resolution": [
+    120,
+    160
+  ],
+  "development_dataset_sha256": "bb2d73202c075f157a1360f557440146f53f2609c742a6c8843725fdbb99ad1b",
+  "validation_dataset_sha256": "29dd65487d852097900cc43ec2b2d44d1e6b21d5c7bdd06e580f952be743232a",
+  "development_class_fraction": [
+    0.3820251736111111,
+    0.026875,
+    0.05669184027777778,
+    0.046122395833333336,
+    0.18307291666666667,
+    0.3052126736111111
+  ],
+  "evaluation_class_fraction": [
+    0.39471527777777776,
+    0.03092013888888889,
+    0.06460416666666667,
+    0.04625,
+    0.18307291666666667,
+    0.2804375
+  ]
+}

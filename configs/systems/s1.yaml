@@ -2,7 +2,7 @@ system_id: S1
 description: Semantic Nav2 consuming raw max-softmax confidence. Tests naive integration.
 perception:
   enabled: true
-  checkpoint: models/semantic/g3_numpy_ensemble
+  checkpoint: models/semantic/g3_gazebo_ensemble
   ontology: configs/ontology.yaml
 calibration:
   method: none

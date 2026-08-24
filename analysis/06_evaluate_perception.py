@@ -50,6 +50,17 @@ def main() -> int:
         model = GaussianPixelModel.fit(images, labels, scene_indices=sample)
         model.save(model_dir / f"member_{member}.npz")
         models.append(model)
+    member_hashes = [
+        hashlib.sha256((model_dir / f"member_{member}.npz").read_bytes()).hexdigest()
+        for member in range(3)
+    ]
+    capture_commits = {
+        item["capture_provenance"]["commit_sha"]
+        for archive in (dev, val)
+        for item in json.loads(str(archive["metadata_json"]))
+    }
+    if len(capture_commits) != 1:
+        raise SystemExit(f"G3 FAIL: dataset spans capture commits {sorted(capture_commits)}")
 
     # Validation is split before fitting T: first half calibration, second half report.
     cut = len(val["images"]) // 2
@@ -69,6 +80,8 @@ def main() -> int:
         "dataset": "paired_gazebo_rgb_depth_semantic",
         "model": "diagonal_gaussian_pixel_ensemble",
         "members": 3,
+        "member_sha256": member_hashes,
+        "capture_commit_sha": next(iter(capture_commits)),
         "development_scenes": int(len(images)),
         "calibration_scenes": int(cut),
         "evaluation_scenes": int(len(eval_images)),
@@ -106,6 +119,10 @@ def main() -> int:
         "fit_split": "Gazebo validation scenes [0:15]",
         "evaluation_split": "Gazebo validation scenes [15:30]",
         "dataset_root": str(args.dataset_root.resolve().relative_to(ROOT)),
+        "capture_commit_sha": report["capture_commit_sha"],
+        "development_dataset_sha256": report["development_dataset_sha256"],
+        "validation_dataset_sha256": report["validation_dataset_sha256"],
+        "member_sha256": member_hashes,
     }, sort_keys=False))
     out = args.out
     out.parent.mkdir(parents=True, exist_ok=True)

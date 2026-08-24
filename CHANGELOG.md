@@ -176,9 +176,12 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 - Paired-Gazebo training/calibration evaluation and regression guards for sensor
   alignment, bridge direction, deterministic scenes and system checkpoint wiring.
 
-### Evidence boundary
+### Passed
 - A 60-development/30-validation engineering capture pilot completed with exact frame
   timestamps and all six classes per scene, but ran before the implementation commit.
   It is retained locally as `*_uncommitted_pilot` and is not final G3 evidence.
-- Final G3 metrics remain pending one recapture from the clean committed pipeline. No
-  protected test map, route outcome or treatment episode is used by this data pipeline.
+- From clean capture commit `7d709cf`, all 90 replacement scenes passed provenance and
+  integrity validation with 0 ns maximum synchronization delta and six-class coverage.
+- G3 paired-Gazebo check: mIoU 0.7775 versus 0.0658 trivial baseline; calibration on
+  validation scenes 0-14 improved untouched scenes 15-29 from ECE 0.0587 to 0.0445
+  and NLL 0.3698 to 0.3198. No protected test asset or treatment episode was used.

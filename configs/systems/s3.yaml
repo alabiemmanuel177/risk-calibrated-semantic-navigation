@@ -2,11 +2,11 @@ system_id: S3
 description: Risk-calibrated semantic navigation. Primary proposed method.
 perception:
   enabled: true
-  checkpoint: models/semantic/g3_numpy_ensemble
+  checkpoint: models/semantic/g3_gazebo_ensemble
   ontology: configs/ontology.yaml
 calibration:
   method: temperature_scaling
-  temperature: 1.6035198663
+  temperature: 1.6614911575890858
 uncertainty:
   method: deep_ensemble
   members: 3                  # pilot; increase to 5 before the final freeze
