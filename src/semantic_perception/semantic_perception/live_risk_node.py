@@ -89,6 +89,7 @@ class LiveRiskNode(Node):
         self.declare_parameter("grid_resolution", 0.10)
         self.declare_parameter("grid_width", 120)
         self.declare_parameter("grid_height", 120)
+        self.declare_parameter("rgb_topic", "/camera/image")
         root_value = self.get_parameter("repo_root").value
         config_value = self.get_parameter("system_config").value
         if not root_value or not config_value:
@@ -146,7 +147,10 @@ class LiveRiskNode(Node):
         self.odom_risk_pub = self.create_publisher(
             OccupancyGrid, "/semantic/risk_grid_odom", qos_profile_sensor_data
         )
-        self.create_subscription(Image, "/camera/image", self._rgb, qos_profile_sensor_data)
+        self.create_subscription(
+            Image, str(self.get_parameter("rgb_topic").value), self._rgb,
+            qos_profile_sensor_data,
+        )
         self.create_subscription(Image, "/camera/depth_image", self._depth, qos_profile_sensor_data)
         self.create_subscription(
             CameraInfo, "/camera/camera_info", self._info, qos_profile_sensor_data

@@ -27,8 +27,11 @@ Update this table only when the gate's evidence exists. Do not advance on optimi
 ./scripts/setup_workstation.sh     # installs Gazebo Harmonic, Nav2, ros_gz (needs sudo)
 make build                         # colcon build
 make smoke                         # one headless S0 episode, writes results/derived/smoke.parquet
-make manifest CAMPAIGN=pilot       # generate manifests/pilot.csv
-make campaign MANIFEST=manifests/pilot.csv
+make manifest CAMPAIGN=shift_validation  # candidate-treatment check; pilot stays locked
+./scripts/freeze_config.sh shift_validation
+make campaign MANIFEST=manifests/shift_validation.csv
+# After validation evidence freezes all six families:
+make manifest CAMPAIGN=pilot       # 3,648 live episodes on development + validation
 make validate                      # check logs for missing/duplicate runs
 make analyse                       # regenerate every table and figure
 ```

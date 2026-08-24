@@ -1,4 +1,5 @@
 family: clean
+status: frozen
 description: Reference condition. No perturbation.
 severities:
   0: {}

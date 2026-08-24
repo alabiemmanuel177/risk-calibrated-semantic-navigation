@@ -1,13 +1,16 @@
 family: dynamic
+status: candidate
 description: Planning must react to changing local risk.
 mechanism: Scripted actors crossing and occupying the route.
 severities:
   1:
     actor_count: 1
-    actor_speed_mps: null
+    actor_speed_mps: 0.20
   2:
-    actor_count: null            # multiple actors with route crossings
-    crossing_policy: null
+    actor_count: 3
+    actor_speed_mps: 0.30
+    crossing_policy: alternating
   3:
-    actor_count: null            # dense or adversarial crossings
+    actor_count: 5
+    actor_speed_mps: 0.40
     crossing_policy: adversarial

@@ -32,6 +32,13 @@ def test_nondefault_world_cannot_silently_fall_back_to_dev_00():
     assert "world:=dev_00" not in command
 
 
+def test_shifted_world_path_is_explicit(tmp_path):
+    world = tmp_path / "shift.sdf"
+    world.write_text("<sdf/>")
+    command = simulation_launch_command("val_01", {"x": 1.0, "y": 2.0}, world)
+    assert f"world_path:={world.resolve()}" in command
+
+
 def test_route_definition_map_id_must_match_map_directory(tmp_path, monkeypatch):
     map_dir = tmp_path / "val_01"
     map_dir.mkdir()

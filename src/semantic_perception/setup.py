@@ -22,6 +22,7 @@ setup(
     entry_points={
         "console_scripts": [
             "live_risk_node = semantic_perception.live_risk_node:main",
+            "camera_shift_node = semantic_perception.camera_shift_node:main",
         ],
     },
 )

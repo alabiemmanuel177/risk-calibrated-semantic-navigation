@@ -16,9 +16,7 @@ def test_unresolved_shift_parameters_are_detected():
     unresolved = mm.check_shifts_resolved(
         ["lighting", "texture", "camera", "novelty", "dynamic", "layout"]
     )
-    # At scaffold time every parameter is deliberately null.
-    assert unresolved, "expected placeholder nulls to be reported"
-    assert any("lighting" in u for u in unresolved)
+    assert unresolved == []
 
 
 def test_clean_family_has_nothing_to_resolve():
@@ -30,7 +28,8 @@ def test_campaign_definitions_match_the_protocol():
     assert mm.CAMPAIGNS["pilot"]["routes"] == 3
     assert mm.CAMPAIGNS["confirmatory"]["seeds"] == 5
     assert mm.CAMPAIGNS["confirmatory"]["routes"] == 6
-    assert mm.CAMPAIGNS["confirmatory"]["split"] == "test"
+    assert mm.CAMPAIGNS["confirmatory"]["splits"] == ["test"]
+    assert mm.CAMPAIGNS["pilot"]["splits"] == ["development", "validation"]
     # S4 is a separate extension campaign, not part of the primary four.
     assert "S4" not in mm.CAMPAIGNS["confirmatory"]["systems"]
 
@@ -43,3 +42,19 @@ def test_confirmatory_episode_count_matches_the_protocol_budget():
     shifted = systems * shifts * sevs * maps * routes * seeds
     assert clean == 360
     assert shifted == 6480
+
+
+def test_balanced_pilot_uses_development_and_validation_maps():
+    cfg = mm.CAMPAIGNS["pilot"]
+    maps = 5 + 3
+    clean = len(cfg["systems"]) * maps * cfg["routes"] * cfg["seeds"]
+    shifted = clean * len(cfg["shifts"]) * len(cfg["severities"])
+    assert clean == 192
+    assert shifted == 3456
+
+
+def test_pilot_route_slots_use_approved_replacements():
+    routes = mm.load_routes("development", 3, set(mm.CAMPAIGNS["pilot"]["maps"]))
+    ids = {route_id for _, route_id, _ in routes}
+    assert "dev_02_r2" not in ids and "dev_05_r2" not in ids
+    assert "dev_02_r2_repl1" in ids and "dev_05_r2_repl1" in ids

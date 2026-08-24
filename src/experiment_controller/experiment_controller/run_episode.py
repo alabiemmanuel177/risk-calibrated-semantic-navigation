@@ -40,6 +40,7 @@ sys.path.insert(0, str(REPO))
 
 from rcn.metrics import spl as compute_spl  # noqa: E402
 from rcn.schema import EpisodeSummary  # noqa: E402
+from rcn.shifts import canonical_params, prepare_shifted_world  # noqa: E402
 
 SETTLE_S = 3.0
 NAV2_READY_TIMEOUT_S = 90.0
@@ -58,6 +59,7 @@ class EpisodeRequest:
     out_dir: str
     record_bag: bool = False
     keep_bag_on_success: bool = False
+    expected_shift_params_json: str | None = None
 
 
 # --------------------------------------------------------------------------
@@ -237,7 +239,8 @@ def write_episode_params(template: pathlib.Path, dest: pathlib.Path,
     return dest
 
 
-def simulation_launch_command(map_id: str, start: dict) -> list[str]:
+def simulation_launch_command(map_id: str, start: dict,
+                              world_path: pathlib.Path | None = None) -> list[str]:
     """Build the simulator command for the same world as the navigation map.
 
     World selection must be explicit.  ``sim.launch.py`` defaults to ``dev_00``;
@@ -246,13 +249,16 @@ def simulation_launch_command(map_id: str, start: dict) -> list[str]:
     localises at the seeded pose, so the mismatch otherwise presents later as AMCL
     drift, planner failure, or false arrival.
     """
-    return [
+    command = [
         "ros2", "launch", "simulation_worlds", "sim.launch.py",
         f"world:={map_id}",
         f"x_pose:={start['x']}",
         f"y_pose:={start['y']}",
         f"yaw:={start.get('yaw', 0.0)}",
     ]
+    if world_path is not None:
+        command.append(f"world_path:={world_path.resolve()}")
+    return command
 
 
 class Stack:
@@ -362,6 +368,17 @@ def run(req: EpisodeRequest) -> dict:
     measurements = None
     planning_failures = 0
     goal_distance_gt = None
+    shifted_world, shift_params = prepare_shifted_world(
+        REPO, map_spec["map_id"], route, req.shift_family, req.severity, req.seed,
+        log_dir / "shifted_world.sdf",
+    )
+    if req.expected_shift_params_json:
+        declared = {key: value for key, value in shift_params.items() if key not in {
+            "rgb_tint", "glare_poses_xy", "palette_rgb", "object_poses_xy",
+            "obstacle_poses_xy", "obstacle_width_m", "actor_origins_xy", "world_sha256",
+        }}
+        if canonical_params(declared) != req.expected_shift_params_json:
+            raise SystemExit("REFUSING: realised shift inputs differ from the immutable manifest")
 
     try:
         # An episode must start from a clean machine. A surviving node from a previous
@@ -390,7 +407,9 @@ def run(req: EpisodeRequest) -> dict:
 
         # --- 1. simulator, at the route's start pose -------------------
         stack.launch(
-            "sim", simulation_launch_command(map_spec["map_id"], route["start"])
+            "sim", simulation_launch_command(
+                map_spec["map_id"], route["start"], shifted_world
+            )
         )
 
         # --- 2. mandatory sensors before anything else -----------------
@@ -478,11 +497,23 @@ def run(req: EpisodeRequest) -> dict:
         # after AMCL provides map -> camera TF. A second odom-frame grid feeds the local
         # costmap. Semantic labels are ground truth and never enter this process.
         if system.get("perception", {}).get("enabled"):
+            rgb_topic = "/camera/image"
+            if req.shift_family == "camera":
+                camera_args = [
+                    "ros2", "run", "semantic_perception", "camera_shift_node",
+                    "--ros-args", "-p", "use_sim_time:=true", "-p", f"seed:={req.seed}",
+                ]
+                for key, value in shift_params.items():
+                    if key not in {"family", "severity", "seed"}:
+                        camera_args.extend(["-p", f"{key}:={str(value).lower() if isinstance(value, bool) else value}"])
+                stack.launch("camera_shift", camera_args)
+                rgb_topic = "/camera/shifted_image"
             stack.launch("perception", [
                 "ros2", "run", "semantic_perception", "live_risk_node",
                 "--ros-args", "-p", "use_sim_time:=true",
                 "-p", f"repo_root:={REPO}",
                 "-p", f"system_config:={system_cfg}",
+                "-p", f"rgb_topic:={rgb_topic}",
             ])
             semantic_pf = preflight.wait_until_ready(
                 preflight.SEMANTIC_OUTPUTS, timeout_s=PREFLIGHT_TIMEOUT_S
@@ -616,7 +647,7 @@ def run(req: EpisodeRequest) -> dict:
         seed=req.seed,
         shift_family=req.shift_family,
         severity=req.severity,
-        shift_params_json=json.dumps({}),
+        shift_params_json=canonical_params(shift_params),
         perception_ckpt=str(system.get("perception", {}).get("checkpoint") or "none"),
         calibration_ckpt=str(system.get("calibration", {}).get("method") or "none"),
         risk_config_hash=_config_hash(system_cfg),

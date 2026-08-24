@@ -1,12 +1,14 @@
 family: layout
+status: candidate
 description: Generalisation beyond memorised routes.
 mechanism: Furniture and topology rearrangement.
 severities:
   1:
-    furniture_rearrangement: null
+    furniture_rearrangement: seeded_prop_reposition
   2:
-    topology_variant: null       # new topology with narrow passages
-    min_passage_width_m: null
+    topology_variant: narrow_passage_a
+    min_passage_width_m: 0.75
   3:
-    topology_variant: null       # unseen topology plus deceptive shortcuts
+    topology_variant: deceptive_shortcuts_a
+    min_passage_width_m: 0.60
     deceptive_shortcuts: true

@@ -19,6 +19,9 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from rcn.shifts import canonical_params, load_shift  # noqa: E402
+
 SYSTEMS = ["S0", "S1", "S2", "S3"]          # S4 runs as a separate extension campaign
 SHIFTS = ["lighting", "texture", "camera", "novelty", "dynamic", "layout"]
 
@@ -27,16 +30,25 @@ SHIFTS = ["lighting", "texture", "camera", "novelty", "dynamic", "layout"]
 SPLIT_PREFIX = {"development": "dev_", "validation": "val_", "test": "test_"}
 
 CAMPAIGNS = {
-    "pilot":        dict(split="validation", seeds=2, routes=3, systems=SYSTEMS,
+    # Candidate severities are exercised here before they may be frozen.  This is an
+    # engineering treatment check, not an outcome pilot.
+    "shift_validation": dict(splits=["validation"], maps=["val_00", "val_01", "val_02"],
+                             seeds=1, routes=1, systems=["S3"],
+                             shifts=SHIFTS, severities=[1, 2, 3], allow_candidate=True),
+    "pilot":        dict(splits=["development", "validation"],
+                         maps=["dev_01", "dev_02", "dev_03", "dev_04", "dev_05",
+                               "val_00", "val_01", "val_02"], seeds=2, routes=3,
+                         systems=SYSTEMS, shifts=SHIFTS, severities=[1, 2, 3]),
+    "confirmatory": dict(splits=["test"], maps=["test_00", "test_01", "test_02"],
+                         seeds=5, routes=6, systems=SYSTEMS,
                          shifts=SHIFTS, severities=[1, 2, 3]),
-    "confirmatory": dict(split="test", seeds=5, routes=6, systems=SYSTEMS,
-                         shifts=SHIFTS, severities=[1, 2, 3]),
-    "recovery":     dict(split="test", seeds=5, routes=6, systems=["S3", "S4"],
+    "recovery":     dict(splits=["test"], maps=["test_00", "test_01", "test_02"],
+                         seeds=5, routes=6, systems=["S3", "S4"],
                          shifts=["camera", "novelty", "dynamic"], severities=[1, 2, 3]),
 }
 
 
-def load_routes(split: str, n_routes: int):
+def load_routes(split: str, n_routes: int, map_ids: set[str] | None = None):
     """Read frozen route definitions for every map in a split."""
     out = []
     for path in sorted((ROOT / "configs" / "routes").glob("*.yaml")):
@@ -45,9 +57,21 @@ def load_routes(split: str, n_routes: int):
         spec = yaml.safe_load(path.read_text()) or {}
         if not str(spec.get("map_id", "")).startswith(SPLIT_PREFIX[split]):
             continue
+        if map_ids is not None and spec["map_id"] not in map_ids:
+            continue
         if not spec.get("frozen"):
             raise SystemExit(f"REFUSING: {path} is not frozen. Freeze routes before a campaign.")
-        routes = spec.get("routes", [])[:n_routes]
+        replacements = {
+            route["replaces_route_id"]: route
+            for route in spec.get("replacement_routes", [])
+        }
+        # Preserve the original stratified route slots.  If a slot failed eligibility,
+        # substitute its one protocol-v1.1 replacement instead of silently selecting a
+        # different easy original route.
+        routes = [
+            route if route.get("s0_clean_verified") else replacements.get(route["route_id"], route)
+            for route in spec.get("routes", [])[:n_routes]
+        ]
         if len(routes) < n_routes:
             raise SystemExit(f"REFUSING: {path} has {len(routes)} routes, need {n_routes}.")
         for r in routes:
@@ -69,6 +93,12 @@ def check_shifts_resolved(shifts):
     return unresolved
 
 
+def check_shifts_frozen(shifts):
+    return [fam for fam in shifts if (yaml.safe_load(
+        (ROOT / "configs" / "shifts" / f"{fam}.yaml").read_text()
+    ) or {}).get("status") != "frozen"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--campaign", required=True, choices=sorted(CAMPAIGNS))
@@ -87,24 +117,38 @@ def main() -> int:
         print("\nFix these on validation maps, commit, then regenerate.", file=sys.stderr)
         return 1
 
-    routes = load_routes(cfg["split"], cfg["routes"])
+    unfrozen = check_shifts_frozen(cfg["shifts"])
+    if unfrozen and not cfg.get("allow_candidate") and not args.allow_unresolved:
+        print("REFUSING: requested shift families are not frozen: " + ", ".join(unfrozen),
+              file=sys.stderr)
+        print("Run shift_validation, verify treatments, then freeze them.", file=sys.stderr)
+        return 1
+
+    routes = []
+    for split in cfg["splits"]:
+        routes.extend(load_routes(split, cfg["routes"], set(cfg["maps"])))
     if not routes:
-        print(f"REFUSING: no frozen routes found for split {cfg['split']!r}.", file=sys.stderr)
+        print(f"REFUSING: no frozen routes found for splits {cfg['splits']!r}.", file=sys.stderr)
         return 1
 
     rows = []
+    def treatment(family, severity, seed):
+        return canonical_params({"family": family, "severity": severity, "seed": seed,
+                                 **load_shift(ROOT, family, severity)})
     # Clean reference condition.
     for (map_id, route_id, shortest), system, seed in itertools.product(
         routes, cfg["systems"], range(cfg["seeds"])
     ):
         rows.append(dict(system_id=system, map_id=map_id, route_id=route_id,
-                         shortest_path_m=shortest, shift_family="clean", severity=0, seed=seed))
+                         shortest_path_m=shortest, shift_family="clean", severity=0, seed=seed,
+                         shift_params_json=treatment("clean", 0, seed)))
     # Single-family shifts.
     for (map_id, route_id, shortest), system, fam, sev, seed in itertools.product(
         routes, cfg["systems"], cfg["shifts"], cfg["severities"], range(cfg["seeds"])
     ):
         rows.append(dict(system_id=system, map_id=map_id, route_id=route_id,
-                         shortest_path_m=shortest, shift_family=fam, severity=sev, seed=seed))
+                         shortest_path_m=shortest, shift_family=fam, severity=sev, seed=seed,
+                         shift_params_json=treatment(fam, sev, seed)))
 
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

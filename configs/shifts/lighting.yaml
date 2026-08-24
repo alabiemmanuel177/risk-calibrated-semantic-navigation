@@ -1,14 +1,17 @@
 family: lighting
+status: candidate
 description: Visual features and confidence calibration degrade.
 mechanism: Scene illumination intensity, colour temperature, shadow and glare.
 severities:
   1:
-    intensity_scale: null        # mild intensity or colour-temperature change
-    colour_temperature_k: null
+    intensity_scale: 0.75
+    colour_temperature_k: 4200
   2:
-    intensity_scale: null        # low light plus local shadows
-    shadow_sources: null
+    intensity_scale: 0.45
+    colour_temperature_k: 3200
+    shadow_sources: 2
   3:
-    intensity_scale: null        # severe low light, glare or mixed illumination
-    glare_sources: null
+    intensity_scale: 0.20
+    colour_temperature_k: 2600
+    glare_sources: 2
     mixed_illumination: true

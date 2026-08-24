@@ -1,11 +1,12 @@
 family: texture
+status: candidate
 description: Appearance changes without corresponding geometry change.
 mechanism: Floor, wall and object material substitution.
 severities:
   1:
-    material_set: null           # alternative floor or wall textures
+    material_set: alternate_muted
   2:
-    material_set: null           # unseen material families
+    material_set: unseen_high_contrast
   3:
-    material_set: null           # photorealistic or strongly stylised domain change
+    material_set: stylised_false_colour
     stylised: true

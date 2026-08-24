@@ -1,14 +1,15 @@
 family: camera
+status: candidate
 description: Input quality becomes unreliable.
 mechanism: Sensor-level corruption applied to the RGB stream only.
 severities:
   1:
-    gaussian_noise_sigma: null
-    blur_kernel: null
+    gaussian_noise_sigma: 5.0
+    blur_kernel: 3
   2:
-    motion_blur_px: null
-    exposure_error_ev: null
+    motion_blur_px: 9
+    exposure_error_ev: -1.0
   3:
-    dropout_probability: null
-    severe_blur_px: null
-    lens_occlusion_fraction: null
+    dropout_probability: 0.15
+    severe_blur_px: 15
+    lens_occlusion_fraction: 0.25

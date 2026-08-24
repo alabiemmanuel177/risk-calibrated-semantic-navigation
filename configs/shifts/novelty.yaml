@@ -1,11 +1,12 @@
 family: novelty
+status: candidate
 description: The model is forced beyond its training support.
 mechanism: Object identity and placement outside the training distribution.
 severities:
   1:
-    object_set: null             # familiar objects in new poses
+    object_set: familiar_reposed
   2:
-    object_set: null             # unseen instances from known classes
+    object_set: unseen_known_instances
   3:
-    object_set: null             # unknown objects occupying traversable-looking regions
+    object_set: unknown_deceptive
     deceptive_placement: true

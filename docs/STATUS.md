@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-24, after the clean live RGB-D integration check.
-The current verification has 128 Python tests passing, all 90 generated
+Last updated: 2026-08-24, after preparing deterministic shift treatments.
+The current verification has 137 Python tests passing, all 90 generated
 worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
 risk-layer tests passing.
 
@@ -207,7 +207,14 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the final live graph and motion evidence reports and documentation.
-2. Run the balanced navigation pilot across systems and planned shift cells, use it for
-   power/runtime estimates, freeze thresholds and exclusions, then timestamp G6. Do not
-   inspect or run confirmatory held-out test outcomes before that freeze.
+1. Commit the candidate shift-treatment implementation. Generate and freeze the
+   57-episode `shift_validation` manifest, then run it once on the three validation maps.
+   Verify visual severity, deterministic replay metadata, dynamic motion, camera
+   corruption and single-family isolation before changing each family from `candidate`
+   to `frozen`.
+2. Generate the locked 3,648-episode balanced navigation pilot across the five new
+   development maps and three validation maps. It uses four systems, three route slots,
+   two seeds, clean plus all 18 single-family severity cells. Approved replacements
+   occupy their original failed route slots. Use this pilot for power/runtime estimates,
+   freeze thresholds and exclusions, then timestamp G6. Do not inspect or run protected
+   test outcomes before that freeze.

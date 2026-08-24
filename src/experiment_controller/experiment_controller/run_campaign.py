@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import os
 import pathlib
 import sys
 import time
@@ -22,12 +23,13 @@ def manifest_hash(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def completed_keys(results_dir: pathlib.Path) -> set[tuple]:
+def completed_keys(results_dir: pathlib.Path, expected_manifest_hash: str) -> set[tuple]:
     done = set()
     for f in results_dir.rglob("*.csv"):
         with f.open() as fh:
             for row in csv.DictReader(fh):
-                done.add(tuple(str(row[k]) for k in KEY))
+                if row.get("manifest_hash") == expected_manifest_hash:
+                    done.add(tuple(str(row[k]) for k in KEY))
     return done
 
 
@@ -54,7 +56,8 @@ def main(argv=None) -> int:
 
     results_dir = pathlib.Path(a.results)
     results_dir.mkdir(parents=True, exist_ok=True)
-    done = completed_keys(results_dir)
+    done = completed_keys(results_dir, mhash)
+    os.environ["RCN_MANIFEST_HASH"] = mhash
 
     with mpath.open() as fh:
         rows = list(csv.DictReader(fh))
@@ -71,9 +74,11 @@ def main(argv=None) -> int:
     for i, r in enumerate(todo, 1):
         req = EpisodeRequest(
             system=f"configs/systems/{r['system_id'].lower()}.yaml",
-            map_dir=r["map_id"], route_id=r["route_id"],
+            map_dir=str(REPO / "data" / ({"dev": "development", "val": "validation",
+                        "test": "test"}[r["map_id"].split("_", 1)[0]]) / r["map_id"]),
             shift_family=r["shift_family"], severity=int(r["severity"]),
             seed=int(r["seed"]), out_dir=str(results_dir), record_bag=True,
+            expected_shift_params_json=r.get("shift_params_json"),
         )
         try:
             run(req)
