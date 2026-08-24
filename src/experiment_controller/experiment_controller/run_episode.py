@@ -154,6 +154,23 @@ def orphan_count() -> int:
     return n
 
 
+def write_episode_params(template: pathlib.Path, dest: pathlib.Path,
+                         x: float, y: float, yaw: float) -> pathlib.Path:
+    """Copy the Nav2 parameters and seed AMCL's initial pose for this episode.
+
+    Only amcl.set_initial_pose and amcl.initial_pose are touched. Every other value is
+    exactly the frozen configuration, so the episode still runs the same navigation
+    system that every other episode runs.
+    """
+    spec = yaml.safe_load(template.read_text())
+    amcl = spec.setdefault("amcl", {}).setdefault("ros__parameters", {})
+    amcl["set_initial_pose"] = True
+    amcl["initial_pose"] = {"x": x, "y": y, "z": 0.0, "yaw": yaw}
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(yaml.safe_dump(spec, sort_keys=False))
+    return dest
+
+
 class Stack:
     """Owns every subprocess an episode starts, and guarantees they die with it."""
 
@@ -300,10 +317,28 @@ def run(req: EpisodeRequest) -> dict:
             raise EpisodeInvalid("preflight failed:\n" + pf.summary())
 
         # --- 3. navigation stack ---------------------------------------
+        #
+        # AMCL is seeded through its own parameters rather than by publishing
+        # /initialpose after bringup, because publishing afterwards deadlocks:
+        #
+        #   global_costmap blocks on activation waiting for map -> base_link
+        #     -> that transform needs AMCL to publish map -> odom
+        #        -> AMCL publishes nothing until it has an initial pose
+        #           -> the initial pose was sent only after the action server appeared
+        #              -> the action server never appears, because bringup aborted
+        #
+        # The lifecycle manager gave up after 60 s with "Failed to change state for
+        # node: planner_server", which reads like a planner fault and is not one.
+        params_path = write_episode_params(
+            REPO / "configs" / "nav2" / "nav2_common.yaml",
+            log_dir / "nav2_params.yaml",
+            float(route["start"]["x"]), float(route["start"]["y"]),
+            float(route["start"].get("yaw", 0.0)),
+        )
         stack.launch("nav2", [
             "ros2", "launch", "simulation_worlds", "nav2.launch.py",
             f"map:={map_dir / 'map.yaml'}",
-            f"params_file:={REPO / 'configs' / 'nav2' / 'nav2_common.yaml'}",
+            f"params_file:={params_path}",
         ])
 
         monitor = EpisodeMonitor()
@@ -317,7 +352,9 @@ def run(req: EpisodeRequest) -> dict:
             invalid_reason = "missing_mandatory_topic_before_goal"
             raise EpisodeInvalid("navigate_to_pose action server never appeared")
 
-        # --- 4. seed AMCL and wait for convergence ---------------------
+        # --- 4. wait for AMCL to converge ------------------------------
+        # /initialpose is still published as a belt-and-braces retry, but the parameter
+        # seeding above is what breaks the deadlock.
         pub = monitor.create_publisher(PoseWithCovarianceStamped, "/initialpose", 10)
         # Seed AMCL with the pose the robot was actually SPAWNED at, heading included.
         #
