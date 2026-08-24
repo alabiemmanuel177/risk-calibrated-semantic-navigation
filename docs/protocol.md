@@ -306,6 +306,22 @@ three-worker development smoke must demonstrate domain/partition isolation, comp
 teardown and absence of cross-worker topic discovery before the pilot resumes. Worker
 count is fixed at three after that smoke; it must not be tuned based on pilot outcomes.
 
+### Pilot execution-concurrency amendment (v1.3, 2026-08-24)
+
+Live resource sampling under three workers showed approximately 26% aggregate CPU use,
+23 GiB available memory and 3-39% GPU use. Before inspecting aggregate pilot outcomes,
+the user approved increasing the fixed pilot concurrency to exactly six workers. The
+additional workers use ROS domain IDs 63, 64 and 65, worker IDs and Gazebo partitions
+`pilot-w3`, `pilot-w4` and `pilot-w5`, and their own ROS/Gazebo log roots. Every other
+v1.2 isolation, atomic-claim, preservation and stopping rule remains unchanged.
+
+All rows completed under serial or three-worker execution remain in the campaign and
+must not be rerun. A six-worker development smoke must demonstrate six unique rows,
+domain/partition isolation, complete teardown and no cross-worker discovery before
+resumption. After that smoke, pilot worker count is fixed at six and must not be tuned
+from pilot outcomes. Resource saturation that causes missed sensor deadlines is an
+outcome, not grounds to delete or rerun a cell.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

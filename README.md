@@ -32,7 +32,7 @@ make manifest CAMPAIGN=shift_validation  # candidate-treatment check; pilot stay
 make campaign MANIFEST=manifests/shift_validation.csv
 # After validation evidence freezes all six families:
 make manifest CAMPAIGN=pilot       # 3,648 live episodes on development + validation
-make campaign MANIFEST=manifests/pilot.csv WORKERS=3 DOMAIN_BASE=60
+make campaign MANIFEST=manifests/pilot.csv WORKERS=6 DOMAIN_BASE=60
 make validate                      # check logs for missing/duplicate runs
 make analyse                       # regenerate every table and figure
 ```

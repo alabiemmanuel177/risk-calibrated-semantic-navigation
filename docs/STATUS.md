@@ -213,10 +213,10 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit and smoke-test protocol-v1.2 three-worker isolation. The original serial
-   pilot stopped cleanly after 22/3,648 rows; those rows remain immutable and must not
+1. Commit and smoke-test protocol-v1.3 six-worker isolation. Serial and three-worker
+   execution completed 163/3,648 unique rows; those rows remain immutable and must not
    be rerun. After the smoke, replace the pilot configuration lock and resume only the
-   3,626 missing rows with workers `pilot-w0` through `pilot-w2` on ROS domains 60-62.
+   3,485 missing rows with workers `pilot-w0` through `pilot-w5` on ROS domains 60-65.
 2. Complete the locked 3,648-episode balanced navigation pilot across the five new
    development maps and three validation maps. It uses four systems, three route slots,
    two seeds, clean plus all 18 single-family severity cells. Approved replacements
@@ -224,9 +224,9 @@ that cannot be traced to a commit is not evidence.
    freeze thresholds and exclusions, then timestamp G6. Do not inspect or run protected
    test outcomes before that freeze.
 
-The serial pilot measured approximately 94 episodes/hour. Three isolated workers are
-expected to reduce the remaining wall time from roughly 38.5 hours to 13-16 hours,
-subject to shared GPU contention measured by the required smoke.
+Three isolated workers measured approximately 281 episodes/hour while using about 26%
+CPU, 9 GiB memory and 3-39% GPU. Six workers are expected to process the remaining cells
+in approximately 6-8 hours, subject to contention measured by the required smoke.
 
 The required three-worker smoke passed at commit `874c8b0`: three concurrent
 development episodes completed successfully in 33.411 s (323 effective episodes/hour),

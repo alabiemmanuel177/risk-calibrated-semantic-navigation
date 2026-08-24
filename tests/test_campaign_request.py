@@ -26,12 +26,14 @@ def test_episode_request_requires_the_manifest_route_id():
 
 
 def test_parallel_workers_have_disjoint_middleware_and_logs():
-    environments = [worker_environment(index, 60, "pilot") for index in range(3)]
-    assert {env["ROS_DOMAIN_ID"] for env in environments} == {"60", "61", "62"}
-    assert len({env["GZ_PARTITION"] for env in environments}) == 3
-    assert len({env["RCN_WORKER_ID"] for env in environments}) == 3
-    assert len({env["ROS_LOG_DIR"] for env in environments}) == 3
-    assert len({env["GZ_HOMEDIR"] for env in environments}) == 3
+    environments = [worker_environment(index, 60, "pilot") for index in range(6)]
+    assert {env["ROS_DOMAIN_ID"] for env in environments} == {
+        "60", "61", "62", "63", "64", "65",
+    }
+    assert len({env["GZ_PARTITION"] for env in environments}) == 6
+    assert len({env["RCN_WORKER_ID"] for env in environments}) == 6
+    assert len({env["ROS_LOG_DIR"] for env in environments}) == 6
+    assert len({env["GZ_HOMEDIR"] for env in environments}) == 6
 
 
 def test_subprocess_command_preserves_manifest_identity():
@@ -63,6 +65,6 @@ def test_parallel_queue_claims_each_row_once(tmp_path, monkeypatch):
         "shift_family": "clean", "severity": "0", "seed": str(i),
         "shift_params_json": "{}",
     } for i in range(9)]
-    assert run_parallel(rows, tmp_path, workers=3, domain_base=60, campaign="pilot") == 0
+    assert run_parallel(rows, tmp_path, workers=6, domain_base=60, campaign="pilot") == 0
     assert len(seen) == 9
     assert len(set(seen)) == 9
