@@ -57,3 +57,19 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 ### Partial
 - Gate G1. S0 completes 6 of 6 clean development routes. The gate as written requires
   validation routes, which do not exist yet, so it is not claimed as passed.
+
+## [0.2.1] - 2026-08-24
+### Fixed
+- `run_episode` now passes `world:=<map_id>` to `sim.launch.py`. Previously every
+  episode silently used the launch file's `dev_00` default, even when Nav2 loaded a
+  validation map. This caused AMCL divergence, replanning failures and false arrivals.
+- Route loading now refuses a route specification whose declared `map_id` differs from
+  the requested map directory.
+- Added regression coverage for explicit non-default world selection.
+
+### Passed
+- Gate G1. At commit `1391288`, S0 succeeded on 17/18 clean validation episodes
+  (94.4%; required at least 90%), with zero collisions and median successful SPL 0.900.
+  The sole boundary false arrival, `val_00_r5`, succeeded on its bag-recorded rerun.
+- Both `dev_00` routes passed after the fix. No Nav2, robot, route geometry or map
+  generator parameters changed.

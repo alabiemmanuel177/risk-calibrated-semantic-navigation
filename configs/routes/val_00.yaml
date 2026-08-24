@@ -18,7 +18,7 @@ routes:
   shortest_path_m: 5.344
   length_class: short
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
 - route_id: val_00_r1
   start:
     x: -3.925
@@ -30,7 +30,7 @@ routes:
   shortest_path_m: 6.238
   length_class: short
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
 - route_id: val_00_r2
   start:
     x: -3.925
@@ -42,7 +42,7 @@ routes:
   shortest_path_m: 8.531
   length_class: medium
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
 - route_id: val_00_r3
   start:
     x: -3.925
@@ -54,7 +54,7 @@ routes:
   shortest_path_m: 10.371
   length_class: medium
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
 - route_id: val_00_r4
   start:
     x: -3.925
@@ -66,7 +66,7 @@ routes:
   shortest_path_m: 12.719
   length_class: long
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
 - route_id: val_00_r5
   start:
     x: -3.925
@@ -78,4 +78,4 @@ routes:
   shortest_path_m: 15.033
   length_class: long
   tags: []
-  s0_clean_verified: false
+  s0_clean_verified: true
