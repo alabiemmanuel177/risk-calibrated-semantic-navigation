@@ -205,6 +205,8 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 - The native layer refuses a grid whose frame differs from its owning costmap.
 - Ensemble disagreement is folded into the published risk once; the costmap layer no
   longer applies the configured uncertainty weight a second time.
+- Episode SIGINT teardown is handled as normal control flow instead of emitting a
+  misleading Python traceback after an otherwise successful run.
 
 ### Evidence boundary
 - A no-goal dirty-tree integration smoke produced all five outputs at approximately

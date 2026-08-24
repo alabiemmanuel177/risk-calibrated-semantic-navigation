@@ -96,8 +96,10 @@ false arrival and zero collisions; the one failed route succeeded on rerun.
   resolves S1-S4 ablations explicitly and folds normalized ensemble disagreement into
   risk exactly once. A dirty-tree no-goal smoke sustained all outputs at 10.7 Hz and
   confirmed the two frame-correct consumers with no ground-truth input. This is
-  diagnostic only; commit and repeat with `scripts/validate_live_semantic.py` before
-  treating the live path as final evidence.
+  diagnostic only. At commit `2416cf5`, one S3 `dev_00_r0` motion episode succeeded
+  without collision, but expected SIGINT teardown printed a Python traceback. Commit
+  the cleanup-only handler and repeat the validator and motion check before treating
+  the live path as final evidence.
 - **G5 pilot.** `scripts/run_component_pilot.py` completed 180 unique S1-S3 cells across
   clean and three camera-shift severities. The validator confirms complete finite
   metrics and risk invariants. Its self-test injects both a duplicate and a hard-safety
@@ -204,9 +206,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the live RGB-D projection, dual-frame risk-grid wiring and validator; then
-   repeat the full-stack validation from that clean revision and run one development
-   treatment episode to verify orchestration under motion.
+1. Commit the cleanup-only SIGINT handler, then repeat the full-stack validator and one
+   development S3 motion episode from that exact clean revision.
 2. Run the balanced navigation pilot across systems and planned shift cells, use it for
    power/runtime estimates, freeze thresholds and exclusions, then timestamp G6. Do not
    inspect or run confirmatory held-out test outcomes before that freeze.

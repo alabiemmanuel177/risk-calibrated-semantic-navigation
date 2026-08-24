@@ -273,6 +273,9 @@ def main(args=None) -> None:
     executor.add_node(node)
     try:
         executor.spin()
+    except KeyboardInterrupt:
+        # Normal episode teardown sends SIGINT to the owned process group.
+        pass
     finally:
         executor.shutdown()
         node.destroy_node()
