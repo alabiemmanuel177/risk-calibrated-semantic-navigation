@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Train the three-member G3 model and evaluate calibration on held-out validation."""
+"""Train G3 on paired Gazebo frames and evaluate calibration on held-out validation."""
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import pathlib
 import sys
@@ -21,12 +23,28 @@ from uncertainty_estimation.calibration import (  # noqa: E402
 
 
 def main() -> int:
-    dev = np.load(ROOT / "data/semantic/development/dataset.npz")
-    val = np.load(ROOT / "data/semantic/validation/dataset.npz")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dataset-root", type=pathlib.Path,
+        default=ROOT / "data" / "semantic_gazebo",
+    )
+    parser.add_argument(
+        "--model-dir", type=pathlib.Path,
+        default=ROOT / "models" / "semantic" / "g3_gazebo_ensemble",
+    )
+    parser.add_argument(
+        "--out", type=pathlib.Path,
+        default=ROOT / "results" / "derived" / "perception_g3_gazebo.json",
+    )
+    args = parser.parse_args()
+    dev_path = args.dataset_root / "development" / "dataset.npz"
+    val_path = args.dataset_root / "validation" / "dataset.npz"
+    dev = np.load(dev_path)
+    val = np.load(val_path)
     images, labels = dev["images"], dev["labels"]
     rng = np.random.default_rng(20260824)
     models = []
-    model_dir = ROOT / "models/semantic/g3_numpy_ensemble"
+    model_dir = args.model_dir
     for member in range(3):
         sample = rng.integers(0, len(images), len(images))
         model = GaussianPixelModel.fit(images, labels, scene_indices=sample)
@@ -48,6 +66,7 @@ def main() -> int:
     majority = int(np.bincount(labels.reshape(-1)).argmax())
     trivial = np.full(eval_labels.shape, majority, dtype=np.uint8)
     report = {
+        "dataset": "paired_gazebo_rgb_depth_semantic",
         "model": "diagonal_gaussian_pixel_ensemble",
         "members": 3,
         "development_scenes": int(len(images)),
@@ -64,6 +83,18 @@ def main() -> int:
         "mean_predictive_entropy": float(entropy.mean()),
         "mean_mutual_information": float(mi.mean()),
         "latency_ms_per_frame": latency_ms,
+        "development_maps": sorted(set(str(value) for value in dev["map_ids"])),
+        "validation_maps": sorted(set(str(value) for value in val["map_ids"])),
+        "native_resolution": [480, 640],
+        "training_resolution": list(images.shape[1:3]),
+        "development_dataset_sha256": hashlib.sha256(dev_path.read_bytes()).hexdigest(),
+        "validation_dataset_sha256": hashlib.sha256(val_path.read_bytes()).hexdigest(),
+        "development_class_fraction": (
+            np.bincount(labels.reshape(-1), minlength=6) / labels.size
+        ).tolist(),
+        "evaluation_class_fraction": (
+            np.bincount(eval_labels.reshape(-1), minlength=6) / eval_labels.size
+        ).tolist(),
     }
     if report["model_miou"] <= report["trivial_miou"]:
         raise SystemExit("G3 FAIL: model does not beat trivial baseline")
@@ -72,9 +103,11 @@ def main() -> int:
     model_dir.mkdir(parents=True, exist_ok=True)
     (model_dir / "calibration.yaml").write_text(yaml.safe_dump({
         "method": "temperature_scaling", "temperature": temperature,
-        "fit_split": "validation scenes [0:15]",
+        "fit_split": "Gazebo validation scenes [0:15]",
+        "evaluation_split": "Gazebo validation scenes [15:30]",
+        "dataset_root": str(args.dataset_root.resolve().relative_to(ROOT)),
     }, sort_keys=False))
-    out = ROOT / "results/derived/perception_g3.json"
+    out = args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

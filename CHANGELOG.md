@@ -161,3 +161,24 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
   remains 28 development and 17 protected routes.
 - Kept replacement logs separate under `results/raw/replacement_eligibility_v1_1` and
   committed only the minimal derived evidence and explicit route-set definitions.
+
+## [0.4.0] - 2026-08-24
+
+### Added
+- A geometrically matched Gazebo semantic-label camera and one-way evaluation bridge,
+  generated from the same asserting robot-description patch as the RGB-D camera.
+- Deterministic data-only semantic worlds derived solely from frozen development and
+  validation map geometry, with committed seeds, manifests and rendered-world hashes.
+- A synchronized native RGB/depth/label collector with a clean-commit guard and
+  per-frame source/script/sensor/bridge provenance.
+- Dataset validation for split isolation, counts, hashes, shapes, types, class
+  coverage, depth validity, timestamp alignment and single-commit provenance.
+- Paired-Gazebo training/calibration evaluation and regression guards for sensor
+  alignment, bridge direction, deterministic scenes and system checkpoint wiring.
+
+### Evidence boundary
+- A 60-development/30-validation engineering capture pilot completed with exact frame
+  timestamps and all six classes per scene, but ran before the implementation commit.
+  It is retained locally as `*_uncommitted_pilot` and is not final G3 evidence.
+- Final G3 metrics remain pending one recapture from the clean committed pipeline. No
+  protected test map, route outcome or treatment episode is used by this data pipeline.

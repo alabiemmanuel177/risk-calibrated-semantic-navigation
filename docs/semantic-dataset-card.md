@@ -1,45 +1,61 @@
-# G3 semantic dataset card
+# G3 Gazebo semantic dataset card
 
 Generated: 2026-08-24
 
-## Purpose and scope
+## Purpose and evidence status
 
-This dataset closes the G3 engineering acceptance check: a semantic classifier must
-beat a trivial baseline and expose calibration metrics before simulator integration.
-It is a deterministic procedural raster surrogate, not camera data captured from the
-Gazebo study worlds. Consequently, its scores are component evidence only and must not
-be presented as the study's final perception result.
+This dataset replaces the procedural G3 raster surrogate with synchronized RGB,
+depth and semantic-label frames rendered by Gazebo on frozen development and
+validation map geometry. It remains component evidence: the staged data-authoring
+worlds are never navigation worlds, and no protected test map or outcome is read.
+
+The capture pipeline and deterministic scenes are ready for a provenance-valid run.
+An initial 90-scene engineering pilot completed successfully while the implementation
+was uncommitted; it is preserved locally under `native_uncommitted_pilot/` and is not
+accepted as final G3 evidence. Final metrics must be regenerated after this pipeline is
+committed and the clean-tree capture guard records that commit in every frame.
 
 ## Construction
 
-`scripts/make_semantic_dataset.py` creates paired 64 x 96 RGB images and label masks.
-Each scene contains all six navigation classes: free space, wall, obstacle, doorway or
-passage, person, and unknown. Colour, illumination, texture, position and geometry are
-seeded and varied independently enough to exercise the complete training, calibration
-and uncertainty path.
+`scripts/make_gazebo_semantic_scenes.py` deterministically derives data-only worlds
+from the frozen geometry of `dev_01`-`dev_05` and `val_00`-`val_02`. It does not modify
+the frozen navigation worlds. Each scene retains the base walls and fixed obstacles,
+labels them as class 1, and adds a fixed, seeded visibility stage containing one prop
+for every non-floor class. Lighting, material colour, stage pose and prop dimensions
+are deterministic from the committed seed.
 
-| Split | Scenes | Seed base | Permitted use |
-| --- | ---: | ---: | --- |
-| Development | 60 | 31000 | Fit the three ensemble members. |
-| Validation/calibration | 15 | 41000-41014 | Fit temperature only. |
-| Validation/evaluation | 15 | 41015-41029 | Report G3 metrics only. |
+| Split | Scenes | Seeds | Maps | Permitted use |
+| --- | ---: | --- | --- | --- |
+| Development | 60 | 61000-61059 | `dev_01`-`dev_05` | Fit three ensemble members. |
+| Validation/calibration | 15 | 71000-71014 | `val_00`-`val_02` | Fit temperature only. |
+| Validation/evaluation | 15 | 71015-71029 | `val_00`-`val_02` | Report G3 metrics only. |
 
-The development and validation seed ranges do not overlap. The evaluator slices the
-validation archive before fitting temperature, so evaluation pixels never participate
-in training or calibration. No protected `data/test/` asset is read.
+The Gazebo RGB-D and semantic cameras share pose, 1.047 rad horizontal FOV, 640 x 480
+resolution, 0.05-10 m clipping and 10 Hz update rate. The bridge exposes the semantic
+camera's `labels_map` only as evaluation ground truth. The collector requires RGB,
+depth and labels within 2 ms, validates image alignment and class IDs, saves native
+frames, then deterministically downsamples to 120 x 160 for the component model.
 
-## G3 result
+Each native capture records the source commit plus SHA-256 hashes of the capture
+script, scene generator, robot sensor description, bridge configuration and rendered
+world. `scripts/validate_gazebo_semantic_dataset.py` checks those records, split/map
+isolation, scene counts, hashes, shapes, types, class coverage, finite depth and sync.
+Capture refuses a dirty worktree.
 
-The diagonal-Gaussian three-member pixel ensemble achieved mean IoU 0.8088 on the
-held-out validation half, compared with 0.0959 for the majority-class baseline.
-Temperature scaling reduced NLL from 0.3030 to 0.2833. ECE changed from 0.0254 to
-0.0317, so calibration is evaluable but did not improve that particular metric. The
-calibrated Brier score was 0.1396. Full machine-readable evidence is in
-`results/derived/perception_g3.json`.
+## Pilot observation (not final evidence)
 
-## Required replacement before G6
+The uncommitted engineering pilot captured all 60 development and 30 validation
+scenes. Every frame contained all six classes and RGB/depth/labels had identical
+timestamps. At 120 x 160, the three-member component model reached mIoU 0.7775 versus
+0.0658 for the majority baseline. Temperature scaling fitted on validation scenes
+0-14 reduced held-out ECE from 0.0585 to 0.0442 and NLL from 0.3699 to 0.3198. These
+numbers are diagnostic only and must be replaced by the committed recapture report.
 
-Collect paired RGB/depth/semantic labels from the frozen Gazebo development and
-validation maps, train the protocol model on those frames, and repeat the untouched
-evaluation. The component checkpoint under `models/semantic/g3_numpy_ensemble/` is a
-gate scaffold, not the confirmatory model.
+## Limitations
+
+The semantic props are seeded primitive approximations staged for visibility, not a
+naturalistic object corpus. Frames come from frozen map geometry but are not collected
+during navigation. The diagonal-Gaussian NumPy ensemble is a lightweight integration
+model, not a production semantic network. G3 therefore verifies paired-data,
+calibration and uncertainty plumbing; it does not establish real-world perception
+quality or close the live RGB-D-to-risk-grid integration required before G6.

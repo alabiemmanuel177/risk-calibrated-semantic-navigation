@@ -56,6 +56,14 @@
   direction: GZ_TO_ROS
 
 # --- EVALUATION ONLY below this line ---
+# Semantic label pixels come from a second camera with the exact RGB-D intrinsics and
+# pose.  The Gazebo semantic labels map stores the class ID in all three RGB channels.
+- ros_topic_name: "camera/segmentation"
+  gz_topic_name: "camera/segmentation/labels_map"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
 # These two need explicit source names. The contact sensor ignores its <topic> element
 # and publishes to the fully scoped sensor path, and PosePublisher always publishes to
 # /model/<name>/pose. Both are renamed here to the short names the logger expects.

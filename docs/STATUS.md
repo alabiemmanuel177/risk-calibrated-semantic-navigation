@@ -1,7 +1,9 @@
 # Status and handoff
 
-Last updated: 2026-08-24, following map-split generation and static validation.
-All Python and native risk-layer tests pass; all 7 ROS packages build.
+Last updated: 2026-08-24, while preparing the provenance-valid Gazebo G3 recapture.
+The pre-commit pipeline verification has 118 Python tests passing, all 90 generated
+worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
+risk-layer tests passing.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
@@ -77,11 +79,13 @@ false arrival and zero collisions; the one failed route succeeded on rerun.
 
 ## G3-G5 evidence and boundary
 
-- **G3 perception.** `scripts/make_semantic_dataset.py` generated disjoint development,
-  calibration and evaluation scenes. `analysis/06_evaluate_perception.py` trained three
-  bootstrapped members and wrote `results/derived/perception_g3.json`: model mIoU
-  0.8088 versus 0.0959 trivial baseline, calibrated NLL 0.2833 and Brier 0.1396. NLL
-  improved after scaling; ECE did not (0.0254 raw, 0.0317 calibrated). See
+- **G3 perception.** The original procedural check remains the currently committed
+  engineering evidence. A replacement pipeline now derives deterministic data-only
+  scenes from frozen `dev_01`-`dev_05` and `val_00`-`val_02`, captures synchronized
+  native 640 x 480 Gazebo RGB/depth/semantic frames, and validates commit/hash/split
+  provenance. A complete 60/30 uncommitted pilot passed capture and model diagnostics,
+  but is explicitly excluded from final evidence. Commit the pipeline, recapture from
+  the clean tree, validate, and rerun `analysis/06_evaluate_perception.py`. See
   `docs/semantic-dataset-card.md`.
 - **G4 integration.** The native Nav2 layer now consumes `/semantic/risk_grid`, rejects
   stale or malformed grids, smooths observations, maps risk monotonically into cost,
@@ -138,8 +142,14 @@ colcon test --packages-select risk_costmap_layer
 colcon test-result --test-result-base build/risk_costmap_layer
 python3 analysis/01_validate_logs.py --results results/raw
 
-# regenerate G3 evidence
-python3 scripts/make_semantic_dataset.py
+# regenerate paired Gazebo G3 evidence (capture requires a clean committed tree)
+python3 scripts/make_gazebo_semantic_scenes.py --split development --scenes 60
+python3 scripts/make_gazebo_semantic_scenes.py --split validation --scenes 30
+python3 scripts/capture_gazebo_semantic.py \
+  --manifest data/semantic_gazebo/development/manifest.json
+python3 scripts/capture_gazebo_semantic.py \
+  --manifest data/semantic_gazebo/validation/manifest.json
+python3 scripts/validate_gazebo_semantic_dataset.py
 python3 analysis/06_evaluate_perception.py
 
 # regenerate and validate the G5 component pilot
@@ -187,12 +197,11 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the post-screening minimal evidence and frozen route specifications; do not
-   run any additional protected episode before G6.
-2. Replace the procedural G3 surrogate with paired RGB/depth/semantic frames collected
-   from the frozen Gazebo development and validation maps, then retrain and recalibrate.
-3. Implement the live camera/depth-to-risk-grid projection publisher and verify the
+1. Commit the provenance-guarded Gazebo semantic pipeline, then recapture its 60
+   development and 30 validation scenes from that clean revision, validate, retrain
+   and recalibrate. Do not use the preserved uncommitted pilot as evidence.
+2. Implement the live camera/depth-to-risk-grid projection publisher and verify the
    complete ROS path under navigation.
-4. Run the balanced navigation pilot across systems and planned shift cells, use it for
+3. Run the balanced navigation pilot across systems and planned shift cells, use it for
    power/runtime estimates, freeze thresholds and exclusions, then timestamp G6. Do not
    inspect or run confirmatory held-out test outcomes before that freeze.

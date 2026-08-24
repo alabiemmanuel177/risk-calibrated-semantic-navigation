@@ -35,6 +35,7 @@ def launch_setup(context, *_a, **_kw):
     rd = get_package_share_directory("robot_description")
 
     world_name = LaunchConfiguration("world").perform(context)
+    world_path = LaunchConfiguration("world_path").perform(context)
     x = LaunchConfiguration("x_pose").perform(context)
     y = LaunchConfiguration("y_pose").perform(context)
     yaw = LaunchConfiguration("yaw").perform(context)
@@ -42,7 +43,11 @@ def launch_setup(context, *_a, **_kw):
     # Hand-authored worlds are xacro; generated worlds are plain SDF. Both are valid.
     xacro_path = os.path.join(pkg, "worlds", f"{world_name}.sdf.xacro")
     plain_path = os.path.join(pkg, "worlds", f"{world_name}.sdf")
-    if os.path.exists(xacro_path):
+    if world_path:
+        if not os.path.isabs(world_path) or not os.path.isfile(world_path):
+            raise FileNotFoundError(f"world_path must be an existing absolute file: {world_path!r}")
+        world_sdf = world_path
+    elif os.path.exists(xacro_path):
         world_sdf = _resolve_xacro(xacro_path, headless="true")
     elif os.path.exists(plain_path):
         world_sdf = plain_path
@@ -96,6 +101,7 @@ def generate_launch_description():
             + os.environ.get("GZ_SIM_RESOURCE_PATH", ""),
         ),
         DeclareLaunchArgument("world", default_value="dev_00"),
+        DeclareLaunchArgument("world_path", default_value=""),
         DeclareLaunchArgument("x_pose", default_value="-2.0"),
         DeclareLaunchArgument("y_pose", default_value="-0.5"),
         DeclareLaunchArgument("yaw", default_value="0.0"),

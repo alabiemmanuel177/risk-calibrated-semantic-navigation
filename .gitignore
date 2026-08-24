@@ -17,6 +17,14 @@ results/bags/
 results/derived/*.parquet
 results/derived/*.csv
 !results/derived/.gitkeep
+
+# Native Gazebo semantic frames and aggregate arrays are reproducible data artefacts.
+data/semantic_gazebo/**/native/
+data/semantic_gazebo/**/dataset.npz
+data/semantic_gazebo/**/native_uncommitted_pilot/
+data/semantic_gazebo/**/dataset_uncommitted_pilot.npz
+models/semantic/*_uncommitted_pilot/
+results/derived/*_uncommitted_pilot.json
 *.pt
 *.ckpt
 *.onnx

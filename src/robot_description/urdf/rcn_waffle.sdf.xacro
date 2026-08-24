@@ -8,8 +8,8 @@
   0.35 m/s and 1.0 rad/s, a contact sensor for collision ground truth, and a model
   pose publisher for pose ground truth.
 
-  The pose and contact outputs are EVALUATION ONLY. Nothing in the navigation stack
-  may subscribe to them. See episode_logger.writer.EVALUATION_ONLY_TOPICS.
+  The pose, contact and semantic-label outputs are EVALUATION ONLY. Nothing in the
+  navigation stack may subscribe to them. See episode_logger.writer.EVALUATION_ONLY_TOPICS.
 -->
 <sdf version="1.6" xmlns:xacro="http://www.ros.org/wiki/xacro">
     <xacro:arg name="namespace" default=""/>
@@ -427,6 +427,30 @@
               <mean>0.0</mean>
               <stddev>0.005</stddev>
             </noise>
+          </camera>
+        </sensor>
+
+        <!-- EVALUATION / DATASET AUTHORING ONLY.
+             Pixel labels must never be subscribed to by a navigation node.  This
+             camera is geometrically identical to rcn_rgbd so RGB, depth and labels
+             can be paired by simulation timestamp without reprojection. -->
+        <sensor name="rcn_semantic_labels" type="segmentation">
+          <always_on>1</always_on>
+          <update_rate>10</update_rate>
+          <pose>0.064 -0.047 0.107 0 0 0</pose>
+          <topic>camera/segmentation</topic>
+          <gz_frame_id>camera_depth_frame</gz_frame_id>
+          <camera name="rcn_semantic_camera">
+            <segmentation_type>semantic</segmentation_type>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>10.0</far>
+            </clip>
           </camera>
         </sensor>
       </link>

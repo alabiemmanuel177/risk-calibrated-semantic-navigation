@@ -1,0 +1,3249 @@
+{
+  "format_version": 1,
+  "split": "development",
+  "seed_base": 61000,
+  "scene_count": 60,
+  "protected_test_read": false,
+  "records": [
+    {
+      "scene_id": "development_0000",
+      "split": "development",
+      "scene_index": 0,
+      "scene_seed": 61000,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0000.sdf",
+      "world_sha256": "3b3600d2a15d8564c9d13225d8039f9e55abd25ef8e9b84258abd3c9ee0cade2",
+      "robot_pose": {
+        "x": -4.575,
+        "y": 1.475,
+        "yaw": 0.523599
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.1959,
+          "y": 1.7863,
+          "yaw": 0.523599
+        },
+        {
+          "class_id": 2,
+          "x": -2.9995,
+          "y": 2.2461,
+          "yaw": 0.523599
+        },
+        {
+          "class_id": 4,
+          "x": -2.9896,
+          "y": 2.8291,
+          "yaw": 0.523599
+        },
+        {
+          "class_id": 3,
+          "x": -2.8132,
+          "y": 3.3235,
+          "yaw": 0.523599
+        },
+        {
+          "class_id": 1,
+          "x": -2.1168,
+          "y": 2.9173,
+          "yaw": 0.523599
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0001",
+      "split": "development",
+      "scene_index": 1,
+      "scene_seed": 61001,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0001.sdf",
+      "world_sha256": "579d13d0f5beea299206a7c9c162280ee9374bc6eedca119d70c82b89d8c089b",
+      "robot_pose": {
+        "x": -1.875,
+        "y": -4.225,
+        "yaw": 2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.0703,
+          "y": -3.4699,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 2,
+          "x": -3.5343,
+          "y": -3.6562,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 4,
+          "x": -3.9535,
+          "y": -4.0615,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 3,
+          "x": -4.4279,
+          "y": -4.2864,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 1,
+          "x": -4.6331,
+          "y": -3.5067,
+          "yaw": 2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0002",
+      "split": "development",
+      "scene_index": 2,
+      "scene_seed": 61002,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0002.sdf",
+      "world_sha256": "6456b0f8fc2b7089a8480183e3f7bbd99a99607e1c526490557de5c3f955b6b1",
+      "robot_pose": {
+        "x": 2.775,
+        "y": 3.775,
+        "yaw": -1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 2.7187,
+          "y": 2.3623,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 2,
+          "x": 3.112,
+          "y": 2.0536,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 4,
+          "x": 3.6726,
+          "y": 1.8932,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 3,
+          "x": 4.1046,
+          "y": 1.5948,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 1,
+          "x": 3.532,
+          "y": 1.0273,
+          "yaw": -1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0003",
+      "split": "development",
+      "scene_index": 3,
+      "scene_seed": 61003,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0003.sdf",
+      "world_sha256": "1f08cd63b312c3db929a8f2b66acb704b556adc2d0b4c94afc04ab92a13ff527",
+      "robot_pose": {
+        "x": -4.175,
+        "y": 1.425,
+        "yaw": -1.832596
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.9301,
+          "y": 0.2297,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 2,
+          "x": -4.7438,
+          "y": -0.2343,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 4,
+          "x": -4.3385,
+          "y": -0.6535,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 3,
+          "x": -4.1136,
+          "y": -1.1279,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 1,
+          "x": -4.8933,
+          "y": -1.3331,
+          "yaw": -1.832596
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0004",
+      "split": "development",
+      "scene_index": 4,
+      "scene_seed": 61004,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0004.sdf",
+      "world_sha256": "2e98e385f553e8246853e059a436f209b6faeedfee30b71cebd1ea1a92b9d853",
+      "robot_pose": {
+        "x": 3.925,
+        "y": -2.975,
+        "yaw": 2.617994
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 2.9659,
+          "y": -1.9363,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 2,
+          "x": 2.4695,
+          "y": -1.9961,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 4,
+          "x": 1.9596,
+          "y": -2.2791,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 3,
+          "x": 1.4432,
+          "y": -2.3735,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 1,
+          "x": 1.4468,
+          "y": -1.5673,
+          "yaw": 2.617994
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0005",
+      "split": "development",
+      "scene_index": 5,
+      "scene_seed": 61005,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0005.sdf",
+      "world_sha256": "bbb1c5ab0a9bfcc976156596949a04245b3c74714b0c28f89e580f5097bdbe85",
+      "robot_pose": {
+        "x": -2.775,
+        "y": 3.425,
+        "yaw": -2.356194
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.0266,
+          "y": 2.7674,
+          "yaw": -2.356194
+        },
+        {
+          "class_id": 2,
+          "x": -4.0973,
+          "y": 2.2724,
+          "yaw": -2.356194
+        },
+        {
+          "class_id": 4,
+          "x": -3.9559,
+          "y": 1.7067,
+          "yaw": -2.356194
+        },
+        {
+          "class_id": 3,
+          "x": -3.9983,
+          "y": 1.1835,
+          "yaw": -2.356194
+        },
+        {
+          "class_id": 1,
+          "x": -4.7761,
+          "y": 1.3956,
+          "yaw": -2.356194
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0006",
+      "split": "development",
+      "scene_index": 6,
+      "scene_seed": 61006,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0006.sdf",
+      "world_sha256": "e0eb582afeddf6b9fde4645cf86c67a33702e4a9d19416d71faac543c689feee",
+      "robot_pose": {
+        "x": 0.675,
+        "y": 0.575,
+        "yaw": 1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 1.4301,
+          "y": 1.7703,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 2,
+          "x": 1.2438,
+          "y": 2.2343,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 4,
+          "x": 0.8385,
+          "y": 2.6535,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 3,
+          "x": 0.6136,
+          "y": 3.1279,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 1,
+          "x": 1.3933,
+          "y": 3.3331,
+          "yaw": 1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0007",
+      "split": "development",
+      "scene_index": 7,
+      "scene_seed": 61007,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0007.sdf",
+      "world_sha256": "22ac17e33a9d19ec3c498a874b98ab301d69038add1234436a44a744eeb47551",
+      "robot_pose": {
+        "x": -2.675,
+        "y": -2.875,
+        "yaw": 2.617994
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.6341,
+          "y": -1.8363,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 2,
+          "x": -4.1305,
+          "y": -1.8961,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 4,
+          "x": -4.6404,
+          "y": -2.1791,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 3,
+          "x": -5.1568,
+          "y": -2.2735,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 1,
+          "x": -5.1532,
+          "y": -1.4673,
+          "yaw": 2.617994
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0008",
+      "split": "development",
+      "scene_index": 8,
+      "scene_seed": 61008,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0008.sdf",
+      "world_sha256": "f52f545f847f7d5ff127c72f4e720148a9cb89e5b590b395bdb0843d5e36944f",
+      "robot_pose": {
+        "x": -0.675,
+        "y": 1.225,
+        "yaw": 1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 0.0801,
+          "y": 2.4203,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 2,
+          "x": -0.1062,
+          "y": 2.8843,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 4,
+          "x": -0.5115,
+          "y": 3.3035,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 3,
+          "x": -0.7364,
+          "y": 3.7779,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 1,
+          "x": 0.0433,
+          "y": 3.9831,
+          "yaw": 1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0009",
+      "split": "development",
+      "scene_index": 9,
+      "scene_seed": 61009,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0009.sdf",
+      "world_sha256": "bff1bec94f8635bb1dedf72c14b4cc931492e153b76b43b09ee9535e62a95dec",
+      "robot_pose": {
+        "x": -3.025,
+        "y": 2.775,
+        "yaw": -0.523599
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -2.0659,
+          "y": 1.7363,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 2,
+          "x": -1.5695,
+          "y": 1.7961,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 4,
+          "x": -1.0596,
+          "y": 2.0791,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 3,
+          "x": -0.5432,
+          "y": 2.1735,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 1,
+          "x": -0.5468,
+          "y": 1.3673,
+          "yaw": -0.523599
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0010",
+      "split": "development",
+      "scene_index": 10,
+      "scene_seed": 61010,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0010.sdf",
+      "world_sha256": "ca0210f26e910a21c64779da872432d5ce42c04ea28c3c51f739a21ea10c93eb",
+      "robot_pose": {
+        "x": -0.375,
+        "y": -0.975,
+        "yaw": -1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -0.4313,
+          "y": -2.3877,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 2,
+          "x": -0.038,
+          "y": -2.6964,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 4,
+          "x": 0.5226,
+          "y": -2.8568,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 3,
+          "x": 0.9546,
+          "y": -3.1552,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 1,
+          "x": 0.382,
+          "y": -3.7227,
+          "yaw": -1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0011",
+      "split": "development",
+      "scene_index": 11,
+      "scene_seed": 61011,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0011.sdf",
+      "world_sha256": "105bd992cf4614dcbbcf23f4e2551bb455086c8da4ead273954fea81b93d7d81",
+      "robot_pose": {
+        "x": -1.625,
+        "y": 0.925,
+        "yaw": -0.261799
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -0.4297,
+          "y": 0.1699,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 2,
+          "x": 0.0343,
+          "y": 0.3562,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 4,
+          "x": 0.4535,
+          "y": 0.7615,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 3,
+          "x": 0.9279,
+          "y": 0.9864,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 1,
+          "x": 1.1331,
+          "y": 0.2067,
+          "yaw": -0.261799
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0012",
+      "split": "development",
+      "scene_index": 12,
+      "scene_seed": 61012,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0012.sdf",
+      "world_sha256": "e3bb9c7db4209b03e7d30a21e2cbdbbc22459ad0d0b534f5cdd3de7a0e8a62b8",
+      "robot_pose": {
+        "x": -5.175,
+        "y": 2.175,
+        "yaw": -1.047198
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.8637,
+          "y": 0.7959,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 2,
+          "x": -4.4039,
+          "y": 0.5995,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 4,
+          "x": -3.8209,
+          "y": 0.5896,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 3,
+          "x": -3.3265,
+          "y": 0.4132,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 1,
+          "x": -3.7327,
+          "y": -0.2832,
+          "yaw": -1.047198
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0013",
+      "split": "development",
+      "scene_index": 13,
+      "scene_seed": 61013,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0013.sdf",
+      "world_sha256": "9aa693b538b7707a84423577c70ee015d87e5457c6c7dcf389e718de48616456",
+      "robot_pose": {
+        "x": -4.325,
+        "y": -2.075,
+        "yaw": 1.570796
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.905,
+          "y": -0.725,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 2,
+          "x": -4.205,
+          "y": -0.325,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 4,
+          "x": -4.705,
+          "y": -0.025,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 3,
+          "x": -5.045,
+          "y": 0.375,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 1,
+          "x": -4.345,
+          "y": 0.775,
+          "yaw": 1.570796
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0014",
+      "split": "development",
+      "scene_index": 14,
+      "scene_seed": 61014,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0014.sdf",
+      "world_sha256": "3264341ff5ce31f2a13276b316fb4179710f14d91a1477432c2994d8a5f6464d",
+      "robot_pose": {
+        "x": -0.975,
+        "y": 0.575,
+        "yaw": 1.832596
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -0.9187,
+          "y": 1.9877,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 2,
+          "x": -1.312,
+          "y": 2.2964,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 4,
+          "x": -1.8726,
+          "y": 2.4568,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 3,
+          "x": -2.3046,
+          "y": 2.7552,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 1,
+          "x": -1.732,
+          "y": 3.3227,
+          "yaw": 1.832596
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0015",
+      "split": "development",
+      "scene_index": 15,
+      "scene_seed": 61015,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0015.sdf",
+      "world_sha256": "132257817fabf5a82c7643f423d199dcd72973aa4ba0bc5b66d14419c3c72073",
+      "robot_pose": {
+        "x": -3.875,
+        "y": 0.475,
+        "yaw": 1.570796
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.455,
+          "y": 1.825,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 2,
+          "x": -3.755,
+          "y": 2.225,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 4,
+          "x": -4.255,
+          "y": 2.525,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 3,
+          "x": -4.595,
+          "y": 2.925,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 1,
+          "x": -3.895,
+          "y": 3.325,
+          "yaw": 1.570796
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0016",
+      "split": "development",
+      "scene_index": 16,
+      "scene_seed": 61016,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0016.sdf",
+      "world_sha256": "5848211c42b0bad3d102636e847f95e44cb45897c0ec47fd9e39294da205349f",
+      "robot_pose": {
+        "x": -1.325,
+        "y": 0.725,
+        "yaw": -0.261799
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -0.1297,
+          "y": -0.0301,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 2,
+          "x": 0.3343,
+          "y": 0.1562,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 4,
+          "x": 0.7535,
+          "y": 0.5615,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 3,
+          "x": 1.2279,
+          "y": 0.7864,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 1,
+          "x": 1.4331,
+          "y": 0.0067,
+          "yaw": -0.261799
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0017",
+      "split": "development",
+      "scene_index": 17,
+      "scene_seed": 61017,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0017.sdf",
+      "world_sha256": "d269098c1f37b0719a34eeaacf0959ff40d83173f650230ee61e68c8cfa0bb6b",
+      "robot_pose": {
+        "x": 5.075,
+        "y": -1.125,
+        "yaw": -1.832596
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 4.3199,
+          "y": -2.3203,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 2,
+          "x": 4.5062,
+          "y": -2.7843,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 4,
+          "x": 4.9115,
+          "y": -3.2035,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 3,
+          "x": 5.1364,
+          "y": -3.6779,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 1,
+          "x": 4.3567,
+          "y": -3.8831,
+          "yaw": -1.832596
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0018",
+      "split": "development",
+      "scene_index": 18,
+      "scene_seed": 61018,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0018.sdf",
+      "world_sha256": "b0d952a3e0f0b18ca072aaea2439cd3638893c76f6f5a7889490bd52d0063b70",
+      "robot_pose": {
+        "x": -5.075,
+        "y": 1.575,
+        "yaw": 1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.3199,
+          "y": 2.7703,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 2,
+          "x": -4.5062,
+          "y": 3.2343,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 4,
+          "x": -4.9115,
+          "y": 3.6535,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 3,
+          "x": -5.1364,
+          "y": 4.1279,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 1,
+          "x": -4.3567,
+          "y": 4.3331,
+          "yaw": 1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0019",
+      "split": "development",
+      "scene_index": 19,
+      "scene_seed": 61019,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0019.sdf",
+      "world_sha256": "c29c435d8220401610c410c10d2c3de86daff684c56ff4f5ed1f9cdb98df23fd",
+      "robot_pose": {
+        "x": -1.925,
+        "y": 3.225,
+        "yaw": -2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.3377,
+          "y": 3.2813,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 2,
+          "x": -3.6464,
+          "y": 2.888,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 4,
+          "x": -3.8068,
+          "y": 2.3274,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 3,
+          "x": -4.1052,
+          "y": 1.8954,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 1,
+          "x": -4.6727,
+          "y": 2.468,
+          "yaw": -2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0020",
+      "split": "development",
+      "scene_index": 20,
+      "scene_seed": 61020,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0020.sdf",
+      "world_sha256": "13340b6c6d14e9f7e49d0ce7e1ff6171badcb5dabd6a1742350b5754906116c2",
+      "robot_pose": {
+        "x": -4.975,
+        "y": 3.475,
+        "yaw": -0.523599
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.0159,
+          "y": 2.4363,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 2,
+          "x": -3.5195,
+          "y": 2.4961,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 4,
+          "x": -3.0096,
+          "y": 2.7791,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 3,
+          "x": -2.4932,
+          "y": 2.8735,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 1,
+          "x": -2.4968,
+          "y": 2.0673,
+          "yaw": -0.523599
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0021",
+      "split": "development",
+      "scene_index": 21,
+      "scene_seed": 61021,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0021.sdf",
+      "world_sha256": "45c5417cd7033d5b5a21fbc1bb3377c5b35eaa29209a54c965b2675fa4b3b986",
+      "robot_pose": {
+        "x": 0.025,
+        "y": 3.525,
+        "yaw": -0.261799
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 1.2203,
+          "y": 2.7699,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 2,
+          "x": 1.6843,
+          "y": 2.9562,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 4,
+          "x": 2.1035,
+          "y": 3.3615,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 3,
+          "x": 2.5779,
+          "y": 3.5864,
+          "yaw": -0.261799
+        },
+        {
+          "class_id": 1,
+          "x": 2.7831,
+          "y": 2.8067,
+          "yaw": -0.261799
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0022",
+      "split": "development",
+      "scene_index": 22,
+      "scene_seed": 61022,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0022.sdf",
+      "world_sha256": "41eb0598f38ed17ca5887262bd6af2dde62b4eec331b91df06f9d51e37eb0b55",
+      "robot_pose": {
+        "x": -2.525,
+        "y": -1.475,
+        "yaw": -2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.9377,
+          "y": -1.4187,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 2,
+          "x": -4.2464,
+          "y": -1.812,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 4,
+          "x": -4.4068,
+          "y": -2.3726,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 3,
+          "x": -4.7052,
+          "y": -2.8046,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 1,
+          "x": -5.2727,
+          "y": -2.232,
+          "yaw": -2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0023",
+      "split": "development",
+      "scene_index": 23,
+      "scene_seed": 61023,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0023.sdf",
+      "world_sha256": "1fcb6ceceddcb1e8051464f480297d9a33f90afa3162db40133b8d2afc4f1ea0",
+      "robot_pose": {
+        "x": -4.575,
+        "y": -1.575,
+        "yaw": 1.570796
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.155,
+          "y": -0.225,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 2,
+          "x": -4.455,
+          "y": 0.175,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 4,
+          "x": -4.955,
+          "y": 0.475,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 3,
+          "x": -5.295,
+          "y": 0.875,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 1,
+          "x": -4.595,
+          "y": 1.275,
+          "yaw": 1.570796
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0024",
+      "split": "development",
+      "scene_index": 24,
+      "scene_seed": 61024,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0024.sdf",
+      "world_sha256": "25a94318b34219546a184cf0d8370cff283bf4f3cbf0e10ba818f6d822a438d5",
+      "robot_pose": {
+        "x": -0.925,
+        "y": 4.075,
+        "yaw": -1.570796
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -1.345,
+          "y": 2.725,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 2,
+          "x": -1.045,
+          "y": 2.325,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 4,
+          "x": -0.545,
+          "y": 2.025,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 3,
+          "x": -0.205,
+          "y": 1.625,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 1,
+          "x": -0.905,
+          "y": 1.225,
+          "yaw": -1.570796
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0025",
+      "split": "development",
+      "scene_index": 25,
+      "scene_seed": 61025,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0025.sdf",
+      "world_sha256": "b5192e96766411e453a54a38f38b9a179d10a784d26065448a7c1bae7d0131d7",
+      "robot_pose": {
+        "x": -4.875,
+        "y": 3.625,
+        "yaw": -1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.9313,
+          "y": 2.2123,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 2,
+          "x": -4.538,
+          "y": 1.9036,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 4,
+          "x": -3.9774,
+          "y": 1.7432,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 3,
+          "x": -3.5454,
+          "y": 1.4448,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 1,
+          "x": -4.118,
+          "y": 0.8773,
+          "yaw": -1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0026",
+      "split": "development",
+      "scene_index": 26,
+      "scene_seed": 61026,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0026.sdf",
+      "world_sha256": "9026764a4d81cc43216d6cd5216e10e267eeeac8d60e2eaaf16b99dc7daa7303",
+      "robot_pose": {
+        "x": -0.575,
+        "y": 0.925,
+        "yaw": -2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -1.9877,
+          "y": 0.9813,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 2,
+          "x": -2.2964,
+          "y": 0.588,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 4,
+          "x": -2.4568,
+          "y": 0.0274,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 3,
+          "x": -2.7552,
+          "y": -0.4046,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 1,
+          "x": -3.3227,
+          "y": 0.168,
+          "yaw": -2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0027",
+      "split": "development",
+      "scene_index": 27,
+      "scene_seed": 61027,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0027.sdf",
+      "world_sha256": "7faba100c1b77af624ebb77cfc4c1e71a1d133a8f948c7e37f323772265f47f8",
+      "robot_pose": {
+        "x": -4.525,
+        "y": 1.325,
+        "yaw": 1.570796
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.105,
+          "y": 2.675,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 2,
+          "x": -4.405,
+          "y": 3.075,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 4,
+          "x": -4.905,
+          "y": 3.375,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 3,
+          "x": -5.245,
+          "y": 3.775,
+          "yaw": 1.570796
+        },
+        {
+          "class_id": 1,
+          "x": -4.545,
+          "y": 4.175,
+          "yaw": 1.570796
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0028",
+      "split": "development",
+      "scene_index": 28,
+      "scene_seed": 61028,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0028.sdf",
+      "world_sha256": "f755db05125aa1ab0b156a5f554c576a1c2a25e9a3240e4817aa988f9bec1885",
+      "robot_pose": {
+        "x": -2.125,
+        "y": -1.325,
+        "yaw": -1.832596
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -2.8801,
+          "y": -2.5203,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 2,
+          "x": -2.6938,
+          "y": -2.9843,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 4,
+          "x": -2.2885,
+          "y": -3.4035,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 3,
+          "x": -2.0636,
+          "y": -3.8779,
+          "yaw": -1.832596
+        },
+        {
+          "class_id": 1,
+          "x": -2.8433,
+          "y": -4.0831,
+          "yaw": -1.832596
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0029",
+      "split": "development",
+      "scene_index": 29,
+      "scene_seed": 61029,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0029.sdf",
+      "world_sha256": "b84f82c2e10850c41e200333460b3599bb2c1a3630f8eafb1555c1f3499956fa",
+      "robot_pose": {
+        "x": 5.175,
+        "y": 3.175,
+        "yaw": -3.141593
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 3.825,
+          "y": 3.595,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 2,
+          "x": 3.425,
+          "y": 3.295,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 4,
+          "x": 3.125,
+          "y": 2.795,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 3,
+          "x": 2.725,
+          "y": 2.455,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 1,
+          "x": 2.325,
+          "y": 3.155,
+          "yaw": -3.141593
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0030",
+      "split": "development",
+      "scene_index": 30,
+      "scene_seed": 61030,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0030.sdf",
+      "world_sha256": "145299989826f27d8fd0a90d9acdb4c50d9c773ab4cc2c602fd7428166d536b2",
+      "robot_pose": {
+        "x": 3.325,
+        "y": 0.775,
+        "yaw": 1.832596
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 3.3813,
+          "y": 2.1877,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 2,
+          "x": 2.988,
+          "y": 2.4964,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 4,
+          "x": 2.4274,
+          "y": 2.6568,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 3,
+          "x": 1.9954,
+          "y": 2.9552,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 1,
+          "x": 2.568,
+          "y": 3.5227,
+          "yaw": 1.832596
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0031",
+      "split": "development",
+      "scene_index": 31,
+      "scene_seed": 61031,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0031.sdf",
+      "world_sha256": "fbf9ffeb69984da52ce4ae427c549feff11bbf0a4af4f7c775bbed7ea6188834",
+      "robot_pose": {
+        "x": 3.475,
+        "y": 1.275,
+        "yaw": -1.047198
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 3.7863,
+          "y": -0.1041,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 2,
+          "x": 4.2461,
+          "y": -0.3005,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 4,
+          "x": 4.8291,
+          "y": -0.3104,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 3,
+          "x": 5.3235,
+          "y": -0.4868,
+          "yaw": -1.047198
+        },
+        {
+          "class_id": 1,
+          "x": 4.9173,
+          "y": -1.1832,
+          "yaw": -1.047198
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0032",
+      "split": "development",
+      "scene_index": 32,
+      "scene_seed": 61032,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0032.sdf",
+      "world_sha256": "b179e5e3efd3e4776bcf4de7727b0f70f98b861dc26b80bb1173de8cc70a0336",
+      "robot_pose": {
+        "x": -5.125,
+        "y": 0.825,
+        "yaw": 1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.3699,
+          "y": 2.0203,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 2,
+          "x": -4.5562,
+          "y": 2.4843,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 4,
+          "x": -4.9615,
+          "y": 2.9035,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 3,
+          "x": -5.1864,
+          "y": 3.3779,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 1,
+          "x": -4.4067,
+          "y": 3.5831,
+          "yaw": 1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0033",
+      "split": "development",
+      "scene_index": 33,
+      "scene_seed": 61033,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0033.sdf",
+      "world_sha256": "e00a15e8a106353fc8abff5b35757385d50cc6891763e2a7d979634327359c7d",
+      "robot_pose": {
+        "x": -4.925,
+        "y": 3.175,
+        "yaw": -1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.9813,
+          "y": 1.7623,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 2,
+          "x": -4.588,
+          "y": 1.4536,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 4,
+          "x": -4.0274,
+          "y": 1.2932,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 3,
+          "x": -3.5954,
+          "y": 0.9948,
+          "yaw": -1.308997
+        },
+        {
+          "class_id": 1,
+          "x": -4.168,
+          "y": 0.4273,
+          "yaw": -1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0034",
+      "split": "development",
+      "scene_index": 34,
+      "scene_seed": 61034,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0034.sdf",
+      "world_sha256": "41534132a610f081f4a46e252797a76ded0ce0c235e47846914274c4f872b118",
+      "robot_pose": {
+        "x": 1.375,
+        "y": 3.175,
+        "yaw": 0.0
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 2.725,
+          "y": 2.755,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 2,
+          "x": 3.125,
+          "y": 3.055,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 4,
+          "x": 3.425,
+          "y": 3.555,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 3,
+          "x": 3.825,
+          "y": 3.895,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 1,
+          "x": 4.225,
+          "y": 3.195,
+          "yaw": 0.0
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0035",
+      "split": "development",
+      "scene_index": 35,
+      "scene_seed": 61035,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0035.sdf",
+      "world_sha256": "84ff884cb997c1e835bab3af4f46d52ecc4d8990c844f2ef6507db049694a37b",
+      "robot_pose": {
+        "x": 3.625,
+        "y": 2.425,
+        "yaw": -2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 2.2123,
+          "y": 2.4813,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 2,
+          "x": 1.9036,
+          "y": 2.088,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 4,
+          "x": 1.7432,
+          "y": 1.5274,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 3,
+          "x": 1.4448,
+          "y": 1.0954,
+          "yaw": -2.879793
+        },
+        {
+          "class_id": 1,
+          "x": 0.8773,
+          "y": 1.668,
+          "yaw": -2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0036",
+      "split": "development",
+      "scene_index": 36,
+      "scene_seed": 61036,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0036.sdf",
+      "world_sha256": "cb6238e25536abdc47a1e59bb90a482c22b5500be4421774665bcbf15794f1e4",
+      "robot_pose": {
+        "x": -3.475,
+        "y": 4.175,
+        "yaw": -2.094395
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.5137,
+          "y": 3.2159,
+          "yaw": -2.094395
+        },
+        {
+          "class_id": 2,
+          "x": -4.4539,
+          "y": 2.7195,
+          "yaw": -2.094395
+        },
+        {
+          "class_id": 4,
+          "x": -4.1709,
+          "y": 2.2096,
+          "yaw": -2.094395
+        },
+        {
+          "class_id": 3,
+          "x": -4.0765,
+          "y": 1.6932,
+          "yaw": -2.094395
+        },
+        {
+          "class_id": 1,
+          "x": -4.8827,
+          "y": 1.6968,
+          "yaw": -2.094395
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0037",
+      "split": "development",
+      "scene_index": 37,
+      "scene_seed": 61037,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0037.sdf",
+      "world_sha256": "d7ce0b3e3ca8c355e780a7500f1e9035992149db5e851ef1d97dcdeff73edf1f",
+      "robot_pose": {
+        "x": 4.725,
+        "y": 3.225,
+        "yaw": -2.617994
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 3.3459,
+          "y": 2.9137,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 2,
+          "x": 3.1495,
+          "y": 2.4539,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 4,
+          "x": 3.1396,
+          "y": 1.8709,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 3,
+          "x": 2.9632,
+          "y": 1.3765,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 1,
+          "x": 2.2668,
+          "y": 1.7827,
+          "yaw": -2.617994
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0038",
+      "split": "development",
+      "scene_index": 38,
+      "scene_seed": 61038,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0038.sdf",
+      "world_sha256": "684f2bf98cd65d95040c01f6bd0752472d64fe47da07be80d2ccbb277e0a0751",
+      "robot_pose": {
+        "x": -4.925,
+        "y": 2.475,
+        "yaw": -0.785398
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.2674,
+          "y": 1.2234,
+          "yaw": -0.785398
+        },
+        {
+          "class_id": 2,
+          "x": -3.7724,
+          "y": 1.1527,
+          "yaw": -0.785398
+        },
+        {
+          "class_id": 4,
+          "x": -3.2067,
+          "y": 1.2941,
+          "yaw": -0.785398
+        },
+        {
+          "class_id": 3,
+          "x": -2.6835,
+          "y": 1.2517,
+          "yaw": -0.785398
+        },
+        {
+          "class_id": 1,
+          "x": -2.8956,
+          "y": 0.4739,
+          "yaw": -0.785398
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0039",
+      "split": "development",
+      "scene_index": 39,
+      "scene_seed": 61039,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0039.sdf",
+      "world_sha256": "89b2ae1b6e8335f1715ca6a7c727165c359ac6862ce470fdc5dba16277b5a392",
+      "robot_pose": {
+        "x": -0.125,
+        "y": 0.175,
+        "yaw": 2.094395
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -0.4363,
+          "y": 1.5541,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 2,
+          "x": -0.8961,
+          "y": 1.7505,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 4,
+          "x": -1.4791,
+          "y": 1.7604,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 3,
+          "x": -1.9735,
+          "y": 1.9368,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 1,
+          "x": -1.5673,
+          "y": 2.6332,
+          "yaw": 2.094395
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0040",
+      "split": "development",
+      "scene_index": 40,
+      "scene_seed": 61040,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0040.sdf",
+      "world_sha256": "03555d346b250d5116a57d718b1fedeb444aebe6dc12ae9a6fb40906d01b44cb",
+      "robot_pose": {
+        "x": 0.175,
+        "y": 2.825,
+        "yaw": -3.141593
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -1.175,
+          "y": 3.245,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 2,
+          "x": -1.575,
+          "y": 2.945,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 4,
+          "x": -1.875,
+          "y": 2.445,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 3,
+          "x": -2.275,
+          "y": 2.105,
+          "yaw": -3.141593
+        },
+        {
+          "class_id": 1,
+          "x": -2.675,
+          "y": 2.805,
+          "yaw": -3.141593
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0041",
+      "split": "development",
+      "scene_index": 41,
+      "scene_seed": 61041,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0041.sdf",
+      "world_sha256": "345e65481c77b8dca1a8ff47f5c03303a38ddc2b7c7014f9c91e8a221ec52c76",
+      "robot_pose": {
+        "x": 1.725,
+        "y": 0.175,
+        "yaw": 2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 0.5297,
+          "y": 0.9301,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 2,
+          "x": 0.0657,
+          "y": 0.7438,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 4,
+          "x": -0.3535,
+          "y": 0.3385,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 3,
+          "x": -0.8279,
+          "y": 0.1136,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 1,
+          "x": -1.0331,
+          "y": 0.8933,
+          "yaw": 2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0042",
+      "split": "development",
+      "scene_index": 42,
+      "scene_seed": 61042,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0042.sdf",
+      "world_sha256": "b08762571ff2e15e486b016db86b5d3bb55b8a0c1ecdd3d328cb9f3cec65558c",
+      "robot_pose": {
+        "x": -2.475,
+        "y": 1.325,
+        "yaw": 2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.6703,
+          "y": 2.0801,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 2,
+          "x": -4.1343,
+          "y": 1.8938,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 4,
+          "x": -4.5535,
+          "y": 1.4885,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 3,
+          "x": -5.0279,
+          "y": 1.2636,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 1,
+          "x": -5.2331,
+          "y": 2.0433,
+          "yaw": 2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0043",
+      "split": "development",
+      "scene_index": 43,
+      "scene_seed": 61043,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0043.sdf",
+      "world_sha256": "ad2f58be7940a3af05216cc216ea638cb5b96618842d8372e7908c98beb117e3",
+      "robot_pose": {
+        "x": 4.525,
+        "y": -3.675,
+        "yaw": 2.617994
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 3.5659,
+          "y": -2.6363,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 2,
+          "x": 3.0695,
+          "y": -2.6961,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 4,
+          "x": 2.5596,
+          "y": -2.9791,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 3,
+          "x": 2.0432,
+          "y": -3.0735,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 1,
+          "x": 2.0468,
+          "y": -2.2673,
+          "yaw": 2.617994
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0044",
+      "split": "development",
+      "scene_index": 44,
+      "scene_seed": 61044,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0044.sdf",
+      "world_sha256": "ecc413fc5a2096ff9b614a06be51c9a67b8d6a40b91591c7ffbe25a084d5eb02",
+      "robot_pose": {
+        "x": -5.225,
+        "y": -2.475,
+        "yaw": 1.308997
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -4.4699,
+          "y": -1.2797,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 2,
+          "x": -4.6562,
+          "y": -0.8157,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 4,
+          "x": -5.0615,
+          "y": -0.3965,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 3,
+          "x": -5.2864,
+          "y": 0.0779,
+          "yaw": 1.308997
+        },
+        {
+          "class_id": 1,
+          "x": -4.5067,
+          "y": 0.2831,
+          "yaw": 1.308997
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0045",
+      "split": "development",
+      "scene_index": 45,
+      "scene_seed": 61045,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0045.sdf",
+      "world_sha256": "45cedb709bfa3d0c7b797e39a9d10d485ef8230aaaf1cd14c5427b5c9151bc61",
+      "robot_pose": {
+        "x": -0.975,
+        "y": -2.625,
+        "yaw": 0.261799
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 0.4377,
+          "y": -2.6813,
+          "yaw": 0.261799
+        },
+        {
+          "class_id": 2,
+          "x": 0.7464,
+          "y": -2.288,
+          "yaw": 0.261799
+        },
+        {
+          "class_id": 4,
+          "x": 0.9068,
+          "y": -1.7274,
+          "yaw": 0.261799
+        },
+        {
+          "class_id": 3,
+          "x": 1.2052,
+          "y": -1.2954,
+          "yaw": 0.261799
+        },
+        {
+          "class_id": 1,
+          "x": 1.7727,
+          "y": -1.868,
+          "yaw": 0.261799
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0046",
+      "split": "development",
+      "scene_index": 46,
+      "scene_seed": 61046,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0046.sdf",
+      "world_sha256": "4a5f13822681d18e811ca83efc243e9a77320fc2e25f7bfac8fa11c562cc2360",
+      "robot_pose": {
+        "x": 1.175,
+        "y": 1.425,
+        "yaw": 1.832596
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 1.2313,
+          "y": 2.8377,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 2,
+          "x": 0.838,
+          "y": 3.1464,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 4,
+          "x": 0.2774,
+          "y": 3.3068,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 3,
+          "x": -0.1546,
+          "y": 3.6052,
+          "yaw": 1.832596
+        },
+        {
+          "class_id": 1,
+          "x": 0.418,
+          "y": 4.1727,
+          "yaw": 1.832596
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0047",
+      "split": "development",
+      "scene_index": 47,
+      "scene_seed": 61047,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0047.sdf",
+      "world_sha256": "04822eba82123504a4724e8f460a5504cbba694087feffccee7707754bc61ceb",
+      "robot_pose": {
+        "x": -3.525,
+        "y": -1.075,
+        "yaw": -1.570796
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.945,
+          "y": -2.425,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 2,
+          "x": -3.645,
+          "y": -2.825,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 4,
+          "x": -3.145,
+          "y": -3.125,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 3,
+          "x": -2.805,
+          "y": -3.525,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 1,
+          "x": -3.505,
+          "y": -3.925,
+          "yaw": -1.570796
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0048",
+      "split": "development",
+      "scene_index": 48,
+      "scene_seed": 61048,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0048.sdf",
+      "world_sha256": "ed2a64af3c21c725e8dd3417b245965264232b0d08348ffa208896d378c8682b",
+      "robot_pose": {
+        "x": -3.075,
+        "y": -3.325,
+        "yaw": 2.094395
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.3863,
+          "y": -1.9459,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 2,
+          "x": -3.8461,
+          "y": -1.7495,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 4,
+          "x": -4.4291,
+          "y": -1.7396,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 3,
+          "x": -4.9235,
+          "y": -1.5632,
+          "yaw": 2.094395
+        },
+        {
+          "class_id": 1,
+          "x": -4.5173,
+          "y": -0.8668,
+          "yaw": 2.094395
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0049",
+      "split": "development",
+      "scene_index": 49,
+      "scene_seed": 61049,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0049.sdf",
+      "world_sha256": "428846dbf2569b187b987434c984beee04a78a75c694b38779da0cdf53dcca1e",
+      "robot_pose": {
+        "x": -0.625,
+        "y": 1.825,
+        "yaw": 2.617994
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -1.5841,
+          "y": 2.8637,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 2,
+          "x": -2.0805,
+          "y": 2.8039,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 4,
+          "x": -2.5904,
+          "y": 2.5209,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 3,
+          "x": -3.1068,
+          "y": 2.4265,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 1,
+          "x": -3.1032,
+          "y": 3.2327,
+          "yaw": 2.617994
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0050",
+      "split": "development",
+      "scene_index": 50,
+      "scene_seed": 61050,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0050.sdf",
+      "world_sha256": "6b2d5e060b2dfa97f1fc560811d0c271a1f7f4be1b4e87c5946970f47bb5a1c4",
+      "robot_pose": {
+        "x": -4.575,
+        "y": -4.225,
+        "yaw": 0.785398
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.3234,
+          "y": -3.5674,
+          "yaw": 0.785398
+        },
+        {
+          "class_id": 2,
+          "x": -3.2527,
+          "y": -3.0724,
+          "yaw": 0.785398
+        },
+        {
+          "class_id": 4,
+          "x": -3.3941,
+          "y": -2.5067,
+          "yaw": 0.785398
+        },
+        {
+          "class_id": 3,
+          "x": -3.3517,
+          "y": -1.9835,
+          "yaw": 0.785398
+        },
+        {
+          "class_id": 1,
+          "x": -2.5739,
+          "y": -2.1956,
+          "yaw": 0.785398
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0051",
+      "split": "development",
+      "scene_index": 51,
+      "scene_seed": 61051,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0051.sdf",
+      "world_sha256": "17843dd05e27e282c21905b9783782ae02b701d06210a902b0d3fb80ae380a77",
+      "robot_pose": {
+        "x": -5.175,
+        "y": 2.525,
+        "yaw": 0.0
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.825,
+          "y": 2.105,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 2,
+          "x": -3.425,
+          "y": 2.405,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 4,
+          "x": -3.125,
+          "y": 2.905,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 3,
+          "x": -2.725,
+          "y": 3.245,
+          "yaw": 0.0
+        },
+        {
+          "class_id": 1,
+          "x": -2.325,
+          "y": 2.545,
+          "yaw": 0.0
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0052",
+      "split": "development",
+      "scene_index": 52,
+      "scene_seed": 61052,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0052.sdf",
+      "world_sha256": "dccb9a7b089a738cb973d8e844e410b79af881551bf8dcd9e04af6c12fa3db81",
+      "robot_pose": {
+        "x": -4.475,
+        "y": -2.525,
+        "yaw": 1.047198
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.4363,
+          "y": -1.5659,
+          "yaw": 1.047198
+        },
+        {
+          "class_id": 2,
+          "x": -3.4961,
+          "y": -1.0695,
+          "yaw": 1.047198
+        },
+        {
+          "class_id": 4,
+          "x": -3.7791,
+          "y": -0.5596,
+          "yaw": 1.047198
+        },
+        {
+          "class_id": 3,
+          "x": -3.8735,
+          "y": -0.0432,
+          "yaw": 1.047198
+        },
+        {
+          "class_id": 1,
+          "x": -3.0673,
+          "y": -0.0468,
+          "yaw": 1.047198
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0053",
+      "split": "development",
+      "scene_index": 53,
+      "scene_seed": 61053,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0053.sdf",
+      "world_sha256": "e9a3135688befee9efe5bd837bc35d20f11c283134a8898ba4e13d2fd062196e",
+      "robot_pose": {
+        "x": 4.075,
+        "y": -4.025,
+        "yaw": 2.356194
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 3.4174,
+          "y": -2.7734,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 2,
+          "x": 2.9224,
+          "y": -2.7027,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 4,
+          "x": 2.3567,
+          "y": -2.8441,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 3,
+          "x": 1.8335,
+          "y": -2.8017,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 1,
+          "x": 2.0456,
+          "y": -2.0239,
+          "yaw": 2.356194
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0054",
+      "split": "development",
+      "scene_index": 54,
+      "scene_seed": 61054,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0054.sdf",
+      "world_sha256": "8c0e258f65345417da55644ea9373fae44cb14724d3849fac802df2f754b8722",
+      "robot_pose": {
+        "x": -0.725,
+        "y": 2.425,
+        "yaw": 2.879793
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -1.9203,
+          "y": 3.1801,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 2,
+          "x": -2.3843,
+          "y": 2.9938,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 4,
+          "x": -2.8035,
+          "y": 2.5885,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 3,
+          "x": -3.2779,
+          "y": 2.3636,
+          "yaw": 2.879793
+        },
+        {
+          "class_id": 1,
+          "x": -3.4831,
+          "y": 3.1433,
+          "yaw": 2.879793
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0055",
+      "split": "development",
+      "scene_index": 55,
+      "scene_seed": 61055,
+      "map_id": "dev_01",
+      "map_hash": "c4c70bf8f0dd14b8d109df18d7567671abae6bab1af9b0ce613f26ef1e71a51b",
+      "base_world_sha256": "d1710c8ce7c99038a994900663e1df984b09d8d1a06327d0526d81dc2f5076ad",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0055.sdf",
+      "world_sha256": "9840f44c587ac73464bd60b0beb9392f26b90b362b3ec6783a432d1c7f5a460a",
+      "robot_pose": {
+        "x": 4.575,
+        "y": 2.625,
+        "yaw": -2.617994
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 3.1959,
+          "y": 2.3137,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 2,
+          "x": 2.9995,
+          "y": 1.8539,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 4,
+          "x": 2.9896,
+          "y": 1.2709,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 3,
+          "x": 2.8132,
+          "y": 0.7765,
+          "yaw": -2.617994
+        },
+        {
+          "class_id": 1,
+          "x": 2.1168,
+          "y": 1.1827,
+          "yaw": -2.617994
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0056",
+      "split": "development",
+      "scene_index": 56,
+      "scene_seed": 61056,
+      "map_id": "dev_02",
+      "map_hash": "a845e738dadfb1e0ddb579c2ad5167ac0bbff33f04b79a39f7b27e026629eeab",
+      "base_world_sha256": "bf961fb058630a7c908ef683e98bf6fe48680fa0dbff56e86b2558c2e4373ea2",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0056.sdf",
+      "world_sha256": "c003ff3d83d477b0ffcd9dbb6b7fec8a8cbf4a98d6869597f8b441dc7ac2e14a",
+      "robot_pose": {
+        "x": -2.425,
+        "y": 2.925,
+        "yaw": 2.617994
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.3841,
+          "y": 3.9637,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 2,
+          "x": -3.8805,
+          "y": 3.9039,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 4,
+          "x": -4.3904,
+          "y": 3.6209,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 3,
+          "x": -4.9068,
+          "y": 3.5265,
+          "yaw": 2.617994
+        },
+        {
+          "class_id": 1,
+          "x": -4.9032,
+          "y": 4.3327,
+          "yaw": 2.617994
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0057",
+      "split": "development",
+      "scene_index": 57,
+      "scene_seed": 61057,
+      "map_id": "dev_03",
+      "map_hash": "15743ca99b708d62ce731726518f3086dbc42ac1ca4ec775f229d9b1a58326cd",
+      "base_world_sha256": "94949ddb335f08c92d38513eefab972a5df3acbf14030fbdd39e865986fb25bc",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0057.sdf",
+      "world_sha256": "589d486fd8bfe509285b2ed4cfd6d1573f038f27d6247e27f3ada61b7eb68d34",
+      "robot_pose": {
+        "x": -2.675,
+        "y": -3.175,
+        "yaw": 2.356194
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.3326,
+          "y": -1.9234,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 2,
+          "x": -3.8276,
+          "y": -1.8527,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 4,
+          "x": -4.3933,
+          "y": -1.9941,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 3,
+          "x": -4.9165,
+          "y": -1.9517,
+          "yaw": 2.356194
+        },
+        {
+          "class_id": 1,
+          "x": -4.7044,
+          "y": -1.1739,
+          "yaw": 2.356194
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0058",
+      "split": "development",
+      "scene_index": 58,
+      "scene_seed": 61058,
+      "map_id": "dev_04",
+      "map_hash": "7adf35729b250a454d18734803f6b1de5e3b1bebab202c28def9ff5c836f886f",
+      "base_world_sha256": "2edc416fbe2c11e48ace038874e8fe4ae41f04a0d0b8857ddd8c58abc0d56845",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0058.sdf",
+      "world_sha256": "9ec2c29b2498bd618968aea832a0963df54508a77a189e9f052a454c701829e6",
+      "robot_pose": {
+        "x": -4.525,
+        "y": 4.225,
+        "yaw": -0.523599
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": -3.5659,
+          "y": 3.1863,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 2,
+          "x": -3.0695,
+          "y": 3.2461,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 4,
+          "x": -2.5596,
+          "y": 3.5291,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 3,
+          "x": -2.0432,
+          "y": 3.6235,
+          "yaw": -0.523599
+        },
+        {
+          "class_id": 1,
+          "x": -2.0468,
+          "y": 2.8173,
+          "yaw": -0.523599
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    },
+    {
+      "scene_id": "development_0059",
+      "split": "development",
+      "scene_index": 59,
+      "scene_seed": 61059,
+      "map_id": "dev_05",
+      "map_hash": "13a3c6d1428f9dd0e197a0c046633a507cca83dd253a8e8415a930acedf3a697",
+      "base_world_sha256": "38d73df9f94ae82b5979819777d143891de26e77f3b9786df58809467ecd524a",
+      "world_path": "data/semantic_gazebo/development/worlds/development_0059.sdf",
+      "world_sha256": "c3dfc97c381da30202a92f54bb2f20bcb24d880d147d231ff7d24d864d907adb",
+      "robot_pose": {
+        "x": 2.125,
+        "y": 0.225,
+        "yaw": -1.570796
+      },
+      "props": [
+        {
+          "class_id": 5,
+          "x": 1.705,
+          "y": -1.125,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 2,
+          "x": 2.005,
+          "y": -1.525,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 4,
+          "x": 2.505,
+          "y": -1.825,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 3,
+          "x": 2.845,
+          "y": -2.225,
+          "yaw": -1.570796
+        },
+        {
+          "class_id": 1,
+          "x": 2.145,
+          "y": -2.625,
+          "yaw": -1.570796
+        }
+      ],
+      "camera": {
+        "width": 640,
+        "height": 480,
+        "horizontal_fov_rad": 1.047
+      },
+      "evaluation_only": true
+    }
+  ]
+}

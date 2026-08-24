@@ -1,0 +1,504 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <world name="default">
+    <!-- DATASET AUTHORING ONLY: evaluation labels and staged props never enter navigation worlds. --><plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+
+    <light name="sun" type="directional">
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.716 0.693 0.775 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <direction>-0.5 0.3 -0.9</direction>
+    </light>
+    <light name="fill" type="directional">
+      <cast_shadows>0</cast_shadows>
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.430 0.442 0.381 1</diffuse>
+      <specular>0.05 0.05 0.05 1</specular>
+      <direction>0.6 -0.4 -0.8</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+          <material>
+            <ambient>0.55 0.55 0.58 1</ambient>
+            <diffuse>0.62 0.62 0.65 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_000">
+      <static>true</static>
+      <pose>0.0000 5.4400 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>14.0000 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>14.0000 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_001">
+      <static>true</static>
+      <pose>0.0000 -5.4400 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>14.0000 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>14.0000 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_002">
+      <static>true</static>
+      <pose>-6.9400 0.0000 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 11.0000 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 11.0000 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_003">
+      <static>true</static>
+      <pose>6.9400 0.0000 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 11.0000 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 11.0000 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_004">
+      <static>true</static>
+      <pose>2.0413 -2.4301 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 5.8997 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 5.8997 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_005">
+      <static>true</static>
+      <pose>2.0413 3.8499 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 3.0603 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 3.0603 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_006">
+      <static>true</static>
+      <pose>-5.5791 -1.7478 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.6018 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.6018 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_007">
+      <static>true</static>
+      <pose>-0.2184 -1.7478 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>4.5195 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4.5195 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_008">
+      <static>true</static>
+      <pose>-2.5002 -4.9006 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 0.9589 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 0.9589 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_009">
+      <static>true</static>
+      <pose>-2.5002 -2.1844 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 0.8734 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 0.8734 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_010">
+      <static>true</static>
+      <pose>-1.2133 -1.2897 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 0.9161 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 0.9161 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_011">
+      <static>true</static>
+      <pose>-1.2133 3.1742 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1200 4.4117 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1200 4.4117 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_012">
+      <static>true</static>
+      <pose>-6.1351 1.9407 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.4898 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.4898 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_013">
+      <static>true</static>
+      <pose>-2.4018 1.9407 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.3768 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.3768 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_014">
+      <static>true</static>
+      <pose>-0.9766 1.8080 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4735 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4735 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_015">
+      <static>true</static>
+      <pose>1.5508 1.8080 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.9812 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.9812 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_016">
+      <static>true</static>
+      <pose>2.4689 0.7246 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.8552 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.8552 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="wall_017">
+      <static>true</static>
+      <pose>5.7883 0.7246 0.6000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.1835 0.1200 1.2000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.1835 0.1200 1.2000</size></box></geometry>
+          <material>
+            <ambient>0.72 0.70 0.66 1</ambient>
+            <diffuse>0.72 0.70 0.66 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_018">
+      <static>true</static>
+      <pose>4.1750 -3.7750 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.5675 0.3055 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.5675 0.3055 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_019">
+      <static>true</static>
+      <pose>4.1250 3.6750 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4563 0.5693 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4563 0.5693 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_020">
+      <static>true</static>
+      <pose>4.7250 -1.6250 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.5933 0.5315 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.5933 0.5315 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_021">
+      <static>true</static>
+      <pose>5.4750 3.6250 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3070 0.3204 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3070 0.3204 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_022">
+      <static>true</static>
+      <pose>3.8250 2.4250 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4169 0.3859 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4169 0.3859 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_023">
+      <static>true</static>
+      <pose>5.1250 2.3250 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4850 0.4659 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4850 0.4659 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_024">
+      <static>true</static>
+      <pose>-5.4750 3.5750 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.5166 0.5575 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.5166 0.5575 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_025">
+      <static>true</static>
+      <pose>-1.1250 -3.6750 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3927 0.5454 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3927 0.5454 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+
+    <model name="obstacle_026">
+      <static>true</static>
+      <pose>-4.6750 0.1250 0.2500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.5292 0.4279 0.5000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.5292 0.4279 0.5000</size></box></geometry>
+          <material>
+            <ambient>0.35 0.42 0.55 1</ambient>
+            <diffuse>0.35 0.42 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model>
+  <model name="dataset_validation_0003_unknown"><static>true</static><pose>-0.0377 1.0313 0.38 0 0 -2.879793</pose><link name="link"><visual name="body"><geometry><sphere><radius>0.366</radius></sphere></geometry><material><ambient>0.540 0.261 0.633 1</ambient><diffuse>0.540 0.261 0.633 1</diffuse></material></visual></link><plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>5</label></plugin></model><model name="dataset_validation_0003_person"><static>true</static><pose>-0.3464 0.638 0.0 0 0 -2.879793</pose><link name="link"><visual name="body"><pose>0 0 0.72 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>1.15</length></cylinder></geometry><material><ambient>0.701 0.206 0.168 1</ambient><diffuse>0.701 0.206 0.168 1</diffuse></material></visual><visual name="head"><pose>0 0 1.43 0 0 0</pose><geometry><sphere><radius>0.22</radius></sphere></geometry><material><ambient>0.701 0.206 0.168 1</ambient><diffuse>0.701 0.206 0.168 1</diffuse></material></visual></link><plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>2</label></plugin></model><model name="dataset_validation_0003_glass"><static>true</static><pose>-0.5068 0.0774 0.72 0 0 -2.879793</pose><link name="link"><visual name="panel"><geometry><box><size>0.06 0.72 1.35</size></box></geometry><material><ambient>0.333 0.684 0.779 1</ambient><diffuse>0.333 0.684 0.779 1</diffuse></material><transparency>0.55</transparency></visual></link><plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>4</label></plugin></model><model name="dataset_validation_0003_passage"><static>true</static><pose>-0.8052 -0.3546 0.0 0 0 -2.879793</pose><link name="link"><visual name="left"><pose>0 0.43 0.75 0 0 0</pose><geometry><box><size>0.13 0.13 1.5</size></box></geometry><material><ambient>0.163 0.563 0.290 1</ambient><diffuse>0.163 0.563 0.290 1</diffuse></material></visual><visual name="right"><pose>0 -0.43 0.75 0 0 0</pose><geometry><box><size>0.13 0.13 1.5</size></box></geometry><material><ambient>0.163 0.563 0.290 1</ambient><diffuse>0.163 0.563 0.290 1</diffuse></material></visual><visual name="top"><pose>0 0 1.48 0 0 0</pose><geometry><box><size>0.13 0.99 0.13</size></box></geometry><material><ambient>0.163 0.563 0.290 1</ambient><diffuse>0.163 0.563 0.290 1</diffuse></material></visual></link><plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>3</label></plugin></model><model name="dataset_validation_0003_fixed"><static>true</static><pose>-1.3727 0.218 0.45 0 0 -2.879793</pose><link name="link"><visual name="body"><geometry><box><size>0.448 0.441 0.921</size></box></geometry><material><ambient>0.373 0.447 0.586 1</ambient><diffuse>0.373 0.447 0.586 1</diffuse></material></visual></link><plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>1</label></plugin></model></world>
+</sdf>
