@@ -39,7 +39,8 @@ def test_generated_routes_carry_a_start_yaw():
         for r in spec["routes"]:
             found = True
             assert "yaw" in r["start"], f"{r['route_id']} has no start yaw"
-            assert -math.pi <= float(r["start"]["yaw"]) <= math.pi
+            # Epsilon covers decimal rounding of a value that can sit exactly at pi.
+            assert -math.pi - 1e-6 <= float(r["start"]["yaw"]) <= math.pi + 1e-6
     assert found, "no generated validation routes to check"
 
 

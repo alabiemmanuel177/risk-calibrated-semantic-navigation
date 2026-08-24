@@ -122,7 +122,7 @@ def shortest_path_m(
     blocked, meta = load_map(map_yaml)
     h, w = blocked.shape
     res = float(meta["resolution"])
-    grid = inflate(blocked, int(round(robot_radius_m / res)))
+    grid = inflate(blocked, int(math.ceil(robot_radius_m / res)))
 
     sr, sc = world_to_cell(*start_xy, meta, h)
     gr, gc = world_to_cell(*goal_xy, meta, h)

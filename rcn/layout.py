@@ -25,6 +25,15 @@ ROBOT_RADIUS_M = 0.22
 # body still sits in high-cost or lethal costmap space, and the planner reports
 # 'Failed to create plan' for a gap the robot would physically fit through.
 NAV_INFLATION_M = 0.55
+# Clearance required between an obstacle CENTRE and anything else. An obstacle is
+# up to 0.6 m across, so a 0.75 m centre clearance leaves only 0.45 m of gap; once
+# the planner inflates both sides by the 0.22 m inscribed radius that gap becomes
+# 0.01 m and is lethal. The map still looks open and the planner reports
+# 'Failed to create plan' for a corridor a person would call passable.
+OBSTACLE_CLEARANCE_M = 1.35
+# Connectivity is checked with margin over the inscribed radius so the generator is
+# never more permissive than the planner.
+CONNECTIVITY_RADIUS_M = 0.30
 
 
 @dataclass(frozen=True)
@@ -146,7 +155,7 @@ def reachable_fraction(layout: "Layout", robot_radius_m: float) -> float:
     from rcn.shortest_path import inflate
 
     grid = inflate(layout.occupancy() == 0,
-                   int(round(robot_radius_m / layout.resolution)))
+                   int(math.ceil(robot_radius_m / layout.resolution)))
     free = np.argwhere(~grid)
     if len(free) == 0:
         return 0.0
@@ -214,7 +223,7 @@ def generate(
     # A 0.6 m box dropped into a 1.0 m doorway seals a room; the layout still looks
     # plausible and several routes quietly become unreachable.
     layout = Layout(map_id, seed, width_m, height_m, resolution, list(boxes))
-    candidates = layout.free_cells(clearance_m=0.75)
+    candidates = layout.free_cells(clearance_m=OBSTACLE_CLEARANCE_M)
     rng.shuffle(candidates)
     placed = 0
     for (x, y) in candidates:
@@ -226,7 +235,7 @@ def generate(
         trial = Box(x, y, rng.uniform(0.3, 0.6), rng.uniform(0.3, 0.6),
                     kind="obstacle", height=0.5)
         probe = Layout(map_id, seed, width_m, height_m, resolution, boxes + [trial])
-        if reachable_fraction(probe, ROBOT_RADIUS_M) < 0.98:
+        if reachable_fraction(probe, CONNECTIVITY_RADIUS_M) < 1.0:
             continue           # this obstacle would cut the map; skip it
         boxes.append(trial)
         placed += 1

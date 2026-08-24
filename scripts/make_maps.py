@@ -37,6 +37,11 @@ ROBOT_RADIUS_M = 0.22
 # Chosen at 0.22 m, a goal is physically free but sits in costmap space the planner
 # treats as unusable, and every long route fails with 'Failed to create plan'.
 ENDPOINT_CLEARANCE_M = 0.60
+# Reachability is judged with margin over the inscribed radius, so a route is never
+# proposed through a gap the planner treats as lethal. The SPL denominator is still
+# measured on the true inscribed-radius grid, since that is what the robot can
+# physically traverse.
+PLANNING_RADIUS_M = 0.30
 GOAL_TOL_M = 0.25
 
 
@@ -50,8 +55,9 @@ def propose_routes(map_yaml: pathlib.Path, n_routes: int, seed: int) -> list[dic
     #                and is therefore the correct grid for the SPL denominator.
     #   `endpoints`: inflation radius. Defines where a start or goal may be placed so
     #                the planner will accept it.
-    grid = inflate(blocked, int(round(ROBOT_RADIUS_M / res)))
-    endpoints = inflate(blocked, int(round(ENDPOINT_CLEARANCE_M / res)))
+    grid = inflate(blocked, math.ceil(ROBOT_RADIUS_M / res))
+    plan_grid = inflate(blocked, math.ceil(PLANNING_RADIUS_M / res))
+    endpoints = inflate(blocked, math.ceil(ENDPOINT_CLEARANCE_M / res))
     free = np.argwhere(~endpoints)
     if len(free) == 0:
         raise SystemExit(
@@ -63,11 +69,14 @@ def propose_routes(map_yaml: pathlib.Path, n_routes: int, seed: int) -> list[dic
     best = None
     for _ in range(12):
         r, c = free[rng.integers(len(free))]
-        field = dijkstra_field(grid, (int(r), int(c)), res)
+        field = dijkstra_field(plan_grid, (int(r), int(c)), res)
         reach = np.isfinite(field).sum()
         if best is None or reach > best[0]:
             best = (reach, (int(r), int(c)), field)
     _, start_rc, field = best
+    # Denominator on the physically-traversable grid; candidate selection on the
+    # conservative one above.
+    true_field = dijkstra_field(grid, start_rc, res)
 
     finite = field[np.isfinite(field)]
     dmax = float(finite.max())
@@ -104,12 +113,14 @@ def propose_routes(map_yaml: pathlib.Path, n_routes: int, seed: int) -> list[dic
         # The controller then has to rotate out of a corner before it can make progress,
         # and the default progress checker aborts the episode first. That is an artefact
         # of route generation, not a property of the navigation system under test.
-        start_yaw = round(math.atan2(gy - start_xy[1], gx - start_xy[0]), 4)
+        # Six decimals, not four: rounding atan2 to four can produce 3.1416, which
+        # is outside [-pi, pi] and trips any downstream range check.
+        start_yaw = round(math.atan2(gy - start_xy[1], gx - start_xy[0]), 6)
         routes.append({
             "route_id": f"{map_yaml.parent.name}_r{i}",
             "start": {"x": start_xy[0], "y": start_xy[1], "yaw": start_yaw},
             "goal": {"x": gx, "y": gy},
-            "shortest_path_m": round(float(field[pick]), 3),
+            "shortest_path_m": round(float(true_field[pick]), 3),
             "length_class": cls,
             "tags": [],
             "s0_clean_verified": False,

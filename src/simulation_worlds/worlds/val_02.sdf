@@ -426,13 +426,13 @@
 
     <model name="obstacle_022">
       <static>true</static>
-      <pose>-4.2750 3.9250 0.2500 0 0 0</pose>
+      <pose>-5.3250 3.4750 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.5374 0.5968 0.5000</size></box></geometry>
+          <geometry><box><size>0.5728 0.4636 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.5374 0.5968 0.5000</size></box></geometry>
+          <geometry><box><size>0.5728 0.4636 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -443,13 +443,13 @@
 
     <model name="obstacle_023">
       <static>true</static>
-      <pose>5.2750 1.7250 0.2500 0 0 0</pose>
+      <pose>5.1250 -2.7250 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.4075 0.3829 0.5000</size></box></geometry>
+          <geometry><box><size>0.4566 0.3715 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.4075 0.3829 0.5000</size></box></geometry>
+          <geometry><box><size>0.4566 0.3715 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -460,13 +460,13 @@
 
     <model name="obstacle_024">
       <static>true</static>
-      <pose>-0.5750 -0.2250 0.2500 0 0 0</pose>
+      <pose>1.8750 -3.1750 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.3474 0.4566 0.5000</size></box></geometry>
+          <geometry><box><size>0.5677 0.5547 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.3474 0.4566 0.5000</size></box></geometry>
+          <geometry><box><size>0.5677 0.5547 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -477,13 +477,13 @@
 
     <model name="obstacle_025">
       <static>true</static>
-      <pose>-1.3750 -4.5250 0.2500 0 0 0</pose>
+      <pose>-1.7750 0.3250 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.4721 0.3208 0.5000</size></box></geometry>
+          <geometry><box><size>0.5293 0.4597 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.4721 0.3208 0.5000</size></box></geometry>
+          <geometry><box><size>0.5293 0.4597 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -494,13 +494,13 @@
 
     <model name="obstacle_026">
       <static>true</static>
-      <pose>-2.0750 -2.5750 0.2500 0 0 0</pose>
+      <pose>-5.4250 -2.6750 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.5718 0.5255 0.5000</size></box></geometry>
+          <geometry><box><size>0.5453 0.5323 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.5718 0.5255 0.5000</size></box></geometry>
+          <geometry><box><size>0.5453 0.5323 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -511,13 +511,13 @@
 
     <model name="obstacle_027">
       <static>true</static>
-      <pose>2.9750 -2.0750 0.2500 0 0 0</pose>
+      <pose>2.1750 -1.8750 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.3655 0.3064 0.5000</size></box></geometry>
+          <geometry><box><size>0.4889 0.4932 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.3655 0.3064 0.5000</size></box></geometry>
+          <geometry><box><size>0.4889 0.4932 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -528,13 +528,13 @@
 
     <model name="obstacle_028">
       <static>true</static>
-      <pose>2.5750 2.9250 0.2500 0 0 0</pose>
+      <pose>1.7750 3.7250 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.5837 0.4007 0.5000</size></box></geometry>
+          <geometry><box><size>0.5918 0.4806 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.5837 0.4007 0.5000</size></box></geometry>
+          <geometry><box><size>0.5918 0.4806 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -545,13 +545,13 @@
 
     <model name="obstacle_029">
       <static>true</static>
-      <pose>-4.3750 0.1250 0.2500 0 0 0</pose>
+      <pose>-1.5750 -2.8250 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.3138 0.5544 0.5000</size></box></geometry>
+          <geometry><box><size>0.4306 0.4281 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.3138 0.5544 0.5000</size></box></geometry>
+          <geometry><box><size>0.4306 0.4281 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
@@ -562,13 +562,13 @@
 
     <model name="obstacle_030">
       <static>true</static>
-      <pose>5.4250 3.2250 0.2500 0 0 0</pose>
+      <pose>1.8750 2.2250 0.2500 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.5416 0.3094 0.5000</size></box></geometry>
+          <geometry><box><size>0.5989 0.4502 0.5000</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.5416 0.3094 0.5000</size></box></geometry>
+          <geometry><box><size>0.5989 0.4502 0.5000</size></box></geometry>
           <material>
             <ambient>0.35 0.42 0.55 1</ambient>
             <diffuse>0.35 0.42 0.55 1</diffuse>
