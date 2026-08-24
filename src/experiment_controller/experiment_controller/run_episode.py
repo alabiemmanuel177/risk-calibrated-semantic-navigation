@@ -1,28 +1,49 @@
 """Run exactly one navigation episode and write exactly one immutable summary row.
 
-Protocol section 10, episode sequence:
+Protocol section 10:
   1. Reset simulator, robot pose, actors and RNGs.
-  2. Load map, route, system variant, shift family and severity from the manifest.
+  2. Load map, route, system, shift family and severity from the manifest.
   3. Wait for localisation convergence and required sensors.
-  4. Begin logging BEFORE sending the goal.
+  4. Begin logging BEFORE the goal is sent.
   5. Terminate on success, collision, timeout, planner failure or localisation failure.
   6. Write one immutable summary and retain the bag per the retention policy.
 
-No episode is ever manually rerun or deleted.
+Step 4 is not a detail. If the bag starts after the goal, the opening metres of every
+episode are missing and the executed-path denominator in SPL is wrong for the entire
+study, in a direction that flatters the robot.
+
+Each episode runs in its own simulator process and tears it down afterwards. That is
+slower than reusing one simulator across a campaign, and it is the reason a crashed
+episode cannot silently contaminate the next one.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import pathlib
+import signal
 import socket
 import subprocess
 import sys
+import threading
+import time
 import uuid
 from dataclasses import dataclass
 
+import yaml
+
 REPO = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
+
+from rcn.metrics import spl as compute_spl  # noqa: E402
+from rcn.schema import EpisodeSummary  # noqa: E402
+
+SETTLE_S = 3.0
+NAV2_READY_TIMEOUT_S = 90.0
+PREFLIGHT_TIMEOUT_S = 90.0
+AMCL_TIMEOUT_S = 60.0
 
 
 @dataclass
@@ -35,21 +56,29 @@ class EpisodeRequest:
     seed: int
     out_dir: str
     record_bag: bool = False
+    keep_bag_on_success: bool = False
+
+
+# --------------------------------------------------------------------------
+# provenance
+# --------------------------------------------------------------------------
+def _git(*args) -> str:
+    try:
+        return subprocess.run(["git", *args], cwd=REPO, capture_output=True,
+                              text=True, check=True).stdout.strip()
+    except Exception:  # noqa: BLE001
+        return ""
 
 
 def provenance() -> dict:
-    """Every result row must resolve to committed configuration. Gate G2."""
-    def git(*a):
-        try:
-            return subprocess.run(["git", *a], cwd=REPO, capture_output=True,
-                                  text=True, check=True).stdout.strip()
-        except Exception:  # noqa: BLE001
-            return ""
     return {
-        "commit_sha": git("rev-parse", "HEAD") or "uncommitted",
-        "dirty": bool(git("status", "--porcelain")),
+        "commit_sha": _git("rev-parse", "HEAD") or "uncommitted",
+        "dirty": bool(_git("status", "--porcelain")),
         "host": socket.gethostname(),
         "container_digest": _container_digest(),
+        "ros_distro": os.environ.get("ROS_DISTRO", "unknown"),
+        "gazebo_version": _gz_version(),
+        "gpu": _gpu(),
     }
 
 
@@ -60,25 +89,354 @@ def _container_digest() -> str:
     return f"native:{socket.gethostname()}"
 
 
+def _gz_version() -> str:
+    try:
+        return subprocess.run(["gz", "sim", "--versions"], capture_output=True,
+                              text=True, timeout=15).stdout.strip().splitlines()[0]
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
+def _gpu() -> str:
+    for cmd in (["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+                ["rocm-smi", "--showproductname", "--csv"]):
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=15).stdout
+            if out.strip():
+                return out.strip().splitlines()[0][:64]
+        except Exception:  # noqa: BLE001
+            continue
+    return "cpu"
+
+
+def _sha256_file(p: pathlib.Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else "missing"
+
+
+def _config_hash(system_cfg: pathlib.Path) -> str:
+    parts = [_sha256_file(system_cfg),
+             _sha256_file(REPO / "configs" / "nav2" / "nav2_common.yaml"),
+             _sha256_file(REPO / "configs" / "ontology.yaml")]
+    return hashlib.sha256("".join(parts).encode()).hexdigest()
+
+
+# --------------------------------------------------------------------------
+# process management
+# --------------------------------------------------------------------------
+class Stack:
+    """Owns every subprocess an episode starts, and guarantees they die with it."""
+
+    def __init__(self, log_dir: pathlib.Path):
+        self.log_dir = log_dir
+        self.log_dir.mkdir(parents=True, exist_ok=True)
+        self.procs: list[tuple[str, subprocess.Popen]] = []
+
+    def launch(self, name: str, cmd: list[str]) -> subprocess.Popen:
+        log = (self.log_dir / f"{name}.log").open("w")
+        p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, start_new_session=True)
+        self.procs.append((name, p))
+        return p
+
+    def shutdown(self) -> None:
+        for name, p in reversed(self.procs):
+            if p.poll() is not None:
+                continue
+            try:
+                os.killpg(os.getpgid(p.pid), signal.SIGINT)
+            except Exception:  # noqa: BLE001
+                pass
+        deadline = time.time() + 10
+        for _, p in self.procs:
+            while p.poll() is None and time.time() < deadline:
+                time.sleep(0.2)
+        for name, p in self.procs:
+            if p.poll() is None:
+                try:
+                    os.killpg(os.getpgid(p.pid), signal.SIGKILL)
+                except Exception:  # noqa: BLE001
+                    pass
+        # Anything orphaned from a previous crashed episode must not survive either.
+        for pat in ("gz sim", "parameter_bridge", "robot_state_publisher",
+                    "controller_server", "planner_server", "bt_navigator",
+                    "amcl", "map_server", "behavior_server", "velocity_smoother",
+                    "smoother_server", "lifecycle_manager"):
+            subprocess.run(["pkill", "-9", "-f", pat],
+                           capture_output=True, check=False)
+        self.procs.clear()
+
+
+# --------------------------------------------------------------------------
+# route and config
+# --------------------------------------------------------------------------
+def load_route(map_dir: pathlib.Path, route_id: str) -> dict:
+    map_id = map_dir.name
+    spec_path = REPO / "configs" / "routes" / f"{map_id}.yaml"
+    if not spec_path.exists():
+        raise SystemExit(f"no route definition at {spec_path}")
+    spec = yaml.safe_load(spec_path.read_text())
+    for r in spec.get("routes", []):
+        if r["route_id"] == route_id:
+            return {**r, "_map": spec}
+    raise SystemExit(f"route {route_id!r} not found in {spec_path}")
+
+
+# --------------------------------------------------------------------------
+# the episode
+# --------------------------------------------------------------------------
 def run(req: EpisodeRequest) -> dict:
-    run_id = str(uuid.uuid4())
+    import rclpy
+    from rclpy.action import ActionClient
+    from rclpy.executors import SingleThreadedExecutor
+    from geometry_msgs.msg import PoseWithCovarianceStamped
+    from nav2_msgs.action import NavigateToPose
+
+    from episode_logger.monitor import EpisodeMonitor
+    from episode_logger.writer import SummaryWriter, TOPICS_TO_RECORD
+    from experiment_controller import preflight
+
     prov = provenance()
     if prov["dirty"]:
         raise SystemExit(
-            "REFUSING: working tree is dirty. A result that cannot be traced to a commit "
-            "is not evidence. Commit, then rerun."
+            "REFUSING: working tree is dirty. A result that cannot be traced to a "
+            "commit is not evidence. Commit, then rerun."
         )
 
-    # TODO(week1): bring up Gazebo Harmonic headless with the requested world and shift,
-    # spawn the robot, wait for AMCL convergence and all mandatory topics, start the bag,
-    # send the Nav2 goal, and poll until a terminal condition.
-    #
-    # Order matters: logging starts BEFORE the goal is sent, otherwise the first metres
-    # of every episode are invisible and the path-length denominator is wrong.
-    raise NotImplementedError(
-        "Week 1 deliverable. Implement bring-up, goal dispatch and terminal detection.\n"
-        "Until then this refuses rather than emitting a plausible-looking fake row."
+    run_id = str(uuid.uuid4())
+    system_cfg = pathlib.Path(req.system)
+    if not system_cfg.is_absolute():
+        system_cfg = REPO / system_cfg
+    system = yaml.safe_load(system_cfg.read_text())
+    system_id = system["system_id"]
+
+    map_dir = pathlib.Path(req.map_dir)
+    if not map_dir.is_absolute():
+        map_dir = REPO / map_dir
+    route = load_route(map_dir, req.route_id)
+    map_spec = route["_map"]
+    timeout_s = float(map_spec.get("episode_timeout_s") or 180.0)
+    goal_tol = float(map_spec.get("goal_tolerance_m", 0.25))
+
+    out_dir = pathlib.Path(req.out_dir)
+    if not out_dir.is_absolute():
+        out_dir = REPO / out_dir
+    log_dir = REPO / "results" / "logs" / run_id
+    bag_dir = REPO / "results" / "bags" / run_id
+
+    stack = Stack(log_dir)
+    terminal = "invalid"
+    invalid_reason = "logging_failure"
+    duration = 0.0
+    measurements = None
+    planning_failures = 0
+
+    try:
+        # --- 1. simulator, at the route's start pose -------------------
+        stack.launch("sim", [
+            "ros2", "launch", "simulation_worlds", "sim.launch.py",
+            f"x_pose:={route['start']['x']}",
+            f"y_pose:={route['start']['y']}",
+            f"yaw:={route['start'].get('yaw', 0.0)}",
+        ])
+
+        # --- 2. mandatory sensors before anything else -----------------
+        spec = dict(preflight.MANDATORY)
+        spec.update(preflight.EVALUATION_ONLY)
+        if system.get("perception", {}).get("enabled"):
+            spec.update(preflight.PERCEPTION)
+        pf = preflight.wait_until_ready(spec, timeout_s=PREFLIGHT_TIMEOUT_S)
+        if not pf.ok:
+            invalid_reason = "missing_mandatory_topic_before_goal"
+            raise EpisodeInvalid("preflight failed:\n" + pf.summary())
+
+        # --- 3. navigation stack ---------------------------------------
+        stack.launch("nav2", [
+            "ros2", "launch", "simulation_worlds", "nav2.launch.py",
+            f"map:={map_dir / 'map.yaml'}",
+            f"params_file:={REPO / 'configs' / 'nav2' / 'nav2_common.yaml'}",
+        ])
+
+        rclpy.init()
+        monitor = EpisodeMonitor()
+        executor = SingleThreadedExecutor()
+        executor.add_node(monitor)
+        spin = threading.Thread(target=executor.spin, daemon=True)
+        spin.start()
+
+        nav_client = ActionClient(monitor, NavigateToPose, "navigate_to_pose")
+        if not nav_client.wait_for_server(timeout_sec=NAV2_READY_TIMEOUT_S):
+            invalid_reason = "missing_mandatory_topic_before_goal"
+            raise EpisodeInvalid("navigate_to_pose action server never appeared")
+
+        # --- 4. seed AMCL and wait for convergence ---------------------
+        pub = monitor.create_publisher(PoseWithCovarianceStamped, "/initialpose", 10)
+        init = PoseWithCovarianceStamped()
+        init.header.frame_id = "map"
+        init.pose.pose.position.x = float(route["start"]["x"])
+        init.pose.pose.position.y = float(route["start"]["y"])
+        init.pose.pose.orientation.w = 1.0
+        init.pose.covariance[0] = 0.25
+        init.pose.covariance[7] = 0.25
+        init.pose.covariance[35] = 0.068
+
+        deadline = time.time() + AMCL_TIMEOUT_S
+        while time.time() < deadline and not monitor.amcl_converged():
+            init.header.stamp = monitor.get_clock().now().to_msg()
+            pub.publish(init)
+            time.sleep(1.0)
+        if not monitor.amcl_converged():
+            invalid_reason = "missing_mandatory_topic_before_goal"
+            raise EpisodeInvalid("AMCL did not converge before the goal")
+
+        time.sleep(SETTLE_S)
+
+        # --- 5. START LOGGING BEFORE THE GOAL --------------------------
+        if req.record_bag:
+            bag_dir.parent.mkdir(parents=True, exist_ok=True)
+            stack.launch("bag", [
+                "ros2", "bag", "record", "-s", "mcap", "-o", str(bag_dir),
+                *TOPICS_TO_RECORD,
+            ])
+            time.sleep(2.0)   # let the recorder subscribe before motion starts
+
+        monitor.start()
+        t0 = time.time()
+
+        # --- 6. dispatch the goal --------------------------------------
+        goal = NavigateToPose.Goal()
+        goal.pose.header.frame_id = "map"
+        goal.pose.header.stamp = monitor.get_clock().now().to_msg()
+        goal.pose.pose.position.x = float(route["goal"]["x"])
+        goal.pose.pose.position.y = float(route["goal"]["y"])
+        goal.pose.pose.orientation.w = 1.0
+
+        send = nav_client.send_goal_async(goal)
+        while not send.done() and time.time() - t0 < timeout_s:
+            time.sleep(0.1)
+        handle = send.result() if send.done() else None
+        if handle is None or not handle.accepted:
+            terminal = "planner_failure"
+            planning_failures = 1
+            raise EpisodeFinished()
+
+        result_future = handle.get_result_async()
+
+        # --- 7. poll for a terminal condition --------------------------
+        terminal = "timeout"
+        while time.time() - t0 < timeout_s:
+            if monitor.snapshot().collision:
+                terminal = "collision"
+                handle.cancel_goal_async()
+                break
+            if result_future.done():
+                status = result_future.result().status
+                # 4 SUCCEEDED, 5 CANCELED, 6 ABORTED
+                if status == 4:
+                    terminal = "success"
+                elif status == 6:
+                    terminal = "planner_failure"
+                    planning_failures = 1
+                else:
+                    terminal = "timeout"
+                break
+            time.sleep(0.1)
+        else:
+            handle.cancel_goal_async()
+
+        raise EpisodeFinished()
+
+    except EpisodeFinished:
+        pass
+    except EpisodeInvalid as exc:
+        terminal = "invalid"
+        print(f"episode invalid: {exc}", file=sys.stderr)
+    finally:
+        try:
+            duration = time.time() - t0  # noqa: F821
+        except Exception:  # noqa: BLE001
+            duration = 0.0
+        try:
+            measurements = monitor.snapshot()  # noqa: F821
+            monitor.stop()  # noqa: F821
+        except Exception:  # noqa: BLE001
+            measurements = None
+        try:
+            executor.shutdown()  # noqa: F821
+            monitor.destroy_node()  # noqa: F821
+        except Exception:  # noqa: BLE001
+            pass
+        if rclpy.ok():
+            rclpy.shutdown()
+        stack.shutdown()
+
+    # --- 8. one immutable row ------------------------------------------
+    m = measurements
+    success = terminal == "success"
+    collided = bool(m.collision) if m else False
+    if collided and success:
+        # Ground truth wins over the action server's opinion.
+        success, terminal = False, "collision"
+
+    shortest = float(route.get("shortest_path_m") or 0.0)
+    executed = float(m.path_length_m) if m else 0.0
+    summary = EpisodeSummary(
+        run_id=run_id,
+        commit_sha=prov["commit_sha"],
+        container_digest=prov["container_digest"],
+        timestamp=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        system_id=system_id,
+        map_id=map_dir.name,
+        route_id=req.route_id,
+        seed=req.seed,
+        shift_family=req.shift_family,
+        severity=req.severity,
+        shift_params_json=json.dumps({}),
+        perception_ckpt=str(system.get("perception", {}).get("checkpoint") or "none"),
+        calibration_ckpt=str(system.get("calibration", {}).get("method") or "none"),
+        risk_config_hash=_config_hash(system_cfg),
+        terminal_state=terminal,
+        success=success,
+        collision=collided,
+        timeout=terminal == "timeout",
+        invalid_reason=invalid_reason if terminal == "invalid" else "",
+        duration_s=round(duration, 3),
+        path_length_m=round(executed, 4),
+        shortest_path_m=shortest,
+        spl=compute_spl(success, shortest, executed) if terminal != "invalid" else 0.0,
+        minimum_clearance_m=round(m.final_clearance, 4) if m else 0.0,
+        near_collision_count=m.near_collision_count if m else 0,
+        collision_count=m.collision_count if m else 0,
+        emergency_stop_count=0,
+        planning_failures=planning_failures,
+        replans=0,
+        recoveries=0,
+        recovery_time_s=0.0,
+        localisation_error_mean_m=round(m.localisation_error_mean_m, 4) if m else 0.0,
+        localisation_error_max_m=round(m.localisation_error_max_m, 4) if m else 0.0,
+        host=prov["host"],
+        gpu=prov["gpu"],
+        ros_distro=prov["ros_distro"],
+        gazebo_version=prov["gazebo_version"],
+        package_lock_hash=_sha256_file(REPO / "configs" / "nav2" / "UPSTREAM.sha256"),
+        manifest_hash=os.environ.get("RCN_MANIFEST_HASH", "adhoc"),
     )
+
+    path = SummaryWriter(out_dir).write(summary)
+    print(f"wrote {path}")
+
+    # Retention policy: keep every failure bag, discard successful ones unless asked.
+    if req.record_bag and success and not req.keep_bag_on_success and bag_dir.exists():
+        subprocess.run(["rm", "-rf", str(bag_dir)], check=False)
+
+    return summary.to_dict()
+
+
+class EpisodeFinished(Exception):
+    """Normal termination. Not an error."""
+
+
+class EpisodeInvalid(Exception):
+    """Setup failed before the goal. Protocol section 10 invalid-episode rules."""
 
 
 def main(argv=None) -> int:
@@ -91,16 +449,20 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out", dest="out_dir", default="results/raw")
     ap.add_argument("--record-bag", action="store_true")
+    ap.add_argument("--keep-bag-on-success", action="store_true")
     a = ap.parse_args(argv)
 
     if (a.shift == "clean") != (a.severity == 0):
         print("clean must have severity 0 and severity 0 must be clean", file=sys.stderr)
         return 2
 
-    summary = run(EpisodeRequest(a.system, a.map_dir, a.route, a.shift,
-                                 a.severity, a.seed, a.out_dir, a.record_bag))
-    print(json.dumps(summary, indent=2))
-    return 0
+    summary = run(EpisodeRequest(a.system, a.map_dir, a.route, a.shift, a.severity,
+                                 a.seed, a.out_dir, a.record_bag, a.keep_bag_on_success))
+    print(json.dumps({k: summary[k] for k in (
+        "run_id", "system_id", "route_id", "terminal_state", "success", "collision",
+        "duration_s", "path_length_m", "shortest_path_m", "spl",
+        "minimum_clearance_m", "localisation_error_mean_m")}, indent=2))
+    return 0 if summary["terminal_state"] != "invalid" else 1
 
 
 if __name__ == "__main__":

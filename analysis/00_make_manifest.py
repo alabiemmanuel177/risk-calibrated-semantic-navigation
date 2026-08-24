@@ -22,6 +22,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SYSTEMS = ["S0", "S1", "S2", "S3"]          # S4 runs as a separate extension campaign
 SHIFTS = ["lighting", "texture", "camera", "novelty", "dynamic", "layout"]
 
+# Map ids carry their split as a prefix so a test map can never be loaded for a
+# pilot by a slicing accident.
+SPLIT_PREFIX = {"development": "dev_", "validation": "val_", "test": "test_"}
+
 CAMPAIGNS = {
     "pilot":        dict(split="validation", seeds=2, routes=3, systems=SYSTEMS,
                          shifts=SHIFTS, severities=[1, 2, 3]),
@@ -39,7 +43,7 @@ def load_routes(split: str, n_routes: int):
         if path.name.startswith("_"):
             continue
         spec = yaml.safe_load(path.read_text()) or {}
-        if not str(spec.get("map_id", "")).startswith(split[:4]):
+        if not str(spec.get("map_id", "")).startswith(SPLIT_PREFIX[split]):
             continue
         if not spec.get("frozen"):
             raise SystemExit(f"REFUSING: {path} is not frozen. Freeze routes before a campaign.")

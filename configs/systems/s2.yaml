@@ -13,7 +13,8 @@ costmap:
   layers: [static_layer, obstacle_layer, semantic_risk_layer, inflation_layer]
   semantic_layer_enabled: true
 planner:
-  global: NavfnPlanner
-  local: DWBLocalPlanner
+  global: nav2_navfn_planner::NavfnPlanner
+  local: nav2_mppi_controller::MPPIController
+  params: configs/nav2/nav2_common.yaml
 recovery:
   uncertainty_triggered: false

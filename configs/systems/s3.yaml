@@ -25,7 +25,8 @@ risk:
     decay_half_life_s: null
   cost_range: [0, 252]        # 253-255 reserved by Nav2 for lethal / inscribed / unknown
 planner:
-  global: NavfnPlanner
-  local: DWBLocalPlanner
+  global: nav2_navfn_planner::NavfnPlanner
+  local: nav2_mppi_controller::MPPIController
+  params: configs/nav2/nav2_common.yaml
 recovery:
   uncertainty_triggered: false

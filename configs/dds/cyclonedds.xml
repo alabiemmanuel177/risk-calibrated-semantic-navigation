@@ -19,6 +19,7 @@
         <NetworkInterface address="127.0.0.1" multicast="false"/>
       </Interfaces>
       <AllowMulticast>false</AllowMulticast>
+      <FragmentSize>60000B</FragmentSize>
       <MaxMessageSize>65500B</MaxMessageSize>
     </General>
     <Internal>
@@ -32,7 +33,6 @@
       -->
       <SocketReceiveBufferSize min="10MB" max="10MB"/>
       <SocketSendBufferSize min="10MB" max="10MB"/>
-      <FragmentSize>60000B</FragmentSize>
       <MaxSampleSize>16MB</MaxSampleSize>
     </Internal>
     <Discovery>
