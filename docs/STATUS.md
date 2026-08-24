@@ -227,3 +227,10 @@ that cannot be traced to a commit is not evidence.
 The serial pilot measured approximately 94 episodes/hour. Three isolated workers are
 expected to reduce the remaining wall time from roughly 38.5 hours to 13-16 hours,
 subject to shared GPU contention measured by the required smoke.
+
+The required three-worker smoke passed at commit `874c8b0`: three concurrent
+development episodes completed successfully in 33.411 s (323 effective episodes/hour),
+with zero collisions, invalid rows, post-run nodes or orphan processes. Worker-specific
+ROS and Gazebo log roots were present. Evidence is in
+`results/derived/parallel_worker_smoke.json`; the pilot lock must now be replaced before
+resumption.

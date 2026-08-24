@@ -1,0 +1,60 @@
+{
+  "protocol_version": "1.2",
+  "source_commit_sha": "874c8b0b359ba4212c2d16a4f62f7acc92ff07be",
+  "manifest_tag": "adhoc-parallel-smoke-v1",
+  "workers": 3,
+  "worker_ids": [
+    "pilot-smoke-w0",
+    "pilot-smoke-w1",
+    "pilot-smoke-w2"
+  ],
+  "ros_domain_ids": [60, 61, 62],
+  "gazebo_partitions": [
+    "pilot-smoke-w0",
+    "pilot-smoke-w1",
+    "pilot-smoke-w2"
+  ],
+  "wall_time_s": 33.411,
+  "effective_episodes_per_hour": 323,
+  "episodes": 3,
+  "schema_valid": true,
+  "unique_cells": true,
+  "successes": 3,
+  "collisions": 0,
+  "invalid": 0,
+  "post_run_orphan_count": 0,
+  "post_run_nodes_by_domain": {
+    "60": 0,
+    "61": 0,
+    "62": 0
+  },
+  "runs": [
+    {
+      "run_id": "250d2c78-97fc-4299-b9cc-b4ef94df97e6",
+      "route_id": "dev_00_r0",
+      "seed": 910,
+      "duration_s": 8.707,
+      "terminal_state": "success",
+      "collision": false,
+      "localisation_error_mean_m": 0.0246
+    },
+    {
+      "run_id": "82cc9617-6d8d-41f6-b3dd-161c05aeeca7",
+      "route_id": "dev_00_r1",
+      "seed": 911,
+      "duration_s": 19.414,
+      "terminal_state": "success",
+      "collision": false,
+      "localisation_error_mean_m": 0.0559
+    },
+    {
+      "run_id": "7a7eae5f-d519-4a5c-bf07-bf1b2b1a42b3",
+      "route_id": "dev_00_r0",
+      "seed": 912,
+      "duration_s": 8.707,
+      "terminal_state": "success",
+      "collision": false,
+      "localisation_error_mean_m": 0.0278
+    }
+  ]
+}
