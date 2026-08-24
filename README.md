@@ -10,7 +10,7 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 
 | Gate | Description | State |
 | --- | --- | --- |
-| G0 | Environment: fresh setup launches a headless smoke test | NOT PASSED |
+| G0 | Environment: fresh setup launches a headless smoke test | PASSED 2026-08-24 |
 | G1 | Baseline: S0 >= 90% success on clean validation routes | NOT PASSED |
 | G2 | Logging: every run has complete provenance and terminal state | NOT PASSED |
 | G3 | Perception: model beats trivial baseline, calibration evaluable | NOT PASSED |
