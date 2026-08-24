@@ -21,3 +21,39 @@ Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 - Gate G0. Headless `gz sim` completes 50 iterations. All seven workspace packages
   build, including the `risk_costmap_layer` Nav2 plugin. `scripts/smoke_test.sh`
   clears every preflight check and stops at the unimplemented episode, as designed.
+
+## [0.2.0] - 2026-08-24
+### Added
+- Robot description derived from the vendored upstream waffle by an asserting patch
+  script: 10 Hz LiDAR, 640x480 RGB-D at 10 Hz, frozen 0.35 m/s and 1.0 rad/s limits,
+  contact sensor and pose publisher for ground truth.
+- dev_00 world and map, ros_gz bridge, sim and Nav2 launch files.
+- `preflight.py`: mandatory-topic rate check before any goal is dispatched.
+- `monitor.py`: ground-truth measurement of path length, clearance, collisions and
+  localisation error.
+- `run_episode.py`: full episode orchestration, bag started before goal dispatch.
+- `rcn/shortest_path.py`: Dijkstra SPL denominator on the inflated occupancy grid.
+- Nav2 parameters derived from stock, changing only the frozen kinematic limits.
+- `scripts/env.sh` and `configs/dds/cyclonedds.xml` for host-local deterministic
+  discovery; `scripts/tune_kernel_buffers.sh` for full-resolution image transport.
+
+### Fixed
+- Loopback carries no MULTICAST flag on this host, so all Gazebo and DDS discovery
+  failed. Pinned to loopback unicast.
+- Contact and pose topics needed explicit `gz_topic_name` mappings.
+- Camera frames exceeded the default UDP receive buffer; raised via sysctl.
+- rclpy context was re-initialised after preflight shut it down, leaving every later
+  subscription silently dead.
+- SPL was computed from an unrounded path length but stored rounded, so the schema
+  guard refused otherwise-valid episodes.
+- `results/logs/` was tracked, so each episode dirtied the tree and the next refused.
+- Manifest generator matched split prefixes by string slicing, which would have let a
+  development map satisfy a validation campaign.
+
+### Passed
+- Gate G2. Six episodes, complete provenance, schema valid, no duplicates, exclusions
+  reconciled.
+
+### Partial
+- Gate G1. S0 completes 6 of 6 clean development routes. The gate as written requires
+  validation routes, which do not exist yet, so it is not claimed as passed.

@@ -11,8 +11,8 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | Gate | Description | State |
 | --- | --- | --- |
 | G0 | Environment: fresh setup launches a headless smoke test | PASSED 2026-08-24 |
-| G1 | Baseline: S0 >= 90% success on clean validation routes | NOT PASSED |
-| G2 | Logging: every run has complete provenance and terminal state | NOT PASSED |
+| G1 | Baseline: S0 >= 90% success on clean validation routes | PARTIAL: 6/6 on development; validation maps do not exist yet |
+| G2 | Logging: every run has complete provenance and terminal state | PASSED 2026-08-24 |
 | G3 | Perception: model beats trivial baseline, calibration evaluable | NOT PASSED |
 | G4 | Integration: risk cost monotonic, hard obstacle safety preserved | NOT PASSED |
 | G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | NOT PASSED |
