@@ -9,7 +9,7 @@ Deltas applied:
   1. LiDAR 5 Hz -> 10 Hz.
   2. Depth-only camera 320x240 @ 5 Hz -> RGB-D 640x480 @ 10 Hz.
   3. Velocity limits 0.46 m/s and 1.9 rad/s -> frozen 0.35 m/s and 1.0 rad/s.
-  4. Contact sensor on base_collision, for ground-truth collision detection.
+  4. Contact sensors on every collision geometry, for ground-truth collision detection.
   5. Model pose publisher, for ground-truth pose. EVALUATION ONLY.
   6. Geometrically matched semantic-label camera. DATASET AUTHORING ONLY.
 """
@@ -48,6 +48,46 @@ def replace_once(text: str, old: str, new: str, what: str) -> str:
             f"Upstream has changed. Re-vendor and revisit the patch before continuing."
         )
     return text.replace(old, new)
+
+
+def insert_contact_sensor(
+    text: str, *, link_name: str, collision_name: str, sensor_name: str,
+) -> str:
+    """Attach one contact sensor to one collision within an exact link block."""
+    link_anchors = (f'<link name="{link_name}">', f"<link name='{link_name}'>")
+    starts = [text.find(anchor) for anchor in link_anchors if text.find(anchor) >= 0]
+    if len(starts) != 1:
+        raise SystemExit(
+            f"PATCH FAILED [contact]: link {link_name!r} not uniquely identifiable"
+        )
+    start = starts[0]
+    end = text.find("</link>", start)
+    if end < 0:
+        raise SystemExit(f"PATCH FAILED [contact]: link {link_name!r} is unclosed")
+    block = text[start:end]
+    collision_anchors = (
+        f'<collision name="{collision_name}">',
+        f"<collision name='{collision_name}'>",
+    )
+    offsets = [block.find(anchor) for anchor in collision_anchors if block.find(anchor) >= 0]
+    if len(offsets) != 1:
+        raise SystemExit(
+            f"PATCH FAILED [contact]: collision {link_name}/{collision_name} "
+            "not uniquely identifiable"
+        )
+    close = text.find("</collision>", start + offsets[0]) + len("</collision>")
+    sensor = f"""
+
+        <!-- study addition: full-body collision ground truth. EVALUATION ONLY. -->
+        <sensor name="{sensor_name}" type="contact">
+          <always_on>true</always_on>
+          <update_rate>50</update_rate>
+          <topic>collision_event</topic>
+          <contact>
+            <collision>{collision_name}</collision>
+          </contact>
+        </sensor>"""
+    return text[:close] + sensor + text[close:]
 
 
 def main() -> int:
@@ -153,23 +193,21 @@ def main() -> int:
     ):
         t = replace_once(t, old, new, what)
 
-    # 4. Contact sensor on the base collision. Collision ground truth.
-    contact_anchor = """        <collision name="base_collision">"""
-    if t.count(contact_anchor) != 1:
-        raise SystemExit("PATCH FAILED [contact]: base_collision anchor not unique")
-    close = t.index("</collision>", t.index(contact_anchor)) + len("</collision>")
-    contact_sensor = """
-
-        <!-- study addition: collision ground truth. EVALUATION ONLY. -->
-        <sensor name="base_contact" type="contact">
-          <always_on>true</always_on>
-          <update_rate>50</update_rate>
-          <topic>collision_event</topic>
-          <contact>
-            <collision>base_collision</collision>
-          </contact>
-        </sensor>"""
-    t = t[:close] + contact_sensor + t[close:]
+    # 4. Every physical collision geometry is observed. Expected wheel/caster support
+    #    contacts with the ground are filtered by the episode logger, not omitted here.
+    for link_name, collision_name, sensor_name in (
+        ("base_link", "base_collision", "base_contact"),
+        ("wheel_left_link", "wheel_left_collision", "wheel_left_contact"),
+        ("wheel_right_link", "wheel_right_collision", "wheel_right_contact"),
+        ("caster_back_right_link", "collision", "caster_back_right_contact"),
+        ("caster_back_left_link", "collision", "caster_back_left_contact"),
+        ("base_scan", "lidar_sensor_collision", "lidar_contact"),
+        ("camera_link", "collision", "camera_contact"),
+    ):
+        t = insert_contact_sensor(
+            t, link_name=link_name, collision_name=collision_name,
+            sensor_name=sensor_name,
+        )
 
     # 5. Model pose publisher. Pose ground truth.
     plugin_anchor = """      <plugin
@@ -196,7 +234,7 @@ def main() -> int:
     DST.write_text(HEADER + t)
     print(f"wrote {DST}")
     print("  lidar 10 Hz, RGB-D 640x480 @10 Hz, limits 0.35 / 1.0,")
-    print("  contact, pose and semantic-label evaluation sensors added")
+    print("  full-body contact, pose and semantic-label evaluation sensors added")
     return 0
 
 

@@ -100,6 +100,10 @@ def test_navigation_code_does_not_consume_semantic_ground_truth():
         ROOT / "src/robot_description/config/limits.yaml",
         ROOT / "src/simulation_worlds/config/bridge.yaml",
         ROOT / "src/episode_logger/episode_logger/writer.py",
+        # Evaluation-only monitor computes outcomes; no navigation node imports it.
+        ROOT / "src/episode_logger/episode_logger/monitor.py",
+        # Preflight checks label availability but never exposes message contents.
+        ROOT / "src/experiment_controller/experiment_controller/preflight.py",
     }
     offenders = []
     for path in (ROOT / "src").rglob("*"):

@@ -44,7 +44,10 @@ One row per attempted navigation episode. Written by `episode_logger`. Immutable
 
 | Field | Type | Description |
 | --- | --- | --- |
-| minimum_clearance_m | float | Minimum distance to any obstacle over the episode |
+| minimum_clearance_m | float or null | Footprint-adjusted minimum distance, floored at zero; null only for an invalid attempt with no active scan |
+| minimum_lidar_range_m | float or null | Minimum finite raw LiDAR range; null only for an invalid attempt with no active scan |
+| minimum_clearance_censored | bool or null | True when footprint subtraction reached the zero-metre reporting floor; null only for an invalid attempt with no active scan |
+| scan_count | int | Number of valid LiDAR scans observed while the episode was active |
 | near_collision_count | int | Excursions below the frozen clearance threshold |
 | collision_count | int | Distinct contact events |
 | emergency_stop_count | int | Collision monitor activations |
@@ -85,6 +88,7 @@ One row per attempted navigation episode. Written by `episode_logger`. Immutable
 | gazebo_version | str | e.g. Harmonic 8.x |
 | package_lock_hash | str | SHA256 of the resolved package lock |
 | manifest_hash | str | SHA256 of the manifest file the row came from |
+| measurement_version | str | Measurement contract version; corrected campaigns use `2.0` |
 
 ## Failure taxonomy codes
 

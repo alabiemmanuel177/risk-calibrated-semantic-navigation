@@ -14,7 +14,9 @@ from experiment_controller.run_campaign import (  # noqa: E402
     run_parallel,
     worker_environment,
 )
-from experiment_controller.run_episode import source_tree_dirty  # noqa: E402
+from experiment_controller.run_episode import (  # noqa: E402
+    _parse_rocm_product_csv, source_tree_dirty,
+)
 
 
 def test_episode_request_requires_the_manifest_route_id():
@@ -103,3 +105,15 @@ def test_provenance_dirty_check_excludes_only_append_only_ledger(monkeypatch):
         lambda *_args, **_kwargs: SimpleNamespace(returncode=128, stdout=""),
     )
     assert source_tree_dirty() is True
+
+
+def test_rocm_gpu_provenance_parses_a_device_row_not_the_header():
+    output = (
+        "device,Card Series,Card Model,Card Vendor,Card SKU,Subsystem ID,"
+        "Device Rev,Node ID,GUID,GFX Version\n"
+        "card0,N/A,0x7551,Advanced Micro Devices Inc. [AMD/ATI],G287BP00,"
+        "0x0626,0xc0,1,48578,gfx1201\n"
+    )
+    assert _parse_rocm_product_csv(output) == \
+        "Advanced Micro Devices Inc. [AMD/ATI] G287BP00 (gfx1201)"
+    assert _parse_rocm_product_csv(output.splitlines()[0] + "\n") is None

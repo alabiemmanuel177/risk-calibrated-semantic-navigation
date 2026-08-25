@@ -1,0 +1,22 @@
+{
+  "protocol_version": "1.4",
+  "selection_scope": "validation scenes 15-29 only",
+  "selection_rule": "p95 mutual information; normalize by scale and clip to [0,1]",
+  "pixel_count": 288000,
+  "temperature": 1.6614911575890858,
+  "mi_mean": 0.0018758481601253152,
+  "mi_p95": 0.007825160399079323,
+  "normalized_mi_mean": 0.20619571208953857,
+  "normalized_mi_p95": 0.999997079372406,
+  "lambda_u": 0.25,
+  "mean_risk_contribution": 0.051548928022384644,
+  "p95_risk_contribution": 0.2499992698431015,
+  "validation_dataset_sha256": "29dd65487d852097900cc43ec2b2d44d1e6b21d5c7bdd06e580f952be743232a",
+  "member_sha256": [
+    "6c2bed612ddd4dd804640154cc0f1e72083adb27a376e33367e90e6027c40212",
+    "b42c71f171687b63c4afd4ed97c32c287956743198665efea30c493e12d8a263",
+    "17adba2100a46899cdb37f2e6c76674e4cec81f60d0ee516d223435cb9df1285"
+  ],
+  "calibration_sha256": "d91692863b0f30eb7d58d7744e30eb550906a3988fa9f1e148d9d3c9bc6ab4f0",
+  "protected_data_used": false
+}

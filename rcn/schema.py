@@ -84,7 +84,7 @@ class EpisodeSummary:
     spl: float
 
     # --- safety ---
-    minimum_clearance_m: float
+    minimum_clearance_m: Optional[float]
     near_collision_count: int
     collision_count: int
     emergency_stop_count: int
@@ -116,6 +116,12 @@ class EpisodeSummary:
     inference_latency_ms_median: Optional[float] = None
     inference_latency_ms_p95: Optional[float] = None
     missed_frame_rate: Optional[float] = None
+
+    # --- measurement-v2 additions (legacy pilot rows predate these fields) ---
+    minimum_lidar_range_m: Optional[float] = None
+    minimum_clearance_censored: Optional[bool] = None
+    scan_count: int = 0
+    measurement_version: str = "2.0"
 
     def validate(self) -> list[str]:
         """Return a list of problems. Empty list means the row is well formed."""
@@ -155,6 +161,25 @@ class EpisodeSummary:
             p.append("shortest_path_m must be positive")
         if self.path_length_m is not None and self.path_length_m < 0:
             p.append("path_length_m must be non-negative")
+        if self.terminal_state != "invalid":
+            if self.minimum_clearance_m is None or self.minimum_lidar_range_m is None:
+                p.append("valid episodes require observed LiDAR clearance")
+            if self.scan_count < 1:
+                p.append("valid episodes require at least one active LiDAR scan")
+            if self.minimum_clearance_censored is None:
+                p.append("valid episodes require an explicit clearance censoring flag")
+            if self.minimum_clearance_m is not None and self.minimum_clearance_m < 0:
+                p.append("minimum_clearance_m must be non-negative")
+            if self.minimum_lidar_range_m is not None and self.minimum_lidar_range_m <= 0:
+                p.append("minimum_lidar_range_m must be positive")
+            if self.minimum_clearance_censored is True and self.minimum_clearance_m != 0:
+                p.append("censored minimum clearance must equal its zero-metre floor")
+            if self.minimum_clearance_censored is False \
+                    and self.minimum_clearance_m is not None \
+                    and self.minimum_lidar_range_m is not None:
+                expected_clearance = max(0.0, self.minimum_lidar_range_m - 0.22)
+                if abs(self.minimum_clearance_m - expected_clearance) > 2e-4:
+                    p.append("clearance disagrees with raw LiDAR range and footprint")
 
         # SPL must agree with its own definition to avoid a silent metric drift.
         if self.terminal_state != "invalid":
@@ -167,6 +192,34 @@ class EpisodeSummary:
             p.append("S0 has no perception model and must not report miou")
         if self.system_id != "S0" and self.perception_ckpt in ("", "none"):
             p.append(f"{self.system_id} requires a perception checkpoint hash")
+        perception_fields = (
+            "miou", "ece", "nll", "brier", "mean_uncertainty", "p95_uncertainty",
+            "inference_latency_ms_median", "inference_latency_ms_p95",
+            "missed_frame_rate",
+        )
+        if self.system_id == "S0":
+            for name in perception_fields:
+                if getattr(self, name) is not None:
+                    p.append(f"S0 must not report {name}")
+        elif self.terminal_state != "invalid":
+            for name in perception_fields:
+                value = getattr(self, name)
+                if value is None or not __import__("math").isfinite(value):
+                    p.append(f"valid semantic episode requires finite {name}")
+            for name in ("miou", "ece", "mean_uncertainty", "p95_uncertainty",
+                         "missed_frame_rate"):
+                value = getattr(self, name)
+                if value is not None and not 0 <= value <= 1:
+                    p.append(f"{name} must lie in [0, 1]")
+            for name in ("nll", "brier", "inference_latency_ms_median",
+                         "inference_latency_ms_p95"):
+                value = getattr(self, name)
+                if value is not None and value < 0:
+                    p.append(f"{name} must be non-negative")
+        if self.gpu.startswith("device,") or self.gpu.startswith("Card Series,"):
+            p.append("gpu provenance contains a CSV header rather than a device")
+        if self.measurement_version != "2.0":
+            p.append("new episode rows require measurement_version='2.0'")
 
         for f in ("commit_sha", "manifest_hash", "risk_config_hash", "run_id"):
             if not getattr(self, f):

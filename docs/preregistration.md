@@ -38,6 +38,12 @@ are not inspected at any point during power estimation.
 - Clustering: random intercepts for map and route
 - Method: simulation-based power
 
+Protocol-v1.3 pilot rows are excluded from collision power because the full-body contact
+endpoint was not measured. Only the corrected v1.4 development/validation pilot may
+provide power inputs. If its collision incidence cannot identify the requested effect,
+the result is `not estimable`; no zero-event substitution or protected-data inspection
+is permitted.
+
 ## Timestamp
 
 Frozen at: NOT YET FROZEN

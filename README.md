@@ -11,11 +11,11 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | Gate | Description | State |
 | --- | --- | --- |
 | G0 | Environment: fresh setup launches a headless smoke test | PASSED 2026-08-24 |
-| G1 | Baseline: S0 >= 90% success on clean validation routes | PASSED 2026-08-24: 17/18 (94.4%), zero collisions; remaining route passed on rerun |
-| G2 | Logging: every run has complete provenance and terminal state | PASSED 2026-08-24 |
+| G1 | Baseline: S0 >= 90% success on clean validation routes | PASSED 2026-08-24: 17/18 (94.4%); legacy collision values are not evidence |
+| G2 | Logging: every run has complete provenance and terminal state | REQUALIFICATION IN PROGRESS: measurement-v2 fixes implemented; live smoke pending |
 | G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED 2026-08-24 (paired Gazebo): mIoU 0.777 vs 0.066 baseline; ECE 0.0587 -> 0.0445 and NLL 0.3698 -> 0.3198 |
 | G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24 (live): dual-frame grids at 10.72 Hz; correct global/local consumers; committed S3 development route succeeded without collision |
-| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | PASSED 2026-08-24 (component): 180/180 cells valid; duplicate and safety fixtures detected |
+| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | REOPENED: v1.3 pilot stopped at 3,563/3,648 after collision endpoint defect; corrected pilot required |
 | G6 | Confirmatory freeze: manifest and analysis plan timestamped | NOT PASSED |
 | G7 | Release: independent rerun regenerates key result table | NOT PASSED |
 
@@ -27,12 +27,12 @@ Update this table only when the gate's evidence exists. Do not advance on optimi
 ./scripts/setup_workstation.sh     # installs Gazebo Harmonic, Nav2, ros_gz (needs sudo)
 make build                         # colcon build
 make smoke                         # one headless S0 episode, writes results/derived/smoke.parquet
-make manifest CAMPAIGN=shift_validation  # candidate-treatment check; pilot stays locked
-./scripts/freeze_config.sh shift_validation
-make campaign MANIFEST=manifests/shift_validation.csv
+make manifest CAMPAIGN=shift_validation_v1_4  # corrected candidate-treatment check
+./scripts/freeze_config.sh shift_validation_v1_4
+make campaign MANIFEST=manifests/shift_validation_v1_4.csv
 # After validation evidence freezes all six families:
-make manifest CAMPAIGN=pilot       # 3,648 live episodes on development + validation
-make campaign MANIFEST=manifests/pilot.csv WORKERS=6 DOMAIN_BASE=60
+make manifest CAMPAIGN=pilot_v1_4  # corrected 3,648-episode development/validation pilot
+make campaign MANIFEST=manifests/pilot_v1_4.csv WORKERS=6 DOMAIN_BASE=60
 make validate                      # check logs for missing/duplicate runs
 make analyse                       # regenerate every table and figure
 ```

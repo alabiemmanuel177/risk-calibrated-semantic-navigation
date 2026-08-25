@@ -30,16 +30,30 @@ def test_world_shift_is_byte_deterministic(tmp_path):
     assert a["world_sha256"] == b["world_sha256"]
 
 
-def test_clean_and_camera_do_not_rewrite_world(tmp_path):
+def test_clean_and_camera_materialise_evaluation_labels_without_geometry_shift(tmp_path):
     clean, clean_params = prepare_shifted_world(
         ROOT, "val_00", ROUTE, "clean", 0, 2, tmp_path / "clean.sdf"
     )
     camera, camera_params = prepare_shifted_world(
         ROOT, "val_00", ROUTE, "camera", 2, 2, tmp_path / "camera.sdf"
     )
-    assert clean is None and camera is None
+    assert clean is not None and camera is not None
+    assert "gz-sim-label-system" in clean.read_text()
+    assert "gz-sim-label-system" in camera.read_text()
     assert clean_params["family"] == "clean"
     assert camera_params["motion_blur_px"] == 9
+
+
+def test_novelty_adds_deterministic_rgbd_visible_lidar_invisible_hazards(tmp_path):
+    world, realised = prepare_shifted_world(
+        ROOT, "val_00", ROUTE, "novelty", 3, 17, tmp_path / "novelty.sdf"
+    )
+    root = __import__("xml.etree.ElementTree", fromlist=["ElementTree"]).parse(world)
+    models = [m for m in root.findall(".//model") if m.get("name", "").startswith("novelty_low_")]
+    assert len(models) == 3
+    assert realised["object_size_xyz_m"][2] < realised["lidar_scan_height_m"]
+    assert realised["lidar_invisible_by_geometry"] is True
+    assert all(model.findtext(".//label") == "5" for model in models)
 
 
 def test_camera_corruption_is_deterministic_and_shape_preserving():

@@ -37,6 +37,7 @@ def pixel_risk(
     class_weights: np.ndarray,
     uncertainty: np.ndarray,
     lambda_u: float,
+    uncertainty_scale: float | None = None,
 ) -> np.ndarray:
     """Protocol R(c) semantic and normalized ensemble-uncertainty terms."""
     probabilities = np.asarray(probabilities, dtype=np.float32)
@@ -47,8 +48,14 @@ def pixel_risk(
     if probabilities.shape[-1] != len(class_weights):
         raise ValueError("class weights do not match probability channels")
     hazard = np.sum(probabilities * class_weights, axis=-1)
-    # Mutual information is bounded by log(K); normalize before applying lambda_u.
-    normalized_u = uncertainty / math.log(probabilities.shape[-1])
+    # The theoretical log(K) bound made observed ensemble disagreement contribute only
+    # ~0.03 percentage points. A validation-only p95 scale makes lambda_u operational:
+    # p95 disagreement receives the full frozen weight and larger values saturate.
+    scale = math.log(probabilities.shape[-1]) \
+        if uncertainty_scale is None else float(uncertainty_scale)
+    if not math.isfinite(scale) or scale <= 0:
+        raise ValueError("uncertainty_scale must be finite and positive")
+    normalized_u = np.clip(uncertainty / scale, 0.0, 1.0)
     return np.clip(hazard + float(lambda_u) * normalized_u, 0.0, 1.0)
 
 

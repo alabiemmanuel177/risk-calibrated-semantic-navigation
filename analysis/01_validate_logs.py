@@ -36,6 +36,9 @@ def main() -> int:
     ap.add_argument("--results", default="results/raw")
     ap.add_argument("--manifest")
     ap.add_argument("--expect", type=int, help="expected row count, for the smoke test")
+    ap.add_argument(
+        "--exclusions", help="append-only exclusion ledger for this result set"
+    )
     args = ap.parse_args()
 
     results_dir = pathlib.Path(args.results)
@@ -87,7 +90,18 @@ def main() -> int:
             problems.append(f"UNEXPECTED episode not in manifest: {dict(zip(KEY, k))}")
 
     # Exclusions must be declared, never silent.
-    excl = pathlib.Path("results/exclusions.log")
+    if args.exclusions:
+        excl = pathlib.Path(args.exclusions)
+    else:
+        # Only the repository's canonical raw archive inherits its canonical ledger.
+        # A temporary or independently supplied result directory has no exclusions
+        # unless the caller explicitly supplies one.
+        canonical = (pathlib.Path.cwd() / "results" / "raw").resolve()
+        try:
+            results_dir.resolve().relative_to(canonical)
+            excl = pathlib.Path("results/exclusions.log")
+        except ValueError:
+            excl = pathlib.Path("/__rcn_no_exclusion_ledger__")
     n_invalid = sum(1 for r in rows if r.get("terminal_state") == "invalid")
     run_ids = {row.get("run_id") for row in rows}
     declared_lines = [line for line in excl.read_text().splitlines()

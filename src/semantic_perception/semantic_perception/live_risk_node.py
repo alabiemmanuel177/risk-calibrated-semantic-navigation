@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import pathlib
 import threading
+import time
 
 import numpy as np
 import yaml
@@ -105,6 +106,8 @@ class LiveRiskNode(Node):
         checkpoint = checkpoint if checkpoint.is_absolute() else self.root / checkpoint
         calibration = yaml.safe_load((checkpoint / "calibration.yaml").read_text())
         members, self.temperature, self.lambda_u = inference_settings(self.system)
+        scale = self.system.get("risk", {}).get("uncertainty_scale")
+        self.uncertainty_scale = float(scale) if scale is not None else None
         self.models = [
             GaussianPixelModel.load(checkpoint / f"member_{index}.npz")
             for index in range(members)
@@ -141,6 +144,15 @@ class LiveRiskNode(Node):
         self.uncertainty_pub = self.create_publisher(
             Image, "/semantic/uncertainty", qos_profile_sensor_data
         )
+        # Full probabilities and a frame-stamped latency sample are evaluation outputs.
+        # Navigation consumes neither; the episode monitor pairs them with Gazebo's
+        # evaluation-only labels to populate the preregistered perception outcomes.
+        self.probabilities_pub = self.create_publisher(
+            Image, "/semantic/probabilities", qos_profile_sensor_data
+        )
+        self.latency_pub = self.create_publisher(
+            Image, "/semantic/inference_latency_ms", qos_profile_sensor_data
+        )
         self.risk_pub = self.create_publisher(
             OccupancyGrid, "/semantic/risk_grid", qos_profile_sensor_data
         )
@@ -158,6 +170,7 @@ class LiveRiskNode(Node):
         self.get_logger().info(json.dumps({
             "system_id": self.system["system_id"], "members": len(self.models),
             "temperature": self.temperature, "lambda_u": self.lambda_u,
+            "uncertainty_scale": self.uncertainty_scale,
         }, sort_keys=True))
 
     def _info(self, message: CameraInfo) -> None:
@@ -207,13 +220,18 @@ class LiveRiskNode(Node):
         depth = decode_image(depth_msg)[:: self.downsample, :: self.downsample].astype(np.float32)
         if rgb.shape[:2] != depth.shape:
             raise ValueError(f"RGB/depth shapes disagree: {rgb.shape}, {depth.shape}")
+        inference_started = time.perf_counter()
         probabilities, _entropy, uncertainty = ensemble_predict(
             self.models, rgb[None], self.temperature
         )
+        inference_latency_ms = (time.perf_counter() - inference_started) * 1000.0
         probabilities, uncertainty = probabilities[0], uncertainty[0]
         classes = probabilities.argmax(axis=-1).astype(np.uint8)
         confidence = probabilities.max(axis=-1).astype(np.float32)
-        risk = pixel_risk(probabilities, self.class_weights, uncertainty, self.lambda_u)
+        risk = pixel_risk(
+            probabilities, self.class_weights, uncertainty, self.lambda_u,
+            self.uncertainty_scale,
+        )
 
         frame_id = rgb_msg.header.frame_id or "camera_depth_frame"
         k = np.asarray(self.camera_info.k, dtype=np.float64).reshape(3, 3).copy()
@@ -236,6 +254,12 @@ class LiveRiskNode(Node):
         self.classes_pub.publish(self._image(classes, "mono8", rgb_msg))
         self.confidence_pub.publish(self._image(confidence, "32FC1", rgb_msg))
         self.uncertainty_pub.publish(self._image(uncertainty.astype(np.float32), "32FC1", rgb_msg))
+        self.probabilities_pub.publish(
+            self._image(probabilities.astype(np.float32), "32FC6", rgb_msg)
+        )
+        self.latency_pub.publish(self._image(
+            np.asarray([[inference_latency_ms]], dtype=np.float32), "32FC1", rgb_msg
+        ))
         self.risk_pub.publish(self._grid(*grids["map"], rgb_msg.header.stamp, "map"))
         self.odom_risk_pub.publish(self._grid(*grids["odom"], rgb_msg.header.stamp, "odom"))
 
@@ -244,7 +268,7 @@ class LiveRiskNode(Node):
         array = np.ascontiguousarray(array)
         message = Image()
         message.header = source.header
-        message.height, message.width = array.shape
+        message.height, message.width = array.shape[:2]
         message.encoding = encoding
         message.is_bigendian = False
         message.step = int(array.strides[0])

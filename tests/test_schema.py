@@ -17,6 +17,7 @@ def make(**over):
         invalid_reason="", duration_s=42.0, path_length_m=12.0, shortest_path_m=10.0,
         spl=10.0 / 12.0,
         minimum_clearance_m=0.4, near_collision_count=0, collision_count=0,
+        minimum_lidar_range_m=0.62, minimum_clearance_censored=False, scan_count=100,
         emergency_stop_count=0,
         planning_failures=0, replans=1, recoveries=0, recovery_time_s=0.0,
         localisation_error_mean_m=0.05, localisation_error_max_m=0.2,
@@ -87,7 +88,7 @@ def test_every_field_is_documented():
 
 def test_schema_field_count_is_stable():
     # Changing the schema is allowed, but it must be a deliberate, recorded act.
-    assert len(dataclasses.fields(EpisodeSummary)) == 49
+    assert len(dataclasses.fields(EpisodeSummary)) == 53
 
 
 def test_spl_is_consistent_with_the_stored_path_length():

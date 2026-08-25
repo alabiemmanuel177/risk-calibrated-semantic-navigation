@@ -23,9 +23,13 @@ def test_each_shift_has_three_severities():
         assert sorted(spec["severities"]) == [1, 2, 3], p.name
 
 
-def test_all_shift_families_are_frozen_after_validation():
+def test_only_amended_novelty_may_be_candidate_before_v1_4_revalidation():
     for path in SHIFTS.glob("*.yaml"):
-        assert yaml.safe_load(path.read_text())["status"] == "frozen", path.name
+        status = yaml.safe_load(path.read_text())["status"]
+        if path.stem == "novelty" and status == "candidate_v1_4":
+            assert (ROOT / "manifests/shift_validation_v1_4.csv").is_file()
+        else:
+            assert status == "frozen", path.name
 
 
 def test_all_five_systems_exist():

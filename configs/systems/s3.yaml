@@ -18,6 +18,10 @@ risk:
   # R(c) = sum_k w_k p(k|c) + lambda_u U(c) + lambda_a A(c)
   class_weights: configs/ontology.yaml   # w_k lives with the ontology
   lambda_u: 0.25              # engineering pilot starting point; not final-frozen
+  # Validation scenes 15-29 p95 mutual information. Values at/above this receive the
+  # full lambda_u contribution; see results/derived/uncertainty_scale_v1_4.json.
+  uncertainty_scale: 0.007825160399079323
+  uncertainty_scale_rule: validation_p95_mi_clip_0_1
   lambda_a: 0.10
   temporal_smoothing:
     enabled: true

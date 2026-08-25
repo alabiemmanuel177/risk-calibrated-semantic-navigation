@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.1
+**Protocol version:** 1.4
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -322,6 +322,63 @@ resumption. After that smoke, pilot worker count is fixed at six and must not be
 from pilot outcomes. Resource saturation that causes missed sensor deadlines is an
 outcome, not grounds to delete or rerun a cell.
 
+### Measurement-remediation amendment (v1.4, 2026-08-25)
+
+This amendment was issued before G6 and before any protected confirmatory outcome was
+run. A forced-contact diagnostic established that the original contact sensor covered
+only `base_collision`: the robot stopped against a wall on its forward camera geometry
+while the logger received no contact. The 3,563 completed rows of the protocol-v1.3
+pilot therefore do not measure the whole-robot collision co-primary outcome. That
+campaign is permanently stopped at 3,563/3,648. Its rows, four invalid attempts and
+exclusion declarations remain immutable, but the campaign is classified as aborted
+engineering evidence. It must not supply collision baselines, confirmatory power,
+hypothesis tests or G6 evidence. Descriptive success/runtime analyses must be labeled
+exploratory and kept separate from corrected results.
+
+The replacement pilot uses a new manifest hash and measurement contract `2.0`. It is
+balanced from the start; no old row is carried forward and no old cell is completed.
+Before that manifest is generated, all of the following are mandatory:
+
+1. Contact sensors cover every robot collision geometry. Evaluation code filters robot
+   self-contact and ordinary wheel/caster support against the ground plane, republishes
+   only disqualifying contacts, and passes a forced camera-to-wall contact test.
+2. Every valid semantic episode contains frame-matched evaluation-only mIoU, ECE, NLL,
+   Brier score, uncertainty, inference latency and missed-frame measurements. Gazebo
+   labels remain forbidden to every navigation component.
+3. Every valid episode contains at least one active LiDAR scan, raw minimum LiDAR range,
+   footprint-adjusted minimum clearance and an explicit zero-floor censoring flag.
+   Near collisions count entries below 0.10 m and do not re-arm until clearance reaches
+   0.12 m.
+4. GPU provenance names a parsed device record rather than a CSV header. Validation of
+   an independent result directory uses only an explicitly supplied exclusion ledger;
+   it cannot inherit unrelated declarations from the repository archive.
+5. The novelty shift contains deterministic, physically collidable low obstacles. They
+   are 0.10 m high, below the frozen 0.271 m horizontal LiDAR scan plane, visible to the
+   RGB-D camera, evaluation-labeled `unknown`, and placed by the existing deterministic
+   route-point generator. Severity fixes exactly one, two and three obstacles. Their
+   dimensions, poses, labels, scan height and generated-world hash are recorded in each
+   treatment. Maps, routes, planner, controller and stopping rules are unchanged.
+6. S3 mutual information is divided by its validation-only pixelwise p95
+   (`0.007825160399079323`) and clipped to `[0,1]` before applying `lambda_u=0.25`.
+   The previous theoretical `log(6)` divisor made its mean contribution about 0.03
+   percentage points; the frozen validation scale makes the mean contribution 5.15
+   percentage points and p95 contribution 25 points. The selection data, hashes and
+   deterministic recomputation are recorded in
+   `results/derived/uncertainty_scale_v1_4.json` and use no protected data.
+
+Changing the novelty treatment invalidates the earlier treatment-validation evidence;
+development/validation treatment integrity must be rerun under v1.4 before the corrected
+pilot. No protected route is rerun for eligibility. Earlier clean-S0 successes remain
+route-feasibility evidence, but their recorded collision=false values are explicitly
+unknown because of the sensor defect. This avoids selecting protected routes using a
+second outcome-dependent screen. All protected collision outcomes begin only after G6.
+
+Pilot power may use only corrected v1.4 development/validation rows. If corrected
+collision incidence is too low to estimate the preregistered effect, power is reported
+as not estimable; zero observed legacy collisions must not be converted into a baseline.
+The 6,840-episode primary confirmatory design is 1.875 times the 3,648-episode pilot,
+both overall and within matched primary cells; no document may describe it as eightfold.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -391,7 +448,7 @@ Planner timeout, perception node failure, localisation divergence and resource e
 | Identity | run_id, commit_sha, container_digest, timestamp, system_id, map_id, route_id, seed |
 | Treatment | shift_family, severity, exact parameters, perception checkpoint, calibration checkpoint, risk configuration |
 | Outcome | terminal_state, success, collision, timeout, invalid_reason, duration_s, path_length_m, shortest_path_m, SPL |
-| Safety | minimum_clearance_m, near_collision_count, collision_count, emergency_stop_count |
+| Safety | minimum_lidar_range_m, minimum_clearance_m, minimum_clearance_censored, scan_count, near_collision_count, collision_count, emergency_stop_count |
 | Perception | mIoU, ECE, NLL, Brier, mean_uncertainty, p95_uncertainty, inference_latency_ms |
 | Navigation | planning_failures, replans, recoveries, recovery_time_s, localisation_error summary |
 | Provenance | host, GPU, ROS distribution, Gazebo version, package lock hash, manifest hash |
@@ -674,7 +731,10 @@ Read the official platform documentation first, then the uncertainty and calibra
 | --- | --- | --- | --- |
 | 1.0 | 24 Aug 2026 | Issued | Initial start-ready protocol. |
 | 1.1 | 24 Aug 2026 | Issued | Finite deterministic route-replacement rule frozen before G6. |
-| 1.2 | After Week 9 | Planned | Freeze confirmatory manifest, power assumptions and analysis plan. |
+| 1.2 | 24 Aug 2026 | Issued | Isolated three-worker resumable pilot execution. |
+| 1.3 | 24 Aug 2026 | Issued | Six-worker execution after committed resource smoke. |
+| 1.4 | 25 Aug 2026 | Issued | Abort collision-invalid pilot; repair measurements and add LiDAR-invisible novelty hazards before replacement pilot. |
+| 1.5 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 2.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
 **Final principle.** The admissions signal comes from research judgement, not project size. A smaller study with protected test data, fair baselines, honest negative results and full reproducibility is stronger than a visually impressive robot demo with weak evidence.

@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-24, after preparing deterministic shift treatments.
-The current verification has 144 Python tests passing, all 90 generated
+Last updated: 2026-08-25, during protocol-v1.4 measurement remediation.
+The current verification has 153 Python tests passing, all 90 generated
 worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
 risk-layer tests passing.
 
@@ -16,22 +16,24 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | --- | --- |
 | G0 environment | PASSED. Gazebo Sim 8.11.0 Harmonic, Nav2 1.3.12, all 7 packages build. |
 | G1 baseline | PASSED. S0 completed 17/18 clean validation episodes (94.4%; gate requires at least 90%). The remaining route passed on rerun. |
-| G2 logging | PASSED. Complete provenance, schema validation, duplicate detection, exclusion reconciliation. |
+| G2 logging | REQUALIFICATION IN PROGRESS. Measurement-v2 code fixes are implemented; corrected live smoke pending. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | PASSED (component). An unattended 180-cell campaign completed; injected duplicate and obstacle-safety corruptions were detected. |
+| G5 pilot | REOPENED. The v1.3 navigation pilot is aborted at 3,563/3,648 because whole-robot collisions were not measured. A corrected balanced pilot is required. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
-G0-G5 meet their literal acceptance checks. G3 now uses paired Gazebo observations.
-G5 remains explicitly component-level evidence: it does not substitute for the
-balanced live-navigation pilot required before G6.
+G0, G1, G3 and G4 retain their engineering evidence. G2 and G5 are reopened by the
+pre-G6 measurement audit. Protocol v1.4 preserves the old pilot as immutable aborted
+engineering evidence and requires a new balanced pilot under measurement contract 2.0.
 
-The pre-pilot shift-treatment check is complete: all 57 immutable S3 cells across the
+The protocol-v1.3 pre-pilot shift-treatment check completed all 57 immutable S3 cells across the
 three validation maps passed treatment-integrity validation with 45 successes, 12
 ground-truth false arrivals, zero collisions and zero infrastructure-invalid episodes.
 All six severity families are now frozen. See
-`results/derived/shift_validation.json`.
+`results/derived/shift_validation.json`. It is superseded for campaign admission because
+v1.4 changes novelty geometry and adds evaluation labels; treatment integrity must be
+rerun on development/validation only.
 
 ---
 
@@ -152,7 +154,7 @@ engineering gap before G6.
 cd ~/risk-calibrated-nav
 source scripts/env.sh          # required before any ros2 or gz command
 
-make test                      # 109 Python tests
+make test                      # 153 Python tests at the v1.4 amendment boundary
 colcon build --symlink-install # all 7 packages
 colcon test --packages-select risk_costmap_layer
 colcon test-result --test-result-base build/risk_costmap_layer
@@ -213,16 +215,17 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit and smoke-test protocol-v1.3 six-worker isolation. Serial and three-worker
-   execution completed 163/3,648 unique rows; those rows remain immutable and must not
-   be rerun. After the smoke, replace the pilot configuration lock and resume only the
-   3,485 missing rows with workers `pilot-w0` through `pilot-w5` on ROS domains 60-65.
-2. Complete the locked 3,648-episode balanced navigation pilot across the five new
-   development maps and three validation maps. It uses four systems, three route slots,
-   two seeds, clean plus all 18 single-family severity cells. Approved replacements
-   occupy their original failed route slots. Use this pilot for power/runtime estimates,
-   freeze thresholds and exclusions, then timestamp G6. Do not inspect or run protected
-   test outcomes before that freeze.
+1. Finish and commit protocol-v1.4 measurement remediation. Run the full Python/native
+   suites, SDF validation, a forced full-body contact smoke, a semantic metric smoke and
+   a low-obstacle modality check from a clean commit.
+2. Regenerate and rerun development/validation treatment-integrity evidence because
+   novelty geometry changed. Do not run a protected outcome.
+3. Generate a new balanced 3,648-cell corrected pilot manifest with a new hash and
+   measurement contract 2.0. The old v1.3 manifest remains stopped at 3,563/3,648 and
+   must never be resumed or merged with corrected results.
+4. Run the corrected pilot with the already validated six-worker isolation, estimate
+   runtime and power only from corrected rows, freeze thresholds and exclusions, then
+   timestamp G6. Do not inspect or run protected confirmatory outcomes before freeze.
 
 Three isolated workers measured approximately 281 episodes/hour while using about 26%
 CPU, 9 GiB memory and 3-39% GPU. Six workers are expected to process the remaining cells
@@ -240,4 +243,5 @@ development episodes completed successfully in 34.779 s (621 effective episodes/
 with zero collisions, invalid rows, post-run nodes or orphan processes. All six
 worker-specific ROS and Gazebo roots were present. Evidence is in
 `results/derived/six_worker_smoke.json`; the pilot lock must now be replaced before the
-remaining 3,485 rows resume.
+corrected v1.4 campaign may reuse the worker topology only after its new measurement
+smokes pass; the old remaining rows are permanently abandoned.

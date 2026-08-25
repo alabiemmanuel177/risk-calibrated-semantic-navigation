@@ -40,6 +40,16 @@ def test_pixel_risk_is_monotonic_in_hazard_and_uncertainty():
     assert 0.0 <= low.item() <= high_hazard.item() <= 1.0
 
 
+def test_validation_scaled_uncertainty_has_material_frozen_weight():
+    weights = np.asarray([0.0, 1.0, 1.0, 0.2, 0.8, 0.5])
+    floor = np.asarray([[[1.0, 0, 0, 0, 0, 0]]], dtype=np.float32)
+    scale = 0.007825160399079323
+    at_p95 = pixel_risk(floor, weights, np.asarray([[scale]]), .25, scale)
+    above = pixel_risk(floor, weights, np.asarray([[10 * scale]]), .25, scale)
+    assert np.isclose(at_p95.item(), .25)
+    assert np.isclose(above.item(), .25)
+
+
 def test_projection_uses_optical_geometry_and_max_aggregation():
     # Both pixels project into the same 1 m cell; conservative aggregation keeps 90.
     risk = np.asarray([[0.2, 0.9]], dtype=np.float32)

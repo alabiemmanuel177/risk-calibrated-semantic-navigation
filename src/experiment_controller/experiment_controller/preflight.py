@@ -35,12 +35,17 @@ MANDATORY = {
 PERCEPTION = {
     "/camera/image": (Image, 4.0),
     "/camera/depth_image": (Image, 4.0),
+    # Separate evaluation camera. Required for semantic metric reconstruction and
+    # forbidden to the planner/perception node itself.
+    "/camera/segmentation": (Image, 4.0),
 }
 
 SEMANTIC_OUTPUTS = {
     "/semantic/classes": (Image, 2.0),
     "/semantic/confidence": (Image, 2.0),
     "/semantic/uncertainty": (Image, 2.0),
+    "/semantic/probabilities": (Image, 2.0),
+    "/semantic/inference_latency_ms": (Image, 2.0),
     "/semantic/risk_grid": (OccupancyGrid, 2.0),
     "/semantic/risk_grid_odom": (OccupancyGrid, 2.0),
 }

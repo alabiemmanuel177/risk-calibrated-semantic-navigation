@@ -15,12 +15,17 @@ import threading
 from collections import deque
 from dataclasses import dataclass, field
 
+import numpy as np
+
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 
 from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
-from sensor_msgs.msg import LaserScan
+from sensor_msgs.msg import Image, LaserScan
+
+from rcn.collisions import ContactEventCounter, RAW_CONTACT_TOPICS, disqualifying_pairs
+from rcn.perception_metrics import PerceptionAccumulator
 
 try:
     from ros_gz_interfaces.msg import Contacts
@@ -45,8 +50,8 @@ RELIABLE_QOS = QoSProfile(
 FOOTPRINT_RADIUS_M = 0.22
 # A near collision is an excursion below this footprint clearance.
 NEAR_COLLISION_M = 0.10
-# Contacts within this window count as one collision event rather than fifty.
-COLLISION_DEBOUNCE_S = 1.0
+# A new event requires this much silence after the preceding contact message.
+COLLISION_REARM_S = 0.25
 # Ground-truth history kept for timestamp matching against AMCL.
 GT_HISTORY = 600
 # An AMCL pose older than this has no comparable ground truth and is skipped.
@@ -63,7 +68,11 @@ class EpisodeMeasurements:
     localisation_errors: list = field(default_factory=list)
     gt_positions: list = field(default_factory=list)
     scan_count: int = 0
+    active_scan_count: int = 0
+    minimum_lidar_range_m: float = float("inf")
+    minimum_clearance_censored: bool = False
     gt_count: int = 0
+    perception: dict = field(default_factory=dict)
 
     @property
     def localisation_error_mean_m(self) -> float:
@@ -75,14 +84,19 @@ class EpisodeMeasurements:
         return float(max(self.localisation_errors)) if self.localisation_errors else 0.0
 
     @property
-    def final_clearance(self) -> float:
-        return 0.0 if math.isinf(self.minimum_clearance_m) else self.minimum_clearance_m
+    def final_clearance(self) -> float | None:
+        return None if math.isinf(self.minimum_clearance_m) else self.minimum_clearance_m
+
+    @property
+    def final_lidar_range(self) -> float | None:
+        return None if math.isinf(self.minimum_lidar_range_m) else self.minimum_lidar_range_m
 
 
 class EpisodeMonitor(Node):
     """Accumulates ground-truth measurements for exactly one episode."""
 
-    def __init__(self, sim_clock: bool = True):
+    def __init__(self, sim_clock: bool = True, perception_enabled: bool = False,
+                 perception_input_topic: str = "/camera/image"):
         super().__init__("rcn_episode_monitor")
         if sim_clock:
             self.set_parameters([rclpy.parameter.Parameter(
@@ -98,17 +112,42 @@ class EpisodeMonitor(Node):
         # at ITS OWN timestamp rather than against the newest sample.
         self._gt_hist: deque = deque(maxlen=GT_HISTORY)
         self._gt_stamps: deque = deque(maxlen=GT_HISTORY)
-        self._last_collision_t: float | None = None
+        self._collision_events = ContactEventCounter(COLLISION_REARM_S)
+        self._prestart_collision = False
+        self._near_clearance = False
         self._active = False
+        self._perception = PerceptionAccumulator() if perception_enabled else None
+        self._perception_buffers: dict[str, dict[int, Image]] = {
+            key: {} for key in ("probabilities", "uncertainty", "latency", "labels")
+        }
 
         self.create_subscription(
             PoseStamped, "/ground_truth_pose", self._on_gt, SENSOR_QOS)
         self.create_subscription(
             PoseWithCovarianceStamped, "/amcl_pose", self._on_amcl, RELIABLE_QOS)
         self.create_subscription(LaserScan, "/scan", self._on_scan, SENSOR_QOS)
-        if HAVE_CONTACTS:
+        if self._perception is not None:
             self.create_subscription(
-                Contacts, "/collision_event", self._on_contact, SENSOR_QOS)
+                Image, perception_input_topic, self._on_perception_input, SENSOR_QOS
+            )
+            for topic, kind in (
+                ("/semantic/probabilities", "probabilities"),
+                ("/semantic/uncertainty", "uncertainty"),
+                ("/semantic/inference_latency_ms", "latency"),
+                ("/camera/segmentation", "labels"),
+            ):
+                self.create_subscription(
+                    Image, topic, lambda msg, k=kind: self._on_perception_output(k, msg),
+                    SENSOR_QOS,
+                )
+        if HAVE_CONTACTS:
+            self._collision_pub = self.create_publisher(
+                Contacts, "/collision_event", SENSOR_QOS
+            )
+            self._contact_subscriptions = [
+                self.create_subscription(Contacts, topic, self._on_contact, SENSOR_QOS)
+                for topic in RAW_CONTACT_TOPICS
+            ]
         else:
             self.get_logger().error(
                 "ros_gz_interfaces not available: collisions cannot be measured. "
@@ -121,10 +160,15 @@ class EpisodeMonitor(Node):
         with self._lock:
             self._active = True
             self._last_gt = None
+            self._near_clearance = False
 
     def stop(self) -> None:
         with self._lock:
             self._active = False
+
+    def spawned_in_collision(self) -> bool:
+        with self._lock:
+            return self._prestart_collision
 
     # --- callbacks -------------------------------------------------------
     @staticmethod
@@ -191,31 +235,116 @@ class EpisodeMonitor(Node):
         if not finite:
             return
         clearance = max(0.0, min(finite) - FOOTPRINT_RADIUS_M)
+        minimum_range = min(finite)
         with self._lock:
             self.m.scan_count += 1
             if not self._active:
                 return
+            self.m.active_scan_count += 1
+            self.m.minimum_lidar_range_m = min(
+                self.m.minimum_lidar_range_m, minimum_range
+            )
             if clearance < self.m.minimum_clearance_m:
                 self.m.minimum_clearance_m = clearance
-            if clearance < NEAR_COLLISION_M:
+                self.m.minimum_clearance_censored = minimum_range <= FOOTPRINT_RADIUS_M
+            # Count entries into the threshold region, not every 10 Hz scan within it.
+            if self._near_clearance and clearance >= NEAR_COLLISION_M + 0.02:
+                self._near_clearance = False
+            if not self._near_clearance and clearance < NEAR_COLLISION_M:
                 self.m.near_collision_count += 1
+                self._near_clearance = True
+
+    @staticmethod
+    def _image_array(message: Image, channels: int = 1) -> np.ndarray:
+        encoding = message.encoding.lower()
+        if encoding in {"rgb8", "bgr8", "8uc3"}:
+            dtype, actual_channels = np.uint8, 3
+        elif encoding in {"mono8", "8uc1"}:
+            dtype, actual_channels = np.uint8, 1
+        elif encoding.startswith("32fc"):
+            dtype = np.dtype(">f4" if message.is_bigendian else "<f4")
+            suffix = encoding.removeprefix("32fc")
+            actual_channels = int(suffix or channels)
+        else:
+            raise ValueError(f"unsupported evaluation image encoding {message.encoding!r}")
+        row_values = int(message.step) // np.dtype(dtype).itemsize
+        raw = np.frombuffer(message.data, dtype=dtype)
+        rows = raw.reshape(int(message.height), row_values)
+        values = rows[:, : int(message.width) * actual_channels]
+        if actual_channels == 1:
+            return values.reshape(int(message.height), int(message.width)).copy()
+        return values.reshape(
+            int(message.height), int(message.width), actual_channels
+        ).copy()
+
+    def _on_perception_input(self, _message: Image) -> None:
+        with self._lock:
+            if self._active and self._perception is not None:
+                self._perception.observe_input()
+
+    def _on_perception_output(self, kind: str, message: Image) -> None:
+        stamp = int(message.header.stamp.sec) * 1_000_000_000 \
+            + int(message.header.stamp.nanosec)
+        with self._lock:
+            if not self._active or self._perception is None:
+                return
+            buffer = self._perception_buffers[kind]
+            buffer[stamp] = message
+            while len(buffer) > 12:
+                del buffer[min(buffer)]
+            self._try_perception_pair()
+
+    def _try_perception_pair(self) -> None:
+        if not all(self._perception_buffers.values()) or self._perception is None:
+            return
+        label_stamp = max(self._perception_buffers["labels"])
+        selected = {"labels": label_stamp}
+        for kind in ("probabilities", "uncertainty", "latency"):
+            nearest = min(
+                self._perception_buffers[kind], key=lambda t: abs(t - label_stamp)
+            )
+            if abs(nearest - label_stamp) > 2_000_000:
+                return
+            selected[kind] = nearest
+        messages = {
+            kind: self._perception_buffers[kind].pop(stamp)
+            for kind, stamp in selected.items()
+        }
+        probabilities = self._image_array(messages["probabilities"], channels=6)
+        uncertainty = self._image_array(messages["uncertainty"])
+        latency = float(self._image_array(messages["latency"])[0, 0])
+        labels = self._image_array(messages["labels"])
+        if labels.ndim == 3:
+            if not np.array_equal(labels[..., 0], labels[..., 1]) or not np.array_equal(
+                labels[..., 0], labels[..., 2]
+            ):
+                raise ValueError("Gazebo semantic label channels disagree")
+            labels = labels[..., 0]
+        target_h, target_w = probabilities.shape[:2]
+        if labels.shape != (target_h, target_w):
+            if labels.shape[0] % target_h or labels.shape[1] % target_w:
+                raise ValueError("semantic labels cannot be aligned to inference output")
+            labels = labels[:: labels.shape[0] // target_h, :: labels.shape[1] // target_w]
+        self._perception.observe(probabilities, labels, uncertainty, latency)
 
     def _on_contact(self, msg) -> None:
-        if not msg.contacts:
+        if not disqualifying_pairs(msg.contacts):
             return
         t = self.get_clock().now().nanoseconds * 1e-9
         with self._lock:
             if not self._active:
+                self._prestart_collision = True
                 return
-            if (self._last_collision_t is None
-                    or t - self._last_collision_t > COLLISION_DEBOUNCE_S):
+            self._collision_pub.publish(msg)
+            if self._collision_events.observe(t):
                 self.m.collision_count += 1
-                self._last_collision_t = t
             self.m.collision = True
 
     # --- readout ---------------------------------------------------------
     def snapshot(self) -> EpisodeMeasurements:
         with self._lock:
+            if self._perception is not None:
+                self.m.perception = self._perception.snapshot()
             return self.m
 
     def distance_to(self, x: float, y: float) -> float:

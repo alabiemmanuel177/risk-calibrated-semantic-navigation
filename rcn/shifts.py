@@ -19,6 +19,7 @@ from rcn.shortest_path import NEIGHBOURS, cell_to_world, dijkstra_field, inflate
 
 
 SHIFT_FAMILIES = {"clean", "lighting", "texture", "camera", "novelty", "dynamic", "layout"}
+LIDAR_SCAN_HEIGHT_M = 0.271
 
 
 def load_shift(root: pathlib.Path, family: str, severity: int) -> dict:
@@ -47,7 +48,8 @@ def _set_colour(element: ET.Element, rgb: tuple[float, float, float]) -> None:
 
 
 def _box_model(name: str, x: float, y: float, size: tuple[float, float, float],
-               colour: tuple[float, float, float], static: bool = True) -> ET.Element:
+               colour: tuple[float, float, float], static: bool = True,
+               class_id: int = 1) -> ET.Element:
     dx, dy, dz = size
     return ET.fromstring(f"""
       <model name="{name}"><static>{str(static).lower()}</static>
@@ -56,7 +58,32 @@ def _box_model(name: str, x: float, y: float, size: tuple[float, float, float],
           <visual name="visual"><geometry><box><size>{dx} {dy} {dz}</size></box></geometry>
             <material><ambient>{colour[0]} {colour[1]} {colour[2]} 1</ambient>
             <diffuse>{colour[0]} {colour[1]} {colour[2]} 1</diffuse></material>
-          </visual></link></model>""")
+          </visual>
+        </link>
+        <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label">
+          <label>{class_id}</label>
+        </plugin>
+      </model>""")
+
+
+def _label_navigation_world(world: ET.Element) -> None:
+    """Attach evaluation labels to every base-world visual.
+
+    Labels are rendered by a separate camera and are never visible to the planner.
+    Ground is traversable class 0; the generated map's walls and fixed objects are
+    class 1. Shift-specific objects declare their own labels when they are created.
+    """
+    for model in world.findall("model"):
+        if model.find(".//plugin[@filename='gz-sim-label-system']") is not None:
+            continue
+        class_id = 0 if model.get("name") == "ground_plane" else 1
+        if model.find("link") is None:
+            continue
+        plugin = ET.SubElement(
+            model, "plugin", filename="gz-sim-label-system",
+            name="gz::sim::systems::Label",
+        )
+        ET.SubElement(plugin, "label").text = str(class_id)
 
 
 def _route_points(root: pathlib.Path, map_id: str, route: dict, count: int,
@@ -107,7 +134,9 @@ def _actor(name: str, x: float, y: float, speed: float, phase: float) -> ET.Elem
           <trajectory id="0" type="crossing"><waypoint><time>0</time><pose>0 {-distance/2} 0 0 0 0</pose></waypoint>
             <waypoint><time>{duration:.4f}</time><pose>0 {distance/2} 0 0 0 0</pose></waypoint>
             <waypoint><time>{2*duration:.4f}</time><pose>0 {-distance/2} 0 0 0 0</pose></waypoint>
-          </trajectory></script></actor>""")
+          </trajectory></script>
+        <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label"><label>2</label></plugin>
+      </actor>""")
 
 
 def _base_world(root: pathlib.Path, map_id: str, destination: pathlib.Path) -> pathlib.Path:
@@ -129,21 +158,21 @@ def _base_world(root: pathlib.Path, map_id: str, destination: pathlib.Path) -> p
 
 def prepare_shifted_world(root: pathlib.Path, map_id: str, route: dict, family: str,
                           severity: int, seed: int, destination: pathlib.Path) -> tuple[pathlib.Path | None, dict]:
-    """Return a generated world path (or None for clean/camera) and realised params."""
+    """Return a deterministic, evaluation-labeled treatment world and parameters."""
     params = load_shift(root, family, severity)
     realised = {"family": family, "severity": severity, "seed": seed, **params}
-    if family in {"clean", "camera"}:
-        return None, realised
-
     destination.parent.mkdir(parents=True, exist_ok=True)
     _base_world(root, map_id, destination)
     tree = ET.parse(destination)
     world = tree.getroot().find("world")
     if world is None:
         raise ValueError("SDF contains no world")
+    _label_navigation_world(world)
     rng = np.random.default_rng(seed)
 
-    if family == "lighting":
+    if family in {"clean", "camera"}:
+        pass
+    elif family == "lighting":
         scale = float(params["intensity_scale"])
         # Approximate colour temperature with a fixed, monotone warm/cool tint.  Exact
         # RGB multipliers are recorded, which is more reproducible than renderer-specific
@@ -188,13 +217,23 @@ def prepare_shifted_world(root: pathlib.Path, map_id: str, route: dict, family: 
                     _set_colour(node, colour)
         realised["palette_rgb"] = [list(value) for value in palette]
     elif family == "novelty":
-        counts = {"familiar_reposed": 1, "unseen_known_instances": 2, "unknown_deceptive": 3}
-        count = counts[str(params["object_set"])]
+        count = int(params["lidar_invisible_obstacle_count"])
+        height = float(params["lidar_invisible_height_m"])
+        if not 0.04 <= height < LIDAR_SCAN_HEIGHT_M - 0.05:
+            raise ValueError("low obstacle must stay physically useful and below LiDAR")
         points = _route_points(root, map_id, route, count, rng)
         for index, (x, y) in enumerate(points):
-            world.append(_box_model(f"novelty_{index}", x, y, (0.35, 0.35, 0.7),
-                                    (0.14, 0.78, 0.20)))
+            # Purple matches the frozen unknown-class training support. The geometry is
+            # below the horizontal scan plane but inside RGB-D vertical field of view
+            # and the robot's physical swept volume.
+            world.append(_box_model(
+                f"novelty_low_{index}", x, y, (0.42, 0.24, height),
+                (0.58, 0.28, 0.68), class_id=5,
+            ))
         realised["object_poses_xy"] = [[round(x, 4), round(y, 4)] for x, y in points]
+        realised["object_size_xyz_m"] = [0.42, 0.24, height]
+        realised["lidar_scan_height_m"] = LIDAR_SCAN_HEIGHT_M
+        realised["lidar_invisible_by_geometry"] = True
     elif family == "layout":
         counts = {"seeded_prop_reposition": 1, "narrow_passage_a": 2,
                   "deceptive_shortcuts_a": 3}
@@ -203,7 +242,7 @@ def prepare_shifted_world(root: pathlib.Path, map_id: str, route: dict, family: 
         width = max(0.25, 1.15 - float(params.get("min_passage_width_m", 0.9)))
         for index, (x, y) in enumerate(points):
             world.append(_box_model(f"layout_{index}", x, y, (width, 0.8, 0.75),
-                                    (0.42, 0.27, 0.12)))
+                                    (0.42, 0.27, 0.12), class_id=1))
         realised["obstacle_poses_xy"] = [[round(x, 4), round(y, 4)] for x, y in points]
         realised["obstacle_width_m"] = round(width, 4)
     elif family == "dynamic":

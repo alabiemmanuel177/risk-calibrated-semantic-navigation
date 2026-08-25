@@ -24,6 +24,8 @@ GOOD = dict(
     risk_config_hash="dead", terminal_state="success", success=True, collision=False,
     timeout=False, invalid_reason="", duration_s=42.0, path_length_m=12.0,
     shortest_path_m=10.0, spl=10.0 / 12.0, minimum_clearance_m=0.4,
+    minimum_lidar_range_m=0.62, minimum_clearance_censored=False, scan_count=100,
+    measurement_version="2.0",
     near_collision_count=0, collision_count=0, emergency_stop_count=0,
     planning_failures=0, replans=1, recoveries=0, recovery_time_s=0.0,
     localisation_error_mean_m=0.05, localisation_error_max_m=0.2,

@@ -19,6 +19,7 @@ episode cannot silently contaminate the next one.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -123,15 +124,38 @@ def _gz_version() -> str:
 
 
 def _gpu() -> str:
-    for cmd in (["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
-                ["rocm-smi", "--showproductname", "--csv"]):
-        try:
-            out = subprocess.run(cmd, capture_output=True, text=True, timeout=15).stdout
-            if out.strip():
-                return out.strip().splitlines()[0][:64]
-        except Exception:  # noqa: BLE001
-            continue
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+            capture_output=True, text=True, timeout=15,
+        ).stdout.strip()
+        if out:
+            return out.splitlines()[0][:128]
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        out = subprocess.run(
+            ["rocm-smi", "--showproductname", "--csv"],
+            capture_output=True, text=True, timeout=15,
+        ).stdout
+        parsed = _parse_rocm_product_csv(out)
+        if parsed:
+            return parsed
+    except Exception:  # noqa: BLE001
+        pass
     return "cpu"
+
+
+def _parse_rocm_product_csv(output: str) -> str | None:
+    """Return the first ROCm device identity, never the CSV header."""
+    rows = list(csv.DictReader(output.splitlines()))
+    if not rows:
+        return None
+    row = rows[0]
+    vendor = (row.get("Card Vendor") or "AMD").strip()
+    identity = (row.get("Card SKU") or row.get("Card Model") or "unknown").strip()
+    architecture = (row.get("GFX Version") or "").strip()
+    return f"{vendor} {identity}{f' ({architecture})' if architecture else ''}"[:128]
 
 
 def _sha256_file(p: pathlib.Path) -> str:
@@ -422,6 +446,7 @@ def run(req: EpisodeRequest) -> dict:
         declared = {key: value for key, value in shift_params.items() if key not in {
             "rgb_tint", "glare_poses_xy", "palette_rgb", "object_poses_xy",
             "obstacle_poses_xy", "obstacle_width_m", "actor_origins_xy", "world_sha256",
+            "object_size_xyz_m", "lidar_scan_height_m", "lidar_invisible_by_geometry",
         }}
         if canonical_params(declared) != req.expected_shift_params_json:
             raise SystemExit("REFUSING: realised shift inputs differ from the immutable manifest")
@@ -493,7 +518,15 @@ def run(req: EpisodeRequest) -> dict:
             f"params_file:={params_path}",
         ])
 
-        monitor = EpisodeMonitor()
+        perception_enabled = bool(system.get("perception", {}).get("enabled"))
+        perception_input_topic = (
+            "/camera/shifted_image" if perception_enabled and req.shift_family == "camera"
+            else "/camera/image"
+        )
+        monitor = EpisodeMonitor(
+            perception_enabled=perception_enabled,
+            perception_input_topic=perception_input_topic,
+        )
         executor = SingleThreadedExecutor()
         executor.add_node(monitor)
         spin = threading.Thread(target=executor.spin, daemon=True)
@@ -577,6 +610,9 @@ def run(req: EpisodeRequest) -> dict:
             ])
             time.sleep(2.0)   # let the recorder subscribe before motion starts
 
+        if monitor.spawned_in_collision():
+            invalid_reason = "spawn_in_collision"
+            raise EpisodeInvalid("full-body contact detected before goal dispatch")
         monitor.start()
         t0 = time.time()
 
@@ -661,6 +697,23 @@ def run(req: EpisodeRequest) -> dict:
     m = measurements
     collided = bool(m.collision) if m else False
 
+    perception_metrics = m.perception if m else {}
+    measurement_missing = bool(
+        terminal != "invalid" and (
+            m is None or m.active_scan_count < 1
+            or (system_id != "S0" and any(
+                perception_metrics.get(name) is None for name in (
+                    "miou", "ece", "nll", "brier", "mean_uncertainty",
+                    "p95_uncertainty", "inference_latency_ms_median",
+                    "inference_latency_ms_p95", "missed_frame_rate",
+                )
+            ))
+        )
+    )
+    if measurement_missing:
+        terminal = "invalid"
+        invalid_reason = "logging_failure"
+
     # Success is decided by ground truth, never by the navigation stack.
     #
     # Nav2 reports SUCCEEDED when its own pose estimate lands inside the goal
@@ -670,7 +723,7 @@ def run(req: EpisodeRequest) -> dict:
     claimed = terminal == "success"
     gt_distance = goal_distance_gt if goal_distance_gt is not None else float("inf")
     reached = gt_distance <= goal_tol
-    success = claimed and reached
+    success = claimed and reached and not measurement_missing
 
     if claimed and not reached:
         terminal = "false_arrival"
@@ -706,7 +759,9 @@ def run(req: EpisodeRequest) -> dict:
         path_length_m=executed,
         shortest_path_m=shortest,
         spl=compute_spl(success, shortest, executed) if terminal != "invalid" else 0.0,
-        minimum_clearance_m=round(m.final_clearance, 4) if m else 0.0,
+        minimum_clearance_m=(
+            round(m.final_clearance, 4) if m and m.final_clearance is not None else None
+        ),
         near_collision_count=m.near_collision_count if m else 0,
         collision_count=m.collision_count if m else 0,
         emergency_stop_count=0,
@@ -723,6 +778,22 @@ def run(req: EpisodeRequest) -> dict:
         gazebo_version=prov["gazebo_version"],
         package_lock_hash=_sha256_file(REPO / "configs" / "nav2" / "UPSTREAM.sha256"),
         manifest_hash=os.environ.get("RCN_MANIFEST_HASH", "adhoc"),
+        miou=perception_metrics.get("miou"),
+        ece=perception_metrics.get("ece"),
+        nll=perception_metrics.get("nll"),
+        brier=perception_metrics.get("brier"),
+        mean_uncertainty=perception_metrics.get("mean_uncertainty"),
+        p95_uncertainty=perception_metrics.get("p95_uncertainty"),
+        inference_latency_ms_median=perception_metrics.get(
+            "inference_latency_ms_median"
+        ),
+        inference_latency_ms_p95=perception_metrics.get("inference_latency_ms_p95"),
+        missed_frame_rate=perception_metrics.get("missed_frame_rate"),
+        minimum_lidar_range_m=(
+            round(m.final_lidar_range, 4) if m and m.final_lidar_range is not None else None
+        ),
+        minimum_clearance_censored=(m.minimum_clearance_censored if m else None),
+        scan_count=(m.active_scan_count if m else 0),
     )
 
     path = SummaryWriter(out_dir).write(summary)

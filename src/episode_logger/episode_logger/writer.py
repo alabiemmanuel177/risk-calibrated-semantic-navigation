@@ -47,6 +47,7 @@ TOPICS_TO_RECORD = [
     "/global_costmap/costmap", "/local_costmap/costmap",
     # semantic method
     "/semantic/classes", "/semantic/confidence", "/semantic/uncertainty",
+    "/semantic/probabilities", "/semantic/inference_latency_ms",
     "/semantic/risk_grid", "/semantic/risk_grid_odom",
     # safety and outcome
     "/collision_event", "/minimum_clearance", "/recovery_event", "/episode_state",

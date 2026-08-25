@@ -1,12 +1,18 @@
 family: novelty
-status: frozen
+status: candidate_v1_4
 description: The model is forced beyond its training support.
 mechanism: Object identity and placement outside the training distribution.
 severities:
   1:
     object_set: familiar_reposed
+    lidar_invisible_obstacle_count: 1
+    lidar_invisible_height_m: 0.10
   2:
     object_set: unseen_known_instances
+    lidar_invisible_obstacle_count: 2
+    lidar_invisible_height_m: 0.10
   3:
     object_set: unknown_deceptive
     deceptive_placement: true
+    lidar_invisible_obstacle_count: 3
+    lidar_invisible_height_m: 0.10
