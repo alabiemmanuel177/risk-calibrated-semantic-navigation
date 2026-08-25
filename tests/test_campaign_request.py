@@ -16,7 +16,7 @@ from experiment_controller.run_campaign import (  # noqa: E402
 )
 from experiment_controller.run_episode import (  # noqa: E402
     _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
-    source_tree_dirty,
+    source_tree_dirty, wait_for_lifecycle_active,
 )
 
 
@@ -39,6 +39,34 @@ def test_parallel_workers_have_disjoint_middleware_and_logs():
     assert len({env["RCN_WORKER_ID"] for env in environments}) == 8
     assert len({env["ROS_LOG_DIR"] for env in environments}) == 8
     assert len({env["GZ_HOMEDIR"] for env in environments}) == 8
+
+
+def test_lifecycle_gate_waits_past_discovery_until_active():
+    from lifecycle_msgs.msg import State
+
+    class Future:
+        def __init__(self, state_id):
+            self.response = SimpleNamespace(
+                current_state=SimpleNamespace(id=state_id),
+            )
+
+        def done(self):
+            return True
+
+        def result(self):
+            return self.response
+
+    class Client:
+        states = iter((State.PRIMARY_STATE_INACTIVE, State.PRIMARY_STATE_ACTIVE))
+
+        def wait_for_service(self, timeout_sec):
+            return timeout_sec > 0
+
+        def call_async(self, _request):
+            return Future(next(self.states))
+
+    node = SimpleNamespace(create_client=lambda _kind, _name: Client())
+    assert wait_for_lifecycle_active(node, "/bt_navigator/get_state", 1.0)
 
 
 def test_subprocess_command_preserves_manifest_identity():

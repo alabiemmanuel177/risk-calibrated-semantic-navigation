@@ -417,6 +417,35 @@ def load_route(map_dir: pathlib.Path, route_id: str) -> dict:
     raise SystemExit(f"route {route_id!r} not found in {spec_path}")
 
 
+def wait_for_lifecycle_active(node, service_name: str, timeout_s: float) -> bool:
+    """Wait until a ROS lifecycle node reports ACTIVE, not merely discoverable.
+
+    An action server is created while ``bt_navigator`` is still configuring.  Action
+    discovery can therefore succeed several seconds before the server will accept a
+    goal.  Dispatch during that interval is a setup race, not a planner outcome.
+    """
+    from lifecycle_msgs.msg import State
+    from lifecycle_msgs.srv import GetState
+
+    client = node.create_client(GetState, service_name)
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        remaining = deadline - time.monotonic()
+        if not client.wait_for_service(timeout_sec=min(0.5, remaining)):
+            continue
+        future = client.call_async(GetState.Request())
+        while not future.done() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        if future.done():
+            try:
+                if future.result().current_state.id == State.PRIMARY_STATE_ACTIVE:
+                    return True
+            except Exception:  # noqa: BLE001
+                pass
+        time.sleep(0.1)
+    return False
+
+
 # --------------------------------------------------------------------------
 # the episode
 # --------------------------------------------------------------------------
@@ -628,6 +657,16 @@ def run(req: EpisodeRequest) -> dict:
             if not semantic_pf.ok:
                 invalid_reason = "missing_mandatory_topic_before_goal"
                 raise EpisodeInvalid("semantic preflight failed:\n" + semantic_pf.summary())
+
+        # Action discovery is not a readiness guarantee for lifecycle nodes. Nav2
+        # creates navigate_to_pose while bt_navigator is still configuring; sending a
+        # goal in that window yields "Action server is inactive. Rejecting the goal."
+        # Gate on the lifecycle state immediately before recording and dispatch.
+        if not wait_for_lifecycle_active(
+            monitor, "/bt_navigator/get_state", NAV2_READY_TIMEOUT_S
+        ):
+            invalid_reason = "missing_mandatory_topic_before_goal"
+            raise EpisodeInvalid("bt_navigator did not become active before the goal")
 
         # --- 5. START LOGGING BEFORE THE GOAL --------------------------
         if req.record_bag:

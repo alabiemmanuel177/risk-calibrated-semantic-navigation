@@ -57,3 +57,14 @@ def test_episode_launches_live_perception_and_preflights_outputs():
     assert source.index('"semantic_perception", "live_risk_node"') < source.index(
         "# --- 5. START LOGGING BEFORE THE GOAL"
     )
+
+
+def test_episode_waits_for_active_bt_navigator_before_goal_dispatch():
+    """Action discovery alone is insufficient while the lifecycle node is inactive."""
+    source = (
+        ROOT / "src/experiment_controller/experiment_controller/run_episode.py"
+    ).read_text()
+    assert '"/bt_navigator/get_state"' in source
+    assert source.index('"/bt_navigator/get_state"') < source.index(
+        "# --- 5. START LOGGING BEFORE THE GOAL"
+    )
