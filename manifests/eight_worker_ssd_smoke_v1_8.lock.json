@@ -1,0 +1,17 @@
+{
+  "campaign": "eight_worker_ssd_smoke_v1_8",
+  "frozen_at_utc": "2026-08-25T13:59:01.810298+00:00",
+  "commit_sha": "ef4a68a5a0bac3f014db4250fbc7609b7428b8ef",
+  "dirty": false,
+  "configs_hash": "1ccaddcec13e3bd375392098eb7344ec0447cd7f2d06c81ab70ce3835d5a6794",
+  "src_hash": "d5d1d0c99e2573538df7d648506213215a74502ee9144a857e6146b787fe0d27",
+  "analysis_hash": "83ff93c8705e885d4859641361d7bd659699e9f14fa08193b51ff790926e0673",
+  "manifest_sha256": "d381e019d37b756b2d7ffd995684e84fb22429678cd321163516cf9a266f12bb",
+  "workers": 8,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65, 66, 67],
+  "bag_root": "/mnt/ssd/risk-calibrated-nav/bags/smoke_v1_8",
+  "admission_minimum_episodes_per_hour_exclusive": 545,
+  "attempt_limit": 1,
+  "fallback_workers": 6,
+  "further_concurrency_amendments_permitted": false
+}
