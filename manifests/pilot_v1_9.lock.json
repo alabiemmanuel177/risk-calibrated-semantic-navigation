@@ -1,0 +1,20 @@
+{
+  "campaign": "pilot_v1_9",
+  "frozen_at_utc": "2026-08-25T14:43:26.331197+00:00",
+  "commit_sha": "ccdbc48aed26a2da5cfe70f3c6f859b41fb9ee5e",
+  "dirty": false,
+  "configs_hash": "42ac14985d30a09b223aa487861eff6cd6dc22dbadf3cdc49000ff5c5acffe9a",
+  "src_hash": "d5d1d0c99e2573538df7d648506213215a74502ee9144a857e6146b787fe0d27",
+  "analysis_hash": "0e574fa7f5d14dd05ac740850c34c3133f6d6a151095754880e907dd0786c3e8",
+  "manifest_sha256": "a18bd6c769e69e286414407bc8b1308e1e61c2be245661712f72cc799be8feab",
+  "aborted_campaign_evidence": "results/derived/pilot_v1_6_failure.json",
+  "aborted_campaign_evidence_sha256": "d09cae646d7b65ba1b35eed466916764b9be16ce68b483e6c5aaee53e38df367",
+  "smoke_evidence": "results/derived/action_ack_smoke_v1_9.json",
+  "smoke_evidence_sha256": "3ab6d7dc6a2f1e78fdd1c3cde00316d5bf7525a631d46a1155b623ea8531f199",
+  "workers": 8,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65, 66, 67],
+  "bag_root": "/mnt/ssd/risk-calibrated-nav/bags/pilot_v1_9",
+  "default_server_timeout_ms": 500,
+  "episodes": 3648,
+  "reuses_aborted_rows": false
+}
