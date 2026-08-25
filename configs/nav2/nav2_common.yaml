@@ -60,7 +60,11 @@ bt_navigator:
     robot_base_frame: base_link
     odom_topic: /odom
     bt_loop_duration: 10
-    default_server_timeout: 20
+    # Internal BT action acknowledgement, in milliseconds. At 20 ms, concurrent
+    # scheduling delayed follow_path acknowledgement beyond the deadline even though
+    # controller_server accepted the same goal 6-14 ms after the timeout. This is an
+    # orchestration deadline, not the navigation episode timeout.
+    default_server_timeout: 500
     wait_for_service_timeout: 1000
     action_server_result_timeout: 900.0
     navigators: ["navigate_to_pose", "navigate_through_poses"]

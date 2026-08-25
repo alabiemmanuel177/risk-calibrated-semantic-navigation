@@ -487,6 +487,31 @@ and no further concurrency or storage amendment is permitted before G6. All comp
 pilot rows remain immutable and no model, treatment, map, route, campaign seed,
 threshold, endpoint or analysis rule changes.
 
+### Action-acknowledgement repair amendment (v1.9, 2026-08-25)
+
+The v1.8 corrected pilot fail-stopped with 400/3,648 immutable rows after an S1
+novelty-severity-3 cell terminated in 0.205 seconds and lacked a complete semantic
+measurement frame. Nav2's behavior tree logged that `follow_path` failed to acknowledge
+its goal within the frozen `default_server_timeout=20 ms`; `controller_server` then
+logged receipt of that same goal 6.174 ms after the timeout. An earlier six-worker cell
+showed the same false timeout and accepted the goal 14.356 ms afterward. This is a host
+scheduling deadline defect, not a route, treatment, model or navigation failure.
+
+The invalid row, its exclusion, logs and retained bag remain immutable. Because changing
+the behavior-tree acknowledgement deadline changes whether cells become planner
+failures, all 400 v1.6 pilot rows are retired together as aborted engineering evidence.
+They may not supply G5 power estimates or be combined with repaired rows. No failed cell
+is rerun within its campaign.
+
+Protocol v1.9 raises only `bt_navigator.default_server_timeout` from 20 ms to 500 ms,
+matching a scheduling-safe control-plane interval while remaining far below the frozen
+episode timeout. Planner, controller, model, treatment, maps, routes, campaign seeds,
+outcome definitions and analysis rules remain unchanged. A fresh balanced `pilot_v1_9`
+manifest and lock are required. Before it runs, one eight-worker worst-case S3 smoke
+with new fixed seeds 960-967 must produce eight exact schema-valid rows, complete
+measurement-v2 telemetry, zero invalids or acknowledgement-timeout log messages, empty
+domains and zero orphans. That smoke is engineering-only and uses no protected data.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -842,7 +867,12 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.2 | 24 Aug 2026 | Issued | Isolated three-worker resumable pilot execution. |
 | 1.3 | 24 Aug 2026 | Issued | Six-worker execution after committed resource smoke. |
 | 1.4 | 25 Aug 2026 | Issued | Abort collision-invalid pilot; repair measurements and add LiDAR-invisible novelty hazards before replacement pilot. |
-| 1.5 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
-| 2.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
+| 1.5 | 25 Aug 2026 | Issued | Add renderer-health fail-stop recovery and three-worker semantic admission. |
+| 1.6 | 25 Aug 2026 | Issued | Preserve positive raw LiDAR precision and restart corrected treatment/pilot evidence. |
+| 1.7 | 25 Aug 2026 | Issued | Isolate bag I/O on the SATA SSD and admit six pilot workers. |
+| 1.8 | 25 Aug 2026 | Issued | Permit one finite eight-worker admission attempt and freeze concurrency. |
+| 1.9 | 25 Aug 2026 | Issued | Repair false 20 ms Nav2 action-acknowledgement timeouts and restart the corrected pilot. |
+| 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
+| 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
 **Final principle.** The admissions signal comes from research judgement, not project size. A smaller study with protected test data, fair baselines, honest negative results and full reproducibility is stronger than a visually impressive robot demo with weak evidence.

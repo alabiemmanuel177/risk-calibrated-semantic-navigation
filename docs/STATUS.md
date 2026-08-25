@@ -1,7 +1,8 @@
 # Status and handoff
 
-Last updated: 2026-08-25, after protocol-v1.8 admitted eight-worker execution.
-The protocol-v1.8 amendment verification has 159 Python tests passing. At the preceding
+Last updated: 2026-08-25, during protocol-v1.9 action-acknowledgement repair.
+The protocol-v1.9 repair changes one Nav2 control-plane timeout and adds a regression
+guard. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -19,7 +20,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED. The v1.3 navigation pilot is aborted at 3,563/3,648 because whole-robot collisions were not measured. A corrected balanced pilot is required. |
+| G5 pilot | REOPENED. The v1.3 pilot lacked whole-robot collisions; the v1.6 corrected pilot is aborted at 400/3,648 after exposing a false 20 ms Nav2 action-acknowledgement timeout. A fresh v1.9 balanced pilot is required. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -218,8 +219,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Resume the 3,472 incomplete `pilot_v1_6` keys using the admitted eight-worker/SSD
-   topology. The old v1.3 manifest remains stopped at
+1. Validate and commit the v1.9 acknowledgement-timeout repair, run its new eight-worker
+   S3 smoke, then generate, lock and execute a fresh balanced `pilot_v1_9`. The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
 2. Complete the corrected pilot with the fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
@@ -259,6 +260,15 @@ domains 60-67 empty with zero orphans, and completed at 581 episodes/hour, above
 frozen >545 threshold. Eight workers are admitted for the remaining 3,472 pilot keys;
 no further concurrency amendment is permitted. Evidence is in
 `results/derived/eight_worker_ssd_smoke_v1_8.json`.
+
+The admitted v1.8 pilot then fail-stopped at 400/3,648 immutable rows. Nav2 rejected an
+internal `follow_path` goal after its 20 ms acknowledgement deadline, while the
+controller accepted that exact goal 6.174 ms later. The resulting 0.205-second episode
+had no complete semantic frame and was correctly recorded as `logging_failure`; it is
+never rerun. An earlier six-worker row showed the same false timeout with acknowledgement
+14.356 ms late, so worker fallback alone is not a repair. Protocol v1.9 raises only this
+control-plane deadline to 500 ms, retires all 400 v1.6 rows as engineering evidence and
+requires a fresh balanced pilot after a new development smoke.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

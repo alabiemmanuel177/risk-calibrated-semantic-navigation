@@ -9,6 +9,13 @@ SHIFTS = ROOT / "configs" / "shifts"
 SYSTEMS = ROOT / "configs" / "systems"
 
 
+def test_bt_action_ack_timeout_survives_concurrent_scheduler_delay():
+    """Twenty milliseconds caused false follow_path failures under worker load."""
+    nav2 = yaml.safe_load((ROOT / "configs" / "nav2" / "nav2_common.yaml").read_text())
+    timeout_ms = nav2["bt_navigator"]["ros__parameters"]["default_server_timeout"]
+    assert timeout_ms >= 500
+
+
 def test_all_six_shift_families_exist():
     families = {p.stem for p in SHIFTS.glob("*.yaml")}
     assert {"clean", "lighting", "texture", "camera",
