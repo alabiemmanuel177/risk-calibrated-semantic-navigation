@@ -1,0 +1,49 @@
+{
+  "protocol_version": "1.5",
+  "source_commit_sha": "7219f7a8153e3a8bc58aa6e6327ac078d14ee4e7",
+  "manifest_tag": "rcn_v1_5_semantic_smoke",
+  "manifest_sha256": "1bc086ce52efb9c962238e05329fe916e2ca9e9a1c5a89a119f9b04d2643ee0b",
+  "engineering_only": true,
+  "workers": 3,
+  "ros_domain_ids": [60, 61, 62],
+  "episodes": 3,
+  "schema_valid": true,
+  "unique_cells": true,
+  "successes": 3,
+  "collisions": 0,
+  "invalid": 0,
+  "complete_perception_metrics": true,
+  "measurement_version": "2.0",
+  "post_run_orphan_count": 0,
+  "post_run_nodes_by_domain": {"60": 0, "61": 0, "62": 0},
+  "runs": [
+    {
+      "run_id": "32093db1-c8a5-4f4c-94a2-8850e44e6ef3",
+      "route_id": "dev_00_r0",
+      "seed": 930,
+      "duration_s": 8.594,
+      "miou": 0.08348461724806203,
+      "scan_count": 86,
+      "missed_frame_rate": 0.0
+    },
+    {
+      "run_id": "0d9bb4d0-1695-4582-a813-c70b8cf62e27",
+      "route_id": "dev_00_r1",
+      "seed": 931,
+      "duration_s": 19.621,
+      "miou": 0.06610214710884353,
+      "scan_count": 197,
+      "missed_frame_rate": 0.005076142131979695
+    },
+    {
+      "run_id": "3b8be568-7a16-41c7-bde0-93876c6cb4da",
+      "route_id": "dev_00_r0",
+      "seed": 932,
+      "duration_s": 8.582,
+      "miou": 0.0835110294117647,
+      "scan_count": 86,
+      "missed_frame_rate": 0.011627906976744186
+    }
+  ],
+  "protected_data_accessed": false
+}

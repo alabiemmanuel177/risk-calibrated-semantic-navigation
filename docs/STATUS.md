@@ -218,15 +218,12 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Reboot the host to clear the wedged AMDGPU render device, then run the v1.5
-   three-worker semantic health smoke. It must include RGB, depth, evaluation labels
-   and all semantic outputs and leave no processes behind.
-2. Freeze and run the fresh 57-cell `shift_validation_v1_5` treatment-integrity
+1. Freeze and run the fresh 57-cell `shift_validation_v1_5` treatment-integrity
    manifest with exactly three workers. Do not run a protected outcome.
-3. Generate a new balanced 3,648-cell `pilot_v1_5` manifest with a new hash and
+2. Generate a new balanced 3,648-cell `pilot_v1_5` manifest with a new hash and
    measurement contract 2.0. The old v1.3 manifest remains stopped at 3,563/3,648 and
    must never be resumed or merged with corrected results.
-4. Run the corrected pilot with the v1.5 three-worker fail-stop supervisor, estimate
+3. Run the corrected pilot with the v1.5 three-worker fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
    timestamp G6. Do not inspect or run protected confirmatory outcomes before freeze.
 
@@ -234,6 +231,11 @@ Three isolated workers previously measured approximately 281 episodes/hour while
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because
 the measurement-v2 six-worker treatment run wedged AMDGPU and cascaded 16 invalid rows.
 The new fail-stop circuit breaker prevents another cascade.
+
+The required v1.5 three-worker semantic health smoke passed at clean commit `7219f7a`:
+3/3 unique S3 development episodes succeeded with complete measurement-v2 perception
+telemetry, zero collisions or invalid rows, empty post-run domains and zero orphans.
+Evidence is in `results/derived/three_worker_semantic_smoke_v1_5.json`.
 
 The required three-worker smoke passed at commit `874c8b0`: three concurrent
 development episodes completed successfully in 33.411 s (323 effective episodes/hour),
