@@ -3,6 +3,7 @@ import pathlib
 import subprocess
 import sys
 import threading
+from types import SimpleNamespace
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "experiment_controller"))
@@ -13,6 +14,7 @@ from experiment_controller.run_campaign import (  # noqa: E402
     run_parallel,
     worker_environment,
 )
+from experiment_controller.run_episode import source_tree_dirty  # noqa: E402
 
 
 def test_episode_request_requires_the_manifest_route_id():
@@ -68,3 +70,36 @@ def test_parallel_queue_claims_each_row_once(tmp_path, monkeypatch):
     assert run_parallel(rows, tmp_path, workers=6, domain_base=60, campaign="pilot") == 0
     assert len(seen) == 9
     assert len(set(seen)) == 9
+
+
+def test_provenance_dirty_check_excludes_only_append_only_ledger(monkeypatch):
+    calls = []
+
+    def clean_status(command, **kwargs):
+        calls.append((command, kwargs))
+        return SimpleNamespace(returncode=0, stdout="")
+
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.subprocess.run", clean_status,
+    )
+    assert source_tree_dirty() is False
+    command, kwargs = calls.pop()
+    assert command == [
+        "git", "status", "--porcelain=v1", "--untracked-files=all", "--", ".",
+        ":(exclude)results/exclusions.log",
+    ]
+    assert kwargs["cwd"] == ROOT
+
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.subprocess.run",
+        lambda *_args, **_kwargs: SimpleNamespace(
+            returncode=0, stdout=" M configs/systems/s3.yaml\n",
+        ),
+    )
+    assert source_tree_dirty() is True
+
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.subprocess.run",
+        lambda *_args, **_kwargs: SimpleNamespace(returncode=128, stdout=""),
+    )
+    assert source_tree_dirty() is True

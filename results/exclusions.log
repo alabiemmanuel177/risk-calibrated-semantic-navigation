@@ -3,3 +3,6 @@
 # Rules are limited to those in rcn.schema.INVALID_REASONS.
 # An episode is never removed for being inconvenient.
 2026-08-25T02:57:43Z | d7de4a21-302a-4787-8e2c-a84454976bce | missing_mandatory_topic_before_goal | eao | S3 val_02 val_02_r0 seed=1
+2026-08-25T03:34:01Z | e8827af9-7d13-46b8-b472-d3eef3bf8f4a | missing_mandatory_topic_before_goal | eao | S1 val_02 val_02_r2 seed=1
+2026-08-25T03:34:01Z | cb11dfa3-5f80-42c3-ba6c-bccda51cfae8 | missing_mandatory_topic_before_goal | eao | S1 val_02 val_02_r2 seed=0
+2026-08-25T03:34:08Z | c810910b-7ae7-4475-929c-28e2d756c26d | missing_mandatory_topic_before_goal | eao | S1 val_02 val_02_r2 seed=0

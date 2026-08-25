@@ -73,10 +73,32 @@ def _git(*args) -> str:
         return ""
 
 
+def source_tree_dirty() -> bool:
+    """Return whether anything except the append-only exclusion ledger is dirty.
+
+    Invalid attempts are required to append ``results/exclusions.log`` while a
+    campaign is running.  Treating that protocol output as a source mutation makes
+    the first invalid attempt stop every later episode.  Git's exclude pathspec keeps
+    the exception exact and still considers every other tracked or untracked path.
+    A failed Git query is dirty by definition so provenance checks fail closed.
+    """
+    try:
+        result = subprocess.run(
+            [
+                "git", "status", "--porcelain=v1", "--untracked-files=all", "--",
+                ".", ":(exclude)results/exclusions.log",
+            ],
+            cwd=REPO, capture_output=True, text=True, timeout=30,
+        )
+    except Exception:  # noqa: BLE001
+        return True
+    return result.returncode != 0 or bool(result.stdout.strip())
+
+
 def provenance() -> dict:
     return {
         "commit_sha": _git("rev-parse", "HEAD") or "uncommitted",
-        "dirty": bool(_git("status", "--porcelain")),
+        "dirty": source_tree_dirty(),
         "host": socket.gethostname(),
         "container_digest": _container_digest(),
         "ros_distro": os.environ.get("ROS_DISTRO", "unknown"),
