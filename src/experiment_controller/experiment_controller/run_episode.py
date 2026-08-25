@@ -133,14 +133,20 @@ def _gpu() -> str:
             return out.splitlines()[0][:128]
     except Exception:  # noqa: BLE001
         pass
+    # rocm-smi is intentionally not used here.  Under a wedged AMD renderer it can
+    # enter uninterruptible kernel sleep, outlive subprocess' timeout, retain the DRM
+    # device and make the next simulator failure worse.  lspci reads stable PCI
+    # identity without opening a render node.
     try:
         out = subprocess.run(
-            ["rocm-smi", "--showproductname", "--csv"],
-            capture_output=True, text=True, timeout=15,
+            ["lspci", "-D", "-nn"], capture_output=True, text=True, timeout=5,
         ).stdout
-        parsed = _parse_rocm_product_csv(out)
-        if parsed:
-            return parsed
+        amd = [line.strip() for line in out.splitlines()
+               if "AMD/ATI" in line and any(kind in line for kind in (
+                   "VGA compatible controller", "Display controller", "3D controller",
+               ))]
+        if amd:
+            return amd[0][:128]
     except Exception:  # noqa: BLE001
         pass
     return "cpu"
@@ -670,6 +676,7 @@ def run(req: EpisodeRequest) -> dict:
         pass
     except EpisodeInvalid as exc:
         terminal = "invalid"
+        (log_dir / "controller.log").write_text(f"episode invalid: {exc}\n")
         print(f"episode invalid: {exc}", file=sys.stderr)
     finally:
         try:

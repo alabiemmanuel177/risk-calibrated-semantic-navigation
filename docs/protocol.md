@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.4
+**Protocol version:** 1.5
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -378,6 +378,41 @@ collision incidence is too low to estimate the preregistered effect, power is re
 as not estimable; zero observed legacy collisions must not be converted into a baseline.
 The 6,840-episode primary confirmatory design is 1.875 times the 3,648-episode pilot,
 both overall and within matched primary cells; no document may describe it as eightfold.
+
+### Renderer-health and fail-stop amendment (v1.5, 2026-08-25)
+
+The first v1.4 treatment-integrity campaign wrote all 57 immutable rows, but it is not
+admission evidence. Its first 41 rows were non-invalid and its final 16 rows, all on
+`val_02`, were invalid for `missing_mandatory_topic_before_goal`. A subsequent isolated
+serial diagnostic received zero messages on `/clock` and every sensor topic while
+Gazebo reported `_amdgpu_device_initialize: amdgpu_query_gpu_info_init failed`.
+ROCm simultaneously reported a dead-process mutex and a render device at 98% allocated.
+The run, its invalid rows and its append-only exclusions remain preserved as aborted
+engineering evidence in `results/derived/shift_validation_v1_4_failure.json`. None of
+its 41 non-invalid rows may be selected or combined with a later validation campaign.
+
+Measurement v2 adds RGB, depth and evaluation-label rendering plus live semantic
+outputs to every S1-S3 episode, so the earlier v1.3 six-worker clean smoke does not
+qualify this heavier path. Before inspecting corrected pilot aggregates, concurrency is
+therefore fixed at exactly three workers on ROS domains 60-62. Treatment validation and
+the corrected pilot use new v1.5 manifests and hashes; all model, controller, treatment,
+map, route, seed, outcome and analysis settings remain unchanged. No protected route or
+outcome is involved in this amendment.
+
+The campaign supervisor is fail-stop: the first child that writes an invalid row also
+stops new queue claims. Sibling episodes already in flight may finish and all rows remain
+immutable. After documented host recovery, resumption claims only incomplete manifest
+keys; it never reruns the invalid key. Every invalid controller exception and complete
+topic-rate report is retained in that run's `controller.log`. GPU provenance must use a
+non-render-node PCI query; `rocm-smi` is forbidden inside an episode because a wedged
+driver can leave that probe in uninterruptible kernel sleep after its nominal timeout.
+
+After a host reboot, a three-worker S3 development smoke must demonstrate live RGB,
+depth, evaluation labels and all semantic outputs, unique rows, isolated domains and
+complete teardown. Only then may the full 57-cell v1.5 treatment validation be frozen
+and run. Any invalid treatment-validation row fails that evidence set. The corrected
+pilot may begin only after all 57 v1.5 treatment cells pass schema, modality and
+treatment-integrity checks.
 
 ### Recommended confirmatory episode budget
 

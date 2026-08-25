@@ -15,7 +15,7 @@ from experiment_controller.run_campaign import (  # noqa: E402
     worker_environment,
 )
 from experiment_controller.run_episode import (  # noqa: E402
-    _parse_rocm_product_csv, source_tree_dirty,
+    _gpu, _parse_rocm_product_csv, source_tree_dirty,
 )
 
 
@@ -30,14 +30,14 @@ def test_episode_request_requires_the_manifest_route_id():
 
 
 def test_parallel_workers_have_disjoint_middleware_and_logs():
-    environments = [worker_environment(index, 60, "pilot") for index in range(6)]
+    environments = [worker_environment(index, 60, "pilot") for index in range(3)]
     assert {env["ROS_DOMAIN_ID"] for env in environments} == {
-        "60", "61", "62", "63", "64", "65",
+        "60", "61", "62",
     }
-    assert len({env["GZ_PARTITION"] for env in environments}) == 6
-    assert len({env["RCN_WORKER_ID"] for env in environments}) == 6
-    assert len({env["ROS_LOG_DIR"] for env in environments}) == 6
-    assert len({env["GZ_HOMEDIR"] for env in environments}) == 6
+    assert len({env["GZ_PARTITION"] for env in environments}) == 3
+    assert len({env["RCN_WORKER_ID"] for env in environments}) == 3
+    assert len({env["ROS_LOG_DIR"] for env in environments}) == 3
+    assert len({env["GZ_HOMEDIR"] for env in environments}) == 3
 
 
 def test_subprocess_command_preserves_manifest_identity():
@@ -69,9 +69,29 @@ def test_parallel_queue_claims_each_row_once(tmp_path, monkeypatch):
         "shift_family": "clean", "severity": "0", "seed": str(i),
         "shift_params_json": "{}",
     } for i in range(9)]
-    assert run_parallel(rows, tmp_path, workers=6, domain_base=60, campaign="pilot") == 0
+    assert run_parallel(rows, tmp_path, workers=3, domain_base=60, campaign="pilot") == 0
     assert len(seen) == 9
     assert len(set(seen)) == 9
+
+
+def test_parallel_queue_stops_claiming_after_first_invalid_row(tmp_path, monkeypatch):
+    seen = []
+
+    def fake_run(command, **_kwargs):
+        seen.append(command[command.index("--seed") + 1])
+        return subprocess.CompletedProcess(
+            command, 1, "wrote invalid.csv\n", "episode invalid: preflight failed\n",
+        )
+
+    monkeypatch.setattr("experiment_controller.run_campaign.subprocess.run", fake_run)
+    monkeypatch.setenv("RCN_MANIFEST_HASH", "manifest")
+    rows = [{
+        "system_id": "S3", "map_id": "val_00", "route_id": "val_00_r0",
+        "shift_family": "clean", "severity": "0", "seed": str(i),
+        "shift_params_json": "{}",
+    } for i in range(4)]
+    assert run_parallel(rows, tmp_path, workers=1, domain_base=60, campaign="pilot") == 1
+    assert seen == ["0"]
 
 
 def test_provenance_dirty_check_excludes_only_append_only_ledger(monkeypatch):
@@ -117,3 +137,21 @@ def test_rocm_gpu_provenance_parses_a_device_row_not_the_header():
     assert _parse_rocm_product_csv(output) == \
         "Advanced Micro Devices Inc. [AMD/ATI] G287BP00 (gfx1201)"
     assert _parse_rocm_product_csv(output.splitlines()[0] + "\n") is None
+
+
+def test_amd_gpu_provenance_uses_pci_without_opening_render_node(monkeypatch):
+    calls = []
+
+    def fake_run(command, **_kwargs):
+        calls.append(command)
+        if command[0] == "nvidia-smi":
+            return SimpleNamespace(stdout="")
+        return SimpleNamespace(stdout=(
+            "0000:07:00.0 VGA compatible controller [0300]: Advanced Micro Devices, "
+            "Inc. [AMD/ATI] Device [1002:7551]\n"
+        ))
+
+    monkeypatch.setattr("experiment_controller.run_episode.subprocess.run", fake_run)
+    assert "AMD/ATI" in _gpu()
+    assert ["lspci", "-D", "-nn"] in calls
+    assert not any(command[0] == "rocm-smi" for command in calls)

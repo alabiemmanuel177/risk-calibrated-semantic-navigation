@@ -1,9 +1,9 @@
 # Status and handoff
 
-Last updated: 2026-08-25, during protocol-v1.4 measurement remediation.
-The current verification has 153 Python tests passing, all 90 generated
-worlds accepted by Gazebo's SDF checker, all 7 ROS packages building, and all 3 native
-risk-layer tests passing.
+Last updated: 2026-08-25, during protocol-v1.5 renderer-health remediation.
+The current v1.5 amendment verification has 155 Python tests passing. At the preceding
+clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
+ROS packages built, and all 3 native risk-layer tests passed.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
@@ -24,8 +24,9 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G7 release | Not started. |
 
 G0, G1, G3 and G4 retain their engineering evidence. G2 and G5 are reopened by the
-pre-G6 measurement audit. Protocol v1.4 preserves the old pilot as immutable aborted
-engineering evidence and requires a new balanced pilot under measurement contract 2.0.
+pre-G6 measurement audit. Protocol v1.5 preserves the old pilot and failed v1.4
+treatment run as immutable aborted engineering evidence and requires a new balanced
+pilot under measurement contract 2.0.
 
 The protocol-v1.3 pre-pilot shift-treatment check completed all 57 immutable S3 cells across the
 three validation maps passed treatment-integrity validation with 45 successes, 12
@@ -33,7 +34,9 @@ ground-truth false arrivals, zero collisions and zero infrastructure-invalid epi
 All six severity families are now frozen. See
 `results/derived/shift_validation.json`. It is superseded for campaign admission because
 v1.4 changes novelty geometry and adds evaluation labels; treatment integrity must be
-rerun on development/validation only.
+rerun on development/validation only. The first v1.4 rerun wrote 57/57 rows, but a
+wedged AMDGPU renderer made the last 16 `val_02` cells infrastructure-invalid. It is
+retired intact; no row from that unbalanced partial set is admission evidence.
 
 ---
 
@@ -215,21 +218,22 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Finish and commit protocol-v1.4 measurement remediation. Run the full Python/native
-   suites, SDF validation, a forced full-body contact smoke, a semantic metric smoke and
-   a low-obstacle modality check from a clean commit.
-2. Regenerate and rerun development/validation treatment-integrity evidence because
-   novelty geometry changed. Do not run a protected outcome.
-3. Generate a new balanced 3,648-cell corrected pilot manifest with a new hash and
+1. Reboot the host to clear the wedged AMDGPU render device, then run the v1.5
+   three-worker semantic health smoke. It must include RGB, depth, evaluation labels
+   and all semantic outputs and leave no processes behind.
+2. Freeze and run the fresh 57-cell `shift_validation_v1_5` treatment-integrity
+   manifest with exactly three workers. Do not run a protected outcome.
+3. Generate a new balanced 3,648-cell `pilot_v1_5` manifest with a new hash and
    measurement contract 2.0. The old v1.3 manifest remains stopped at 3,563/3,648 and
    must never be resumed or merged with corrected results.
-4. Run the corrected pilot with the already validated six-worker isolation, estimate
+4. Run the corrected pilot with the v1.5 three-worker fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
    timestamp G6. Do not inspect or run protected confirmatory outcomes before freeze.
 
-Three isolated workers measured approximately 281 episodes/hour while using about 26%
-CPU, 9 GiB memory and 3-39% GPU. Six workers are expected to process the remaining cells
-in approximately 6-8 hours, subject to contention measured by the required smoke.
+Three isolated workers previously measured approximately 281 episodes/hour while using
+about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because
+the measurement-v2 six-worker treatment run wedged AMDGPU and cascaded 16 invalid rows.
+The new fail-stop circuit breaker prevents another cascade.
 
 The required three-worker smoke passed at commit `874c8b0`: three concurrent
 development episodes completed successfully in 33.411 s (323 effective episodes/hour),

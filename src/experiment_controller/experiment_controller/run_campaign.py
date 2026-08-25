@@ -115,6 +115,18 @@ def run_parallel(rows: list[dict], results_dir: pathlib.Path, workers: int,
                     f"exit={result.returncode}\n{result.stdout[-1000:]}\n{result.stderr[-2000:]}"
                 )
                 stop.set()
+            elif result.returncode != 0:
+                # An invalid episode is still an immutable row, but it is also a host
+                # health circuit-breaker.  Continuing after a sensor/preflight failure
+                # can turn one wedged renderer into dozens of protocol exclusions.
+                # Already-running siblings may finish; no worker may claim another row.
+                key = dict(zip(KEY, (row[name] for name in KEY)))
+                failures.append(
+                    f"worker {index} wrote an invalid row for {key}; "
+                    f"campaign stopped before another claim\n"
+                    f"{result.stdout[-1000:]}\n{result.stderr[-2000:]}"
+                )
+                stop.set()
             with progress_lock:
                 if wrote_row:
                     completed += 1
@@ -147,8 +159,8 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--domain-base", type=int, default=60)
     a = ap.parse_args(argv)
-    if not 1 <= a.workers <= 6:
-        print("REFUSING: protocol v1.4 permits 1-6 workers only.", file=sys.stderr)
+    if not 1 <= a.workers <= 3:
+        print("REFUSING: protocol v1.5 permits 1-3 workers only.", file=sys.stderr)
         return 1
     if not 0 <= a.domain_base <= 230 or a.domain_base + a.workers - 1 > 232:
         print("REFUSING: worker ROS domain IDs must be within 0..232.", file=sys.stderr)

@@ -40,11 +40,23 @@ CAMPAIGNS = {
         seeds=1, routes=1, systems=["S3"], shifts=SHIFTS,
         severities=[1, 2, 3], allow_candidate=True,
     ),
+    "shift_validation_v1_5": dict(
+        splits=["validation"], maps=["val_00", "val_01", "val_02"],
+        seeds=1, routes=1, systems=["S3"], shifts=SHIFTS,
+        severities=[1, 2, 3], allow_candidate=True,
+    ),
     "pilot":        dict(splits=["development", "validation"],
                          maps=["dev_01", "dev_02", "dev_03", "dev_04", "dev_05",
                                "val_00", "val_01", "val_02"], seeds=2, routes=3,
                          systems=SYSTEMS, shifts=SHIFTS, severities=[1, 2, 3]),
     "pilot_v1_4": dict(
+        splits=["development", "validation"],
+        maps=["dev_01", "dev_02", "dev_03", "dev_04", "dev_05",
+              "val_00", "val_01", "val_02"],
+        seeds=2, routes=3, systems=SYSTEMS, shifts=SHIFTS,
+        severities=[1, 2, 3],
+    ),
+    "pilot_v1_5": dict(
         splits=["development", "validation"],
         maps=["dev_01", "dev_02", "dev_03", "dev_04", "dev_05",
               "val_00", "val_01", "val_02"],
@@ -151,14 +163,16 @@ def main() -> int:
     for (map_id, route_id, shortest), system, seed in itertools.product(
         routes, cfg["systems"], range(cfg["seeds"])
     ):
-        rows.append(dict(system_id=system, map_id=map_id, route_id=route_id,
+        rows.append(dict(campaign_id=args.campaign,
+                         system_id=system, map_id=map_id, route_id=route_id,
                          shortest_path_m=shortest, shift_family="clean", severity=0, seed=seed,
                          shift_params_json=treatment("clean", 0, seed)))
     # Single-family shifts.
     for (map_id, route_id, shortest), system, fam, sev, seed in itertools.product(
         routes, cfg["systems"], cfg["shifts"], cfg["severities"], range(cfg["seeds"])
     ):
-        rows.append(dict(system_id=system, map_id=map_id, route_id=route_id,
+        rows.append(dict(campaign_id=args.campaign,
+                         system_id=system, map_id=map_id, route_id=route_id,
                          shortest_path_m=shortest, shift_family=fam, severity=sev, seed=seed,
                          shift_params_json=treatment(fam, sev, seed)))
 

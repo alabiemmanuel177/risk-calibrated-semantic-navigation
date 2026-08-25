@@ -1,0 +1,28 @@
+{
+  "status": "aborted_engineering_evidence",
+  "protocol_version": "1.5",
+  "source_commit": "eab56f89c4b6b316188f749540a17b9c6fcd6827",
+  "manifest": "manifests/shift_validation_v1_4.csv",
+  "manifest_sha256": "afb64994872162fa29419d2c73d5c512945fc851f6a20469e85fa6f4e444c0e0",
+  "rows": 57,
+  "terminal_states": {
+    "success": 25,
+    "false_arrival": 9,
+    "planner_failure": 6,
+    "collision": 1,
+    "invalid": 16
+  },
+  "invalid_reason": "missing_mandatory_topic_before_goal",
+  "invalid_maps": {"val_02": 16},
+  "campaign_use": "forbidden",
+  "stopping_rule": "No v1.4 row may be selected, rerun, or combined with v1.5 evidence.",
+  "diagnostic": {
+    "run_id": "b55bedce-e91e-42de-b45c-70bba214b79b",
+    "result_location": "/tmp/rcn_v1_4_diagnostic_raw",
+    "campaign_result": false,
+    "observed": "zero messages on clock and every mandatory sensor topic",
+    "gazebo_error": "_amdgpu_device_initialize: amdgpu_query_gpu_info_init failed",
+    "interpretation": "host renderer/driver failure; not a treatment outcome"
+  },
+  "protected_data_accessed": false
+}
