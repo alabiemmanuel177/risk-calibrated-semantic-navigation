@@ -219,8 +219,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Validate and commit the v1.9 acknowledgement-timeout repair, run its new eight-worker
-   S3 smoke, then generate, lock and execute a fresh balanced `pilot_v1_9`. The old v1.3 manifest remains stopped at
+1. Lock and execute the fresh balanced `pilot_v1_9` using the admitted repaired
+   eight-worker topology. The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
 2. Complete the corrected pilot with the fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
@@ -269,6 +269,13 @@ never rerun. An earlier six-worker row showed the same false timeout with acknow
 14.356 ms late, so worker fallback alone is not a repair. Protocol v1.9 raises only this
 control-plane deadline to 500 ms, retires all 400 v1.6 rows as engineering evidence and
 requires a fresh balanced pilot after a new development smoke.
+
+The required v1.9 repaired smoke passed at clean commit `fabbc83`: all eight balanced
+worst-case S3 cells succeeded at 603 episodes/hour with exact schema-valid rows,
+complete measurement-v2 perception/LiDAR telemetry, zero invalids, zero occurrences of
+the original `follow_path` acknowledgement-timeout message, empty domains 60-67 and
+zero orphans. Evidence is in `results/derived/action_ack_smoke_v1_9.json`. The fresh
+`pilot_v1_9` contains exactly the same 3,648 cells as v1.6 except for campaign identity.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that
