@@ -1,0 +1,15 @@
+{
+  "campaign": "lifecycle_six_worker_smoke_v1_10",
+  "frozen_at_utc": "2026-08-25T21:11:08.080222+00:00",
+  "commit_sha": "5fce2650502ef94bccc84674f86f7b7e4a653626",
+  "dirty": false,
+  "configs_hash": "42ac14985d30a09b223aa487861eff6cd6dc22dbadf3cdc49000ff5c5acffe9a",
+  "src_hash": "837c47d3ff154c9cc8cfb75256104c0dd68ccc5c0f144f18f07b86cfbb5d7538",
+  "analysis_hash": "7ffecf4500dce420fd1db3933f34b431b621f39661c72bbccdf2c3e8ab22347c",
+  "manifest_sha256": "8dad381db0dafc26bfa796174e25405e64a73fb2a7c85ddc785b3b3dc64e962f",
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "bag_root": "/mnt/ssd/risk-calibrated-nav/bags/lifecycle_smoke_v1_10",
+  "required_bt_navigator_state": "PRIMARY_STATE_ACTIVE",
+  "attempt_limit": 1
+}
