@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-25, during protocol-v1.6 raw-LiDAR precision remediation.
-The current v1.6 amendment verification has 157 Python tests passing. At the preceding
+Last updated: 2026-08-25, during protocol-v1.7 six-worker storage isolation.
+The current v1.7 amendment verification has 159 Python tests passing. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -218,10 +218,10 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Generate and freeze a new balanced 3,648-cell `pilot_v1_6` manifest with a new hash and
-   measurement contract 2.0. The old v1.3 manifest remains stopped at 3,563/3,648 and
-   must never be resumed or merged with corrected results.
-2. Run the corrected pilot with the v1.6 three-worker fail-stop supervisor, estimate
+1. Pass the v1.7 six-worker S3/SSD smoke, then resume the 3,563 incomplete keys in the
+   already-frozen `pilot_v1_6` manifest. The old v1.3 manifest remains stopped at
+   3,563/3,648 and must never be resumed or merged with corrected results.
+2. Complete the corrected pilot with the v1.7 six-worker fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
    timestamp G6. Do not inspect or run protected confirmatory outcomes before freeze.
 
@@ -247,6 +247,11 @@ hashes, correct dynamic actor counts, and physical identity of clean/camera worl
 removing evaluation-only label plugins. Terminal states were 42 success, 12 false
 arrival, 2 planner failure and 1 measured novelty-severity-3 collision. Evidence is in
 `results/derived/shift_validation_v1_6.json`.
+
+The corrected pilot paused cleanly after 85 immutable rows for the approved v1.7
+execution amendment. Six-worker resumption is conditional on a worst-case S3 smoke with
+bag writes moved from the saturated NVMe to the idle SATA SSD. No completed key will be
+rerun.
 
 The required three-worker smoke passed at commit `874c8b0`: three concurrent
 development episodes completed successfully in 33.411 s (323 effective episodes/hour),

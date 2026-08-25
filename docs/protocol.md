@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.6
+**Protocol version:** 1.7
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -436,6 +436,31 @@ Treatment validation and the corrected pilot therefore receive new v1.6 campaign
 identities, manifests, hashes and locks. The validated three-worker topology and v1.5
 fail-stop supervisor remain mandatory. All 57 v1.6 treatment cells must complete and
 pass integrity checks before the corrected pilot begins.
+
+### Six-worker storage-isolation amendment (v1.7, 2026-08-25)
+
+Before aggregate pilot analysis, the corrected v1.6 pilot was paused after 85 immutable
+rows at the user's request to use six workers. Three in-flight children received the
+external interrupt, wrote no rows and remain ordinary incomplete manifest keys. All 85
+rows remain immutable; no cell is deleted or rerun.
+
+Live three-worker sampling showed approximately 50% CPU idle but 12.5% I/O wait, 73%
+discrete-GPU use and 98-99.5% NVMe utilization while ROS bags were active. The separate
+Samsung SATA SSD at `/mnt/ssd` was idle with 653 GiB available. Protocol v1.7 therefore
+moves only transient/retained bag bytes to
+`/mnt/ssd/risk-calibrated-nav/bags/pilot_v1_6`; summaries, logs, configurations and all
+immutable rows remain in the repository. Successful bags retain the existing deletion
+rule. Each retained failure bag receives a stable symlink at `results/bags/<run_id>`.
+Bag location is evaluation storage only and is never read by simulator, perception,
+localisation, planner or controller.
+
+Concurrency may increase to exactly six isolated workers on ROS domains 60-65 only
+after a worst-case six-worker S3 development smoke exercises RGB, depth, labels, all
+semantic outputs and external bag I/O. It must produce six unique schema-valid rows,
+zero invalids, empty post-run domains and zero orphans. The supervisor's first-invalid
+fail-stop rule remains unchanged. If the smoke fails or the AMD renderer reports a
+device error, the amendment is rejected and the pilot resumes with three workers. No
+model, treatment, map, route, seed, threshold, endpoint or analysis rule changes.
 
 ### Recommended confirmatory episode budget
 

@@ -159,8 +159,8 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--domain-base", type=int, default=60)
     a = ap.parse_args(argv)
-    if not 1 <= a.workers <= 3:
-        print("REFUSING: protocol v1.5 permits 1-3 workers only.", file=sys.stderr)
+    if not 1 <= a.workers <= 6:
+        print("REFUSING: protocol v1.7 permits 1-6 workers only.", file=sys.stderr)
         return 1
     if not 0 <= a.domain_base <= 230 or a.domain_base + a.workers - 1 > 232:
         print("REFUSING: worker ROS domain IDs must be within 0..232.", file=sys.stderr)

@@ -15,7 +15,8 @@ from experiment_controller.run_campaign import (  # noqa: E402
     worker_environment,
 )
 from experiment_controller.run_episode import (  # noqa: E402
-    _gpu, _parse_rocm_product_csv, _preserve_lidar_precision, source_tree_dirty,
+    _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
+    source_tree_dirty,
 )
 
 
@@ -162,3 +163,21 @@ def test_submillimetre_lidar_range_is_not_rounded_to_zero():
     assert round(measured, 4) == 0.0
     assert _preserve_lidar_precision(measured) == measured
     assert _preserve_lidar_precision(measured) > 0.0
+
+
+def test_external_bag_root_preserves_repository_archive_path(monkeypatch):
+    monkeypatch.setenv("RCN_BAG_ROOT", "/mnt/ssd/rcn-test-bags")
+    active, archive = _bag_paths("run-123")
+    assert active == pathlib.Path("/mnt/ssd/rcn-test-bags/run-123")
+    assert archive == ROOT / "results" / "bags" / "run-123"
+
+
+def test_external_bag_root_rejects_relative_or_root_path(monkeypatch):
+    for value in ("relative", "/"):
+        monkeypatch.setenv("RCN_BAG_ROOT", value)
+        try:
+            _bag_paths("run-123")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"unsafe bag root accepted: {value}")

@@ -174,6 +174,18 @@ def _preserve_lidar_precision(value: float | None) -> float | None:
     return float(value) if value is not None else None
 
 
+def _bag_paths(run_id: str) -> tuple[pathlib.Path, pathlib.Path]:
+    """Return active storage and repository-visible archive paths for a bag."""
+    archive = REPO / "results" / "bags" / run_id
+    external = os.environ.get("RCN_BAG_ROOT")
+    if not external:
+        return archive, archive
+    root = pathlib.Path(external)
+    if not root.is_absolute() or root == pathlib.Path("/"):
+        raise ValueError("RCN_BAG_ROOT must be an absolute non-root directory")
+    return root / run_id, archive
+
+
 def _sha256_file(p: pathlib.Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else "missing"
 
@@ -445,7 +457,7 @@ def run(req: EpisodeRequest) -> dict:
     if not out_dir.is_absolute():
         out_dir = REPO / out_dir
     log_dir = REPO / "results" / "logs" / run_id
-    bag_dir = REPO / "results" / "bags" / run_id
+    bag_dir, bag_archive_dir = _bag_paths(run_id)
 
     stack = Stack(log_dir)
     terminal = "invalid"
@@ -830,6 +842,13 @@ def run(req: EpisodeRequest) -> dict:
     # Retention policy: keep every failure bag, discard successful ones unless asked.
     if req.record_bag and success and not req.keep_bag_on_success and bag_dir.exists():
         subprocess.run(["rm", "-rf", str(bag_dir)], check=False)
+    elif req.record_bag and bag_dir.exists() and bag_dir != bag_archive_dir:
+        # Failure bags stay on the dedicated campaign disk but retain the repository's
+        # stable lookup path.  The symlink is evidence metadata; it is never consumed by
+        # navigation and therefore cannot affect an episode outcome.
+        bag_archive_dir.parent.mkdir(parents=True, exist_ok=True)
+        if not bag_archive_dir.exists() and not bag_archive_dir.is_symlink():
+            bag_archive_dir.symlink_to(bag_dir, target_is_directory=True)
 
     return summary.to_dict()
 
