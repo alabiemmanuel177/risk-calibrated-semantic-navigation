@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-25, during the protocol-v1.8 eight-worker finite admission check.
-The preceding v1.7 amendment verification had 159 Python tests passing. At the preceding
+Last updated: 2026-08-25, after protocol-v1.8 admitted eight-worker execution.
+The protocol-v1.8 amendment verification has 159 Python tests passing. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -218,9 +218,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Run the one allowed v1.8 eight-worker S3/SSD smoke. If every admission condition
-   passes, resume the 3,472 incomplete `pilot_v1_6` keys with eight workers; otherwise
-   resume them with the admitted v1.7 six-worker topology. The old v1.3 manifest remains stopped at
+1. Resume the 3,472 incomplete `pilot_v1_6` keys using the admitted eight-worker/SSD
+   topology. The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
 2. Complete the corrected pilot with the fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
@@ -252,6 +251,14 @@ worst-case smoke with fixed seeds 950-957 and domains 60-67. It admits eight wor
 only if all semantic, isolation and cleanup checks pass and throughput exceeds the
 v1.7 smoke's 545 episodes/hour; otherwise the pilot falls back to six. The smoke cannot
 be repeated and no further concurrency tuning is permitted before G6.
+
+The one allowed v1.8 smoke passed at clean commit `41229ba`: 8/8 balanced worst-case S3
+development episodes succeeded, all exact and schema-valid with complete measurement-v2
+perception and LiDAR telemetry. It produced zero invalids or renderer errors, left all
+domains 60-67 empty with zero orphans, and completed at 581 episodes/hour, above the
+frozen >545 threshold. Eight workers are admitted for the remaining 3,472 pilot keys;
+no further concurrency amendment is permitted. Evidence is in
+`results/derived/eight_worker_ssd_smoke_v1_8.json`.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that
