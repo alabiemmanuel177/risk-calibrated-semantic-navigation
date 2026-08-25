@@ -1,0 +1,38 @@
+{
+  "protocol_version": "1.7",
+  "source_commit_sha": "6360dddab00433f33212d5a1dcf15f2cd7851a8a",
+  "manifest_tag": "rcn_v1_7_six_worker_smoke",
+  "manifest_sha256": "893c6b5b597ae425f3ed5ab4ada77e541c3dd756fa066f4cffc5a07840bccab6",
+  "engineering_only": true,
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "bag_root": "/mnt/ssd/risk-calibrated-nav/bags/smoke_v1_7",
+  "episodes": 6,
+  "schema_valid": true,
+  "unique_cells": true,
+  "successes": 6,
+  "collisions": 0,
+  "invalid": 0,
+  "complete_perception_metrics": true,
+  "active_scan_streams": true,
+  "measurement_version": "2.0",
+  "observed_rate_episodes_per_hour": 545,
+  "post_run_orphan_count": 0,
+  "post_run_nodes_by_domain": {
+    "60": 0,
+    "61": 0,
+    "62": 0,
+    "63": 0,
+    "64": 0,
+    "65": 0
+  },
+  "runs": [
+    {"run_id": "55d6c92f-cd40-4a97-aa02-0c5491f5ef58", "route_id": "dev_00_r0", "seed": 940},
+    {"run_id": "63e2a620-a527-45e0-ac3d-821c330aad3d", "route_id": "dev_00_r1", "seed": 941},
+    {"run_id": "73e76c8f-675c-4f13-8087-3bdb9158a84d", "route_id": "dev_00_r0", "seed": 942},
+    {"run_id": "ef34ac74-315c-4df3-a1dc-aa1e4bdb7bcd", "route_id": "dev_00_r1", "seed": 943},
+    {"run_id": "2d3eadc5-4eb5-4762-97d7-1021e059d394", "route_id": "dev_00_r0", "seed": 944},
+    {"run_id": "79489980-6e7f-4c24-af8c-c078d06ed59e", "route_id": "dev_00_r1", "seed": 945}
+  ],
+  "protected_data_accessed": false
+}
