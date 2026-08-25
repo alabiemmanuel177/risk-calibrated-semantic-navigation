@@ -2,3 +2,4 @@
 # Format: ISO8601_UTC | run_id | rule | author | note
 # Rules are limited to those in rcn.schema.INVALID_REASONS.
 # An episode is never removed for being inconvenient.
+2026-08-25T02:57:43Z | d7de4a21-302a-4787-8e2c-a84454976bce | missing_mandatory_topic_before_goal | eao | S3 val_02 val_02_r0 seed=1
