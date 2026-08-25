@@ -12,7 +12,7 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | --- | --- | --- |
 | G0 | Environment: fresh setup launches a headless smoke test | PASSED 2026-08-24 |
 | G1 | Baseline: S0 >= 90% success on clean validation routes | PASSED 2026-08-24: 17/18 (94.4%); legacy collision values are not evidence |
-| G2 | Logging: every run has complete provenance and terminal state | REQUALIFICATION IN PROGRESS: measurement-v2 fixes implemented; live smoke pending |
+| G2 | Logging: every run has complete provenance and terminal state | PASSED 2026-08-25 under measurement v2: 57/57 treatment rows exact, complete and schema-valid; collision endpoint exercised |
 | G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED 2026-08-24 (paired Gazebo): mIoU 0.777 vs 0.066 baseline; ECE 0.0587 -> 0.0445 and NLL 0.3698 -> 0.3198 |
 | G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24 (live): dual-frame grids at 10.72 Hz; correct global/local consumers; committed S3 development route succeeded without collision |
 | G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | REOPENED: v1.3 pilot stopped at 3,563/3,648 after collision endpoint defect; corrected pilot required |

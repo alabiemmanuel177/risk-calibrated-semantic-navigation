@@ -1,5 +1,5 @@
 family: novelty
-status: candidate_v1_4
+status: frozen
 description: The model is forced beyond its training support.
 mechanism: Object identity and placement outside the training distribution.
 severities:

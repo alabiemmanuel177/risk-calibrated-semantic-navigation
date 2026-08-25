@@ -8,18 +8,32 @@ import hashlib
 import json
 import pathlib
 import statistics
+import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 
 
-WORLD_FAMILIES = {"lighting", "texture", "novelty", "dynamic", "layout"}
+WORLD_FAMILIES = {"clean", "lighting", "texture", "camera", "novelty", "dynamic", "layout"}
 REALIZED_KEYS = {
+    "clean": {"world_sha256"},
     "lighting": {"rgb_tint", "glare_poses_xy", "world_sha256"},
     "texture": {"palette_rgb", "world_sha256"},
-    "camera": set(),
+    "camera": {"world_sha256"},
     "novelty": {"object_poses_xy", "world_sha256"},
     "dynamic": {"actor_origins_xy", "world_sha256"},
     "layout": {"obstacle_poses_xy", "obstacle_width_m", "world_sha256"},
 }
+
+
+def _physical_world(path: pathlib.Path) -> str:
+    """Canonical world with evaluation-only label plugins removed."""
+    tree = ET.parse(path)
+    for model in tree.getroot().findall(".//model"):
+        for plugin in list(model.findall("plugin")):
+            if plugin.get("filename") == "gz-sim-label-system":
+                model.remove(plugin)
+    return ET.canonicalize(
+        xml_data=ET.tostring(tree.getroot(), encoding="unicode"), strip_text=True,
+    )
 
 
 def _read_rows(results: pathlib.Path, manifest_hash: str) -> list[dict]:
@@ -77,8 +91,12 @@ def main() -> int:
                 problems.append(f"{row['run_id']}: generated world missing")
             elif hashlib.sha256(world.read_bytes()).hexdigest() != realised.get("world_sha256"):
                 problems.append(f"{row['run_id']}: generated world hash mismatch")
-        elif world.exists():
-            problems.append(f"{row['run_id']}: {family} unexpectedly rewrote geometry")
+        if family in {"clean", "camera"} and world.exists():
+            base = pathlib.Path("src/simulation_worlds/worlds") / f"{row['map_id']}.sdf"
+            if not base.exists() or _physical_world(world) != _physical_world(base):
+                problems.append(
+                    f"{row['run_id']}: {family} changed the physical base world"
+                )
         camera_log = run_logs / "camera_shift.log"
         if (family == "camera") != camera_log.exists():
             problems.append(f"{row['run_id']}: camera-process isolation mismatch")
@@ -106,7 +124,7 @@ def main() -> int:
         })
 
     report = {
-        "campaign": "shift_validation",
+        "campaign": manifest_path.stem,
         "manifest_hash": manifest_hash,
         "episode_commit_sha": sorted({row["commit_sha"] for row in rows}),
         "episodes": len(rows),

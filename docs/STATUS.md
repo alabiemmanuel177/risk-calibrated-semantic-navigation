@@ -1,7 +1,7 @@
 # Status and handoff
 
 Last updated: 2026-08-25, during protocol-v1.6 raw-LiDAR precision remediation.
-The current v1.6 amendment verification has 156 Python tests passing. At the preceding
+The current v1.6 amendment verification has 157 Python tests passing. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -16,15 +16,15 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | --- | --- |
 | G0 environment | PASSED. Gazebo Sim 8.11.0 Harmonic, Nav2 1.3.12, all 7 packages build. |
 | G1 baseline | PASSED. S0 completed 17/18 clean validation episodes (94.4%; gate requires at least 90%). The remaining route passed on rerun. |
-| G2 logging | REQUALIFICATION IN PROGRESS. Measurement-v2 code fixes are implemented; corrected live smoke pending. |
+| G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
 | G5 pilot | REOPENED. The v1.3 navigation pilot is aborted at 3,563/3,648 because whole-robot collisions were not measured. A corrected balanced pilot is required. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
-G0, G1, G3 and G4 retain their engineering evidence. G2 and G5 are reopened by the
-pre-G6 measurement audit. Protocol v1.6 preserves the old pilot and failed v1.4/v1.5
+G0-G4 now retain or have regained their engineering evidence. G5 remains reopened by
+the pre-G6 measurement audit. Protocol v1.6 preserves the old pilot and failed v1.4/v1.5
 treatment runs as immutable aborted engineering evidence and requires a new balanced
 pilot under measurement contract 2.0.
 
@@ -218,13 +218,10 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Commit the v1.6 precision fix, then freeze and run the fresh 57-cell
-   `shift_validation_v1_6` treatment-integrity
-   manifest with exactly three workers. Do not run a protected outcome.
-2. Generate a new balanced 3,648-cell `pilot_v1_6` manifest with a new hash and
+1. Generate and freeze a new balanced 3,648-cell `pilot_v1_6` manifest with a new hash and
    measurement contract 2.0. The old v1.3 manifest remains stopped at 3,563/3,648 and
    must never be resumed or merged with corrected results.
-3. Run the corrected pilot with the v1.6 three-worker fail-stop supervisor, estimate
+2. Run the corrected pilot with the v1.6 three-worker fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
    timestamp G6. Do not inspect or run protected confirmatory outcomes before freeze.
 
@@ -243,6 +240,13 @@ non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return 
 four-decimal serialization converted to zero. The schema rejected it and the supervisor
 made no further claims beyond already-running siblings. Protocol v1.6 preserves that
 partial run and stores raw LiDAR range without lossy rounding.
+
+The full v1.6 treatment validation subsequently passed: 57/57 exact unique rows, zero
+invalids, complete perception and clearance telemetry, deterministic generated-world
+hashes, correct dynamic actor counts, and physical identity of clean/camera worlds after
+removing evaluation-only label plugins. Terminal states were 42 success, 12 false
+arrival, 2 planner failure and 1 measured novelty-severity-3 collision. Evidence is in
+`results/derived/shift_validation_v1_6.json`.
 
 The required three-worker smoke passed at commit `874c8b0`: three concurrent
 development episodes completed successfully in 33.411 s (323 effective episodes/hour),
