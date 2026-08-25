@@ -1,0 +1,9 @@
+{
+  "campaign": "shift_validation_v1_5",
+  "frozen_at_utc": "2026-08-25T12:46:07.705391+00:00",
+  "commit_sha": "19e5ea80166985a9cdd5bf5d9beae2ddbab4c608",
+  "dirty": false,
+  "configs_hash": "5d0cdc7f061f86271c5294474b27d061c0cab710a9071b7cfd5959fa5ca362d7",
+  "src_hash": "be160a8b0ef39159267aeb8fa2f489c8aec08731205a276d4d7096fc6c4ca754",
+  "analysis_hash": "6b9bbc7c0392d496253cbc56901a39300ab362c7a4714df23c71327c691b49ce"
+}
