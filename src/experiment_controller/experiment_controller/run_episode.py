@@ -164,6 +164,16 @@ def _parse_rocm_product_csv(output: str) -> str | None:
     return f"{vendor} {identity}{f' ({architecture})' if architecture else ''}"[:128]
 
 
+def _preserve_lidar_precision(value: float | None) -> float | None:
+    """Keep a valid sub-millimetre return positive in the immutable summary.
+
+    Gazebo's frozen sensor floor is 1e-5 m. Rounding that raw measurement to four
+    decimal places turns a physically valid positive return into 0.0, which both loses
+    the censoring information and violates the result schema.
+    """
+    return float(value) if value is not None else None
+
+
 def _sha256_file(p: pathlib.Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else "missing"
 
@@ -797,7 +807,7 @@ def run(req: EpisodeRequest) -> dict:
         inference_latency_ms_p95=perception_metrics.get("inference_latency_ms_p95"),
         missed_frame_rate=perception_metrics.get("missed_frame_rate"),
         minimum_lidar_range_m=(
-            round(m.final_lidar_range, 4) if m and m.final_lidar_range is not None else None
+            _preserve_lidar_precision(m.final_lidar_range) if m else None
         ),
         minimum_clearance_censored=(m.minimum_clearance_censored if m else None),
         scan_count=(m.active_scan_count if m else 0),

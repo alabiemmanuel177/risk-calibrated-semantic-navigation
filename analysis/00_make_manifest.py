@@ -45,6 +45,11 @@ CAMPAIGNS = {
         seeds=1, routes=1, systems=["S3"], shifts=SHIFTS,
         severities=[1, 2, 3], allow_candidate=True,
     ),
+    "shift_validation_v1_6": dict(
+        splits=["validation"], maps=["val_00", "val_01", "val_02"],
+        seeds=1, routes=1, systems=["S3"], shifts=SHIFTS,
+        severities=[1, 2, 3], allow_candidate=True,
+    ),
     "pilot":        dict(splits=["development", "validation"],
                          maps=["dev_01", "dev_02", "dev_03", "dev_04", "dev_05",
                                "val_00", "val_01", "val_02"], seeds=2, routes=3,
@@ -57,6 +62,13 @@ CAMPAIGNS = {
         severities=[1, 2, 3],
     ),
     "pilot_v1_5": dict(
+        splits=["development", "validation"],
+        maps=["dev_01", "dev_02", "dev_03", "dev_04", "dev_05",
+              "val_00", "val_01", "val_02"],
+        seeds=2, routes=3, systems=SYSTEMS, shifts=SHIFTS,
+        severities=[1, 2, 3],
+    ),
+    "pilot_v1_6": dict(
         splits=["development", "validation"],
         maps=["dev_01", "dev_02", "dev_03", "dev_04", "dev_05",
               "val_00", "val_01", "val_02"],

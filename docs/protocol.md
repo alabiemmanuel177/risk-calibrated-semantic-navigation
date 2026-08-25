@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.5
+**Protocol version:** 1.6
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -413,6 +413,29 @@ complete teardown. Only then may the full 57-cell v1.5 treatment validation be f
 and run. Any invalid treatment-validation row fails that evidence set. The corrected
 pilot may begin only after all 57 v1.5 treatment cells pass schema, modality and
 treatment-integrity checks.
+
+### Raw-LiDAR precision amendment (v1.6, 2026-08-25)
+
+The v1.5 treatment campaign stopped exactly as designed after 20 immutable rows when
+the next child could not write a schema-valid summary. The affected `val_00`, dynamic
+severity-2 episode had measured a positive LiDAR return between the frozen `0.00001 m`
+sensor floor and `0.00005 m`; summary serialization rounded it to four decimals and
+created `0.0000 m`. The schema correctly rejected that value because the raw range must
+remain positive. This was serialization precision loss, not a zero-range observation,
+treatment failure or invalid episode. No immutable row exists for the failed attempt.
+
+The 20 v1.5 rows and failed-attempt logs are preserved as aborted engineering evidence
+in `results/derived/shift_validation_v1_5_failure.json`. They may not be selected,
+rerun within v1.5, or combined with later evidence. Raw minimum LiDAR range is now stored
+at its measured floating-point precision; footprint clearance retains its preregistered
+four-decimal representation and explicit zero-floor censor flag. No sensor, threshold,
+map, route, treatment, model, controller, seed, outcome definition or protected data is
+changed.
+
+Treatment validation and the corrected pilot therefore receive new v1.6 campaign
+identities, manifests, hashes and locks. The validated three-worker topology and v1.5
+fail-stop supervisor remain mandatory. All 57 v1.6 treatment cells must complete and
+pass integrity checks before the corrected pilot begins.
 
 ### Recommended confirmatory episode budget
 

@@ -15,7 +15,7 @@ from experiment_controller.run_campaign import (  # noqa: E402
     worker_environment,
 )
 from experiment_controller.run_episode import (  # noqa: E402
-    _gpu, _parse_rocm_product_csv, source_tree_dirty,
+    _gpu, _parse_rocm_product_csv, _preserve_lidar_precision, source_tree_dirty,
 )
 
 
@@ -155,3 +155,10 @@ def test_amd_gpu_provenance_uses_pci_without_opening_render_node(monkeypatch):
     assert "AMD/ATI" in _gpu()
     assert ["lspci", "-D", "-nn"] in calls
     assert not any(command[0] == "rocm-smi" for command in calls)
+
+
+def test_submillimetre_lidar_range_is_not_rounded_to_zero():
+    measured = 0.000049
+    assert round(measured, 4) == 0.0
+    assert _preserve_lidar_precision(measured) == measured
+    assert _preserve_lidar_precision(measured) > 0.0

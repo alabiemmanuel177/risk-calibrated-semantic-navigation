@@ -1,0 +1,29 @@
+{
+  "status": "aborted_engineering_evidence",
+  "protocol_version": "1.6",
+  "source_commit": "50bc674ec9fa9e586bd86d1662965e55ad2b4acc",
+  "manifest": "manifests/shift_validation_v1_5.csv",
+  "manifest_sha256": "16ecff96bff347016c66982e40037ad3b44e680e8b6aa0d8af85289522801e36",
+  "immutable_rows": 20,
+  "terminal_states": {
+    "success": 11,
+    "false_arrival": 8,
+    "collision": 1,
+    "invalid": 0
+  },
+  "failed_attempt": {
+    "run_id": "da685c4e-b43c-419d-a51a-243eac96a8f5",
+    "map_id": "val_00",
+    "route_id": "val_00_r0",
+    "system_id": "S3",
+    "shift_family": "dynamic",
+    "severity": 2,
+    "seed": 0,
+    "immutable_row_written": false,
+    "error": "minimum_lidar_range_m must be positive",
+    "cause": "positive raw sensor-floor return rounded to four decimals"
+  },
+  "campaign_use": "forbidden",
+  "stopping_rule": "No v1.5 row may be selected, rerun, or combined with v1.6 evidence.",
+  "protected_data_accessed": false
+}
