@@ -1,0 +1,18 @@
+{
+  "campaign": "pilot_v1_6_execution_v1_7",
+  "frozen_at_utc": "2026-08-25T13:42:49.220132+00:00",
+  "commit_sha": "c6600f187717062b28f86dd6ac1f1b1b91b1493c",
+  "dirty": false,
+  "configs_hash": "1ccaddcec13e3bd375392098eb7344ec0447cd7f2d06c81ab70ce3835d5a6794",
+  "src_hash": "408ee2cc1c386d4c3e5147fd5c1f805069381efa7902df2b337e29b3c21d1311",
+  "analysis_hash": "83ff93c8705e885d4859641361d7bd659699e9f14fa08193b51ff790926e0673",
+  "pilot_manifest_sha256": "cae7ea578436fff54c5a36b7ebff5a73ea4ff3f542ead5947ccbfd29a512fb78",
+  "original_lock_sha256": "f5a3f2e3f7dbb45196bd0571990c747a8d6f3072db6140463ee9cbf512dbd1ad",
+  "smoke_evidence": "results/derived/six_worker_ssd_smoke_v1_7.json",
+  "smoke_evidence_sha256": "dc941f454dc15868155bb03cfe8e8ca90da2058b4e253b8a7d52aba310393a42",
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "bag_root": "/mnt/ssd/risk-calibrated-nav/bags/pilot_v1_6",
+  "preserved_completed_rows": 85,
+  "remaining_manifest_keys": 3563
+}
