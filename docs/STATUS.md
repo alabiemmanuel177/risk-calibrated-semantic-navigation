@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-25, after protocol-v1.7 six-worker admission passed.
-The current v1.7 amendment verification has 159 Python tests passing. At the preceding
+Last updated: 2026-08-25, during the protocol-v1.8 eight-worker finite admission check.
+The preceding v1.7 amendment verification had 159 Python tests passing. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -218,10 +218,11 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Resume the 3,563 incomplete keys in the already-frozen `pilot_v1_6` manifest using
-   the admitted v1.7 six-worker/SSD topology. The old v1.3 manifest remains stopped at
+1. Run the one allowed v1.8 eight-worker S3/SSD smoke. If every admission condition
+   passes, resume the 3,472 incomplete `pilot_v1_6` keys with eight workers; otherwise
+   resume them with the admitted v1.7 six-worker topology. The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
-2. Complete the corrected pilot with the v1.7 six-worker fail-stop supervisor, estimate
+2. Complete the corrected pilot with the fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
    timestamp G6. Do not inspect or run protected confirmatory outcomes before freeze.
 
@@ -240,8 +241,17 @@ The required v1.7 worst-case six-worker S3 smoke passed at clean commit `6360ddd
 LiDAR telemetry, zero collisions or invalid rows, empty post-run domains and zero
 orphans. Transient bags were isolated on the Samsung SATA SSD and the supervisor
 completed at an observed 545 episodes/hour. Evidence is in
-`results/derived/six_worker_ssd_smoke_v1_7.json`. The corrected pilot retains its first
-85 immutable rows and has 3,563 manifest keys remaining.
+`results/derived/six_worker_ssd_smoke_v1_7.json`. At that admission boundary, the
+corrected pilot retained its first 85 immutable rows and had 3,563 manifest keys
+remaining.
+
+The admitted six-worker topology then completed 91 additional immutable rows at about
+470 episodes/hour before a clean user-requested pause. The corrected pilot now has 176
+completed rows and 3,472 remaining. Protocol v1.8 predeclares one final eight-worker
+worst-case smoke with fixed seeds 950-957 and domains 60-67. It admits eight workers
+only if all semantic, isolation and cleanup checks pass and throughput exceeds the
+v1.7 smoke's 545 episodes/hour; otherwise the pilot falls back to six. The smoke cannot
+be repeated and no further concurrency tuning is permitted before G6.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

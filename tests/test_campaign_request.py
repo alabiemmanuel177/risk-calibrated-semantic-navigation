@@ -31,14 +31,14 @@ def test_episode_request_requires_the_manifest_route_id():
 
 
 def test_parallel_workers_have_disjoint_middleware_and_logs():
-    environments = [worker_environment(index, 60, "pilot") for index in range(3)]
+    environments = [worker_environment(index, 60, "pilot") for index in range(8)]
     assert {env["ROS_DOMAIN_ID"] for env in environments} == {
-        "60", "61", "62",
+        "60", "61", "62", "63", "64", "65", "66", "67",
     }
-    assert len({env["GZ_PARTITION"] for env in environments}) == 3
-    assert len({env["RCN_WORKER_ID"] for env in environments}) == 3
-    assert len({env["ROS_LOG_DIR"] for env in environments}) == 3
-    assert len({env["GZ_HOMEDIR"] for env in environments}) == 3
+    assert len({env["GZ_PARTITION"] for env in environments}) == 8
+    assert len({env["RCN_WORKER_ID"] for env in environments}) == 8
+    assert len({env["ROS_LOG_DIR"] for env in environments}) == 8
+    assert len({env["GZ_HOMEDIR"] for env in environments}) == 8
 
 
 def test_subprocess_command_preserves_manifest_identity():

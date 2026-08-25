@@ -462,6 +462,31 @@ fail-stop rule remains unchanged. If the smoke fails or the AMD renderer reports
 device error, the amendment is rejected and the pilot resumes with three workers. No
 model, treatment, map, route, seed, threshold, endpoint or analysis rule changes.
 
+### Eight-worker finite admission amendment (v1.8, 2026-08-25)
+
+Before aggregate pilot analysis, the user requested one attempt to establish whether
+the storage-isolated host can safely sustain exactly eight workers. The v1.7 pilot is
+paused after 176 immutable rows (85 from the original three-worker phase and 91 from
+the six-worker phase); 3,472 manifest keys remain incomplete. Three interrupted
+children wrote no row and remain ordinary incomplete keys. Their partial bags are
+preserved separately and are not outcomes.
+
+Exactly one eight-worker engineering smoke is permitted, using S3, camera severity 3,
+the same `dev_00_r0`/`dev_00_r1` route balance as the v1.7 smoke, fixed seeds 950-957,
+ROS domains 60-67, isolated worker partitions/log roots, and external bag root
+`/mnt/ssd/risk-calibrated-nav/bags/smoke_v1_8`. Admission requires eight unique
+schema-valid success rows, complete finite measurement-v2 perception and LiDAR
+telemetry, zero invalids, no renderer/device error, empty post-run domains, zero
+orphans, and effective batch throughput strictly greater than the v1.7 smoke's recorded
+545 episodes/hour. Failure of any condition rejects eight workers permanently and the
+unchanged pilot resumes with the already-admitted six-worker topology.
+
+If admitted, the remaining pilot keys use exactly eight workers on domains 60-67 with
+the existing SSD bag root and first-invalid fail-stop rule. The smoke may not be rerun,
+and no further concurrency or storage amendment is permitted before G6. All completed
+pilot rows remain immutable and no model, treatment, map, route, campaign seed,
+threshold, endpoint or analysis rule changes.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
