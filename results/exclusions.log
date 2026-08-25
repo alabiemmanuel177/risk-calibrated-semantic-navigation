@@ -24,3 +24,4 @@
 2026-08-25T12:18:04Z | 2d2d7801-ba45-4339-964e-6f7ac1a529f4 | missing_mandatory_topic_before_goal | eao | S3 val_02 val_02_r0 seed=0
 2026-08-25T12:24:03Z | b55bedce-e91e-42de-b45c-70bba214b79b | missing_mandatory_topic_before_goal | eao | S3 val_02 val_02_r0 seed=0
 2026-08-25T14:26:57Z | c10f073e-88b7-4394-aafe-cb3d6bafa241 | logging_failure | eao | S1 dev_01 dev_01_r1 seed=0
+2026-08-25T15:35:59Z | 63d7c688-b705-47df-b575-83d97a47ac45 | logging_failure | eao | S3 dev_01 dev_01_r1 seed=0

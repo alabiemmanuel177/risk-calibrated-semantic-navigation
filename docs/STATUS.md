@@ -1,8 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-25, during protocol-v1.9 action-acknowledgement repair.
-The protocol-v1.9 repair changes one Nav2 control-plane timeout and adds a regression
-guard. At the preceding
+Last updated: 2026-08-25, during protocol-v1.10 lifecycle-readiness repair.
+The protocol-v1.10 implementation has 162 Python tests passing. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -20,7 +19,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED. The v1.3 pilot lacked whole-robot collisions; the v1.6 corrected pilot is aborted at 400/3,648 after exposing a false 20 ms Nav2 action-acknowledgement timeout. A fresh v1.9 balanced pilot is required. |
+| G5 pilot | REOPENED. The fresh v1.9 pilot is paused at 456/3,648 after one lifecycle-readiness invalid; 455 valid rows remain preserved and a six-worker repaired resumption is required. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -219,8 +218,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Lock and execute the fresh balanced `pilot_v1_9` using the admitted repaired
-   eight-worker topology. The old v1.3 manifest remains stopped at
+1. Run the v1.10 six-worker lifecycle-readiness smoke, then resume the 3,192 incomplete
+   `pilot_v1_9` keys with six workers. The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
 2. Complete the corrected pilot with the fail-stop supervisor, estimate
    runtime and power only from corrected rows, freeze thresholds and exclusions, then
@@ -276,6 +275,13 @@ complete measurement-v2 perception/LiDAR telemetry, zero invalids, zero occurren
 the original `follow_path` acknowledgement-timeout message, empty domains 60-67 and
 zero orphans. Evidence is in `results/derived/action_ack_smoke_v1_9.json`. The fresh
 `pilot_v1_9` contains exactly the same 3,648 cells as v1.6 except for campaign identity.
+
+The v1.9 pilot then fail-stopped at 456 rows when an action server that was discoverable
+but lifecycle-inactive rejected a goal. Protocol v1.10 preserves 455 valid rows and the
+one immutable invalid row, adds an explicit `bt_navigator` ACTIVE-state gate before
+logging/dispatch, and follows the user's direction to resume with six workers after a
+new six-way development smoke. No failed key is rerun and no experimental setting is
+changed. Evidence is in `results/derived/pilot_v1_9_lifecycle_failure.json`.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

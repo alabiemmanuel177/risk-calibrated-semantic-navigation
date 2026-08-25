@@ -512,6 +512,27 @@ with new fixed seeds 960-967 must produce eight exact schema-valid rows, complet
 measurement-v2 telemetry, zero invalids or acknowledgement-timeout log messages, empty
 domains and zero orphans. That smoke is engineering-only and uses no protected data.
 
+### Lifecycle-readiness and six-worker amendment (v1.10, 2026-08-25)
+
+The repaired v1.9 pilot fail-stopped after 456 immutable rows: 455 valid rows and one
+declared `logging_failure`. The affected S3 texture-severity-2 cell ended in 0.102
+seconds. Its Nav2 log contains `Action server is inactive. Rejecting the goal.` The
+`navigate_to_pose` action was discoverable because Nav2 creates it while configuring,
+but `bt_navigator` had not yet reached lifecycle state `ACTIVE`. Action discovery was
+therefore incorrectly treated as readiness.
+
+The invalid row, exclusion, logs and bag remain immutable and the failed cell is never
+rerun. The 455 preceding valid rows remain part of `pilot_v1_9`: the repair adds only a
+pre-goal infrastructure gate on `/bt_navigator/get_state` and does not change any
+system, map, route, treatment, seed, planner, controller, timeout, endpoint, metric or
+analysis setting. Resumption skips all 456 completed manifest keys.
+
+At the user's direction, resumed execution uses exactly six workers on domains 60-65.
+Before resumption, one six-worker S3 development smoke with fixed seeds 970-975 must
+confirm lifecycle-active dispatch, six exact schema-valid rows, complete measurement-v2
+telemetry, zero invalids, empty domains and zero orphans. If it fails, the pilot remains
+stopped. No further concurrency change is permitted before G6.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -872,6 +893,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.7 | 25 Aug 2026 | Issued | Isolate bag I/O on the SATA SSD and admit six pilot workers. |
 | 1.8 | 25 Aug 2026 | Issued | Permit one finite eight-worker admission attempt and freeze concurrency. |
 | 1.9 | 25 Aug 2026 | Issued | Repair false 20 ms Nav2 action-acknowledgement timeouts and restart the corrected pilot. |
+| 1.10 | 25 Aug 2026 | Issued | Gate dispatch on active Nav2 lifecycle state and resume with six workers. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
