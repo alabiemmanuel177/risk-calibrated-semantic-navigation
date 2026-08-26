@@ -1174,6 +1174,18 @@ engineering rows and the first-invalid fail-stop rule. No further performance,
 storage or concurrency amendment is permitted before G6. Protected data remain
 untouched.
 
+The six-worker verification passed every locked gate at execution commit
+`17a994e`: 18/18 exact successes, sustained 240.81 episodes/hour, median achieved
+RTF 1.3795, median inference latency 9.26 ms, zero pre-SIGINT failures and clean
+roots. The conditional eight-worker attempt fail-stopped when an operator wrote
+the six-worker derived evidence file mid-campaign, dirtying the tree for the next
+clean-tree check; its eight completed successes already showed sustained 233.32
+episodes/hour below the six-worker reference with achieved RTF 0.754-0.905.
+Eight workers are rejected on the locked completeness and comparison gates; the
+selection rule chooses six paced workers. Derived evidence is now written only
+between campaigns. `pilot_v1_24` may run at six paced workers. Protected data
+remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

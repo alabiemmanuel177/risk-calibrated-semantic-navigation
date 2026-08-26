@@ -1,22 +1,16 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after the v1.20 six-worker verification failed only its
-throughput gate (159 ep/h observed, 161.9 evidence-derived upper bound, both under
-the exclusive 166 reference) while passing every safety and measurement gate with
-median inference latency 9.44 ms. v1.20 is closed by its stopping rule; the
-conditional eight-worker set never ran. The failure is a wave-measurement artifact:
-one-row-per-worker batches finish at the slowest episode's pace, while the campaign
-controller's continuous claiming delivers a higher steady-state rate on long
-manifests. Protocol v1.21 froze measured simulator pacing (real_time_factor 3.0,
-benchmarked RTF 6.72 single / 2.7 six-way unthrottled), simulated-time episode
-timeout and duration, and steady-state scheduling evidence; its verification
-fail-stopped on an ungitignored bag-scratch dirty-tree defect and one
-pacing-starved planner_failure. Protocol v1.22 fixes both and reissues the
-six-then-eight verification at a bounded 1.5 cap. The source retains the v1.12
-startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
-worker middleware contract inside the campaign controller. At the preceding
-clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
-ROS packages built, and all 3 native risk-layer tests passed.
+Last updated: 2026-08-26, after protocol v1.24 admitted six paced workers for the
+G5 pilot. The day's optimization arc: v1.20 closed on a wave-measured throughput
+gate; v1.21 froze simulator pacing and simulated-time outcomes but closed on an
+ungitignored bag scratch and a controller starved by the 3.0 cap; v1.22 bounded the
+cap to 1.5 (15/15 clean navigation successes) but closed on a Nav2 bringup service
+race and literal teardown-noise gates; v1.23 added a bounded bringup retry and ran
+18/18 clean but closed on batch-boundary gate calibration; v1.24 recalibrated the
+two gates and passed everything, sustaining 240.8 episodes/hour at six workers with
+median achieved RTF 1.38 and 9.26 ms median inference latency. Eight workers were
+rejected a third time. The steady-state scheduling journal, NVMe-scratch/SATA-
+archive bag path, bringup retry and pacing cap are all verified under load.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
@@ -32,7 +26,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | GATE-RECALIBRATED VERIFICATION PENDING. v1.23 ran 18/18 clean successes (sustained 227 ep/h, median RTF 1.277, zero retries needed) but closed on batch-boundary and post-SIGINT teardown-noise gates. v1.24 recalibrates those two gates only and reissues six-then-eight verification. |
+| G5 pilot | EXECUTION ADMITTED at six paced workers (v1.24). Verification passed all gates: 18/18 successes, sustained 240.8 ep/h, median RTF 1.38, median latency 9.26 ms, clean teardown and roots. Eight workers rejected (sustained 233.3, RTF below real time). pilot_v1_24 (3,648 cells) ready to run, expected ~15-19 h. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 

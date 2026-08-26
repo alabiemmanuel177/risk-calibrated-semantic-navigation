@@ -1,0 +1,61 @@
+{
+  "campaign": "paced_six_worker_verification_v1_24",
+  "attempts": 18,
+  "unique_keys": 18,
+  "terminal_states": [
+    "success"
+  ],
+  "successes": 18,
+  "manifest_hash_rows": 18,
+  "measurement_version_2_rows": 18,
+  "complete_perception_rows": 18,
+  "positive_scan_rows": 18,
+  "scan_count_range": [
+    303,
+    1249
+  ],
+  "duration_sim_s_range": [
+    30.296,
+    124.92
+  ],
+  "median_inference_latency_ms": 9.259117603302002,
+  "journal_claims": 18,
+  "journal_finishes": 18,
+  "achieved_rtf_range": [
+    1.087,
+    1.489
+  ],
+  "median_achieved_rtf": 1.3795,
+  "journal_first_claim_utc": "2026-08-26T16:22:21.904488+00:00",
+  "journal_last_finish_utc": "2026-08-26T16:27:19.217251+00:00",
+  "journal_wall_s": 297.313,
+  "effective_batch_throughput_episodes_per_hour": 218.0,
+  "mean_successful_episode_wall_s": 89.7,
+  "sustained_throughput_episodes_per_hour": 240.81,
+  "episodes_with_bridge_found": 18,
+  "episodes_with_bridge_sigint_acknowledged": 18,
+  "signatures": {
+    "pre_sigint_death_or_escalation": 0,
+    "post_sigint_teardown_noise": 2,
+    "lifecycle_rejection": 0,
+    "ack_timeout": 0,
+    "renderer": 0
+  },
+  "study_processes_after_cleanup": [],
+  "nvme_scratch_entries": [],
+  "sata_archive_entries": [],
+  "spl_range": [
+    0.7155443409126151,
+    1.0
+  ],
+  "collision_rows": 0,
+  "localisation_error_mean_m_max": 0.0538,
+  "protocol_version": "1.24",
+  "protocol_commit_sha": "0abb444",
+  "execution_commit_sha": "17a994e",
+  "manifest_sha256": "78efada1f8985ac8e65e73b7fc3c9f88d0dffed78c14348cbf1ae64979810067",
+  "protected_data_accessed": false,
+  "nav2_bringup_relaunches": 0,
+  "admission": "passed",
+  "disposition": "All locked gates pass: 18/18 exact schema-valid successes, sustained throughput 240.81 episodes/hour (batch rate 218.0 reported), median achieved RTF 1.3795, median inference latency 9.26 ms, one bridge found and SIGINT-acknowledged per episode, zero pre-SIGINT death or escalation (two post-SIGINT teardown noise events reported), zero collisions, clean domains, processes, NVMe scratch and SATA archive. Six paced workers are admitted; the conditional eight-worker attempt is therefore permitted."
+}

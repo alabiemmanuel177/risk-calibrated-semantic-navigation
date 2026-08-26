@@ -1,0 +1,72 @@
+{
+  "campaign": "paced_eight_worker_admission_v1_24",
+  "attempts": 8,
+  "unique_keys": 8,
+  "terminal_states": [
+    "success"
+  ],
+  "successes": 8,
+  "manifest_hash_rows": 8,
+  "measurement_version_2_rows": 8,
+  "complete_perception_rows": 8,
+  "positive_scan_rows": 8,
+  "scan_count_range": [
+    289,
+    844
+  ],
+  "duration_sim_s_range": [
+    28.876,
+    84.35
+  ],
+  "median_inference_latency_ms": 22.630781173706055,
+  "journal_claims": 9,
+  "journal_finishes": 9,
+  "achieved_rtf_range": [
+    0.754,
+    0.905
+  ],
+  "median_achieved_rtf": 0.874,
+  "journal_first_claim_utc": "2026-08-26T16:27:39.617299+00:00",
+  "journal_last_finish_utc": "2026-08-26T16:30:00.308437+00:00",
+  "journal_wall_s": 140.691,
+  "effective_batch_throughput_episodes_per_hour": 204.7,
+  "mean_successful_episode_wall_s": 123.43,
+  "sustained_throughput_episodes_per_hour": 233.32,
+  "episodes_with_bridge_found": 8,
+  "episodes_with_bridge_sigint_acknowledged": 8,
+  "signatures": {
+    "pre_sigint_death_or_escalation": 0,
+    "post_sigint_teardown_noise": 2,
+    "lifecycle_rejection": 0,
+    "ack_timeout": 0,
+    "renderer": 0
+  },
+  "study_processes_after_cleanup": [],
+  "nvme_scratch_entries": [],
+  "sata_archive_entries": [],
+  "spl_range": [
+    0.9037013299150776,
+    1.0
+  ],
+  "collision_rows": 0,
+  "localisation_error_mean_m_max": 0.0547,
+  "protocol_version": "1.24",
+  "protocol_commit_sha": "0abb444",
+  "execution_commit_sha": "17a994e",
+  "manifest_sha256": "9da83dd456d9148217b902c6d351b0c341e28f9a39ab8fa13e36cbc292822244",
+  "protected_data_accessed": false,
+  "admission": "failed",
+  "failed_gates": [
+    "exact_unique_rows (8 of 24: fail-stop after a refused claim)",
+    "unrounded_sustained_throughput_strictly_greater_than six (233.32 vs 240.81)"
+  ],
+  "refused_claim": {
+    "seed": 2808,
+    "worker": 0,
+    "exit": 1,
+    "wall_s": 1.212,
+    "cause": "operator error, external to the campaign: the six-worker derived evidence file results/derived/paced_six_worker_verification_v1_24.json was written while the eight-worker campaign was still running, dirtying the tracked tree for the next clean-tree check; derived evidence must only be written between campaigns"
+  },
+  "partial_evidence": "All 8 completed cells were exact successes with zero collisions, but showed heavy contention at eight paced workers: achieved RTF 0.754-0.905 (median 0.874, below real time), median inference latency 22.6 ms, sustained 233.32 episodes/hour below the six-worker 240.81. The partial data point the same way as the v1.18/v1.19 rejections: this host does not pay beyond six workers.",
+  "disposition": "The eight-worker attempt fails; per the locked selection rule the passing six-worker configuration is selected. No cell may be rerun or replaced. pilot_v1_24 may run at six paced workers."
+}
