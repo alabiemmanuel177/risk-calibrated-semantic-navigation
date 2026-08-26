@@ -1186,6 +1186,36 @@ selection rule chooses six paced workers. Derived evidence is now written only
 between campaigns. `pilot_v1_24` may run at six paced workers. Protected data
 remain untouched.
 
+### Evaluation-harness optimization amendment (v1.25, 2026-08-26)
+
+Contended profiling showed the evaluation monitor was the single largest CPU
+consumer under paced load (4.25 of 16.1 cores), dominated by rclpy executor
+wait-set rebuilds and megabyte-scale image handling on streams that are only
+counted or subsampled. Commit `10b9883` changes evaluation infrastructure only:
+the monitor spins on the C++ EventsExecutor when available (recorded in the
+controller log, clean fallback otherwise), input frames are counted from a raw
+subscription, label frames are decoded stride-before-copy selecting bit-identical
+pixels, and worker environments pin glibc malloc tunables. No treatment, metric
+definition, sensor, Nav2 parameter, pacing value or retention rule changes; the
+strided label path is covered by a bit-exactness regression test. Re-profiling
+measured total six-worker CPU falling from 16.11 to 12.71 cores with the monitor
+at 2.89. An eight-worker engineering bench with the optimized harness sustained
+~247 episodes/hour versus ~248 at six workers, so no eight-worker attempt is
+scheduled; six paced workers remain selected.
+
+Because the v1.24 admission pins the prior source hash, one fresh verification is
+fixed before any pilot: eighteen six-worker S3 `dev_02_r0` texture-severity-2
+cells, seeds 2900-2917, domains 60-65, with every gate identical to the passing
+v1.24 six-worker set (sustained throughput strictly above 200 episodes/hour,
+median achieved RTF strictly above 1.15, median inference latency strictly below
+30 ms, all success, journal, bridge-acknowledgement, pre-SIGINT-failure and
+cleanup gates unchanged). If it passes, the selected configuration runs a
+separately generated, checksummed and committed 3,648-cell `pilot_v1_25`
+superseding `pilot_v1_24`, with fresh roots, zero reused engineering rows and the
+first-invalid fail-stop rule. If it fails, v1.25 closes and `pilot_v1_24` remains
+runnable only from its admitted commit. No further performance, storage or
+concurrency amendment is permitted before G6. Protected data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
