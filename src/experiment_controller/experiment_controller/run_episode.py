@@ -46,6 +46,7 @@ from rcn.shifts import canonical_params, prepare_shifted_world  # noqa: E402
 SETTLE_S = 3.0
 NAV2_READY_TIMEOUT_S = 90.0
 NAV2_SHUTDOWN_TIMEOUT_S = 15.0
+NAV2_SHUTDOWN_SETTLE_S = 2.0
 PREFLIGHT_TIMEOUT_S = 90.0
 AMCL_TIMEOUT_S = 60.0
 
@@ -549,6 +550,13 @@ def shutdown_nav2_lifecycle(node, timeout_s: float) -> bool:
                 return False
         except Exception:  # noqa: BLE001
             return False
+    # A successful ManageLifecycleNodes response means every managed node reached
+    # its final lifecycle state; it does not mean the nodes' RCL destructors have
+    # finished settling.  Signalling the launch group immediately (observed at 15 ms)
+    # interrupts that work and makes ros2 launch report each cleanly transitioned
+    # process as exit -2.  The bounded grace used by the clean six-worker diagnostic
+    # lets those callbacks drain before the existing signal-based process cleanup.
+    time.sleep(NAV2_SHUTDOWN_SETTLE_S)
     return True
 
 

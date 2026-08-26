@@ -16,7 +16,8 @@ from experiment_controller.run_campaign import (  # noqa: E402
 )
 from experiment_controller.run_episode import (  # noqa: E402
     _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
-    NAV2_LIFECYCLE_NODES, NAV2_PARAMETER_NODES, enable_nav2_sim_time,
+    NAV2_LIFECYCLE_NODES, NAV2_PARAMETER_NODES, NAV2_SHUTDOWN_SETTLE_S,
+    enable_nav2_sim_time,
     shutdown_nav2_lifecycle, source_tree_dirty, wait_for_lifecycle_active,
     wait_for_nav2_active,
 )
@@ -127,10 +128,14 @@ def test_sim_time_activation_covers_every_nav2_process(monkeypatch):
     assert seen == [(name, True) for name in NAV2_PARAMETER_NODES]
 
 
-def test_nav2_shutdown_orders_navigation_before_localization():
+def test_nav2_shutdown_orders_navigation_before_localization_and_settles(monkeypatch):
     from nav2_msgs.srv import ManageLifecycleNodes
 
     seen = []
+    sleeps = []
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.time.sleep", sleeps.append,
+    )
 
     class Future:
         def done(self):
@@ -160,6 +165,7 @@ def test_nav2_shutdown_orders_navigation_before_localization():
         "/lifecycle_manager_navigation/manage_nodes",
         "/lifecycle_manager_localization/manage_nodes",
     ]
+    assert sleeps == [NAV2_SHUTDOWN_SETTLE_S]
 
 
 def test_subprocess_command_preserves_manifest_identity():
