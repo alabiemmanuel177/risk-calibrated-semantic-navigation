@@ -565,6 +565,16 @@ fixed seeds 980-985. It must produce six exact schema-valid rows with complete
 measurement-v2 telemetry, zero invalids, no acknowledgement or lifecycle-rejection
 signature, empty domains and no orphans. If it fails, the pilot remains stopped.
 
+The admitted post-reboot resumption subsequently fail-stopped at 714/3,648 immutable
+rows after one `planner_server` process received SIGSEGV in the rclcpp simulated-time
+clock callback before Nav2 activation or goal dispatch. This is a process-level
+infrastructure invalid under section 10. Its raw row, logs, crash-report hash and
+append-only exclusion are retained and its manifest key is never rerun. No system,
+concurrency, treatment, route, seed, endpoint or analysis rule changes. Documented
+process and host recovery permits the existing supervisor to claim only the 2,934
+incomplete keys with the unchanged six-worker topology; another invalid again invokes
+the same fail-stop.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

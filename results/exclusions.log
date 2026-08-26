@@ -30,3 +30,4 @@
 2026-08-26T08:20:41Z | b156e8bb-1902-42da-b0d0-03b3dcfcc801 | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 lighting severity=2 seed=0; raw row preserved
 2026-08-26T08:20:41Z | fc2d4f15-9557-412d-a3d8-6bfc55184399 | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 lighting severity=3 seed=1; raw row preserved
 2026-08-26T08:20:41Z | 0bb7af47-f8a4-4f32-9229-72bb1c4b001c | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 texture severity=1 seed=0; raw row preserved
+2026-08-26T08:55:09Z | ac2412ff-285d-42ec-a915-a1dd98feca44 | missing_mandatory_topic_before_goal | eao | S2 dev_02 dev_02_r0 seed=1
