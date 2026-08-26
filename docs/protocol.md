@@ -559,7 +559,8 @@ the window qualifies.
 
 The manifest, systems, treatments, maps, routes, seeds, endpoints, 500 ms control-plane
 deadline and six-worker topology remain unchanged. Before resumption, exactly one
-post-reboot six-worker S3 development health smoke is permitted on domains 60-65 with
+post-reboot six-worker S3 development health smoke is permitted on domains 60-65. It
+uses `dev_00`, texture severity 2, alternating routes `dev_00_r0`/`dev_00_r1`, and
 fixed seeds 980-985. It must produce six exact schema-valid rows with complete
 measurement-v2 telemetry, zero invalids, no acknowledgement or lifecycle-rejection
 signature, empty domains and no orphans. If it fails, the pilot remains stopped.
