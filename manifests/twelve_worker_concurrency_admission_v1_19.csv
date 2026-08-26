@@ -1,0 +1,13 @@
+campaign_id,system_id,map_id,route_id,shortest_path_m,shift_family,severity,seed,shift_params_json
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1800,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1800,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1801,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1801,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1802,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1802,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1803,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1803,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1804,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1804,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1805,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1805,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1806,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1806,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1807,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1807,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1808,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1808,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1809,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1809,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1810,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1810,""severity"":2}"
+rcn_v1_19_twelve_worker_concurrency_admission,S3,dev_02,dev_02_r0,5.076,texture,2,1811,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1811,""severity"":2}"
