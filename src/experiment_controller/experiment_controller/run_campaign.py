@@ -20,6 +20,7 @@ REPO = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
 KEY = ("system_id", "map_id", "route_id", "shift_family", "severity", "seed")
+MAX_WORKERS = 10
 
 
 def manifest_hash(path: pathlib.Path) -> str:
@@ -163,8 +164,11 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--domain-base", type=int, default=60)
     a = ap.parse_args(argv)
-    if not 1 <= a.workers <= 8:
-        print("REFUSING: protocol v1.8 permits 1-8 workers only.", file=sys.stderr)
+    if not 1 <= a.workers <= MAX_WORKERS:
+        print(
+            f"REFUSING: protocol v1.18 permits 1-{MAX_WORKERS} workers only.",
+            file=sys.stderr,
+        )
         return 1
     if not 0 <= a.domain_base <= 230 or a.domain_base + a.workers - 1 > 232:
         print("REFUSING: worker ROS domain IDs must be within 0..232.", file=sys.stderr)

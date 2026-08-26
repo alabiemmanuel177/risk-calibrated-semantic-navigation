@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.17
+**Protocol version:** 1.18
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -862,6 +862,38 @@ exits per worker; and empty domains, processes and bag root. The admission rows 
 separate and are not pilot data. A separately committed `pilot_v1_17` manifest and lock
 may now be created under the rule above. Protected data remain untouched.
 
+### Ten-worker finite concurrency amendment (v1.18, 2026-08-26)
+
+No `pilot_v1_17` manifest or pilot row existed when the user requested a ten-worker
+trial after the external meta-harness and its containers were removed. The passing
+v1.17 admission remains valid evidence for the six-worker fallback, but its six-worker
+pilot authorization is not silently widened. This amendment changes only the campaign
+runner's orchestration ceiling from eight to ten; no model, controller, sensor,
+treatment, map, route, threshold, outcome, generator setting or analysis rule changes.
+
+Exactly one development-only ten-worker concurrency admission is permitted after its
+manifest and execution lock are separately committed. To compare the concurrency
+change against v1.17 on the same workload, it uses S3, `dev_02_r0`, texture severity 2,
+new seeds 1600-1609, isolated workers and ROS domains 60-69, and a fresh result and bag
+root. Every fixed cell receives exactly one attempt. The admission must produce ten
+exact unique schema-valid successes with complete measurement-v2 perception, positive
+scan counts, healthy clock and semantic gates, exactly one bridge found and cleanly
+stopped per worker, zero process deaths or failed-termination escalations, no lifecycle
+rejection, action-acknowledgement timeout or renderer/device error, clean isolated
+domains/processes and an empty bag root. Effective batch throughput must be strictly
+greater than 200 episodes/hour, a prospectively fixed material improvement over the
+166 episodes/hour v1.17 admission. Any failed condition rejects ten workers; no cell
+may be repeated or replaced.
+
+If and only if the admission passes, generate and freeze a wholly fresh balanced
+campaign named `pilot_v1_18` with the unchanged 3,648-cell design, new result and bag
+roots, zero reused rows, exactly ten workers on domains 60-69 and the first-invalid
+fail-stop supervisor. If it fails, v1.18 closes and the already-admitted v1.17 path may
+instead freeze `pilot_v1_17` at exactly six workers; no intermediate worker count may
+be selected from the observed admission. Either pilot's manifest and execution lock
+must be separately committed before its first cell. G6 and protected test data remain
+untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1230,6 +1262,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.15 | 26 Aug 2026 | Issued | Prospectively classify the exact post-success collision-monitor teardown defect and require one new finite admission. |
 | 1.16 | 26 Aug 2026 | Issued | Fix duplicate launch-group SIGINT, require zero teardown deaths and permit one fresh finite admission before a zero-reuse pilot. |
 | 1.17 | 26 Aug 2026 | Issued | Stop the simulator bridge before Gazebo, extend its bounded grace and require one zero-death admission before a zero-reuse pilot. |
+| 1.18 | 26 Aug 2026 | Issued | Permit one finite ten-worker concurrency admission before choosing the precommitted ten-worker pilot or six-worker fallback. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 

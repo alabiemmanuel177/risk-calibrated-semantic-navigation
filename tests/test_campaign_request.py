@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "experiment_controller"))
 
 from experiment_controller.run_campaign import (  # noqa: E402
+    MAX_WORKERS,
     episode_command,
     request_from_row,
     run_parallel,
@@ -35,14 +36,14 @@ def test_episode_request_requires_the_manifest_route_id():
 
 
 def test_parallel_workers_have_disjoint_middleware_and_logs():
-    environments = [worker_environment(index, 60, "pilot") for index in range(8)]
+    environments = [worker_environment(index, 60, "pilot") for index in range(10)]
     assert {env["ROS_DOMAIN_ID"] for env in environments} == {
-        "60", "61", "62", "63", "64", "65", "66", "67",
+        "60", "61", "62", "63", "64", "65", "66", "67", "68", "69",
     }
-    assert len({env["GZ_PARTITION"] for env in environments}) == 8
-    assert len({env["RCN_WORKER_ID"] for env in environments}) == 8
-    assert len({env["ROS_LOG_DIR"] for env in environments}) == 8
-    assert len({env["GZ_HOMEDIR"] for env in environments}) == 8
+    assert len({env["GZ_PARTITION"] for env in environments}) == MAX_WORKERS
+    assert len({env["RCN_WORKER_ID"] for env in environments}) == MAX_WORKERS
+    assert len({env["ROS_LOG_DIR"] for env in environments}) == MAX_WORKERS
+    assert len({env["GZ_HOMEDIR"] for env in environments}) == MAX_WORKERS
 
 
 def test_worker_environment_overrides_polluted_middleware(monkeypatch):
