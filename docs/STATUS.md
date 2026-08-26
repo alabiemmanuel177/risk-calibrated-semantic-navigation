@@ -1,8 +1,8 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after prospectively fixing the v1.19 eight-versus-twelve
-concurrency tournament. The passing v1.17 six-worker path remains the admitted
-fallback, and the 175-test baseline remains intact. It retains the v1.12
+Last updated: 2026-08-26, after issuing v1.20 for allocation-bounded inference and an
+NVMe-active/SATA-archive bag path. v1.19 rejected eight and twelve workers. The new
+source has 179 Python tests passing and awaits its fixed live verification. It retains the v1.12
 startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
 worker middleware contract inside the campaign controller. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
@@ -22,7 +22,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | CONCURRENCY ADMISSION PENDING. v1.18 rejected ten workers. v1.19 fixes one eight-worker and one twelve-worker development attempt before selecting the fastest healthy admitted path from 12, 8, or the six-worker fallback. |
+| G5 pilot | OPTIMIZED VERIFICATION PENDING. v1.19 rejected eight (143 ep/h, one bridge death) and twelve (148 ep/h, two timeouts). v1.20 fixes six then eight attempts before selecting a fresh pilot count. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -230,10 +230,10 @@ that cannot be traced to a commit is not evidence.
 3. Preserve all six successful v1.15 smoke rows. Three signal-driven exits in processes
    other than `collision_monitor` fall outside its exact prospective exception, so do
    not rerun or replace a cell and do not generate, freeze or start `pilot_v1_15`.
-4. Preserve every admission and engineering row separately. Freeze both v1.19
-   concurrency admissions, run eight then twelve exactly once, and apply the committed
-   throughput-and-health selection rule. Then freeze a fresh 3,648-cell `pilot_v1_19`
-   at the selected count. G6 and protected outcomes remain untouched.
+4. Preserve every admission and engineering row separately. Freeze both v1.20
+   optimized verification sets before running six then, conditionally, eight exactly
+   once. Apply the locked rule and freeze a fresh 3,648-cell `pilot_v1_20` at the
+   selected count. G6 and protected outcomes remain untouched.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because

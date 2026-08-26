@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.19
+**Protocol version:** 1.20
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -938,6 +938,55 @@ separately generated, checksummed and committed 3,648-cell `pilot_v1_19` manifes
 execution lock, fresh result/bag roots, zero reused engineering rows and the existing
 first-invalid fail-stop rule. G6 and protected test data remain untouched.
 
+The eight-worker attempt produced eight complete successes but only 143 episodes/hour
+and one `parameter_bridge -6` death at seed 1707. The twelve-worker attempt produced
+ten successes and two timeouts at seeds 1804-1805, retained both failure bags and
+reached only 148 episodes/hour, although its teardown had zero deaths. Both candidates
+therefore fail literally and are preserved without rerun or replacement. The v1.19
+selection rule returns to six workers. Protected data remain untouched.
+
+### Allocation-bounded inference and NVMe scratch amendment (v1.20, 2026-08-26)
+
+Before any fresh pilot row existed, source profiling identified repeated CPU work in
+the live Gaussian ensemble: identical colour/chromaticity/coordinate features and
+class-sized delta tensors were rebuilt for every ensemble member. Commit `6611e9d`
+computes shared features once and evaluates the same diagonal-Gaussian quadratic with
+precomputed coefficients and matrix operations. A frozen-size benchmark improved from
+13.6 to 5.1 ms median in one process and from 18.0 to 5.75 ms median under six
+concurrent processes. Across all 90 frozen development/validation frames, S3 class
+assignments were unchanged; S1 and S2 each differed at two near-tied pixels. Every
+probability difference was at most 1.7e-5 and every quantized risk difference was at
+most one cost level. All 179 tests pass.
+
+Active MCAP recording moves to an NVMe scratch root under `results/bag_scratch`.
+Successful bags are deleted there. A non-success bag is closed, atomically copied to a
+fresh campaign archive on `/mnt/ssd`, removed from scratch and linked from
+`results/bags`; archival failure stops the campaign before another claim. This keeps
+active writes on NVMe without risking its 191 GiB free space: historical retained bags
+show that failure evidence can exceed that capacity. No recorded topic, retention
+rule, outcome or experimental input changes.
+
+Two development-only verification sets are fixed before either execution. First,
+exactly six S3 `dev_02_r0` texture-severity-2 cells use seeds 1900-1905 and domains
+60-65. Pass requires six exact schema-valid successes, complete measurement-v2 fields,
+positive scans, all clock/semantic gates, median inference latency strictly below
+30 ms, effective batch throughput strictly above the old six-worker 166 episodes/hour
+reference, one bridge found and cleanly stopped per worker, zero process death or
+failed termination, clean domains/processes, empty NVMe scratch and empty SATA archive.
+
+Only if six passes, exactly one eight-worker set runs using the same workload, new
+seeds 2000-2007 and domains 60-67. It must pass every corresponding gate, have median
+inference latency below 30 ms and have unrounded throughput strictly greater than the
+optimized six-worker set. Both manifests and locks must be committed before the first
+six-worker cell. No cell may be rerun or replaced. If eight passes, select eight; if it
+fails, select the passing six; if six fails, v1.20 closes and no pilot starts.
+
+The selected count may then run a separately generated, checksummed and committed
+3,648-cell `pilot_v1_20` with fresh results, NVMe scratch and SATA archive roots, zero
+reused engineering rows and the first-invalid fail-stop rule. No further performance,
+storage or concurrency amendment is permitted before G6. Protected data remain
+untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1308,6 +1357,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.17 | 26 Aug 2026 | Issued | Stop the simulator bridge before Gazebo, extend its bounded grace and require one zero-death admission before a zero-reuse pilot. |
 | 1.18 | 26 Aug 2026 | Issued | Permit one finite ten-worker concurrency admission before choosing the precommitted ten-worker pilot or six-worker fallback. |
 | 1.19 | 26 Aug 2026 | Issued | Precommit one eight-worker and one twelve-worker admission and a finite throughput-and-health selection rule. |
+| 1.20 | 26 Aug 2026 | Issued | Remove redundant live-ensemble allocations, use NVMe active bag scratch with SATA failure archive, and require one finite six-then-eight verification. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
