@@ -672,6 +672,51 @@ or replaced. If admitted, only the 2,624 incomplete pilot keys may be claimed, a
 1,024 completed keys are skipped, six workers remain fixed, and the first invalid still
 fail-stops execution. No protected data is accessed.
 
+### Frozen worker transport and fresh-pilot amendment (v1.14, 2026-08-26)
+
+The v1.13 recovery path remains closed. Its six smoke rows, including five pre-goal
+invalids, are preserved unchanged; none may be rerun or replaced. No incomplete
+`pilot_v1_9` key may be claimed, and no v1.9 result may be copied into a later campaign.
+
+A development-only infrastructure diagnosis reproduced the selective transport
+failure without running a route or writing a campaign row. Six isolated simulators
+launched from the inherited caller environment, where `RMW_IMPLEMENTATION`,
+`CYCLONEDDS_URI` and `GZ_IP` were unset and discovery was `SUBNET`, produced one worker
+with healthy 10 Hz scan but zero `/clock`; the other five passed. The identical six
+workers launched with the repository middleware contract produced six healthy clocks
+at approximately 334 Hz and six 10 Hz scans. This establishes the causal class as an
+unfrozen inherited middleware environment, although it does not attribute the failure
+to one individual variable within that contract.
+
+The campaign controller now overrides the caller for every worker with
+`rmw_cyclonedds_cpp`, the committed CycloneDDS configuration,
+`ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` and `GZ_IP=127.0.0.1`, in addition to the
+existing per-worker domain and Gazebo partition. A regression starts from deliberately
+conflicting values and requires the frozen values. A fresh six-worker live check
+through that controller function passed 6/6 clocks and scans from the same conflicting
+parent environment. These are infrastructure diagnostics, not eligibility,
+treatment-validation or pilot outcomes. No protected data was accessed.
+
+Before any new pilot cell, exactly one development-only transport admission smoke is
+permitted. Its manifest must be committed separately before execution and contain six
+S3 cells on `dev_03`, route `dev_03_r2`, texture severity 2, fixed seeds 1100-1105,
+workers/domains 60-65 and exactly one attempt per cell. Admission requires six exact,
+unique, schema-valid successes; complete measurement-v2 perception metrics; positive
+scan counts and a positive `/clock` count for every worker; the frozen semantic-output
+rate gate; no process death, lifecycle rejection or action-acknowledgement timeout; and
+empty domains, worker processes and transient-bag root after cleanup. Any failed
+criterion closes v1.14: no smoke cell may be rerun or replaced and no pilot starts.
+
+If and only if the smoke passes, freeze a separate execution lock and start a wholly
+fresh balanced campaign named `pilot_v1_14`: 3,648 cells with the unchanged four
+systems, eight development/validation maps, three prespecified eligible route slots per
+map, clean plus six frozen shift families, three shifted severities and seeds 0-1. It
+uses a new results directory and bag root, reuses zero result rows from any earlier
+pilot, runs exactly six workers and fail-stops on the first invalid before another work
+claim. Already-running siblings may finish and are retained. Any later resumption may
+claim only incomplete `pilot_v1_14` keys under a prospectively committed recovery rule;
+it may never merge v1.9 rows. G6 and protected test outcomes remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1036,6 +1081,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.11 | 26 Aug 2026 | Issued | Preserve and exclude five crash-window rows; require one fixed post-reboot six-worker health smoke. |
 | 1.12 | 26 Aug 2026 | Issued | Contain the Jazzy simulated-time timer startup race and require one fixed six-worker admission smoke. |
 | 1.13 | 26 Aug 2026 | Issued | Preserve external-contention invalids, repair lagged evaluation pairing and require quiet-host recovery plus one fixed smoke. |
+| 1.14 | 26 Aug 2026 | Issued | Pin worker middleware inside the controller and require one finite admission before a zero-reuse fresh pilot. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 

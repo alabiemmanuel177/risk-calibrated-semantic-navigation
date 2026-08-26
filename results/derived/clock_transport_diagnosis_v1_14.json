@@ -1,0 +1,46 @@
+{
+  "protocol_version": "1.14",
+  "date": "2026-08-26",
+  "scope": "development-only infrastructure diagnosis; no route goals or campaign rows",
+  "protected_data_accessed": false,
+  "v1_13_disposition_unchanged": true,
+  "hypothesis": "parallel workers inherited a non-frozen ROS/Gazebo middleware environment from the caller",
+  "inherited_environment": {
+    "RMW_IMPLEMENTATION": "unset",
+    "CYCLONEDDS_URI": "unset",
+    "ROS_AUTOMATIC_DISCOVERY_RANGE": "SUBNET",
+    "GZ_IP": "unset",
+    "workers": 6,
+    "clock_passes": 5,
+    "clock_failures": 1,
+    "scan_passes": 6,
+    "failed_worker_clock_messages": 0,
+    "failed_worker_scan_hz": 10.0
+  },
+  "frozen_environment_ab": {
+    "RMW_IMPLEMENTATION": "rmw_cyclonedds_cpp",
+    "CYCLONEDDS_URI": "file://configs/dds/cyclonedds.xml",
+    "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+    "GZ_IP": "127.0.0.1",
+    "workers": 6,
+    "clock_passes": 6,
+    "clock_failures": 0,
+    "scan_passes": 6,
+    "clock_rate_hz_range": [334.3, 334.7],
+    "scan_rate_hz": 10.0
+  },
+  "controller_fix_verification": {
+    "parent_environment_deliberately_conflicting": true,
+    "worker_environment_overrode_parent": true,
+    "workers": 6,
+    "clock_passes": 6,
+    "clock_failures": 0,
+    "scan_passes": 6,
+    "clock_rate_hz_range": [334.3, 334.8],
+    "scan_rate_hz": 10.0,
+    "focused_tests_passed": 15,
+    "full_tests_passed": 171
+  },
+  "conclusion": "The causal class is an unfrozen inherited middleware environment. The coherent repository contract eliminates the reproduced symptom; the diagnosis does not isolate one individual variable within that contract.",
+  "next_step": "Commit protocol and source, then separately commit exactly one six-cell v1.14 development admission manifest before execution."
+}

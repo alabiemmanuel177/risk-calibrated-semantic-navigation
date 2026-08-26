@@ -1,8 +1,9 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after the v1.13 recovery smoke failed admission.
-The protocol-v1.13 implementation has 170 Python tests passing. It retains the v1.12
-startup-race containment and repairs evaluation-only lagged-frame pairing. At the preceding
+Last updated: 2026-08-26, after freezing the prospective v1.14 fresh-pilot path.
+The protocol-v1.14 implementation has 171 Python tests passing. It retains the v1.12
+startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
+worker middleware contract inside the campaign controller. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -20,7 +21,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | STOPPED. `pilot_v1_9` has 1,024/3,648 exact unique rows: 1,013 analysable, 6 raw invalid and 5 crash-window external exclusions. The one allowed v1.13 recovery smoke failed 1 success/5 pre-goal invalids because five workers received no `/clock`; its cells and the 2,624 incomplete pilot keys may not run. |
+| G5 pilot | REOPENED BUT NOT ADMITTED. `pilot_v1_9` and v1.13 remain permanently stopped. Protocol v1.14 prospectively permits one new six-worker development smoke; only an all-six pass may admit a zero-reuse fresh `pilot_v1_14`. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -219,13 +220,12 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Preserve the failed v1.13 smoke and its five invalid rows. The frozen stopping rule
-   closes this recovery path: do not rerun or replace a smoke cell and do not claim any
-   of the 2,624 incomplete `pilot_v1_9` keys. The old v1.3 manifest remains stopped at
-   3,563/3,648 and must never be resumed or merged with corrected results.
-2. Decide whether to end G5 with the incomplete engineering pilot or approve a new,
-   prospectively frozen campaign after diagnosing the parallel `/clock` transport
-   failure. G6 and protected outcomes remain untouched in either case.
+1. Preserve the failed v1.13 smoke and its five invalid rows. Do not rerun or replace a
+   smoke cell, claim any incomplete `pilot_v1_9` key, or merge an old pilot row into a
+   new campaign.
+2. Commit the exact v1.14 six-cell admission manifest and lock, then run it once. If any
+   criterion fails, stop G5. If all six pass, freeze and start the zero-reuse balanced
+   `pilot_v1_14` with six workers. G6 and protected outcomes remain untouched.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because
@@ -355,6 +355,15 @@ does not prove its lowest-level cause. Cleanup left zero study processes, zero r
 containers and an empty transient-bag root. The frozen admission rule therefore failed:
 no smoke cell may be repeated or replaced and `pilot_v1_9` remains stopped. Evidence is
 in `results/derived/host_recovery_pairing_smoke_v1_13.json`.
+
+The missing-clock failure was then reproduced in a development-only six-simulator A/B
+diagnosis: the inherited caller environment failed 1/6 clocks despite healthy scan;
+the repository's frozen middleware settings passed 6/6. `run_campaign` now pins the
+four shared middleware settings for each worker rather than trusting its parent shell.
+A polluted-environment regression failed before the fix and passes after it; a fresh
+live check through the fixed function passed all six clocks and scans. Protocol v1.14
+therefore permits one new, separately locked admission smoke before a zero-reuse fresh
+pilot. Evidence is in `results/derived/clock_transport_diagnosis_v1_14.json`.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

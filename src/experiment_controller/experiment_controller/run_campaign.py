@@ -54,10 +54,14 @@ def request_from_row(row: dict, results_dir: pathlib.Path):
 
 
 def worker_environment(worker_index: int, domain_base: int, campaign: str) -> dict:
-    """Return a fully isolated middleware and logging environment for one worker."""
+    """Return the frozen middleware and logging environment for one worker."""
     worker_id = f"{campaign}-w{worker_index}"
     environment = os.environ.copy()
     environment.update({
+        "RMW_IMPLEMENTATION": "rmw_cyclonedds_cpp",
+        "CYCLONEDDS_URI": f"file://{REPO / 'configs' / 'dds' / 'cyclonedds.xml'}",
+        "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+        "GZ_IP": "127.0.0.1",
         "RCN_WORKER_ID": worker_id,
         "ROS_DOMAIN_ID": str(domain_base + worker_index),
         "GZ_PARTITION": worker_id,

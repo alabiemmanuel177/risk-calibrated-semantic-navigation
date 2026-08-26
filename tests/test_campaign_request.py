@@ -42,6 +42,22 @@ def test_parallel_workers_have_disjoint_middleware_and_logs():
     assert len({env["GZ_HOMEDIR"] for env in environments}) == 8
 
 
+def test_worker_environment_overrides_polluted_middleware(monkeypatch):
+    monkeypatch.setenv("RMW_IMPLEMENTATION", "rmw_fastrtps_cpp")
+    monkeypatch.setenv("CYCLONEDDS_URI", "file:///tmp/wrong.xml")
+    monkeypatch.setenv("ROS_AUTOMATIC_DISCOVERY_RANGE", "SUBNET")
+    monkeypatch.setenv("GZ_IP", "192.0.2.1")
+
+    environment = worker_environment(2, 60, "pilot")
+
+    assert environment["RMW_IMPLEMENTATION"] == "rmw_cyclonedds_cpp"
+    assert environment["CYCLONEDDS_URI"] == (
+        f"file://{ROOT / 'configs' / 'dds' / 'cyclonedds.xml'}"
+    )
+    assert environment["ROS_AUTOMATIC_DISCOVERY_RANGE"] == "LOCALHOST"
+    assert environment["GZ_IP"] == "127.0.0.1"
+
+
 def test_lifecycle_gate_waits_past_discovery_until_active():
     from lifecycle_msgs.msg import State
 
