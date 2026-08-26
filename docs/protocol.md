@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.11
+**Protocol version:** 1.12
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -574,6 +574,53 @@ concurrency, treatment, route, seed, endpoint or analysis rule changes. Document
 process and host recovery permits the existing supervisor to claim only the 2,934
 incomplete keys with the unchanged six-worker topology; another invalid again invokes
 the same fail-stop.
+
+### Simulated-time action-timer containment amendment (v1.12, 2026-08-26)
+
+The unchanged six-worker restart preserved 303 additional unique rows and then
+fail-stopped at 1,017/3,648 when `smoother_server` received SIGSEGV during lifecycle
+configuration. This second failure has the same instruction-level crash signature as
+the preceding `planner_server` failure. Both raw invalid rows and exclusions remain
+immutable, and neither failed manifest key may ever be rerun.
+
+The apport core proves a finite upstream startup race. The crashing `/clock` thread was
+inside `rcl_set_ros_time_override -> _rcl_timer_time_jump`; register `RAX` was zero at
+the instruction that dereferences `timer->impl`. Concurrently, the lifecycle thread
+was inside `rcl_action_server_init -> rcl_timer_init2`. In the pinned Jazzy rcl source,
+`rcl_timer_init2` registers `_rcl_timer_time_jump` before allocating and assigning
+`timer->impl`. The rcl action-server C path does not take rclcpp's clock mutex, so a
+clock sample can invoke the callback during that half-initialised interval. The two
+different Nav2 processes, identical stack, and concurrent action-server construction
+rule out a planner plugin, smoother plugin, GPU, memory, storage or treatment cause.
+
+Protocol v1.12 changes only the pre-goal launch sequence. Nav2 localization and
+navigation processes start with `use_sim_time=false`, complete lifecycle configuration
+and activation, and create every action-server timer. The controller requires the
+pinned twelve-node lifecycle set (`map_server`, `amcl`, `controller_server`,
+`smoother_server`, `planner_server`, `route_server`, `behavior_server`,
+`velocity_smoother`, `collision_monitor`, `bt_navigator`, `waypoint_follower`, and
+`docking_server`) to report `ACTIVE`. It then sets `use_sim_time=true` successfully on
+those nodes and both lifecycle managers. This must finish before AMCL convergence,
+perception startup, bag recording, measurement activation or goal dispatch. Thus no
+experimental episode runs on wall time. Models, controllers, costmaps, maps, routes,
+treatments, seeds, outcome definitions, thresholds, six-worker topology and analysis
+rules remain unchanged.
+
+Exactly one six-worker containment smoke is permitted before resumption. Its immutable
+manifest is `manifests/startup_race_six_worker_smoke_v1_12.csv`: system S3, development
+map `dev_00`, alternating routes `dev_00_r0`/`dev_00_r1`, texture severity 2, fixed
+seeds 990-995, domains 60-65, one attempt per cell. It admits resumption only if all six
+rows are exact, schema-valid and successful; measurement-v2 perception fields and scan
+counts are complete; no pre-goal process death, action acknowledgement timeout or
+lifecycle rejection appears; and domains, worker processes and transient bags are
+empty after cleanup. If any condition fails, the pilot remains stopped. The smoke is
+development-only, its seeds are outside the pilot, and no protected data is accessed.
+
+If admitted, only the 2,631 incomplete `pilot_v1_9` keys may be claimed. All 1,017
+completed keys are skipped. The first invalid still fail-stops the campaign. Pilot
+analysis reports the balanced full eligible set and a descriptive execution-phase
+sensitivity analysis (pre-v1.12 versus v1.12) on development/validation data; this
+diagnostic cannot change G6 thresholds, exclusions, models or protected-test handling.
 
 ### Recommended confirmatory episode budget
 

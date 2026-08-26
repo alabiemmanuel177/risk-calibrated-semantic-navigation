@@ -59,12 +59,20 @@ def test_episode_launches_live_perception_and_preflights_outputs():
     )
 
 
-def test_episode_waits_for_active_bt_navigator_before_goal_dispatch():
-    """Action discovery alone is insufficient while the lifecycle node is inactive."""
+def test_episode_activates_complete_nav2_set_and_sim_time_before_measurement():
+    """No /clock callback may race an action-server timer under construction."""
     source = (
         ROOT / "src/experiment_controller/experiment_controller/run_episode.py"
     ).read_text()
-    assert '"/bt_navigator/get_state"' in source
-    assert source.index('"/bt_navigator/get_state"') < source.index(
+    assert "wait_for_nav2_active(monitor" in source
+    assert "enable_nav2_sim_time(monitor" in source
+    assert source.index("wait_for_nav2_active(monitor") < source.index(
+        "enable_nav2_sim_time(monitor"
+    )
+    assert source.index("enable_nav2_sim_time(monitor") < source.index(
         "# --- 5. START LOGGING BEFORE THE GOAL"
     )
+
+    launch = (ROOT / "src/simulation_worlds/launch/nav2.launch.py").read_text()
+    assert launch.count('"use_sim_time": "false"') == 2
+    assert '"use_sim_time": "true"' not in launch

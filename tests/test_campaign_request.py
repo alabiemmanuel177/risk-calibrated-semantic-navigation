@@ -16,7 +16,8 @@ from experiment_controller.run_campaign import (  # noqa: E402
 )
 from experiment_controller.run_episode import (  # noqa: E402
     _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
-    source_tree_dirty, wait_for_lifecycle_active,
+    NAV2_LIFECYCLE_NODES, NAV2_PARAMETER_NODES, enable_nav2_sim_time,
+    source_tree_dirty, wait_for_lifecycle_active, wait_for_nav2_active,
 )
 
 
@@ -67,6 +68,46 @@ def test_lifecycle_gate_waits_past_discovery_until_active():
 
     node = SimpleNamespace(create_client=lambda _kind, _name: Client())
     assert wait_for_lifecycle_active(node, "/bt_navigator/get_state", 1.0)
+
+
+def test_complete_nav2_lifecycle_set_precedes_sim_time(monkeypatch):
+    seen = []
+
+    def active(_node, service_name, _timeout_s):
+        seen.append(service_name)
+        return True
+
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.wait_for_lifecycle_active", active
+    )
+    assert wait_for_nav2_active(object(), 1.0)
+    assert seen == [f"/{name}/get_state" for name in NAV2_LIFECYCLE_NODES]
+
+
+def test_sim_time_activation_covers_every_nav2_process(monkeypatch):
+    seen = []
+
+    class Future:
+        def done(self):
+            return True
+
+        def result(self):
+            return SimpleNamespace(results=[SimpleNamespace(successful=True)])
+
+    class Client:
+        def __init__(self, _node, remote_node_name):
+            self.remote_node_name = remote_node_name
+
+        def wait_for_services(self, timeout_sec):
+            return timeout_sec > 0
+
+        def set_parameters(self, parameters):
+            seen.append((self.remote_node_name, parameters[0].value))
+            return Future()
+
+    monkeypatch.setattr("rclpy.parameter_client.AsyncParameterClient", Client)
+    assert enable_nav2_sim_time(object(), 1.0)
+    assert seen == [(name, True) for name in NAV2_PARAMETER_NODES]
 
 
 def test_subprocess_command_preserves_manifest_identity():

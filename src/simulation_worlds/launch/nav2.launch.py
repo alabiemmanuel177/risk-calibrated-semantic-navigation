@@ -36,7 +36,14 @@ def generate_launch_description():
             launch_arguments={
                 "map": map_yaml,
                 "params_file": params,
-                "use_sim_time": "true",
+                # Keep /clock detached while Nav2 configures its rcl action servers.
+                # Jazzy's rcl_action_server_init creates ROS timers through the C API:
+                # it registers each timer's jump callback before timer->impl exists and
+                # therefore bypasses rclcpp's clock mutex.  A concurrent /clock sample
+                # can dereference that null implementation.  The episode controller
+                # enables simulated time on every Nav2 node after all lifecycle nodes
+                # are ACTIVE and before localisation, logging or goal dispatch.
+                "use_sim_time": "false",
                 "autostart": LaunchConfiguration("autostart"),
             }.items(),
         ),
@@ -45,7 +52,7 @@ def generate_launch_description():
                 os.path.join(NAV2, "launch", "navigation_launch.py")),
             launch_arguments={
                 "params_file": params,
-                "use_sim_time": "true",
+                "use_sim_time": "false",
                 "autostart": LaunchConfiguration("autostart"),
             }.items(),
         ),

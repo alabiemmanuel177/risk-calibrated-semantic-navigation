@@ -1,8 +1,8 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after the post-reboot planner-process fail-stop audit.
-The protocol-v1.11 implementation has 167 Python tests passing and adds auditable
-post-reboot exclusions. At the preceding
+Last updated: 2026-08-26, after the repeated simulated-time startup-race audit.
+The protocol-v1.12 implementation has 169 Python tests passing and adds a frozen,
+pre-goal containment for the upstream ROS timer-initialisation race. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -20,7 +20,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED. `pilot_v1_9` has 714/3,648 exact unique rows: 707 analysable, 2 raw invalid and 5 crash-window external exclusions. A pre-goal ROS planner-process SIGSEGV triggered the required fail-stop; 2,934 incomplete keys remain resumable at the unchanged six-worker topology. |
+| G5 pilot | REOPENED. `pilot_v1_9` has 1,017/3,648 exact unique rows: 1,009 analysable, 3 raw invalid and 5 crash-window external exclusions. A second pre-goal Nav2 SIGSEGV confirmed an upstream simulated-time timer-initialisation race; 2,631 incomplete keys remain stopped pending the one v1.12 containment smoke. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -219,7 +219,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Resume the 2,934 incomplete `pilot_v1_9` keys with the admitted six-worker topology.
+1. Run the one frozen v1.12 six-worker containment smoke. Resume the 2,631 incomplete
+   `pilot_v1_9` keys only if every admission criterion passes.
    The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
 2. Complete the corrected pilot with the fail-stop supervisor, estimate
@@ -314,6 +315,23 @@ invalid row and append-only exclusion are preserved and its key is never rerun. 
 other completed keys remain unique. Protocol v1.11 therefore admits unchanged
 six-worker resumption of only the 2,934 incomplete keys. Evidence is in
 `results/derived/pilot_v1_9_planner_process_failure.json`.
+
+An unchanged restart added 303 further immutable rows and then fail-stopped at
+1,017/3,648 when `smoother_server` received the same SIGSEGV during lifecycle
+configuration. The core contains both sides of the race: the `/clock` thread invoked
+`_rcl_timer_time_jump` with `timer->impl == NULL`, while the main thread was inside
+`rcl_action_server_init -> rcl_timer_init2`. Jazzy registers that jump callback before
+assigning `timer->impl`, and the C action-server path bypasses rclcpp's clock mutex.
+
+Protocol v1.12 therefore launches Nav2 temporarily with simulated time disabled,
+requires all twelve pinned lifecycle nodes to report `ACTIVE`, then enables
+`use_sim_time=true` on all fourteen Nav2 processes before AMCL convergence, logging or
+goal dispatch. No experimental episode runs on wall time, and no system, model,
+controller, threshold, map, route, treatment or concurrency setting changes. The two
+crash rows remain separate immutable invalids and neither key is rerun. Resumption of
+the 2,631 incomplete keys is conditional on one fixed six-worker S3 development smoke
+with seeds 990-995. Evidence is in
+`results/derived/pilot_v1_9_sim_time_startup_race.json`.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

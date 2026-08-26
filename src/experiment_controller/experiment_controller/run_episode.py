@@ -48,6 +48,29 @@ NAV2_READY_TIMEOUT_S = 90.0
 PREFLIGHT_TIMEOUT_S = 90.0
 AMCL_TIMEOUT_S = 60.0
 
+# Every lifecycle node launched by the pinned Jazzy nav2_bringup localization and
+# navigation launch files.  Simulated time is enabled only after all of these report
+# ACTIVE.  This closes an upstream rcl timer-initialisation race without changing the
+# clock used by any experimental episode after its setup boundary.
+NAV2_LIFECYCLE_NODES = (
+    "map_server",
+    "amcl",
+    "controller_server",
+    "smoother_server",
+    "planner_server",
+    "route_server",
+    "behavior_server",
+    "velocity_smoother",
+    "collision_monitor",
+    "bt_navigator",
+    "waypoint_follower",
+    "docking_server",
+)
+NAV2_PARAMETER_NODES = NAV2_LIFECYCLE_NODES + (
+    "lifecycle_manager_localization",
+    "lifecycle_manager_navigation",
+)
+
 
 @dataclass
 class EpisodeRequest:
@@ -446,6 +469,55 @@ def wait_for_lifecycle_active(node, service_name: str, timeout_s: float) -> bool
     return False
 
 
+def wait_for_nav2_active(node, timeout_s: float) -> bool:
+    """Require the complete pinned Nav2 lifecycle set to become ACTIVE.
+
+    Waiting only for ``bt_navigator`` is insufficient: later nodes in the lifecycle
+    manager's ordered list can still be constructing action-server timers.  The single
+    deadline prevents one missing node from multiplying the setup timeout.
+    """
+    deadline = time.monotonic() + timeout_s
+    for name in NAV2_LIFECYCLE_NODES:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0 or not wait_for_lifecycle_active(
+            node, f"/{name}/get_state", remaining
+        ):
+            return False
+    return True
+
+
+def enable_nav2_sim_time(node, timeout_s: float) -> bool:
+    """Enable simulated time on every Nav2 process after lifecycle activation.
+
+    Nav2 is launched temporarily on wall time because Jazzy's C action-server path
+    registers a ROS timer jump callback before publishing ``timer->impl``.  Starting
+    with an active /clock subscription can therefore call that callback concurrently
+    and crash a random Nav2 process.  At this boundary all action servers are fully
+    constructed, while no episode logger or navigation goal exists yet.
+    """
+    from rclpy.parameter import Parameter
+    from rclpy.parameter_client import AsyncParameterClient
+
+    deadline = time.monotonic() + timeout_s
+    for name in NAV2_PARAMETER_NODES:
+        client = AsyncParameterClient(node, name)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0 or not client.wait_for_services(timeout_sec=remaining):
+            return False
+        future = client.set_parameters([Parameter("use_sim_time", value=True)])
+        while not future.done() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        if not future.done():
+            return False
+        try:
+            results = future.result().results
+            if len(results) != 1 or not results[0].successful:
+                return False
+        except Exception:  # noqa: BLE001
+            return False
+    return True
+
+
 # --------------------------------------------------------------------------
 # the episode
 # --------------------------------------------------------------------------
@@ -594,6 +666,18 @@ def run(req: EpisodeRequest) -> dict:
             invalid_reason = "missing_mandatory_topic_before_goal"
             raise EpisodeInvalid("navigate_to_pose action server never appeared")
 
+        # Nav2 starts with /clock deliberately detached.  The pinned Jazzy rcl action
+        # server registers ROS timer jump callbacks before timer initialisation is
+        # complete, so a clock sample during lifecycle configuration can dereference a
+        # null timer implementation.  Require every lifecycle node to finish first,
+        # then enable simulated time everywhere before localisation or measurement.
+        if not wait_for_nav2_active(monitor, NAV2_READY_TIMEOUT_S):
+            invalid_reason = "missing_mandatory_topic_before_goal"
+            raise EpisodeInvalid("Nav2 lifecycle set did not become active")
+        if not enable_nav2_sim_time(monitor, NAV2_READY_TIMEOUT_S):
+            invalid_reason = "missing_mandatory_topic_before_goal"
+            raise EpisodeInvalid("Nav2 simulated-time activation failed")
+
         # --- 4. wait for AMCL to converge ------------------------------
         # /initialpose is still published as a belt-and-braces retry, but the parameter
         # seeding above is what breaks the deadlock.
@@ -657,16 +741,6 @@ def run(req: EpisodeRequest) -> dict:
             if not semantic_pf.ok:
                 invalid_reason = "missing_mandatory_topic_before_goal"
                 raise EpisodeInvalid("semantic preflight failed:\n" + semantic_pf.summary())
-
-        # Action discovery is not a readiness guarantee for lifecycle nodes. Nav2
-        # creates navigate_to_pose while bt_navigator is still configuring; sending a
-        # goal in that window yields "Action server is inactive. Rejecting the goal."
-        # Gate on the lifecycle state immediately before recording and dispatch.
-        if not wait_for_lifecycle_active(
-            monitor, "/bt_navigator/get_state", NAV2_READY_TIMEOUT_S
-        ):
-            invalid_reason = "missing_mandatory_topic_before_goal"
-            raise EpisodeInvalid("bt_navigator did not become active before the goal")
 
         # --- 5. START LOGGING BEFORE THE GOAL --------------------------
         if req.record_bag:
