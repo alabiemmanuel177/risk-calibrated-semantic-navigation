@@ -1,0 +1,23 @@
+{
+  "campaign": "post_reboot_six_worker_smoke_v1_11",
+  "frozen_at_utc": "2026-08-26T08:25:21.314673+00:00",
+  "commit_sha": "bf3f4eb1f440548caccd6cfcbd1cd1a05c55588b",
+  "dirty": false,
+  "configs_hash": "42ac14985d30a09b223aa487861eff6cd6dc22dbadf3cdc49000ff5c5acffe9a",
+  "src_hash": "837c47d3ff154c9cc8cfb75256104c0dd68ccc5c0f144f18f07b86cfbb5d7538",
+  "analysis_hash": "01c9e1a6e51c493db3d2393d56e786380f3452ad078815edab7c61dd51cf2fdf",
+  "protocol_version": "1.11",
+  "manifest_sha256": "4cfc5f4c70c22e96f38226ef458eaae7adc5bb660e5d31eb0e2f43bf40490379",
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "bag_root": "/mnt/ssd/risk-calibrated-nav/bags/post_reboot_smoke_v1_11",
+  "system_id": "S3",
+  "map_id": "dev_00",
+  "route_sequence": ["dev_00_r0", "dev_00_r1", "dev_00_r0", "dev_00_r1", "dev_00_r0", "dev_00_r1"],
+  "shift_family": "texture",
+  "severity": 2,
+  "seeds": [980, 981, 982, 983, 984, 985],
+  "required_bt_navigator_state": "PRIMARY_STATE_ACTIVE",
+  "attempt_limit": 1,
+  "protected_data_accessed": false
+}
