@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after the v1.13 external-contention fail-stop audit.
+Last updated: 2026-08-26, after the v1.13 recovery smoke failed admission.
 The protocol-v1.13 implementation has 170 Python tests passing. It retains the v1.12
 startup-race containment and repairs evaluation-only lagged-frame pairing. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
@@ -20,7 +20,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED. `pilot_v1_9` has 1,024/3,648 exact unique rows: 1,013 analysable, 6 raw invalid and 5 crash-window external exclusions. Three new invalids overlapped an unrelated never-stop Docker workload; 2,624 keys remain stopped pending the v1.13 quiet-host condition and one fixed six-worker smoke. |
+| G5 pilot | STOPPED. `pilot_v1_9` has 1,024/3,648 exact unique rows: 1,013 analysable, 6 raw invalid and 5 crash-window external exclusions. The one allowed v1.13 recovery smoke failed 1 success/5 pre-goal invalids because five workers received no `/clock`; its cells and the 2,624 incomplete pilot keys may not run. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -219,14 +219,13 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Stop the unrelated `meta-harness-plus` never-stop workload, satisfy the frozen
-   five-minute quiet-host condition, and run the one v1.13 six-worker recovery smoke.
-   Resume only the 2,624 incomplete `pilot_v1_9` keys if every smoke criterion passes.
-   The old v1.3 manifest remains stopped at
+1. Preserve the failed v1.13 smoke and its five invalid rows. The frozen stopping rule
+   closes this recovery path: do not rerun or replace a smoke cell and do not claim any
+   of the 2,624 incomplete `pilot_v1_9` keys. The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
-2. Complete the corrected pilot with the fail-stop supervisor, estimate
-   runtime and power only from corrected rows, freeze thresholds and exclusions, then
-   timestamp G6. Do not inspect or run protected confirmatory outcomes before freeze.
+2. Decide whether to end G5 with the incomplete engineering pilot or approve a new,
+   prospectively frozen campaign after diagnosing the parallel `/clock` transport
+   failure. G6 and protected outcomes remain untouched in either case.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because
@@ -341,6 +340,21 @@ acknowledgement timeout appeared. Domains 60-65, matching worker processes and t
 external transient-bag root were empty after cleanup. The one-attempt smoke therefore
 admits six-worker resumption of only the 2,631 incomplete pilot keys. Evidence is in
 `results/derived/startup_race_six_worker_smoke_v1_12.json`.
+
+The v1.13 host-admission condition was later satisfied after the unrelated
+`swebench-auto.service` and `swebench-auto-n200.service` workloads and their managed
+containers were stopped. Five one-minute samples passed at load1 5.62, 2.56, 1.49,
+1.20 and 1.65, with zero harness/study processes, managed containers or active launcher
+services. The one allowed six-worker recovery smoke then ran all six fixed cells exactly
+once. Seed 1004 succeeded with complete measurement-v2 telemetry and 352 scans; seeds
+1000-1003 and 1005 were immutable pre-goal invalids because `/clock` delivered zero
+messages while every other mandatory camera, scan, odometry, IMU and ground-truth
+stream passed. Every bridge logged successful `/clock` bridge construction and no bridge
+error, so the retained evidence supports a parallel clock-transport/startup failure but
+does not prove its lowest-level cause. Cleanup left zero study processes, zero running
+containers and an empty transient-bag root. The frozen admission rule therefore failed:
+no smoke cell may be repeated or replaced and `pilot_v1_9` remains stopped. Evidence is
+in `results/derived/host_recovery_pairing_smoke_v1_13.json`.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

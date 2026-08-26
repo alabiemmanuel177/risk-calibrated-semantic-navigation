@@ -35,3 +35,8 @@
 2026-08-26T10:30:09Z | e4cb9336-4b58-48b9-8165-b76b8a25ffd0 | logging_failure | eao | S3 dev_02 dev_02_r2_repl1 seed=0
 2026-08-26T10:30:22Z | 64fca3fc-2d6e-463a-89ea-70b3eb157518 | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1
 2026-08-26T10:30:27Z | 6b17d0a6-064f-4efb-9b6d-d384cba0e1c4 | missing_mandatory_topic_before_goal | eao | S2 dev_02 dev_02_r2_repl1 seed=0
+2026-08-26T11:32:33Z | eb0f9411-ab94-467c-aae8-dda90c030503 | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1002
+2026-08-26T11:32:33Z | 5e580fcd-fe51-4570-ad94-3d8ae6e80f1b | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1003
+2026-08-26T11:32:33Z | 65fca8ba-3a14-4f21-8429-464081b0044c | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1005
+2026-08-26T11:32:33Z | 338162e6-f14c-4377-9312-fe0cf65b3af2 | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1001
+2026-08-26T11:32:33Z | d8811a94-f41f-430d-ae38-86327e3ce3e7 | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1000

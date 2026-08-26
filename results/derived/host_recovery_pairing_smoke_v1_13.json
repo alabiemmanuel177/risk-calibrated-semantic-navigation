@@ -1,0 +1,99 @@
+{
+  "protocol_version": "1.13",
+  "campaign": "rcn_v1_13_host_recovery_pairing_smoke",
+  "executed_at_utc": "2026-08-26T11:31:00Z",
+  "source_commit_sha": "1c5724025dfd159a96724171211c4c7da089af08",
+  "manifest_sha256": "3eee0edc382589c76a02c387b464cdd2f4cc5b789abc3b5b4a733f01099f145f",
+  "protected_data_accessed": false,
+  "attempts_per_cell": 1,
+  "rerun_permitted": false,
+  "host_recovery": {
+    "supervising_services_stopped": [
+      "swebench-auto.service",
+      "swebench-auto-n200.service"
+    ],
+    "services_disabled_or_deleted": false,
+    "managed_container_images_deleted": false,
+    "preexecution_samples": [
+      {"timestamp_local": "2026-08-26T12:26:22+01:00", "load_average_1m": 5.62},
+      {"timestamp_local": "2026-08-26T12:27:22+01:00", "load_average_1m": 2.56},
+      {"timestamp_local": "2026-08-26T12:28:22+01:00", "load_average_1m": 1.49},
+      {"timestamp_local": "2026-08-26T12:29:22+01:00", "load_average_1m": 1.20},
+      {"timestamp_local": "2026-08-26T12:30:22+01:00", "load_average_1m": 1.65}
+    ],
+    "all_samples_at_or_below_frozen_maximum_12": true,
+    "meta_harness_process_count_each_sample": 0,
+    "study_process_count_each_sample": 0,
+    "managed_running_container_count_each_sample": 0,
+    "active_launcher_service_count_each_sample": 0
+  },
+  "outcome": {
+    "manifest_rows": 6,
+    "exact_unique_rows": 6,
+    "duplicate_rows": 0,
+    "success_rows": 1,
+    "invalid_rows": 5,
+    "invalid_reason": "missing_mandatory_topic_before_goal",
+    "failed_topic": "/clock",
+    "failed_topic_message_count": 0,
+    "failed_topic_required_rate_hz": 10.0,
+    "other_mandatory_and_sensor_topics_passed_on_all_failed_workers": true,
+    "admission_passed": false
+  },
+  "rows": [
+    {
+      "seed": 1000,
+      "run_id": "d8811a94-f41f-430d-ae38-86327e3ce3e7",
+      "terminal_state": "invalid",
+      "result_sha256": "f99bae29435a5ea94a9d81722bf72fcc04d2d0c0a1ffa56ccdaa576f273c3a69"
+    },
+    {
+      "seed": 1001,
+      "run_id": "338162e6-f14c-4377-9312-fe0cf65b3af2",
+      "terminal_state": "invalid",
+      "result_sha256": "c93eeb5d9bb3bf20ac2fcc8524a685d4c1c1d96a037866369c8c09c9d7832948"
+    },
+    {
+      "seed": 1002,
+      "run_id": "eb0f9411-ab94-467c-aae8-dda90c030503",
+      "terminal_state": "invalid",
+      "result_sha256": "f343aa1c3c3442e13b0f42a7e9318a1d9cd04103a4dba9b4b0dd0c7192c8b86f"
+    },
+    {
+      "seed": 1003,
+      "run_id": "5e580fcd-fe51-4570-ad94-3d8ae6e80f1b",
+      "terminal_state": "invalid",
+      "result_sha256": "35ca4b6ee0c3caf80981270eac81fa242020c9c7d5fb5574785928d4c108fd2c"
+    },
+    {
+      "seed": 1004,
+      "run_id": "b9f01b51-5e86-4448-afb5-14319f31864f",
+      "terminal_state": "success",
+      "measurement_version": "2.0",
+      "perception_fields_complete": true,
+      "scan_count": 352,
+      "result_sha256": "8169c5f7907240084a41e8b8e8f9b674aada8b4a4af27f8f80b9e08cd8a31667"
+    },
+    {
+      "seed": 1005,
+      "run_id": "65fca8ba-3a14-4f21-8429-464081b0044c",
+      "terminal_state": "invalid",
+      "result_sha256": "d0a1540862ca25aaa7daccd8d67ae0ca2403c75e38ca2e4b00d872cbcce01487"
+    }
+  ],
+  "diagnosis": {
+    "observed": "Five workers received zero /clock messages while their scan, odometry, IMU, camera, segmentation and ground-truth streams all passed. The sixth worker completed successfully.",
+    "bridge_logs_created_clock_bridge_on_all_workers": true,
+    "bridge_logs_reported_clock_bridge_error": false,
+    "lowest_level_root_cause_proven": false,
+    "working_classification": "six-way Gazebo-to-ROS clock transport or startup isolation failure",
+    "model_controller_threshold_map_route_treatment_changed": false
+  },
+  "cleanup": {
+    "study_process_count": 0,
+    "running_container_count": 0,
+    "transient_bag_root_empty": true
+  },
+  "exclusions_log_sha256": "5a392ea90edf1a57a6486a0863562c4245bccf058e6d9b75ab7e5c1be6091f30",
+  "disposition": "The frozen admission rule failed. Preserve all six rows, never rerun or replace any smoke cell, do not resume pilot_v1_9, and close the protocol-v1.13 recovery path."
+}
