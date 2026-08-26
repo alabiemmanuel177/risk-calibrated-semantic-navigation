@@ -1,0 +1,86 @@
+{
+  "protocol_version": "1.12",
+  "campaign": "startup_race_six_worker_smoke_v1_12",
+  "completed_at_utc": "2026-08-26T10:26:03Z",
+  "source_commit_sha": "398e8355926975c60ef5d244485c87023b3a5ba3",
+  "manifest_sha256": "c733e6bacb2d49614b57c40ed4d85125a8940b5cf0b91eeabfaef292d54ac383",
+  "lock_sha256": "806cf374a9f3495eedca684df270933f2bc12d61680782cc648d9e4e2bfcfb45",
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "attempts_per_cell": 1,
+  "episodes_expected": 6,
+  "episodes_observed": 6,
+  "unique_manifest_cells": 6,
+  "schema_valid": true,
+  "successful_rows": 6,
+  "invalid_rows": 0,
+  "measurement_version": 2.0,
+  "all_perception_metrics_complete": true,
+  "all_scan_counts_positive": true,
+  "pregoal_process_death_signatures": 0,
+  "sigsegv_exit_minus11_signatures": 0,
+  "lifecycle_rejection_signatures": 0,
+  "action_acknowledgement_timeout_signatures": 0,
+  "shutdown_only_exit_codes": [-15, -2],
+  "post_run_domains_empty": true,
+  "post_run_orphan_processes": 0,
+  "post_run_bag_root_empty": true,
+  "protected_data_accessed": false,
+  "admitted": true,
+  "runs": [
+    {
+      "seed": 990,
+      "run_id": "ba07ac8e-ce77-4078-be89-fcdc12e682d3",
+      "route_id": "dev_00_r0",
+      "duration_s": 10.542,
+      "scan_count": 103,
+      "result_sha256": "01c6695de53a009aaa815cd76b066dd7d183e66ea6ab9959306859fa755a7c8c",
+      "nav2_log_sha256": "79d18d269c5f9e6f7f26de2c2f6f50c9b769a9df5c9f07167e1998f3c23ca1bd"
+    },
+    {
+      "seed": 991,
+      "run_id": "52379080-ec78-4d1f-9a00-3890c4fa7d24",
+      "route_id": "dev_00_r1",
+      "duration_s": 80.036,
+      "scan_count": 798,
+      "result_sha256": "3b55ef105b7a9a83e77b5e8d35a7cae0cddfd87b9f1e250eea44da0258c097f5",
+      "nav2_log_sha256": "f1bda3aaa6082bea94b7c9b781b5d67fea0ed69e42ff1e828f361b666806dc35"
+    },
+    {
+      "seed": 992,
+      "run_id": "6b954909-aca6-4a67-83f5-8e655f1770ab",
+      "route_id": "dev_00_r0",
+      "duration_s": 11.17,
+      "scan_count": 94,
+      "result_sha256": "18ccbf077e195575d7adbf391e91c36f16857ed60091c0616fb9885768623436",
+      "nav2_log_sha256": "7b7f8d73b754683222d4e422871d045069bff60419937063f894410cca41c7fe"
+    },
+    {
+      "seed": 993,
+      "run_id": "5d6a9a2d-01df-4164-bb4c-e093bb5f8c68",
+      "route_id": "dev_00_r1",
+      "duration_s": 29.548,
+      "scan_count": 282,
+      "result_sha256": "8656c667e409dc61bb462b7c156e9e50c4b744f3540af38d614464c21c504c66",
+      "nav2_log_sha256": "60119644caab44a0a79c4c7f010822c89eec58e85e2c91b64b4714fae215991c"
+    },
+    {
+      "seed": 994,
+      "run_id": "6991120f-03db-47a1-8818-c6afa5b13b5c",
+      "route_id": "dev_00_r0",
+      "duration_s": 9.871,
+      "scan_count": 96,
+      "result_sha256": "2740a636a8cc75c1cc9dd27016be3373de88f605ff4a97216f0d905dcb42b548",
+      "nav2_log_sha256": "5050a63d51acda760cec59f5b4620a6c34089f5b66bedc96c77a337691281650"
+    },
+    {
+      "seed": 995,
+      "run_id": "3409a242-439b-4630-a9cb-e5d8f25d2242",
+      "route_id": "dev_00_r1",
+      "duration_s": 52.316,
+      "scan_count": 521,
+      "result_sha256": "77f2c55f400533c3eb96361891992adc9e9e8622200afb94a1d05ba98bfa7254",
+      "nav2_log_sha256": "9da6c0670626ea665eff153232479c1fcd17150489451a28ae5c11c22bd0a7cd"
+    }
+  ]
+}
