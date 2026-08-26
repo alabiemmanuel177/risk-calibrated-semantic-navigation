@@ -196,6 +196,10 @@ def test_stack_waits_for_nav2_exit_before_signalling_simulator(tmp_path, monkeyp
     )
     monkeypatch.setattr(
         "experiment_controller.run_episode.os.killpg",
+        lambda pid, _signal: events.append(f"group_signal_{pid}"),
+    )
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.os.kill",
         lambda pid, _signal: events.append(f"signal_{pid}"),
     )
     monkeypatch.setattr(
@@ -208,6 +212,7 @@ def test_stack_waits_for_nav2_exit_before_signalling_simulator(tmp_path, monkeyp
     stack.shutdown()
 
     assert events.index("nav2_exited") < events.index("signal_10")
+    assert not any(event.startswith("group_signal_") for event in events)
 
 
 def test_subprocess_command_preserves_manifest_identity():

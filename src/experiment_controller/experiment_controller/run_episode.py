@@ -410,7 +410,10 @@ class Stack:
             if p.poll() is not None:
                 continue
             try:
-                os.killpg(os.getpgid(p.pid), signal.SIGINT)
+                # Signal only ros2 launch.  It coordinates one SIGINT to each child.
+                # A process-group SIGINT reaches children directly and launch then
+                # forwards a second SIGINT, producing intermittent exit -2 reports.
+                os.kill(p.pid, signal.SIGINT)
             except Exception:  # noqa: BLE001
                 pass
             if name == "nav2":
@@ -429,7 +432,7 @@ class Stack:
             if p.poll() is not None:
                 continue
             try:
-                os.killpg(os.getpgid(p.pid), signal.SIGINT)
+                os.kill(p.pid, signal.SIGINT)
             except Exception:  # noqa: BLE001
                 pass
 
