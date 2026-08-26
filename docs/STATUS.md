@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after prospectively freezing the approved v1.15 path.
+Last updated: 2026-08-26, after the one v1.15 admission attempt failed its exact teardown rule.
 The protocol-v1.15 implementation has 171 Python tests passing. It retains the v1.12
 startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
 worker middleware contract inside the campaign controller. At the preceding
@@ -21,7 +21,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED BUT NOT ADMITTED. v1.14 remains closed with all evidence preserved. Approved v1.15 prospectively distinguishes the exact post-success `collision_monitor` teardown defect and permits one new six-worker development admission; only a pass may admit zero-reuse `pilot_v1_15`. |
+| G5 pilot | STOPPED. v1.15 produced 6/6 schema-valid successes and three permitted post-success `collision_monitor -11` events, but worker 1 also logged three post-SIGINT exits `-2` in other processes. Those fall outside the exact prospective rule, so admission fails; no cell may be rerun or replaced and `pilot_v1_15` may not start. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -226,10 +226,13 @@ that cannot be traced to a commit is not evidence.
 2. Preserve the six successful v1.14 smoke rows. Its literal process-death criterion
    failed on two post-success teardown SIGSEGVs, so do not rerun or replace a cell and
    do not generate, freeze or start `pilot_v1_14`.
-3. Commit the exact v1.15 six-cell admission manifest and execution lock, then run it
-   once. Any disqualifying death or other failed criterion closes v1.15. Only a complete
-   pass permits a separately frozen zero-reuse `pilot_v1_15`. G6 and protected outcomes
-   remain untouched.
+3. Preserve all six successful v1.15 smoke rows. Three signal-driven exits in processes
+   other than `collision_monitor` fall outside its exact prospective exception, so do
+   not rerun or replace a cell and do not generate, freeze or start `pilot_v1_15`.
+4. Further progress requires a new prospective decision: end G5 with incomplete
+   engineering evidence, repair teardown to make every requested process exit cleanly,
+   or define a general supervisor-requested teardown classification before another
+   wholly new admission. G6 and protected outcomes remain untouched.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because

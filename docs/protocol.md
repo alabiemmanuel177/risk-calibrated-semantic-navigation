@@ -763,6 +763,16 @@ before the first cell. A later restart may claim only incomplete `pilot_v1_15` k
 under a prospectively committed recovery rule. G6 and protected test outcomes remain
 untouched.
 
+The one permitted v1.15 smoke subsequently produced six exact schema-valid successes,
+complete measurement-v2 telemetry and healthy clock, scan and semantic-output gates.
+Three workers exhibited the prospectively permitted post-SIGINT
+`collision_monitor -11` event. Worker 1 instead logged three post-SIGINT exits -2 in
+`lifecycle_manager_localization`, `amcl` and `map_server`. Although these occurred only
+during requested teardown after successful measurement, they do not satisfy the exact
+process/code signature frozen above and are therefore disqualifying. All six rows are
+preserved; no cell is rerun or replaced; v1.15 is closed; and `pilot_v1_15` is not
+generated or executed.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

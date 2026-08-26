@@ -1,0 +1,66 @@
+{
+  "protocol_version": "1.15",
+  "campaign": "rcn_v1_15_teardown_semantics_smoke",
+  "execution_commit_sha": "41667af01fd995bfae708232fc08d224b943d2c1",
+  "manifest": "manifests/teardown_semantics_smoke_v1_15.csv",
+  "manifest_sha256": "d4f5f609ecd446eef8fd5399bd477d616243fbd093f18873528a3623bd5a91a0",
+  "protected_data_accessed": false,
+  "attempts_per_cell": 1,
+  "reruns_or_replacements": 0,
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "supervisor_exit_code": 0,
+  "effective_episodes_per_hour": 243,
+  "validation": {
+    "exact_unique_rows": 6,
+    "schema_valid": true,
+    "duplicates": 0,
+    "raw_invalid": 0,
+    "posthoc_external_exclusions": 0,
+    "terminal_states": {"success": 6},
+    "measurement_versions": ["2.0"],
+    "perception_fields_complete": true,
+    "scan_count_range": [507, 536],
+    "manifest_hash_matches": true,
+    "commit_sha_matches_execution_lock": true,
+    "frozen_preflight_clock_gate_passed_for_every_success": true,
+    "semantic_output_rate_gate_passed_for_every_success": true,
+    "lifecycle_rejections": 0,
+    "action_acknowledgement_timeouts": 0,
+    "preflight_failures": 0
+  },
+  "rows": [
+    {"seed": 1200, "run_id": "3a03a59f-ee99-4722-a5c8-ee177ba6b5e9", "duration_s": 65.988, "scan_count": 536},
+    {"seed": 1201, "run_id": "09ced7de-0834-4320-ac2b-a08fc4eb7b4b", "duration_s": 63.537, "scan_count": 507},
+    {"seed": 1202, "run_id": "e060907e-3549-4504-aa9e-963e12343ba2", "duration_s": 65.155, "scan_count": 527},
+    {"seed": 1203, "run_id": "a1b890a2-09ea-41b9-b460-6d7f4cafa812", "duration_s": 64.11, "scan_count": 516},
+    {"seed": 1204, "run_id": "81a728ff-7c7d-4728-8098-036100a57c6f", "duration_s": 64.489, "scan_count": 519},
+    {"seed": 1205, "run_id": "c024ba28-2ed5-4717-8696-88991b2560f2", "duration_s": 66.778, "scan_count": 532}
+  ],
+  "permitted_teardown_events": [
+    {"worker": 0, "seed": 1200, "process": "collision_monitor", "exit_code": -11, "supervisor_sigint_preceded_event": true, "launch_log_sha256": "26788e6cf6f86e46407e32c56850ad92b3d6d81e67629b25ea6965294b515199"},
+    {"worker": 4, "seed": 1204, "process": "collision_monitor", "exit_code": -11, "supervisor_sigint_preceded_event": true, "launch_log_sha256": "5192a47c8bf399bc7fb013671c05ca448f01ced1f73a645f4e3150bac3e5241e"},
+    {"worker": 5, "seed": 1205, "process": "collision_monitor", "exit_code": -11, "supervisor_sigint_preceded_event": true, "launch_log_sha256": "c52cf45c8453b64887c3343275a762707af4a7c2013b16bbae92903204fd2fe6"}
+  ],
+  "disqualifying_process_deaths": {
+    "observed_count": 3,
+    "worker": 1,
+    "seed": 1201,
+    "supervisor_sigint_preceded_events": true,
+    "launch_log_sha256": "25024117eb5ccf7fb7902bd4e542523584448d37eda23192a343975026dcb963",
+    "events": [
+      {"process": "lifecycle_manager_localization", "exit_code": -2},
+      {"process": "amcl", "exit_code": -2},
+      {"process": "map_server", "exit_code": -2}
+    ],
+    "interpretation": "The exits followed requested SIGINT after successful measurement and are operationally consistent with signal-driven shutdown. They are nevertheless outside the prospectively permitted collision_monitor/-11 signature and therefore disqualify admission."
+  },
+  "cleanup": {
+    "ros_domains_60_65_empty": true,
+    "matching_host_processes": 0,
+    "transient_bag_root_empty": true,
+    "running_containers": 0
+  },
+  "admission_passed": false,
+  "disposition": "Preserve all six successful smoke rows; never rerun or replace a smoke cell; close v1.15; do not generate, freeze or execute pilot_v1_15."
+}
