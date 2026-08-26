@@ -726,6 +726,43 @@ process death without a teardown exception. The criterion therefore fails litera
 All six rows are preserved; no smoke cell is rerun or replaced; v1.14 is closed; and
 `pilot_v1_14` is not generated or executed.
 
+### Post-success teardown classification amendment (v1.15, 2026-08-26)
+
+The v1.14 path remains closed. Its six successful smoke rows and two teardown
+SIGSEGV records are preserved unchanged; none may be rerun, replaced or reclassified,
+and `pilot_v1_14` remains forbidden. Protocol v1.15 changes only prospective admission
+classification for the already documented Nav2 `collision_monitor` shutdown defect.
+
+A process exit is a permitted teardown-only event, rather than a disqualifying process
+death, only when every following condition is established from the retained row and
+launch log: the episode reached its terminal success state and completed measurement
+before supervisor teardown; the first failure occurs after the launch log records
+supervisor-initiated SIGINT; the process is exactly `collision_monitor`; its exit code
+is exactly -11; no other process dies; the immutable row is an exact schema-valid
+success with complete measurement-v2 telemetry; and post-run domain, process and
+transient-bag cleanup passes. Every permitted event is counted and reported. A death
+before terminal measurement, without preceding supervisor SIGINT, in another process,
+with another exit code, or alongside incomplete cleanup remains disqualifying. This
+classification changes neither navigation outcomes nor any earlier row.
+
+Exactly one new six-worker development-only admission attempt is permitted after its
+manifest and execution lock are separately committed. It contains S3, `dev_04`, route
+`dev_04_r2`, texture severity 2, fixed seeds 1200-1205, domains 60-65 and one attempt
+per cell. Admission requires six exact unique schema-valid successes, complete
+measurement-v2 perception metrics, positive scans, the frozen clock and semantic-output
+gates, no lifecycle rejection or action-acknowledgement timeout, no disqualifying
+process death under the rule above, and complete cleanup. Up to one qualifying
+teardown-only `collision_monitor` event per worker is permitted and reported. Any other
+failed criterion closes v1.15; no cell may be repeated or replaced.
+
+If and only if admitted, freeze a wholly fresh balanced campaign named
+`pilot_v1_15`: the unchanged 3,648-cell design, a new results directory and bag root,
+zero reused rows from every earlier pilot or smoke, exactly six workers and the existing
+first-invalid fail-stop supervisor. Its execution manifest and lock must be committed
+before the first cell. A later restart may claim only incomplete `pilot_v1_15` keys
+under a prospectively committed recovery rule. G6 and protected test outcomes remain
+untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1091,6 +1128,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.12 | 26 Aug 2026 | Issued | Contain the Jazzy simulated-time timer startup race and require one fixed six-worker admission smoke. |
 | 1.13 | 26 Aug 2026 | Issued | Preserve external-contention invalids, repair lagged evaluation pairing and require quiet-host recovery plus one fixed smoke. |
 | 1.14 | 26 Aug 2026 | Issued | Pin worker middleware inside the controller and require one finite admission before a zero-reuse fresh pilot. |
+| 1.15 | 26 Aug 2026 | Issued | Prospectively classify the exact post-success collision-monitor teardown defect and require one new finite admission. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
