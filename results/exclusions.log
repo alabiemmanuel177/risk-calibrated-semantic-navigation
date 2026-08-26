@@ -25,3 +25,8 @@
 2026-08-25T12:24:03Z | b55bedce-e91e-42de-b45c-70bba214b79b | missing_mandatory_topic_before_goal | eao | S3 val_02 val_02_r0 seed=0
 2026-08-25T14:26:57Z | c10f073e-88b7-4394-aafe-cb3d6bafa241 | logging_failure | eao | S1 dev_01 dev_01_r1 seed=0
 2026-08-25T15:35:59Z | 63d7c688-b705-47df-b575-83d97a47ac45 | logging_failure | eao | S3 dev_01 dev_01_r1 seed=0
+2026-08-26T08:20:41Z | 6d51abcd-5a5a-4d0a-896c-75f6fc1a65a5 | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 lighting severity=3 seed=0; raw row preserved
+2026-08-26T08:20:41Z | e64ea642-6a48-4ee4-97d9-58047f89d289 | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 lighting severity=2 seed=1; raw row preserved
+2026-08-26T08:20:41Z | b156e8bb-1902-42da-b0d0-03b3dcfcc801 | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 lighting severity=2 seed=0; raw row preserved
+2026-08-26T08:20:41Z | fc2d4f15-9557-412d-a3d8-6bfc55184399 | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 lighting severity=3 seed=1; raw row preserved
+2026-08-26T08:20:41Z | 0bb7af47-f8a4-4f32-9229-72bb1c4b001c | external_interruption | eao | v1.9 host crash window; S2 dev_01 dev_01_r2 texture severity=1 seed=0; raw row preserved

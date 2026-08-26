@@ -15,6 +15,7 @@ from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from rcn.schema import EpisodeSummary, FIELD_NAMES  # noqa: E402
+from rcn.exclusions import read_exclusions  # noqa: E402
 
 KEY = ("system_id", "map_id", "route_id", "shift_family", "severity", "seed")
 
@@ -36,6 +37,10 @@ def main() -> int:
     ap.add_argument("--results", default="results/raw")
     ap.add_argument("--manifest")
     ap.add_argument("--expect", type=int, help="expected row count, for the smoke test")
+    ap.add_argument(
+        "--allow-incomplete", action="store_true",
+        help="validate a resumable manifest prefix/subset without requiring missing keys",
+    )
     ap.add_argument(
         "--exclusions", help="append-only exclusion ledger for this result set"
     )
@@ -84,8 +89,9 @@ def main() -> int:
         with open(args.manifest) as fh:
             expected = {key_of(m) for m in csv.DictReader(fh)}
         found = set(counts)
-        for k in sorted(expected - found):
-            problems.append(f"MISSING episode: {dict(zip(KEY, k))}")
+        if not args.allow_incomplete:
+            for k in sorted(expected - found):
+                problems.append(f"MISSING episode: {dict(zip(KEY, k))}")
         for k in sorted(found - expected):
             problems.append(f"UNEXPECTED episode not in manifest: {dict(zip(KEY, k))}")
 
@@ -102,16 +108,31 @@ def main() -> int:
             excl = pathlib.Path("results/exclusions.log")
         except ValueError:
             excl = pathlib.Path("/__rcn_no_exclusion_ledger__")
-    n_invalid = sum(1 for r in rows if r.get("terminal_state") == "invalid")
-    run_ids = {row.get("run_id") for row in rows}
-    declared_lines = [line for line in excl.read_text().splitlines()
-                      if line.strip() and not line.startswith("#")] if excl.exists() else []
-    n_declared = sum(any(run_id and run_id in line for run_id in run_ids)
-                     for line in declared_lines) if args.manifest else len(declared_lines)
-    if n_invalid != n_declared:
-        problems.append(
-            f"{n_invalid} invalid episodes but {n_declared} entries in results/exclusions.log"
-        )
+    by_run_id = {row.get("run_id"): row for row in rows}
+    try:
+        all_declared = read_exclusions(excl)
+    except ValueError as exc:
+        problems.append(str(exc))
+        all_declared = {}
+    declared = {run_id: record for run_id, record in all_declared.items()
+                if run_id in by_run_id}
+    invalid_ids = {run_id for run_id, row in by_run_id.items()
+                   if row.get("terminal_state") == "invalid"}
+    for run_id in sorted(invalid_ids - set(declared)):
+        problems.append(f"invalid episode {run_id} has no exclusion declaration")
+    for run_id, record in declared.items():
+        row = by_run_id[run_id]
+        if row.get("terminal_state") == "invalid":
+            if record.rule != row.get("invalid_reason"):
+                problems.append(
+                    f"{run_id}: ledger rule {record.rule!r} disagrees with "
+                    f"invalid_reason {row.get('invalid_reason')!r}"
+                )
+        elif record.rule != "external_interruption":
+            problems.append(
+                f"{run_id}: a non-invalid immutable row may only be excluded for "
+                "external_interruption"
+            )
 
     if problems:
         print(f"VALIDATION FAILED: {len(problems)} problem(s)", file=sys.stderr)
@@ -121,7 +142,16 @@ def main() -> int:
             print(f"  ... and {len(problems) - 100} more", file=sys.stderr)
         return 1
 
-    print(f"OK: {len(rows)} episodes, schema valid, no duplicates, exclusions reconciled.")
+    posthoc = sum(by_run_id[run_id].get("terminal_state") != "invalid"
+                  for run_id in declared)
+    coverage = ""
+    if args.manifest and args.allow_incomplete:
+        coverage = f", {len(rows)} completed rows validated"
+    print(
+        f"OK: {len(rows)} episodes, schema valid, no duplicates, exclusions "
+        f"reconciled ({len(invalid_ids)} raw invalid, {posthoc} post-hoc external)"
+        f"{coverage}."
+    )
     return 0
 
 

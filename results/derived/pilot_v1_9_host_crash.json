@@ -1,0 +1,73 @@
+{
+  "protocol_version": "1.11",
+  "campaign": "pilot_v1_9",
+  "event": "unclean_host_shutdown",
+  "protected_data_accessed": false,
+  "previous_boot_id": "d673345ed5d4422084c70f3816798e33",
+  "last_journal_timestamp_utc": "2026-08-25T21:35:14.737264Z",
+  "journal_ended_abruptly": true,
+  "rows_before_event": 559,
+  "unique_manifest_keys_before_event": 559,
+  "raw_invalid_rows_before_event": 1,
+  "posthoc_external_interruption_exclusions": 5,
+  "analysable_rows_preserved": 553,
+  "remaining_manifest_keys": 3089,
+  "duplicate_rows": 0,
+  "interrupted_attempts_without_rows": 1,
+  "interrupted_attempts_without_rows_remain_incomplete": true,
+  "excluded_rows_are_never_rerun": true,
+  "system_or_concurrency_change": false,
+  "classification_basis": "All five rows' active intervals overlap the final 15 seconds of an unclean boot, and their Nav2 logs show a synchronized follow_path control-plane acknowledgement timeout at 2026-08-25T21:35:03Z immediately before the journal ended.",
+  "rows": [
+    {
+      "run_id": "6d51abcd-5a5a-4d0a-896c-75f6fc1a65a5",
+      "timestamp_utc": "2026-08-25T21:35:06Z",
+      "duration_s": 24.194,
+      "cell": "S2 dev_01 dev_01_r2 lighting severity=3 seed=0",
+      "raw_terminal_state": "planner_failure",
+      "effective_exclusion": "external_interruption",
+      "result_sha256": "d428bba0beeb40d574e1ccdd02c4e6cbd523aa8630f2997f380bb26e7f1482f1",
+      "nav2_log_sha256": "8905239577b86cb2d5a675d7850df010526bf090ed133505e0459977223af849"
+    },
+    {
+      "run_id": "e64ea642-6a48-4ee4-97d9-58047f89d289",
+      "timestamp_utc": "2026-08-25T21:35:06Z",
+      "duration_s": 31.313,
+      "cell": "S2 dev_01 dev_01_r2 lighting severity=2 seed=1",
+      "raw_terminal_state": "planner_failure",
+      "effective_exclusion": "external_interruption",
+      "result_sha256": "d51832a77b50b2d398452af6c27ba7dda3c8ae5acc97180741bc92e53f35eb7d",
+      "nav2_log_sha256": "e673101071a6cb56176c81ddcf0a06d8f98a6292eb408e8fe3e9be1ab82ed0db"
+    },
+    {
+      "run_id": "b156e8bb-1902-42da-b0d0-03b3dcfcc801",
+      "timestamp_utc": "2026-08-25T21:35:06Z",
+      "duration_s": 35.442,
+      "cell": "S2 dev_01 dev_01_r2 lighting severity=2 seed=0",
+      "raw_terminal_state": "planner_failure",
+      "effective_exclusion": "external_interruption",
+      "result_sha256": "f3efbdf89e88387074fedcd80ca43f5c1cc5123497e94c64a59fb73bffb79b95",
+      "nav2_log_sha256": "67ea4227a13791501d3ef768a215847b7d79f8808e78d7aa0cb78fdc56518d85"
+    },
+    {
+      "run_id": "fc2d4f15-9557-412d-a3d8-6bfc55184399",
+      "timestamp_utc": "2026-08-25T21:35:06Z",
+      "duration_s": 11.915,
+      "cell": "S2 dev_01 dev_01_r2 lighting severity=3 seed=1",
+      "raw_terminal_state": "planner_failure",
+      "effective_exclusion": "external_interruption",
+      "result_sha256": "a73022a4f73cff6f9319ce5197c461b443b9d363d5e7e289303016d71de59631",
+      "nav2_log_sha256": "429dcbf0838296401677905bc13770ab9b0ffd0f29675fe2b331f08645334607"
+    },
+    {
+      "run_id": "0bb7af47-f8a4-4f32-9229-72bb1c4b001c",
+      "timestamp_utc": "2026-08-25T21:35:07Z",
+      "duration_s": 6.616,
+      "cell": "S2 dev_01 dev_01_r2 texture severity=1 seed=0",
+      "raw_terminal_state": "planner_failure",
+      "effective_exclusion": "external_interruption",
+      "result_sha256": "3ef14c6bca0868c1f29be87dcc2e5e2a7cea7576fad7da58778b99a16f7d0906",
+      "nav2_log_sha256": "0ad85390516024f5e7eef07f54f04891edff84e19ccbe60ffeaea0e3740fa6d2"
+    }
+  ]
+}

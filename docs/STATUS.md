@@ -1,7 +1,8 @@
 # Status and handoff
 
-Last updated: 2026-08-25, after the protocol-v1.10 six-worker admission smoke.
-The protocol-v1.10 implementation has 162 Python tests passing. At the preceding
+Last updated: 2026-08-26, after classifying the unclean host interruption.
+The protocol-v1.11 implementation has 167 Python tests passing and adds auditable
+post-reboot exclusions. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -19,7 +20,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED. The fresh v1.9 pilot is paused at 456/3,648 after one lifecycle-readiness invalid; the repaired six-worker admission smoke passed 6/6 and 3,192 incomplete keys are ready to resume. |
+| G5 pilot | REOPENED. `pilot_v1_9` has 559/3,648 exact unique rows: 553 analysable, 1 raw invalid and 5 crash-window external exclusions. After one fixed post-reboot smoke, 3,089 incomplete keys resume at six workers. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -218,7 +219,8 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Resume the 3,192 incomplete `pilot_v1_9` keys with the admitted six-worker topology.
+1. Run the one fixed v1.11 post-reboot health smoke, then resume the 3,089 incomplete
+   `pilot_v1_9` keys with the admitted six-worker topology.
    The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
 2. Complete the corrected pilot with the fail-stop supervisor, estimate
@@ -290,6 +292,14 @@ known Nav2 failure signature occurred. The run left no retained bags, ROS-domain
 or simulator/campaign orphans. The six-worker topology is admitted for the 3,192
 incomplete `pilot_v1_9` keys. Evidence is in
 `results/derived/lifecycle_six_worker_smoke_v1_10.json`.
+
+The resumed campaign reached 559 exact unique keys before the host's prior boot ended
+uncleanly at 2026-08-25T21:35:14.737264Z. Five raw planner-failure rows overlap the
+frozen 15-second crash window and contain synchronized control-plane timeout messages;
+they are preserved, never rerun and append-only classified as `external_interruption`.
+One interrupted worker wrote no row. Protocol v1.11 preserves 553 analysable rows and
+3,089 incomplete keys without changing the system or six-worker topology. Evidence is
+in `results/derived/pilot_v1_9_host_crash.json`.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

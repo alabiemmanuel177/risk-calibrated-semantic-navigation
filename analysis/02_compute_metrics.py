@@ -7,6 +7,7 @@ aggregates. Every downstream table and figure reads only from derived/.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import pathlib
 import sys
 
@@ -15,8 +16,24 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from rcn.metrics import collisions_per_100m  # noqa: E402
+from rcn.exclusions import read_exclusions  # noqa: E402
 
 GROUP = ["system_id", "shift_family", "severity"]
+
+
+def apply_exclusions(df: pd.DataFrame, declared: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Remove raw-invalid and declared external-interruption rows for analysis."""
+    reasons = {
+        run_id: record.rule for run_id, record in declared.items()
+        if run_id in set(df["run_id"])
+    }
+    excluded = df[(df.terminal_state == "invalid") | df.run_id.isin(reasons)].copy()
+    excluded["analysis_exclusion_reason"] = [
+        reasons.get(run_id, invalid_reason)
+        for run_id, invalid_reason in zip(excluded.run_id, excluded.invalid_reason)
+    ]
+    analysed = df.drop(index=excluded.index).copy()
+    return analysed, excluded
 
 
 def bootstrap_ci(values: np.ndarray, clusters: np.ndarray, n_boot: int = 2000,
@@ -46,7 +63,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results/raw")
     ap.add_argument("--out", default="results/derived")
-    ap.add_argument("--drop-invalid", action="store_true", default=True)
+    ap.add_argument("--manifest", help="scope the shared raw archive by manifest hash")
+    ap.add_argument("--exclusions", default="results/exclusions.log")
+    ap.add_argument("--keep-invalid", action="store_true")
     args = ap.parse_args()
 
     files = sorted(pathlib.Path(args.results).rglob("*.csv"))
@@ -55,10 +74,20 @@ def main() -> int:
         return 1
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
 
+    if args.manifest:
+        digest = hashlib.sha256(pathlib.Path(args.manifest).read_bytes()).hexdigest()
+        df = df[df.manifest_hash == digest].copy()
+
     n_all = len(df)
-    if args.drop_invalid:
-        df = df[df.terminal_state != "invalid"].copy()
-    print(f"{n_all} episodes, {n_all - len(df)} invalid excluded, {len(df)} analysed")
+    excluded = df.iloc[0:0].copy()
+    if not args.keep_invalid:
+        try:
+            declared = read_exclusions(pathlib.Path(args.exclusions))
+        except ValueError as exc:
+            print(f"Invalid exclusion ledger: {exc}", file=sys.stderr)
+            return 1
+        df, excluded = apply_exclusions(df, declared)
+    print(f"{n_all} episodes, {len(excluded)} excluded, {len(df)} analysed")
 
     df["collisions_per_100m"] = [
         collisions_per_100m(c, p) for c, p in zip(df.collision_count, df.path_length_m)
@@ -67,6 +96,7 @@ def main() -> int:
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     df.to_parquet(out / "episodes.parquet", index=False)
+    excluded.to_csv(out / "excluded_episodes.csv", index=False)
 
     # Per-condition aggregate with clustered intervals on the two primary outcomes.
     records = []
@@ -89,7 +119,10 @@ def main() -> int:
 
     agg = pd.DataFrame(records).sort_values(GROUP)
     agg.to_csv(out / "by_condition.csv", index=False)
-    print(f"wrote {out/'episodes.parquet'} and {out/'by_condition.csv'}")
+    print(
+        f"wrote {out/'episodes.parquet'}, {out/'excluded_episodes.csv'} and "
+        f"{out/'by_condition.csv'}"
+    )
     return 0
 
 

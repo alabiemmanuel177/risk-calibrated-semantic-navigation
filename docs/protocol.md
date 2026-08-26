@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.7
+**Protocol version:** 1.11
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -533,6 +533,37 @@ confirm lifecycle-active dispatch, six exact schema-valid rows, complete measure
 telemetry, zero invalids, empty domains and zero orphans. If it fails, the pilot remains
 stopped. No further concurrency change is permitted before G6.
 
+### Unclean-host-interruption amendment (v1.11, 2026-08-26)
+
+The six-worker `pilot_v1_9` resumption was interrupted by an unclean host shutdown.
+The previous boot journal ends abruptly at 2026-08-25T21:35:14.737264Z. Five workers'
+active measurement intervals overlap the final 15 seconds before that endpoint; all
+five Nav2 logs show a synchronized `follow_path` control-plane acknowledgement timeout
+at 21:35:03-04Z and their immutable rows were written at 21:35:06-07Z. The preceding
+completed row was outside the interruption window. One sixth in-flight attempt wrote no
+row and remains an ordinary incomplete manifest key.
+
+Protocol section 10 already prespecifies external process interruption unrelated to
+navigation performance as invalid. Because the host evidence became available only
+after reboot, the five raw `planner_failure` rows remain byte-for-byte immutable and
+receive append-only `external_interruption` declarations. Validation treats this as an
+effective invalid classification; analysis excludes the rows and emits an explicit
+`excluded_episodes.csv` audit table. The five completed manifest keys are never rerun.
+
+For any future unclean boot before study completion, this same finite rule applies:
+exclude a completed row only when its active interval overlaps the final 15 seconds of
+the prior boot and at least two isolated worker logs show the same wall-clock
+control-plane interruption signature in that window. In-flight attempts that wrote no
+row remain incomplete. No outcome-only failure, isolated timing event, or row outside
+the window qualifies.
+
+The manifest, systems, treatments, maps, routes, seeds, endpoints, 500 ms control-plane
+deadline and six-worker topology remain unchanged. Before resumption, exactly one
+post-reboot six-worker S3 development health smoke is permitted on domains 60-65 with
+fixed seeds 980-985. It must produce six exact schema-valid rows with complete
+measurement-v2 telemetry, zero invalids, no acknowledgement or lifecycle-rejection
+signature, empty domains and no orphans. If it fails, the pilot remains stopped.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -894,6 +925,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.8 | 25 Aug 2026 | Issued | Permit one finite eight-worker admission attempt and freeze concurrency. |
 | 1.9 | 25 Aug 2026 | Issued | Repair false 20 ms Nav2 action-acknowledgement timeouts and restart the corrected pilot. |
 | 1.10 | 25 Aug 2026 | Issued | Gate dispatch on active Nav2 lifecycle state and resume with six workers. |
+| 1.11 | 26 Aug 2026 | Issued | Preserve and exclude five crash-window rows; require one fixed post-reboot six-worker health smoke. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 

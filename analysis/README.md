@@ -6,8 +6,8 @@ paper. No figure or table is ever edited by hand.
 | Script | Purpose |
 | --- | --- |
 | `00_make_manifest.py` | Emit an immutable manifest. Refuses while shift parameters are null or routes unfrozen. |
-| `01_validate_logs.py` | Gate G2. Manifest coverage, duplicates, schema, provenance, exclusion reconciliation. |
-| `02_compute_metrics.py` | Raw summaries to `episodes.parquet` and `by_condition.csv`, with hierarchical bootstrap CIs. |
+| `01_validate_logs.py` | Gate G2. Manifest coverage, duplicates, schema, provenance, raw and post-reboot exclusion reconciliation. `--allow-incomplete` audits a resumable campaign without waiving unexpected-row checks. |
+| `02_compute_metrics.py` | Manifest-scoped raw summaries to `episodes.parquet`, `excluded_episodes.csv` and `by_condition.csv`, with hierarchical bootstrap CIs. |
 | `03_fit_models.py` | Preregistered mixed models and confirmatory contrasts. |
 | `04_make_tables.py` | Tables 1-3 in csv, markdown and LaTeX. |
 | `05_make_figures.py` | Figures 4, 5 and 7. Figures 1-3 and 6 come from bags and the ablation campaign. |

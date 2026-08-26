@@ -90,6 +90,21 @@ def test_unexpected_row_not_in_manifest_is_rejected(tmp_path):
     assert run_validate(d, "--manifest", str(man)) != 0
 
 
+def test_allow_incomplete_accepts_only_a_manifest_subset(tmp_path):
+    man = tmp_path / "m.csv"
+    fields = ["system_id", "map_id", "route_id", "shift_family", "severity", "seed"]
+    with man.open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow({key: GOOD[key] for key in fields})
+        writer.writerow(dict(system_id="S0", map_id="dev_00", route_id="dev_00_r1",
+                             shift_family="clean", severity=0, seed=0))
+    digest = hashlib.sha256(man.read_bytes()).hexdigest()
+    d = write(tmp_path, [dict(GOOD, manifest_hash=digest)])
+    assert run_validate(d, "--manifest", str(man), "--allow-incomplete",
+                        "--expect", "1") == 0
+
+
 def test_expected_count_mismatch_is_rejected(tmp_path):
     assert run_validate(write(tmp_path, [GOOD]), "--expect", "2") != 0
 
@@ -106,3 +121,23 @@ def test_manifest_hash_scopes_a_shared_results_archive(tmp_path):
     historical = dict(GOOD, run_id="old", seed=99, manifest_hash="another-campaign")
     assert run_validate(write(tmp_path, [matching, historical]),
                         "--manifest", str(man)) == 0
+
+
+def test_external_interruption_can_exclude_an_immutable_outcome_row(tmp_path):
+    d = write(tmp_path, [dict(GOOD, terminal_state="planner_failure", success=False,
+                              planning_failures=1, spl=0.0)])
+    ledger = tmp_path / "exclusions.log"
+    ledger.write_text(
+        "2026-08-26T00:00:00Z | r1 | external_interruption | test | host crash\n"
+    )
+    assert run_validate(d, "--exclusions", str(ledger)) == 0
+
+
+def test_nonexternal_rule_cannot_exclude_an_immutable_outcome_row(tmp_path):
+    d = write(tmp_path, [dict(GOOD, terminal_state="planner_failure", success=False,
+                              planning_failures=1, spl=0.0)])
+    ledger = tmp_path / "exclusions.log"
+    ledger.write_text(
+        "2026-08-26T00:00:00Z | r1 | logging_failure | test | forbidden override\n"
+    )
+    assert run_validate(d, "--exclusions", str(ledger)) != 0
