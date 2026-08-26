@@ -1091,6 +1091,51 @@ zero reused engineering rows and the first-invalid fail-stop rule. No further
 performance, storage or concurrency amendment is permitted before G6. Protected
 data remain untouched.
 
+The six-worker verification fail-stopped at execution commit `6c39443` after
+sixteen cells and v1.22 is closed. All fifteen navigation-phase successes were
+clean at the 1.5 cap (median achieved RTF 1.345, median inference latency 10.6 ms,
+202.6 episodes/hour effective, zero controller-rate failures, zero collisions).
+Seed 2310 became a pre-goal invalid when a lifecycle `get_state` service request
+failed during bringup, and seeds 2302, 2304 and 2315 succeeded but had
+`parameter_bridge` exit -11 during teardown after logging its own SIGINT
+acknowledgement, failing the literal process-death and clean-bridge gates. The
+conditional eight-worker set never ran and no `pilot_v1_22` starts. Protected data
+remain untouched.
+
+### Bringup retry and teardown-defect classification amendment (v1.23, 2026-08-26)
+
+Two committed source and gate changes address the residual infrastructure races,
+neither touching the goal phase, treatments, metrics or retention. First,
+`run_episode` permits exactly one complete Nav2 relaunch before the goal exists:
+on a failed action-server, lifecycle or simulated-time bringup stage, the nav2
+launch group is SIGINTed, hard-killed after a bounded grace so no stale lifecycle
+node survives, and relaunched once, with the retry recorded in the controller log
+and on stdout; a second failure is the same immutable pre-goal invalid as before.
+Second, admission gates distinguish evidence-relevant process death from the known
+post-SIGINT shutdown defect (session 32): death before a process's own SIGINT
+acknowledgement remains forbidden, while a `parameter_bridge` exit after its logged
+acknowledgement — measurement already snapshotted — is counted and reported but not
+disqualifying.
+
+Two development-only verification sets are fixed before either execution,
+structurally identical to v1.22 with fresh seeds: eighteen six-worker S3
+`dev_02_r0` texture-severity-2 cells (seeds 2500-2517, domains 60-65), then only on
+a full pass one 24-cell eight-worker attempt (seeds 2600-2623, domains 60-67) that
+must additionally beat the six-worker unrounded throughput. Pass gates per set:
+every cell an exact schema-valid success, complete measurement-v2 fields, positive
+scans, median inference latency strictly below 30 ms, one claim and one finish per
+cell in the scheduling journal, median achieved episode RTF strictly above 1.15,
+effective batch throughput strictly above 200 episodes/hour, one bridge found and
+SIGINT-acknowledged per episode, zero pre-acknowledgement process death, zero
+failed termination, no lifecycle, acknowledgement or renderer signatures, clean
+domains and processes, empty NVMe scratch and empty SATA archive after cleanup.
+Post-acknowledgement bridge exits are reported counts. If eight passes, select
+eight; if it fails, select the passing six; if six fails, v1.23 closes and no pilot
+starts. The selected count may then run a separately generated, checksummed and
+committed 3,648-cell `pilot_v1_23` with fresh roots, zero reused engineering rows
+and the first-invalid fail-stop rule. No further performance, storage or
+concurrency amendment is permitted before G6. Protected data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

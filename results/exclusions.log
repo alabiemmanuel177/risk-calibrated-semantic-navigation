@@ -40,3 +40,4 @@
 2026-08-26T11:32:33Z | 65fca8ba-3a14-4f21-8429-464081b0044c | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1005
 2026-08-26T11:32:33Z | 338162e6-f14c-4377-9312-fe0cf65b3af2 | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1001
 2026-08-26T11:32:33Z | d8811a94-f41f-430d-ae38-86327e3ce3e7 | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r2_repl1 seed=1000
+2026-08-26T16:05:55Z | 4efa83ef-ab15-4fc5-818b-a89f43a2656f | missing_mandatory_topic_before_goal | eao | S3 dev_02 dev_02_r0 seed=2310

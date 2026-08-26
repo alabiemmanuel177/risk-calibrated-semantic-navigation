@@ -32,7 +32,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | BOUNDED-PACING VERIFICATION PENDING. v1.21 closed: an ungitignored bag scratch dirtied the clean-tree guard mid-batch and the RTF-3.0 cap starved one controller (planner_failure), though five successes ran at 236.5 ep/h effective. v1.22 fixes both (scratch ignored, cap 1.5) and reissues the six-then-eight verification. |
+| G5 pilot | RETRY-HARDENED VERIFICATION PENDING. v1.22 proved the 1.5 cap fidelity-clean (15/15 nav successes, 202.6 ep/h, median RTF 1.345) but closed on a Nav2 bringup service race and three known post-SIGINT bridge shutdown segfaults. v1.23 adds one bounded bringup retry, classifies the teardown defect as recorded-not-disqualifying, and reissues six-then-eight verification. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 

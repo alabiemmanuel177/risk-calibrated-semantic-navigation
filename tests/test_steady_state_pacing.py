@@ -1,6 +1,7 @@
 """Regression checks for frozen simulation pacing and steady-state scheduling."""
 import json
 import pathlib
+import signal
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -14,7 +15,8 @@ sys.path.insert(0, str(ROOT / "src" / "experiment_controller"))
 
 from experiment_controller.run_campaign import episode_pacing, run_parallel  # noqa: E402
 from experiment_controller.run_episode import (  # noqa: E402
-    WALL_TIMEOUT_FACTOR, episode_deadline_reached, load_physics_config,
+    WALL_TIMEOUT_FACTOR, Stack, episode_deadline_reached, load_physics_config,
+    nav2_bringup_ready,
 )
 from rcn.shifts import prepare_shifted_world  # noqa: E402
 
@@ -81,6 +83,75 @@ def test_pacing_line_parses_only_the_exact_evidence_format():
     assert episode_pacing(stdout) == {"sim": 81.344, "wall": 30.100, "rtf": 2.702}
     assert episode_pacing("pacing sim=broken\n") is None
     assert episode_pacing("") is None
+
+
+def test_bringup_predicate_reports_the_first_failing_stage(monkeypatch):
+    class Client:
+        def __init__(self, ok):
+            self.ok = ok
+
+        def wait_for_server(self, timeout_sec):
+            return self.ok
+
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.wait_for_nav2_active",
+        lambda _monitor, _timeout: False)
+    assert nav2_bringup_ready(Client(False), object(), 1.0) \
+        == "navigate_to_pose action server never appeared"
+    assert nav2_bringup_ready(Client(True), object(), 1.0) \
+        == "Nav2 lifecycle set did not become active"
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.wait_for_nav2_active",
+        lambda _monitor, _timeout: True)
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.enable_nav2_sim_time",
+        lambda _monitor, _timeout: True)
+    assert nav2_bringup_ready(Client(True), object(), 1.0) is None
+
+
+def test_component_restart_replaces_only_the_named_launch(tmp_path, monkeypatch):
+    events = []
+
+    class Proc:
+        def __init__(self, pid, exits_on_sigint):
+            self.pid = pid
+            self.exits_on_sigint = exits_on_sigint
+            self.signalled = False
+
+        def poll(self):
+            return 0 if self.signalled and self.exits_on_sigint else None
+
+    stale_nav2 = Proc(20, exits_on_sigint=False)
+    sim = Proc(10, exits_on_sigint=True)
+    stack = Stack(tmp_path)
+    stack.procs = [("sim", sim), ("nav2", stale_nav2)]
+
+    def fake_kill(pid, sig):
+        events.append(("kill", pid, sig))
+        for proc in (sim, stale_nav2):
+            if proc.pid == pid:
+                proc.signalled = True
+
+    monkeypatch.setattr("experiment_controller.run_episode.os.kill", fake_kill)
+    monkeypatch.setattr("experiment_controller.run_episode.os.getpgid", lambda pid: pid)
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.os.killpg",
+        lambda pid, sig: events.append(("killpg", pid, sig)))
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.time.sleep", lambda _s: None)
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.subprocess.Popen",
+        lambda *_a, **_k: Proc(30, exits_on_sigint=True))
+
+    replacement = stack.restart_component("nav2", ["ros2", "launch"], 0.1)
+
+    # The unresponsive stale group is hard-killed so no lifecycle node survives
+    # into the relaunched set; the simulator is untouched.
+    assert ("killpg", 20, signal.SIGKILL) in events
+    assert not any(pid == 10 for _, pid, _sig in events)
+    names = [name for name, _ in stack.procs]
+    assert names == ["sim", "nav2"]
+    assert stack.procs[1][1] is replacement
 
 
 def test_live_bag_scratch_cannot_dirty_the_clean_tree_guard():

@@ -331,6 +331,24 @@ def episode_deadline_reached(sim_elapsed_s: float, wall_elapsed_s: float,
             or wall_elapsed_s >= WALL_TIMEOUT_FACTOR * timeout_s)
 
 
+def nav2_bringup_ready(nav_client, monitor, timeout_s: float) -> str | None:
+    """Return None when Nav2 is fully up, else which bringup stage failed.
+
+    A transient DDS service failure during lifecycle configuration can abort an
+    otherwise healthy bringup (observed once in the v1.22 verification:
+    `behavior_server/get_state async_send_request failed` while the node was alive
+    and configuring).  The caller may relaunch Nav2 exactly once; this predicate
+    keeps the three-stage order frozen: action server, lifecycle set, sim time.
+    """
+    if not nav_client.wait_for_server(timeout_sec=timeout_s):
+        return "navigate_to_pose action server never appeared"
+    if not wait_for_nav2_active(monitor, timeout_s):
+        return "Nav2 lifecycle set did not become active"
+    if not enable_nav2_sim_time(monitor, timeout_s):
+        return "Nav2 simulated-time activation failed"
+    return None
+
+
 # --------------------------------------------------------------------------
 # process management
 # --------------------------------------------------------------------------
@@ -511,11 +529,40 @@ class Stack:
         self.procs: list[tuple[str, subprocess.Popen]] = []
 
     def launch(self, name: str, cmd: list[str]) -> subprocess.Popen:
-        log = (self.log_dir / f"{name}.log").open("w")
+        log = (self.log_dir / f"{name}.log").open("a")
         p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT,
                              stdin=subprocess.DEVNULL, start_new_session=True)
         self.procs.append((name, p))
         return p
+
+    def restart_component(self, name: str, cmd: list[str],
+                          exit_timeout_s: float) -> subprocess.Popen:
+        """Tear down one named launch completely and start it afresh.
+
+        Used only before goal dispatch, for the bounded Nav2 bringup retry.  The
+        whole process group is killed after the SIGINT grace so no stale lifecycle
+        node can survive into the relaunched set.
+        """
+        kept = []
+        for existing_name, p in self.procs:
+            if existing_name != name:
+                kept.append((existing_name, p))
+                continue
+            if p.poll() is None:
+                try:
+                    os.kill(p.pid, signal.SIGINT)
+                except Exception:  # noqa: BLE001
+                    pass
+                deadline = time.time() + exit_timeout_s
+                while p.poll() is None and time.time() < deadline:
+                    time.sleep(0.2)
+            if p.poll() is None:
+                try:
+                    os.killpg(os.getpgid(p.pid), signal.SIGKILL)
+                except Exception:  # noqa: BLE001
+                    pass
+        self.procs = kept
+        return self.launch(name, cmd)
 
     def shutdown(self) -> None:
         simulator_procs = []
@@ -839,11 +886,12 @@ def run(req: EpisodeRequest) -> dict:
             float(route["start"]["x"]), float(route["start"]["y"]),
             float(route["start"].get("yaw", 0.0)), system,
         )
-        stack.launch("nav2", [
+        nav2_command = [
             "ros2", "launch", "simulation_worlds", "nav2.launch.py",
             f"map:={map_dir / 'map.yaml'}",
             f"params_file:={params_path}",
-        ])
+        ]
+        stack.launch("nav2", nav2_command)
         nav2_started = True
 
         perception_enabled = bool(system.get("perception", {}).get("enabled"))
@@ -861,21 +909,31 @@ def run(req: EpisodeRequest) -> dict:
         spin.start()
 
         nav_client = ActionClient(monitor, NavigateToPose, "navigate_to_pose")
-        if not nav_client.wait_for_server(timeout_sec=NAV2_READY_TIMEOUT_S):
-            invalid_reason = "missing_mandatory_topic_before_goal"
-            raise EpisodeInvalid("navigate_to_pose action server never appeared")
 
         # Nav2 starts with /clock deliberately detached.  The pinned Jazzy rcl action
         # server registers ROS timer jump callbacks before timer initialisation is
         # complete, so a clock sample during lifecycle configuration can dereference a
         # null timer implementation.  Require every lifecycle node to finish first,
         # then enable simulated time everywhere before localisation or measurement.
-        if not wait_for_nav2_active(monitor, NAV2_READY_TIMEOUT_S):
+        # One complete relaunch is permitted before the goal exists: a transient DDS
+        # service failure during configuration is host noise, not evidence.
+        bringup_failure = None
+        for bringup_attempt in (1, 2):
+            bringup_failure = nav2_bringup_ready(
+                nav_client, monitor, NAV2_READY_TIMEOUT_S)
+            if bringup_failure is None:
+                break
+            if bringup_attempt == 1:
+                message = (f"nav2 bringup attempt 1 failed ({bringup_failure}); "
+                           "one bounded relaunch\n")
+                print(message, end="", flush=True)
+                with (log_dir / "controller.log").open("a") as fh:
+                    fh.write(message)
+                stack.restart_component(
+                    "nav2", nav2_command, NAV2_PROCESS_EXIT_TIMEOUT_S)
+        if bringup_failure is not None:
             invalid_reason = "missing_mandatory_topic_before_goal"
-            raise EpisodeInvalid("Nav2 lifecycle set did not become active")
-        if not enable_nav2_sim_time(monitor, NAV2_READY_TIMEOUT_S):
-            invalid_reason = "missing_mandatory_topic_before_goal"
-            raise EpisodeInvalid("Nav2 simulated-time activation failed")
+            raise EpisodeInvalid(f"{bringup_failure} after one bounded relaunch")
 
         # --- 4. wait for AMCL to converge ------------------------------
         # /initialpose is still published as a belt-and-braces retry, but the parameter

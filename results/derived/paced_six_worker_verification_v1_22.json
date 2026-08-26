@@ -1,0 +1,78 @@
+{
+  "campaign": "paced_six_worker_verification_v1_22",
+  "attempts": 16,
+  "unique_keys": 16,
+  "terminal_states": [
+    "invalid",
+    "success"
+  ],
+  "successes": 15,
+  "manifest_hash_rows": 16,
+  "measurement_version_2_rows": 16,
+  "complete_perception_rows": 15,
+  "positive_scan_rows": 15,
+  "scan_count_range": [
+    0,
+    1331
+  ],
+  "duration_sim_s_range": [
+    0.0,
+    133.129
+  ],
+  "median_inference_latency_ms": 10.61848258972168,
+  "journal_claims": 16,
+  "journal_finishes": 16,
+  "achieved_rtf_range": [
+    1.041,
+    1.498
+  ],
+  "median_achieved_rtf": 1.345,
+  "journal_first_claim_utc": "2026-08-26T16:02:21.521042+00:00",
+  "journal_last_finish_utc": "2026-08-26T16:07:05.832982+00:00",
+  "journal_wall_s": 284.312,
+  "effective_batch_throughput_episodes_per_hour": 202.6,
+  "episodes_with_bridge_found": 16,
+  "episodes_with_bridge_clean": 13,
+  "signatures": {
+    "process_death": 3,
+    "failed_termination": 0,
+    "lifecycle_rejection": 5,
+    "ack_timeout": 0,
+    "renderer": 0
+  },
+  "study_processes_after_cleanup": [],
+  "nvme_scratch_entries": [],
+  "sata_archive_entries": [],
+  "spl_range": [
+    0.0,
+    0.9848088004190675
+  ],
+  "collision_rows": 0,
+  "localisation_error_mean_m_max": 0.0549,
+  "protocol_version": "1.22",
+  "protocol_commit_sha": "08f2646",
+  "execution_commit_sha": "6c39443",
+  "manifest_sha256": "d1cedabc6c2a4fc650bf2c29504bd264f0a08eb9a6806a4c091bd5f7791dc9ae",
+  "protected_data_accessed": false,
+  "admission": "failed",
+  "failed_gates": [
+    "exact_unique_rows (16 of 18: fail-stop after one invalid row)",
+    "required_terminal_state (seed 2310 invalid: Nav2 bringup service race)",
+    "sim_bridge_clean_per_episode (13 of 16; three post-SIGINT bridge segfaults)",
+    "forbid_process_death (three parameter_bridge exit -11 during teardown)"
+  ],
+  "infrastructure_invalid": {
+    "seed": 2310,
+    "run_id": "4efa83ef-ab15-4fc5-818b-a89f43a2656f",
+    "mechanism": "lifecycle_manager_navigation: behavior_server/get_state async_send_request failed during configuration while the node was alive and configuring; bringup aborted; recorded as missing_mandatory_topic_before_goal with zero duration and zero scans; the campaign circuit breaker then stopped claims"
+  },
+  "bridge_teardown_deaths": {
+    "seeds": [
+      2302,
+      2304,
+      2315
+    ],
+    "mechanism": "each parameter_bridge logged its own signal_handler(SIGINT) acknowledgement, completing all measurement, then exited -11 inside its shutdown path; same post-teardown-SIGINT shutdown defect class as the collision_monitor SIGSEGVs documented on 2026-08-26 session 32; no recorded quantity is affected"
+  },
+  "disposition": "Per the locked stopping rule the six-worker verification fails and v1.22 closes; the conditional eight-worker set never ran and no pilot starts under v1.22. All 16 rows, the scheduling journal, both manifests and both locks are preserved; no cell may be rerun or replaced. All 15 navigation-phase successes ran without any controller-rate failure at the 1.5 cap; effective throughput was 202.6 episodes/hour with 88% worker-slot utilization, median achieved RTF 1.345 and median inference latency 10.6 ms."
+}
