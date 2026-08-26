@@ -813,6 +813,14 @@ committed before its first cell. Any later recovery may claim only incomplete
 `pilot_v1_16` keys under a separately prospective committed rule. G6 remains unopened
 and protected test data remain untouched.
 
+The one permitted v1.16 admission subsequently produced six exact schema-valid
+successes with complete measurement-v2 telemetry, healthy preflight and semantic gates,
+and clean Nav2 exits on every worker. During later simulator teardown, worker 0's
+`parameter_bridge` received supervisor-coordinated SIGINT and aborted with exit -6.
+The frozen rule forbids every process death, so admission fails literally. All six rows
+are preserved; none may be rerun or replaced; v1.16 is closed; and `pilot_v1_16` is not
+generated or started. Protected data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
