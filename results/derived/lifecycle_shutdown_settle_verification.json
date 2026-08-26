@@ -1,0 +1,39 @@
+{
+  "campaign": "lifecycle_shutdown_settle_verification",
+  "purpose": "development-only engineering verification; never reusable as admission, pilot, analysis or claim data",
+  "manifest_sha256": "de9d603b27fed323d731de6b95c3e663dd9c07595f1fe8c50dc8e553c810784b",
+  "execution_commit_sha": "f38da4a",
+  "protected_data_accessed": false,
+  "attempts": 6,
+  "schema_valid_rows": 6,
+  "terminal_successes": 4,
+  "terminal_false_arrivals": 2,
+  "measurement_version_2_rows": 6,
+  "complete_perception_rows": 6,
+  "scan_count_range": [276, 331],
+  "lifecycle_navigation_shutdown_successes": 6,
+  "lifecycle_localization_shutdown_successes": 6,
+  "post_lifecycle_settle_s": 2.0,
+  "workers_with_process_death_signatures": 6,
+  "process_death_signatures": 84,
+  "process_death_exit_code": -2,
+  "failed_termination_signatures": 0,
+  "ros_domains_empty_after_cleanup": true,
+  "study_processes_empty_after_cleanup": true,
+  "transient_bag_root_empty_after_cleanup": false,
+  "retained_failure_bags": [
+    "/mnt/ssd/risk-calibrated-nav/bags/lifecycle_shutdown_settle_verification/2f54a872-00be-4a7d-8104-1fb73207ade4",
+    "/mnt/ssd/risk-calibrated-nav/bags/lifecycle_shutdown_settle_verification/b3ea48bc-b5c4-4621-9d6b-3157b753225c"
+  ],
+  "run_outcomes": [
+    {"seed": 1310, "run_id": "5b5d14eb-f542-4af1-a1d4-9412b3288218", "terminal_state": "success", "scan_count": 292},
+    {"seed": 1311, "run_id": "fba001ea-e10a-4e77-b200-7a3b549bd557", "terminal_state": "success", "scan_count": 304},
+    {"seed": 1312, "run_id": "2f54a872-00be-4a7d-8104-1fb73207ade4", "terminal_state": "false_arrival", "scan_count": 276},
+    {"seed": 1313, "run_id": "bdacb685-8539-456d-9d0a-cbabe95c6f84", "terminal_state": "success", "scan_count": 305},
+    {"seed": 1314, "run_id": "b3ea48bc-b5c4-4621-9d6b-3157b753225c", "terminal_state": "false_arrival", "scan_count": 302},
+    {"seed": 1315, "run_id": "38d64a6d-666c-49db-9fc4-c3e27591de91", "terminal_state": "success", "scan_count": 331}
+  ],
+  "admission": "failed",
+  "reason": "The bounded lifecycle settle completed, but Stack.shutdown signalled Nav2 and the simulator together. The clean diagnostic instead waited for Nav2 launch to exit before stopping simulation. Concurrent simulator transport removal during Nav2 SIGINT is the remaining teardown difference; every worker again logged 14 exits at -2. Two cells also ended false_arrival and their bags remain retained.",
+  "stopping_rule_applied": "All six fixed cells were attempted exactly once. No cell will be rerun or replaced; no protocol admission may start from this result."
+}
