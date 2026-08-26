@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.13
+**Protocol version:** 1.16
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -773,6 +773,46 @@ process/code signature frozen above and are therefore disqualifying. All six row
 preserved; no cell is rerun or replaced; v1.15 is closed; and `pilot_v1_15` is not
 generated or executed.
 
+### Coordinated launch-shutdown amendment (v1.16, 2026-08-26)
+
+The v1.14 and v1.15 paths remain closed exactly as recorded. Protocol v1.16 neither
+reclassifies nor reuses their rows. The three failed development-only teardown
+verification sets and the passing parent-launch verification are also permanently
+engineering-only: no row, seed outcome or bag from those sets may enter admission,
+pilot analysis or a research claim.
+
+Retained diagnosis established the teardown root cause. Process-group SIGINT reached
+each ROS launch parent and all of its children, after which launch forwarded a second
+SIGINT to the children. The controller now requests lifecycle shutdown in navigation-
+then-localization order, allows a fixed two-second settle, signals only the ROS launch
+parent, waits up to eight seconds for Nav2 launch to exit, and signals simulation last.
+A six-worker no-result diagnosis and a separate six-worker real episode verification
+both produced zero process-death or failed-termination signatures; the latter recorded
+18 clean process exits per worker. The full 173-test suite passes. No protected data
+was accessed.
+
+Exactly one prospective admission attempt is permitted after a separately committed
+manifest and execution lock. The fixed cells are S3, `dev_05`, route `dev_05_r0`,
+texture severity 2, seeds 1400-1405, workers/domains 60-65 and exactly one attempt per
+cell. This next unused development map/route was selected before execution and not from
+the observed navigation outcomes of an engineering set. Admission requires six exact
+unique schema-valid successes, complete measurement-v2 perception fields, positive
+scan counts, the frozen clock and semantic-output gates, successful navigation-then-
+localization lifecycle shutdown, parent-only launch signaling, zero process-death and
+failed-termination signatures, no lifecycle rejection or action-acknowledgement
+timeout, empty isolated domains and study processes, and an empty admission bag root.
+Any failed criterion closes v1.16; no cell may be repeated or replaced.
+
+If and only if admitted, generate and freeze a wholly fresh balanced campaign named
+`pilot_v1_16`: the unchanged 3,648-cell design with four systems, eight development/
+validation maps, three prespecified eligible route slots per map, clean plus six frozen
+shift families, severities 1-3 and seeds 0-1. It must use new result and bag roots,
+reuse zero rows from every earlier campaign or engineering set, run exactly six workers
+and retain the first-invalid fail-stop rule. Its manifest and execution lock must be
+committed before its first cell. Any later recovery may claim only incomplete
+`pilot_v1_16` keys under a separately prospective committed rule. G6 remains unopened
+and protected test data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1139,6 +1179,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.13 | 26 Aug 2026 | Issued | Preserve external-contention invalids, repair lagged evaluation pairing and require quiet-host recovery plus one fixed smoke. |
 | 1.14 | 26 Aug 2026 | Issued | Pin worker middleware inside the controller and require one finite admission before a zero-reuse fresh pilot. |
 | 1.15 | 26 Aug 2026 | Issued | Prospectively classify the exact post-success collision-monitor teardown defect and require one new finite admission. |
+| 1.16 | 26 Aug 2026 | Issued | Fix duplicate launch-group SIGINT, require zero teardown deaths and permit one fresh finite admission before a zero-reuse pilot. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
