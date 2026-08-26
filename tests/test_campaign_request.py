@@ -17,7 +17,8 @@ from experiment_controller.run_campaign import (  # noqa: E402
 from experiment_controller.run_episode import (  # noqa: E402
     _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
     NAV2_LIFECYCLE_NODES, NAV2_PARAMETER_NODES, enable_nav2_sim_time,
-    source_tree_dirty, wait_for_lifecycle_active, wait_for_nav2_active,
+    shutdown_nav2_lifecycle, source_tree_dirty, wait_for_lifecycle_active,
+    wait_for_nav2_active,
 )
 
 
@@ -124,6 +125,41 @@ def test_sim_time_activation_covers_every_nav2_process(monkeypatch):
     monkeypatch.setattr("rclpy.parameter_client.AsyncParameterClient", Client)
     assert enable_nav2_sim_time(object(), 1.0)
     assert seen == [(name, True) for name in NAV2_PARAMETER_NODES]
+
+
+def test_nav2_shutdown_orders_navigation_before_localization():
+    from nav2_msgs.srv import ManageLifecycleNodes
+
+    seen = []
+
+    class Future:
+        def done(self):
+            return True
+
+        def result(self):
+            return SimpleNamespace(success=True)
+
+    class Client:
+        def __init__(self, service_name):
+            self.service_name = service_name
+
+        def wait_for_service(self, timeout_sec):
+            return timeout_sec > 0
+
+        def call_async(self, request):
+            assert request.command == ManageLifecycleNodes.Request.SHUTDOWN
+            seen.append(self.service_name)
+            return Future()
+
+    node = SimpleNamespace(
+        create_client=lambda _kind, service_name: Client(service_name)
+    )
+
+    assert shutdown_nav2_lifecycle(node, 1.0)
+    assert seen == [
+        "/lifecycle_manager_navigation/manage_nodes",
+        "/lifecycle_manager_localization/manage_nodes",
+    ]
 
 
 def test_subprocess_command_preserves_manifest_identity():

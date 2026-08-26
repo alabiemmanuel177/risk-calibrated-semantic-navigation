@@ -45,6 +45,7 @@ from rcn.shifts import canonical_params, prepare_shifted_world  # noqa: E402
 
 SETTLE_S = 3.0
 NAV2_READY_TIMEOUT_S = 90.0
+NAV2_SHUTDOWN_TIMEOUT_S = 15.0
 PREFLIGHT_TIMEOUT_S = 90.0
 AMCL_TIMEOUT_S = 60.0
 
@@ -518,6 +519,39 @@ def enable_nav2_sim_time(node, timeout_s: float) -> bool:
     return True
 
 
+def shutdown_nav2_lifecycle(node, timeout_s: float) -> bool:
+    """Deactivate Nav2 through its managers before signalling launch processes.
+
+    Sending SIGINT to every active Nav2 process concurrently leaves shutdown callbacks
+    racing one another.  The pinned Jazzy stack then intermittently reports ordinary
+    signal exits as deaths and can segfault ``collision_monitor``.  Navigation owns
+    consumers of localization state, so stop it first, then localization.
+    """
+    from nav2_msgs.srv import ManageLifecycleNodes
+
+    deadline = time.monotonic() + timeout_s
+    for manager in ("navigation", "localization"):
+        client = node.create_client(
+            ManageLifecycleNodes, f"/lifecycle_manager_{manager}/manage_nodes"
+        )
+        remaining = deadline - time.monotonic()
+        if remaining <= 0 or not client.wait_for_service(timeout_sec=remaining):
+            return False
+        request = ManageLifecycleNodes.Request()
+        request.command = ManageLifecycleNodes.Request.SHUTDOWN
+        future = client.call_async(request)
+        while not future.done() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        if not future.done():
+            return False
+        try:
+            if not future.result().success:
+                return False
+        except Exception:  # noqa: BLE001
+            return False
+    return True
+
+
 # --------------------------------------------------------------------------
 # the episode
 # --------------------------------------------------------------------------
@@ -567,6 +601,7 @@ def run(req: EpisodeRequest) -> dict:
     measurements = None
     planning_failures = 0
     goal_distance_gt = None
+    nav2_started = False
     shifted_world, shift_params = prepare_shifted_world(
         REPO, map_spec["map_id"], route, req.shift_family, req.severity, req.seed,
         log_dir / "shifted_world.sdf",
@@ -646,6 +681,7 @@ def run(req: EpisodeRequest) -> dict:
             f"map:={map_dir / 'map.yaml'}",
             f"params_file:={params_path}",
         ])
+        nav2_started = True
 
         perception_enabled = bool(system.get("perception", {}).get("enabled"))
         perception_input_topic = (
@@ -826,6 +862,15 @@ def run(req: EpisodeRequest) -> dict:
             monitor.stop()  # noqa: F821
         except Exception:  # noqa: BLE001
             measurements = None
+        try:
+            if nav2_started and rclpy.ok() and not shutdown_nav2_lifecycle(
+                monitor, NAV2_SHUTDOWN_TIMEOUT_S  # noqa: F821
+            ):
+                with (log_dir / "controller.log").open("a") as fh:
+                    fh.write("Nav2 lifecycle shutdown failed; using signal fallback\n")
+        except Exception as exc:  # noqa: BLE001
+            with (log_dir / "controller.log").open("a") as fh:
+                fh.write(f"Nav2 lifecycle shutdown error: {exc}; using signal fallback\n")
         try:
             executor.shutdown()  # noqa: F821
             monitor.destroy_node()  # noqa: F821
