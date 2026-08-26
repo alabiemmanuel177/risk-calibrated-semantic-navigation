@@ -48,6 +48,7 @@ NAV2_READY_TIMEOUT_S = 90.0
 NAV2_SHUTDOWN_TIMEOUT_S = 15.0
 NAV2_SHUTDOWN_SETTLE_S = 2.0
 NAV2_PROCESS_EXIT_TIMEOUT_S = 8.0
+SIM_BRIDGE_EXIT_TIMEOUT_S = 5.0
 PREFLIGHT_TIMEOUT_S = 90.0
 AMCL_TIMEOUT_S = 60.0
 
@@ -385,6 +386,51 @@ def simulation_launch_command(map_id: str, start: dict,
     return command
 
 
+def _descendant_pids_matching(parent_pid: int, token: str) -> list[int]:
+    """Return live descendants whose command line contains ``token``."""
+    pending = [parent_pid]
+    seen = {parent_pid}
+    matches = []
+    while pending:
+        pid = pending.pop()
+        children = pathlib.Path(f"/proc/{pid}/task/{pid}/children")
+        try:
+            child_pids = [int(value) for value in children.read_text().split()]
+        except (FileNotFoundError, PermissionError, ValueError):
+            continue
+        for child_pid in child_pids:
+            if child_pid in seen:
+                continue
+            seen.add(child_pid)
+            pending.append(child_pid)
+            try:
+                command = pathlib.Path(f"/proc/{child_pid}/cmdline").read_bytes()
+                command_text = command.replace(b"\0", b" ").decode(errors="replace")
+            except (FileNotFoundError, PermissionError):
+                continue
+            if token in command_text:
+                matches.append(child_pid)
+    return sorted(matches)
+
+
+def shutdown_sim_bridges(parent_pid: int, timeout_s: float) -> tuple[int, int]:
+    """Stop simulator parameter bridges while Gazebo transport is still alive."""
+    bridge_pids = _descendant_pids_matching(parent_pid, "parameter_bridge")
+    for pid in bridge_pids:
+        try:
+            os.kill(pid, signal.SIGINT)
+        except ProcessLookupError:
+            pass
+
+    deadline = time.monotonic() + timeout_s
+    pending = set(bridge_pids)
+    while pending and time.monotonic() < deadline:
+        pending = {pid for pid in pending if pathlib.Path(f"/proc/{pid}").exists()}
+        if pending:
+            time.sleep(0.1)
+    return len(bridge_pids), len(bridge_pids) - len(pending)
+
+
 class Stack:
     """Owns every subprocess an episode starts, and guarantees they die with it."""
 
@@ -431,6 +477,14 @@ class Stack:
         for p in simulator_procs:
             if p.poll() is not None:
                 continue
+            bridge_count, clean_bridge_count = shutdown_sim_bridges(
+                p.pid, SIM_BRIDGE_EXIT_TIMEOUT_S
+            )
+            with (self.log_dir / "controller.log").open("a") as fh:
+                fh.write(
+                    "sim bridge shutdown "
+                    f"found={bridge_count} clean={clean_bridge_count}\n"
+                )
             try:
                 os.kill(p.pid, signal.SIGINT)
             except Exception:  # noqa: BLE001

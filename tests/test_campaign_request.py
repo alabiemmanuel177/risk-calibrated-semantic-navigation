@@ -1,5 +1,6 @@
 """Regression checks for immutable-manifest request construction."""
 import pathlib
+import signal
 import subprocess
 import sys
 import threading
@@ -17,7 +18,7 @@ from experiment_controller.run_campaign import (  # noqa: E402
 from experiment_controller.run_episode import (  # noqa: E402
     _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
     NAV2_LIFECYCLE_NODES, NAV2_PARAMETER_NODES, NAV2_SHUTDOWN_SETTLE_S,
-    Stack, enable_nav2_sim_time,
+    Stack, enable_nav2_sim_time, shutdown_sim_bridges,
     shutdown_nav2_lifecycle, source_tree_dirty, wait_for_lifecycle_active,
     wait_for_nav2_active,
 )
@@ -208,11 +209,32 @@ def test_stack_waits_for_nav2_exit_before_signalling_simulator(tmp_path, monkeyp
     monkeypatch.setattr(
         "experiment_controller.run_episode.time.sleep", lambda _seconds: None,
     )
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.shutdown_sim_bridges",
+        lambda pid, _timeout: (events.append(f"bridge_shutdown_{pid}") or (1, 1)),
+    )
 
     stack.shutdown()
 
     assert events.index("nav2_exited") < events.index("signal_10")
+    assert events.index("bridge_shutdown_10") < events.index("signal_10")
     assert not any(event.startswith("group_signal_") for event in events)
+
+
+def test_sim_bridge_shutdown_signals_bridge_before_parent_cleanup(monkeypatch):
+    signals = []
+    monkeypatch.setattr(
+        "experiment_controller.run_episode._descendant_pids_matching",
+        lambda parent, token: [41] if (parent, token) == (10, "parameter_bridge") else [],
+    )
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.os.kill",
+        lambda pid, sig: signals.append((pid, sig)),
+    )
+    monkeypatch.setattr(pathlib.Path, "exists", lambda _path: False)
+
+    assert shutdown_sim_bridges(10, 1.0) == (1, 1)
+    assert signals == [(41, signal.SIGINT)]
 
 
 def test_subprocess_command_preserves_manifest_identity():
