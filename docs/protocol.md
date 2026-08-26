@@ -717,6 +717,15 @@ claim. Already-running siblings may finish and are retained. Any later resumptio
 claim only incomplete `pilot_v1_14` keys under a prospectively committed recovery rule;
 it may never merge v1.9 rows. G6 and protected test outcomes remain untouched.
 
+The one permitted smoke subsequently produced six exact schema-valid successes with
+complete measurement-v2 telemetry and healthy clock, scan and semantic-output gates.
+Two `collision_monitor` processes then received SIGSEGV after supervisor SIGINT during
+post-success teardown. These events match the previously documented Nav2 shutdown
+defect and did not alter either success row, but the committed v1.14 lock forbids
+process death without a teardown exception. The criterion therefore fails literally.
+All six rows are preserved; no smoke cell is rerun or replaced; v1.14 is closed; and
+`pilot_v1_14` is not generated or executed.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after freezing the prospective v1.14 fresh-pilot path.
+Last updated: 2026-08-26, after the one v1.14 transport smoke failed admission.
 The protocol-v1.14 implementation has 171 Python tests passing. It retains the v1.12
 startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
 worker middleware contract inside the campaign controller. At the preceding
@@ -21,7 +21,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED BUT NOT ADMITTED. `pilot_v1_9` and v1.13 remain permanently stopped. Protocol v1.14 prospectively permits one new six-worker development smoke; only an all-six pass may admit a zero-reuse fresh `pilot_v1_14`. |
+| G5 pilot | STOPPED. v1.14 produced 6/6 schema-valid successes with complete telemetry and healthy clock/scan gates, but two `collision_monitor` processes received SIGSEGV during post-success teardown. The literal no-process-death rule fails; no cell may be rerun or replaced and `pilot_v1_14` may not start. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -223,9 +223,13 @@ that cannot be traced to a commit is not evidence.
 1. Preserve the failed v1.13 smoke and its five invalid rows. Do not rerun or replace a
    smoke cell, claim any incomplete `pilot_v1_9` key, or merge an old pilot row into a
    new campaign.
-2. Commit the exact v1.14 six-cell admission manifest and lock, then run it once. If any
-   criterion fails, stop G5. If all six pass, freeze and start the zero-reuse balanced
-   `pilot_v1_14` with six workers. G6 and protected outcomes remain untouched.
+2. Preserve the six successful v1.14 smoke rows. Its literal process-death criterion
+   failed on two post-success teardown SIGSEGVs, so do not rerun or replace a cell and
+   do not generate, freeze or start `pilot_v1_14`.
+3. Decide whether to end G5 with the incomplete engineering evidence or prospectively
+   approve a new protocol whose admission semantics explicitly distinguish in-episode
+   process death from the already documented post-success Nav2 teardown defect. G6 and
+   protected outcomes remain untouched.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because
@@ -364,6 +368,18 @@ A polluted-environment regression failed before the fix and passes after it; a f
 live check through the fixed function passed all six clocks and scans. Protocol v1.14
 therefore permits one new, separately locked admission smoke before a zero-reuse fresh
 pilot. Evidence is in `results/derived/clock_transport_diagnosis_v1_14.json`.
+
+The separately committed v1.14 smoke then ran all six fixed cells exactly once at
+commit `a7d8de0`. All six were unique schema-valid successes with measurement-v2
+perception fields complete, scan counts 588-1,142, and no clock, semantic-output,
+lifecycle or action-acknowledgement failure. Cleanup emptied domains 60-65, matching
+processes and the transient bag root. Two `collision_monitor` processes nevertheless
+received SIGSEGV after the supervisor sent teardown SIGINT following their immutable
+success rows. Although this is the previously documented teardown-only Nav2 defect,
+the v1.14 lock says `forbid_process_death=true` without an exception. Applied literally,
+admission fails: preserve the six rows, do not rerun or replace a cell, and do not start
+`pilot_v1_14`. Evidence is in
+`results/derived/worker_transport_smoke_v1_14.json`.
 
 The v1.5 treatment run then demonstrated the fail-stop guard: after 20 immutable,
 non-invalid rows, the next child measured a positive sub-0.00005 m LiDAR return that

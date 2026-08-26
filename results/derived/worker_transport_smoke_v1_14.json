@@ -1,0 +1,74 @@
+{
+  "protocol_version": "1.14",
+  "campaign": "rcn_v1_14_worker_transport_smoke",
+  "execution_commit_sha": "a7d8de0e2352acc8e9c8b17b2453a65b730812d7",
+  "manifest": "manifests/worker_transport_smoke_v1_14.csv",
+  "manifest_sha256": "ae6d3f482a257ca8cedfa3ab9c9145705b93e22d86a03caf91fa90d044f93547",
+  "protected_data_accessed": false,
+  "attempts_per_cell": 1,
+  "reruns_or_replacements": 0,
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "supervisor_exit_code": 0,
+  "effective_episodes_per_hour": 143,
+  "validation": {
+    "exact_unique_rows": 6,
+    "schema_valid": true,
+    "duplicates": 0,
+    "raw_invalid": 0,
+    "posthoc_external_exclusions": 0,
+    "terminal_states": {"success": 6},
+    "measurement_versions": ["2.0"],
+    "perception_fields_complete": true,
+    "scan_count_range": [588, 1142],
+    "manifest_hash_matches": true,
+    "commit_sha_matches_execution_lock": true,
+    "frozen_preflight_clock_gate_passed_for_every_success": true,
+    "semantic_output_rate_gate_passed_for_every_success": true,
+    "lifecycle_rejections": 0,
+    "action_acknowledgement_timeouts": 0,
+    "preflight_failures": 0
+  },
+  "rows": [
+    {"seed": 1100, "run_id": "06adfc99-c6a7-4ab5-a4da-a61f44420caf", "duration_s": 72.251, "scan_count": 588},
+    {"seed": 1101, "run_id": "7c2b8899-1002-4951-b121-7fd09a54ea50", "duration_s": 85.541, "scan_count": 711},
+    {"seed": 1102, "run_id": "5c9c44f1-afb6-4a79-b5fe-e89f508b2fe0", "duration_s": 86.564, "scan_count": 725},
+    {"seed": 1103, "run_id": "7205ebf1-aca3-4eaa-88c9-b4036b228ba0", "duration_s": 109.427, "scan_count": 938},
+    {"seed": 1104, "run_id": "a04b0660-74bd-4c9e-8c26-a5cbc3934fbc", "duration_s": 129.363, "scan_count": 1142},
+    {"seed": 1105, "run_id": "0d4e21a1-7251-48eb-b3a5-16ce21e4c8a1", "duration_s": 84.373, "scan_count": 693}
+  ],
+  "process_death_criterion": {
+    "required": "forbid_process_death=true",
+    "passed": false,
+    "observed_count": 2,
+    "events": [
+      {
+        "worker": 0,
+        "seed": 1100,
+        "process": "collision_monitor",
+        "exit_code": -11,
+        "phase": "teardown_after_success",
+        "preceded_by_supervisor_sigint": true,
+        "launch_log_sha256": "f8dbe5f84914c3e5eafc6728acfe8cbcc2f1af175ca931619ef4fd09a6981add"
+      },
+      {
+        "worker": 5,
+        "seed": 1105,
+        "process": "collision_monitor",
+        "exit_code": -11,
+        "phase": "teardown_after_success",
+        "preceded_by_supervisor_sigint": true,
+        "launch_log_sha256": "01e8bc574b9cdfd270be85f0217df7305bb7870a05d8c859f266233d7936e2df"
+      }
+    ],
+    "interpretation": "These match the previously documented Nav2 teardown-only defect and did not affect either immutable success row. The v1.14 lock nevertheless forbids process death without a teardown exception, so the criterion is applied literally and admission fails."
+  },
+  "cleanup": {
+    "ros_domains_60_65_empty": true,
+    "matching_host_processes": 0,
+    "transient_bag_root_empty": true,
+    "running_containers": 0
+  },
+  "admission_passed": false,
+  "disposition": "Preserve all six successful smoke rows; never rerun or replace a smoke cell; close v1.14; do not generate, freeze or execute pilot_v1_14."
+}
