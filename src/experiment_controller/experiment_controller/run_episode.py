@@ -331,6 +331,24 @@ def episode_deadline_reached(sim_elapsed_s: float, wall_elapsed_s: float,
             or wall_elapsed_s >= WALL_TIMEOUT_FACTOR * timeout_s)
 
 
+def make_monitor_executor():
+    """The evaluation monitor's executor.
+
+    Profiling under six-worker paced load showed the largest single CPU consumer
+    was not simulation or navigation but rclpy's SingleThreadedExecutor rebuilding
+    its wait set for every message across the monitor's high-rate evaluation
+    subscriptions.  The C++-backed EventsExecutor removes that per-message cost.
+    It is experimental in Jazzy, so fall back cleanly when absent; the choice is
+    recorded in the controller log for provenance.
+    """
+    try:
+        from rclpy.experimental.events_executor import EventsExecutor
+        return EventsExecutor()
+    except ImportError:
+        from rclpy.executors import SingleThreadedExecutor
+        return SingleThreadedExecutor()
+
+
 def nav2_bringup_ready(nav_client, monitor, timeout_s: float) -> str | None:
     """Return None when Nav2 is fully up, else which bringup stage failed.
 
@@ -903,7 +921,9 @@ def run(req: EpisodeRequest) -> dict:
             perception_enabled=perception_enabled,
             perception_input_topic=perception_input_topic,
         )
-        executor = SingleThreadedExecutor()
+        executor = make_monitor_executor()
+        (log_dir / "controller.log").open("a").write(
+            f"monitor executor: {type(executor).__name__}\n")
         executor.add_node(monitor)
         spin = threading.Thread(target=executor.spin, daemon=True)
         spin.start()

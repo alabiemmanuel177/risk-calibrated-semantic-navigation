@@ -71,6 +71,11 @@ def worker_environment(worker_index: int, domain_base: int, campaign: str) -> di
         "GZ_PARTITION": worker_id,
         "ROS_LOG_DIR": f"/tmp/rcn_ros_logs/{worker_id}",
         "GZ_HOMEDIR": f"/tmp/rcn_gz/{worker_id}",
+        # Megabyte-scale image buffers sit above glibc's default mmap threshold, so
+        # every message can cost a fresh mmap + zero-fill.  Keep them on the heap
+        # and bound arena sprawl across the many DDS threads.
+        "MALLOC_MMAP_THRESHOLD_": "134217728",
+        "MALLOC_ARENA_MAX": "4",
     })
     pathlib.Path(environment["ROS_LOG_DIR"]).mkdir(parents=True, exist_ok=True)
     pathlib.Path(environment["GZ_HOMEDIR"]).mkdir(parents=True, exist_ok=True)

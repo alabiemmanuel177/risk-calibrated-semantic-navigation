@@ -127,8 +127,12 @@ class EpisodeMonitor(Node):
             PoseWithCovarianceStamped, "/amcl_pose", self._on_amcl, RELIABLE_QOS)
         self.create_subscription(LaserScan, "/scan", self._on_scan, SENSOR_QOS)
         if self._perception is not None:
+            # Raw subscription: the input stream is only counted for the
+            # missed-frame denominator, so deserializing each ~1 MB image into a
+            # Python message is pure waste under paced load.
             self.create_subscription(
-                Image, perception_input_topic, self._on_perception_input, SENSOR_QOS
+                Image, perception_input_topic, self._on_perception_input, SENSOR_QOS,
+                raw=True,
             )
             for topic, kind in (
                 ("/semantic/probabilities", "probabilities"),
@@ -255,7 +259,16 @@ class EpisodeMonitor(Node):
                 self._near_clearance = True
 
     @staticmethod
-    def _image_array(message: Image, channels: int = 1) -> np.ndarray:
+    def _image_array(message: Image, channels: int = 1,
+                     stride: tuple[int, int] = (1, 1)) -> np.ndarray:
+        """Decode an evaluation image, subsampling by ``stride`` BEFORE copying.
+
+        Striding on the zero-copy view first means a full-resolution label frame
+        costs one small strided copy instead of a megabyte-scale copy that is then
+        mostly discarded.  ``stride=(1, 1)`` reproduces the original behaviour
+        bit-for-bit; any other stride selects exactly the pixels the caller would
+        have kept anyway.
+        """
         encoding = message.encoding.lower()
         if encoding in {"rgb8", "bgr8", "8uc3"}:
             dtype, actual_channels = np.uint8, 3
@@ -272,12 +285,14 @@ class EpisodeMonitor(Node):
         rows = raw.reshape(int(message.height), row_values)
         values = rows[:, : int(message.width) * actual_channels]
         if actual_channels == 1:
-            return values.reshape(int(message.height), int(message.width)).copy()
-        return values.reshape(
+            view = values.reshape(int(message.height), int(message.width))
+            return view[:: stride[0], :: stride[1]].copy()
+        view = values.reshape(
             int(message.height), int(message.width), actual_channels
-        ).copy()
+        )
+        return view[:: stride[0], :: stride[1]].copy()
 
-    def _on_perception_input(self, _message: Image) -> None:
+    def _on_perception_input(self, _message: bytes) -> None:
         with self._lock:
             if self._active and self._perception is not None:
                 self._perception.observe_input()
@@ -323,18 +338,24 @@ class EpisodeMonitor(Node):
         probabilities = self._image_array(messages["probabilities"], channels=6)
         uncertainty = self._image_array(messages["uncertainty"])
         latency = float(self._image_array(messages["latency"])[0, 0])
-        labels = self._image_array(messages["labels"])
+        target_h, target_w = probabilities.shape[:2]
+        label_h = int(messages["labels"].height)
+        label_w = int(messages["labels"].width)
+        if (label_h, label_w) != (target_h, target_w):
+            if label_h % target_h or label_w % target_w:
+                raise ValueError("semantic labels cannot be aligned to inference output")
+            label_stride = (label_h // target_h, label_w // target_w)
+        else:
+            label_stride = (1, 1)
+        # Subsample on the zero-copy view; the channel-agreement guard then runs on
+        # exactly the pixels the metrics consume.
+        labels = self._image_array(messages["labels"], stride=label_stride)
         if labels.ndim == 3:
             if not np.array_equal(labels[..., 0], labels[..., 1]) or not np.array_equal(
                 labels[..., 0], labels[..., 2]
             ):
                 raise ValueError("Gazebo semantic label channels disagree")
             labels = labels[..., 0]
-        target_h, target_w = probabilities.shape[:2]
-        if labels.shape != (target_h, target_w):
-            if labels.shape[0] % target_h or labels.shape[1] % target_w:
-                raise ValueError("semantic labels cannot be aligned to inference output")
-            labels = labels[:: labels.shape[0] // target_h, :: labels.shape[1] // target_w]
         self._perception.observe(probabilities, labels, uncertainty, latency)
 
     def _on_contact(self, msg) -> None:
