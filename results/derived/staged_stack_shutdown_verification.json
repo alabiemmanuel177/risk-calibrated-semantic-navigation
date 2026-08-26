@@ -1,0 +1,42 @@
+{
+  "campaign": "staged_stack_shutdown_verification",
+  "purpose": "development-only engineering verification; never reusable as admission, pilot, analysis or claim data",
+  "manifest_sha256": "d717a267ccb847f2e8e80b168955012220e56efd3e757cc65a6df04c55e187e2",
+  "execution_commit_sha": "d2e2d1d",
+  "protected_data_accessed": false,
+  "attempts": 6,
+  "schema_valid_rows": 6,
+  "terminal_successes": 6,
+  "measurement_version_2_rows": 6,
+  "complete_perception_rows": 6,
+  "scan_count_range": [343, 403],
+  "lifecycle_navigation_shutdown_successes": 6,
+  "lifecycle_localization_shutdown_successes": 6,
+  "post_lifecycle_settle_s": 2.0,
+  "nav2_exit_preceded_simulator_signal": true,
+  "workers_with_process_death_signatures": 6,
+  "process_death_signatures": 73,
+  "process_death_exit_code": -2,
+  "failed_termination_signatures": 0,
+  "ros_domains_empty_after_cleanup": true,
+  "study_processes_empty_after_cleanup": true,
+  "transient_bag_root_empty_after_cleanup": true,
+  "run_outcomes": [
+    {"seed": 1320, "run_id": "3636b57a-72c7-4e8f-b7cb-c398df4b33b2", "terminal_state": "success", "scan_count": 398},
+    {"seed": 1321, "run_id": "d275ae9e-9dc6-4332-bd8a-6b29034f6c48", "terminal_state": "success", "scan_count": 403},
+    {"seed": 1322, "run_id": "76543913-f49f-4233-8d1a-a3958fd43319", "terminal_state": "success", "scan_count": 367},
+    {"seed": 1323, "run_id": "9230fd95-bcd4-4554-bc6e-97f35350a3ab", "terminal_state": "success", "scan_count": 343},
+    {"seed": 1324, "run_id": "ddce9437-4bb2-42bc-bd7b-0e79f68b7e12", "terminal_state": "success", "scan_count": 374},
+    {"seed": 1325, "run_id": "b5205c28-a7d4-4f42-86ad-88ddf16d1986", "terminal_state": "success", "scan_count": 368}
+  ],
+  "admission": "failed",
+  "reason": "Nav2 exited before simulation was signalled, but Stack still sent SIGINT to the entire Nav2 process group. This reaches the ros2 launch parent and all children, after which launch forwards SIGINT to the children a second time. Five workers logged 14 exits at -2 and one logged three localization exits at -2.",
+  "followup_diagnosis": {
+    "change": "send SIGINT only to each ros2 launch parent and let launch coordinate child shutdown",
+    "development_workers": 6,
+    "lifecycle_service_calls_successful": 12,
+    "workers_with_death_signatures": 0,
+    "result_rows_written": 0
+  },
+  "stopping_rule_applied": "All six fixed cells were attempted exactly once. No cell will be rerun or replaced; no protocol admission may start from this result."
+}
