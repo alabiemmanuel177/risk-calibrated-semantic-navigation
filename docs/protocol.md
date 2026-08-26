@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.16
+**Protocol version:** 1.17
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -821,6 +821,39 @@ The frozen rule forbids every process death, so admission fails literally. All s
 are preserved; none may be rerun or replaced; v1.16 is closed; and `pilot_v1_16` is not
 generated or started. Protected data remain untouched.
 
+### Bridge-first simulator-shutdown amendment (v1.17, 2026-08-26)
+
+Protocol v1.16 remains closed and its six successful admission rows are preserved
+without rerun, replacement or reclassification. The subsequent bridge-first and
+extended-grace verification rows are development-only engineering evidence and may not
+enter admission, pilot analysis or claims.
+
+The simulator teardown now locates the launch-owned `parameter_bridge`, sends one
+SIGINT while Gazebo transport remains alive, waits up to five seconds for its clean
+exit, records exactly how many bridges were found and stopped, and only then signals
+the simulator launch parent. Gazebo has a bounded 15-second SIGINT grace; the controller
+retains a 20-second hard fallback. A six-worker simulator-only diagnosis and a separate
+six-worker real episode verification both produced zero deaths and zero failed-
+termination escalations. In the real-path verification, every worker recorded exactly
+one bridge found and cleanly stopped plus 18 clean process exits. All 175 tests pass.
+
+Exactly one new admission attempt is permitted after its manifest and execution lock
+are separately committed. It contains S3, `dev_02`, route `dev_02_r0`, texture severity
+2, seeds 1500-1505, workers/domains 60-65 and one attempt per cell. Admission requires
+six exact unique schema-valid successes, complete measurement-v2 perception, positive
+scan counts, healthy frozen clock and semantic-output gates, exactly one bridge found
+and cleanly stopped per worker, zero process-death and failed-termination signatures,
+no lifecycle rejection or action-acknowledgement timeout, clean domains/processes and
+an empty admission bag root. Any failed criterion closes v1.17; no cell may be repeated
+or replaced.
+
+If and only if admitted, generate and freeze a wholly fresh balanced campaign named
+`pilot_v1_17` with the unchanged 3,648-cell design, new result and bag roots, zero reused
+rows, exactly six workers and the first-invalid fail-stop supervisor. Its manifest and
+execution lock must be committed before its first cell. A later recovery may claim only
+incomplete `pilot_v1_17` keys under a separately prospective committed rule. G6 and
+protected test data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1188,6 +1221,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.14 | 26 Aug 2026 | Issued | Pin worker middleware inside the controller and require one finite admission before a zero-reuse fresh pilot. |
 | 1.15 | 26 Aug 2026 | Issued | Prospectively classify the exact post-success collision-monitor teardown defect and require one new finite admission. |
 | 1.16 | 26 Aug 2026 | Issued | Fix duplicate launch-group SIGINT, require zero teardown deaths and permit one fresh finite admission before a zero-reuse pilot. |
+| 1.17 | 26 Aug 2026 | Issued | Stop the simulator bridge before Gazebo, extend its bounded grace and require one zero-death admission before a zero-reuse pilot. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 

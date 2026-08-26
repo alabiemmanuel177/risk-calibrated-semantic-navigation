@@ -1,7 +1,7 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after the one v1.16 admission failed its zero-death rule.
-The protocol-v1.16 implementation has 173 Python tests passing. It retains the v1.12
+Last updated: 2026-08-26, after bridge-first simulator teardown passed its final six-worker verification.
+The protocol-v1.17 implementation has 175 Python tests passing. It retains the v1.12
 startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
 worker middleware contract inside the campaign controller. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
@@ -21,7 +21,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | STOPPED. v1.16 produced 6/6 complete successes and clean Nav2 teardown, but one simulator `parameter_bridge` aborted at `-6` after supervisor SIGINT. The zero-death lock therefore fails; no admission cell may be rerun or replaced and `pilot_v1_16` may not start. |
+| G5 pilot | READY FOR ONE v1.17 ADMISSION. Bridge-first simulator teardown and bounded Gazebo grace passed 6/6 real-path workers with exact bridge markers, zero deaths/escalations and 18 clean exits each. One new `dev_02_r0`, seeds 1500-1505 admission precedes any fresh pilot. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -229,10 +229,10 @@ that cannot be traced to a commit is not evidence.
 3. Preserve all six successful v1.15 smoke rows. Three signal-driven exits in processes
    other than `collision_monitor` fall outside its exact prospective exception, so do
    not rerun or replace a cell and do not generate, freeze or start `pilot_v1_15`.
-4. Preserve the six successful v1.16 admission rows. Do not rerun or replace them and
-   do not generate or start `pilot_v1_16`. Further progress requires a prospective
-   simulator-bridge teardown repair and wholly new admission. G6 and protected outcomes
-   remain untouched.
+4. Preserve the six successful but non-admitting v1.16 rows. Commit the exact v1.17
+   admission manifest and lock, then run its six fixed cells once. Only a complete pass
+   permits a separately frozen zero-reuse `pilot_v1_17`; failure permits no retry or
+   replacement. G6 and protected outcomes remain untouched.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because
