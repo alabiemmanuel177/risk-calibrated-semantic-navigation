@@ -29,6 +29,14 @@ class GaussianPixelModel:
     def __init__(self, means: np.ndarray, variances: np.ndarray):
         self.means = np.asarray(means, dtype=np.float32)
         self.variances = np.asarray(variances, dtype=np.float32)
+        # Expand the diagonal-Gaussian quadratic once at model load.  The live node
+        # evaluates the same RGB-D frame for every ensemble member, so constructing a
+        # (..., classes, features) delta tensor per member wastes memory bandwidth.
+        self._precision = np.reciprocal(self.variances)
+        self._linear = self.means * self._precision
+        self._constant = np.sum(
+            self.means * self._linear + np.log(self.variances), axis=-1
+        )
 
     @classmethod
     def fit(cls, images: np.ndarray, labels: np.ndarray, n_classes: int = 6,
@@ -47,10 +55,14 @@ class GaussianPixelModel:
         return cls(np.stack(means), np.stack(variances))
 
     def logits(self, images: np.ndarray) -> np.ndarray:
-        feats = pixel_features(images)
-        delta = feats[..., None, :] - self.means
-        return -0.5 * np.sum(
-            delta * delta / self.variances + np.log(self.variances), axis=-1
+        return self.logits_from_features(pixel_features(images))
+
+    def logits_from_features(self, features: np.ndarray) -> np.ndarray:
+        """Evaluate precomputed pixel features without a class-sized delta tensor."""
+        return -0.5 * (
+            np.square(features) @ self._precision.T
+            - 2.0 * features @ self._linear.T
+            + self._constant
         )
 
     def save(self, path: str | pathlib.Path) -> pathlib.Path:
@@ -74,7 +86,13 @@ def softmax(logits: np.ndarray, temperature: float = 1.0) -> np.ndarray:
 
 def ensemble_predict(models: list[GaussianPixelModel], images: np.ndarray,
                      temperature: float = 1.0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    members = np.stack([softmax(m.logits(images), temperature) for m in models])
+    # Feature extraction includes chromaticity and a coordinate grid.  It depends only
+    # on the image, not the ensemble member, so compute it once per live frame.
+    features = pixel_features(images)
+    members = np.stack([
+        softmax(model.logits_from_features(features), temperature)
+        for model in models
+    ])
     mean = members.mean(axis=0)
     entropy = -np.sum(mean * np.log(np.maximum(mean, 1e-9)), axis=-1)
     member_entropy = -np.sum(members * np.log(np.maximum(members, 1e-9)), axis=-1)

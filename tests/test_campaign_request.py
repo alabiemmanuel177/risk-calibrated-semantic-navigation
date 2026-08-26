@@ -17,7 +17,8 @@ from experiment_controller.run_campaign import (  # noqa: E402
     worker_environment,
 )
 from experiment_controller.run_episode import (  # noqa: E402
-    _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
+    _archive_failure_bag, _bag_paths, _bag_retained_path, _gpu,
+    _parse_rocm_product_csv, _preserve_lidar_precision,
     NAV2_LIFECYCLE_NODES, NAV2_PARAMETER_NODES, NAV2_SHUTDOWN_SETTLE_S,
     Stack, enable_nav2_sim_time, shutdown_sim_bridges,
     shutdown_nav2_lifecycle, source_tree_dirty, wait_for_lifecycle_active,
@@ -367,6 +368,27 @@ def test_external_bag_root_preserves_repository_archive_path(monkeypatch):
     active, archive = _bag_paths("run-123")
     assert active == pathlib.Path("/mnt/ssd/rcn-test-bags/run-123")
     assert archive == ROOT / "results" / "bags" / "run-123"
+
+
+def test_failure_bag_can_move_from_active_scratch_to_durable_archive(tmp_path):
+    active = tmp_path / "scratch" / "run-123"
+    retained = tmp_path / "archive" / "run-123"
+    active.mkdir(parents=True)
+    (active / "data.mcap").write_bytes(b"immutable bag")
+
+    _archive_failure_bag(active, retained)
+
+    assert not active.exists()
+    assert (retained / "data.mcap").read_bytes() == b"immutable bag"
+
+
+def test_external_failure_archive_is_separate_from_active_scratch(monkeypatch):
+    monkeypatch.setenv("RCN_BAG_ROOT", "/nvme/rcn-scratch")
+    monkeypatch.setenv("RCN_BAG_ARCHIVE_ROOT", "/mnt/ssd/rcn-archive")
+    active, _link = _bag_paths("run-123")
+    assert _bag_retained_path("run-123", active) == pathlib.Path(
+        "/mnt/ssd/rcn-archive/run-123"
+    )
 
 
 def test_external_bag_root_rejects_relative_or_root_path(monkeypatch):

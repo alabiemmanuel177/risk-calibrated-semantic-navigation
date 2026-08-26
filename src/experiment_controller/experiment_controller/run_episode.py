@@ -20,12 +20,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import errno
 import hashlib
 import json
 import math
 import os
 import pathlib
 import signal
+import shutil
 import socket
 import subprocess
 import sys
@@ -212,6 +214,41 @@ def _bag_paths(run_id: str) -> tuple[pathlib.Path, pathlib.Path]:
     if not root.is_absolute() or root == pathlib.Path("/"):
         raise ValueError("RCN_BAG_ROOT must be an absolute non-root directory")
     return root / run_id, archive
+
+
+def _bag_retained_path(run_id: str, active: pathlib.Path) -> pathlib.Path:
+    """Return the durable failure-bag path, optionally separate from active scratch."""
+    external = os.environ.get("RCN_BAG_ARCHIVE_ROOT")
+    if not external:
+        return active
+    if not os.environ.get("RCN_BAG_ROOT"):
+        raise ValueError("RCN_BAG_ARCHIVE_ROOT requires an active RCN_BAG_ROOT")
+    root = pathlib.Path(external)
+    if not root.is_absolute() or root == pathlib.Path("/"):
+        raise ValueError("RCN_BAG_ARCHIVE_ROOT must be an absolute non-root directory")
+    return root / run_id
+
+
+def _archive_failure_bag(active: pathlib.Path, retained: pathlib.Path) -> None:
+    """Move a closed failure bag to durable storage, atomically at the destination."""
+    if active == retained:
+        return
+    retained.parent.mkdir(parents=True, exist_ok=True)
+    if retained.exists() or retained.is_symlink():
+        raise FileExistsError(f"refusing to replace retained failure bag {retained}")
+    try:
+        os.replace(active, retained)
+        return
+    except OSError as exc:
+        if exc.errno != errno.EXDEV:
+            raise
+
+    partial = retained.with_name(f".{retained.name}.partial")
+    if partial.exists() or partial.is_symlink():
+        raise FileExistsError(f"incomplete failure-bag archive already exists: {partial}")
+    shutil.copytree(active, partial)
+    os.replace(partial, retained)
+    shutil.rmtree(active)
 
 
 def _sha256_file(p: pathlib.Path) -> str:
@@ -685,6 +722,7 @@ def run(req: EpisodeRequest) -> dict:
         out_dir = REPO / out_dir
     log_dir = REPO / "results" / "logs" / run_id
     bag_dir, bag_archive_dir = _bag_paths(run_id)
+    bag_retained_dir = _bag_retained_path(run_id, bag_dir)
 
     stack = Stack(log_dir)
     terminal = "invalid"
@@ -1092,13 +1130,15 @@ def run(req: EpisodeRequest) -> dict:
     # Retention policy: keep every failure bag, discard successful ones unless asked.
     if req.record_bag and success and not req.keep_bag_on_success and bag_dir.exists():
         subprocess.run(["rm", "-rf", str(bag_dir)], check=False)
-    elif req.record_bag and bag_dir.exists() and bag_dir != bag_archive_dir:
-        # Failure bags stay on the dedicated campaign disk but retain the repository's
-        # stable lookup path.  The symlink is evidence metadata; it is never consumed by
-        # navigation and therefore cannot affect an episode outcome.
+    elif req.record_bag and bag_dir.exists():
+        # Active writes may use fast scratch while failures move to a larger durable
+        # archive after the recorder has closed.  The repository symlink is evidence
+        # metadata; it is never consumed by navigation or a later episode.
+        _archive_failure_bag(bag_dir, bag_retained_dir)
         bag_archive_dir.parent.mkdir(parents=True, exist_ok=True)
-        if not bag_archive_dir.exists() and not bag_archive_dir.is_symlink():
-            bag_archive_dir.symlink_to(bag_dir, target_is_directory=True)
+        if bag_archive_dir != bag_retained_dir \
+                and not bag_archive_dir.exists() and not bag_archive_dir.is_symlink():
+            bag_archive_dir.symlink_to(bag_retained_dir, target_is_directory=True)
 
     return summary.to_dict()
 
