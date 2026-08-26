@@ -1,0 +1,81 @@
+{
+  "campaign": "paced_six_worker_verification_v1_21",
+  "attempts": 6,
+  "unique_keys": 6,
+  "terminal_states": [
+    "planner_failure",
+    "success"
+  ],
+  "successes": 5,
+  "manifest_hash_rows": 6,
+  "measurement_version_2_rows": 6,
+  "complete_perception_rows": 6,
+  "positive_scan_rows": 6,
+  "scan_count_range": [
+    337,
+    666
+  ],
+  "duration_sim_s_range": [
+    33.593,
+    66.645
+  ],
+  "median_inference_latency_ms": 20.74208688735962,
+  "journal_claims": 7,
+  "journal_finishes": 7,
+  "achieved_rtf_range": [
+    1.196,
+    1.473
+  ],
+  "median_achieved_rtf": 1.3025,
+  "journal_first_claim_utc": "2026-08-26T15:52:07.885966+00:00",
+  "journal_last_finish_utc": "2026-08-26T15:53:39.201253+00:00",
+  "journal_wall_s": 91.315,
+  "effective_batch_throughput_episodes_per_hour": 236.5,
+  "episodes_with_bridge_found": 6,
+  "episodes_with_bridge_clean": 6,
+  "signatures": {
+    "process_death": 0,
+    "failed_termination": 0,
+    "lifecycle_rejection": 0,
+    "ack_timeout": 0,
+    "renderer": 0
+  },
+  "study_processes_after_cleanup": [],
+  "nvme_scratch_entries": [],
+  "sata_archive_entries": [
+    "/mnt/ssd/risk-calibrated-nav/bags/paced_six_worker_verification_v1_21/97119378-0329-4919-8b76-9b911535a179",
+    "/mnt/ssd/risk-calibrated-nav/bags/paced_six_worker_verification_v1_21/97119378-0329-4919-8b76-9b911535a179/metadata.yaml",
+    "/mnt/ssd/risk-calibrated-nav/bags/paced_six_worker_verification_v1_21/97119378-0329-4919-8b76-9b911535a179/97119378-0329-4919-8b76-9b911535a179_0.mcap"
+  ],
+  "spl_range": [
+    0.0,
+    1.0
+  ],
+  "collision_rows": 0,
+  "localisation_error_mean_m_max": 0.0496,
+  "protocol_version": "1.21",
+  "protocol_commit_sha": "07c254b",
+  "execution_commit_sha": "865e64b",
+  "manifest_sha256": "5221578334f77571f59f51790d771e1f058be98e48bfcacac9e05ea608d2086e",
+  "protected_data_accessed": false,
+  "admission": "failed",
+  "failed_gates": [
+    "exact_unique_rows (6 of 18: fail-stop after a refused claim)",
+    "required_terminal_state (seed 2103 planner_failure)",
+    "median_achieved_episode_rtf (1.30, gate >1.5)"
+  ],
+  "refused_claim": {
+    "seed": 2106,
+    "worker": 1,
+    "exit": 1,
+    "wall_s": 0.428,
+    "cause": "results/bag_scratch was not gitignored, so live MCAP recording by concurrent episodes made the tree dirty for the clean-tree guard of any episode starting mid-batch; masked in v1.20 by one-row-per-worker wave scheduling"
+  },
+  "fidelity_failure": {
+    "seed": 2103,
+    "run_id": "97119378-0329-4919-8b76-9b911535a179",
+    "mechanism": "controller_server missed its 20 Hz sim-time loop (5.2 Hz observed) under real_time_factor-3.0 aggregate demand of ~18 real-time equivalents on ~8 sustainable; Failed to make progress; goal aborted",
+    "bag_archived_to_sata": true
+  },
+  "disposition": "Per the locked stopping rule the six-worker verification fails, v1.21 closes, the conditional eight-worker set is forbidden and never ran, and no pilot starts under v1.21. All six rows, the refused-claim journal, both manifests and both locks are preserved; no cell may be rerun or replaced."
+}

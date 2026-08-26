@@ -1044,6 +1044,17 @@ zero reused engineering rows and the first-invalid fail-stop rule. No further
 performance, storage or concurrency amendment is permitted before G6. Protected data
 remain untouched.
 
+The six-worker verification fail-stopped after six cells at execution commit
+`865e64b` and v1.21 is closed. Two independent causes: `results/bag_scratch` was not
+gitignored, so concurrent live bags dirtied the tree for the first mid-batch episode
+start (masked in v1.20 by wave scheduling); and the real_time_factor-3.0 cap let six
+stacks demand ~18 real-time equivalents on a host sustaining ~8 with navigation,
+starving one controller into `planner_failure` (20 Hz loop measured at 5.2 Hz).
+Five successes, 236.5 episodes/hour effective, achieved RTF 1.20-1.47, clean
+teardown, and a correct NVMe-to-SATA failure-bag archival are preserved as
+engineering evidence. The conditional eight-worker set never ran and no `pilot_v1_21`
+starts. Protected data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
