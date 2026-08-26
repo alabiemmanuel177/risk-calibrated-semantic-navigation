@@ -1,0 +1,7 @@
+campaign_id,system_id,map_id,route_id,shortest_path_m,shift_family,severity,seed,shift_params_json
+rcn_v1_20_optimized_six_worker_verification,S3,dev_02,dev_02_r0,5.076,texture,2,1900,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1900,""severity"":2}"
+rcn_v1_20_optimized_six_worker_verification,S3,dev_02,dev_02_r0,5.076,texture,2,1901,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1901,""severity"":2}"
+rcn_v1_20_optimized_six_worker_verification,S3,dev_02,dev_02_r0,5.076,texture,2,1902,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1902,""severity"":2}"
+rcn_v1_20_optimized_six_worker_verification,S3,dev_02,dev_02_r0,5.076,texture,2,1903,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1903,""severity"":2}"
+rcn_v1_20_optimized_six_worker_verification,S3,dev_02,dev_02_r0,5.076,texture,2,1904,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1904,""severity"":2}"
+rcn_v1_20_optimized_six_worker_verification,S3,dev_02,dev_02_r0,5.076,texture,2,1905,"{""family"":""texture"",""material_set"":""unseen_high_contrast"",""seed"":1905,""severity"":2}"
