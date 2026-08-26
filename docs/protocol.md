@@ -854,6 +854,14 @@ execution lock must be committed before its first cell. A later recovery may cla
 incomplete `pilot_v1_17` keys under a separately prospective committed rule. G6 and
 protected test data remain untouched.
 
+The one permitted v1.17 admission subsequently passed every locked criterion: six
+exact schema-valid successes with complete measurement-v2 telemetry and healthy gates;
+exactly one bridge found and cleanly stopped per worker; zero process deaths, failed
+terminations, lifecycle rejections or action-acknowledgement timeouts; 18 clean process
+exits per worker; and empty domains, processes and bag root. The admission rows remain
+separate and are not pilot data. A separately committed `pilot_v1_17` manifest and lock
+may now be created under the rule above. Protected data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
