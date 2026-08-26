@@ -987,6 +987,16 @@ reused engineering rows and the first-invalid fail-stop rule. No further perform
 storage or concurrency amendment is permitted before G6. Protected data remain
 untouched.
 
+The six-worker verification ran its six cells exactly once at execution commit
+`265ef30` and passed every safety and measurement gate: 6/6 exact schema-valid
+successes, median inference latency 9.44 ms, one clean bridge per worker, zero
+forbidden signatures and clean scratch, archive, domains and processes. The
+throughput gate failed: 159 episodes/hour controller-observed and 161.9
+evidence-derived upper bound, both below the exclusive 166 bound. Per the stopping
+rule v1.20 is closed; the conditional eight-worker set never ran and no `pilot_v1_20`
+starts. All rows, manifests and locks are preserved without rerun or replacement.
+Protected data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
