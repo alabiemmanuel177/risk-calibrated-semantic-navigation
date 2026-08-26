@@ -1,0 +1,15 @@
+# Frozen simulation pacing (protocol v1.21).
+#
+# max_step_size is the stock Gazebo Harmonic default; only the wall-clock throttle
+# changes. real_time_factor caps how fast the simulator may run relative to wall
+# clock; 1.0 reproduces the pre-v1.21 real-time pacing and 0 means unthrottled.
+# The cap is deliberately finite so control-loop compute per simulated second stays
+# bounded and near-idle queues cannot sprint episodes at an unverified pace.
+#
+# Measured basis, 2026-08-26 on eao-workstation: one unthrottled sensor-complete
+# instance reached RTF 6.72; six concurrent instances reached RTF 2.67-2.71 each
+# (aggregate 16.1 simulated seconds per wall second, render-bound on the second
+# GPU at 96-100% busy, load 17/24 CPUs). Episode outcome invariance under this
+# pacing is verified by the protocol v1.21 fixed development cells.
+max_step_size: 0.001
+real_time_factor: 3.0

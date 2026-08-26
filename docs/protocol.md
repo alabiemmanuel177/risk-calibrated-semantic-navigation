@@ -997,6 +997,53 @@ rule v1.20 is closed; the conditional eight-worker set never ran and no `pilot_v
 starts. All rows, manifests and locks are preserved without rerun or replacement.
 Protected data remain untouched.
 
+### Simulation pacing and steady-state scheduling amendment (v1.21, 2026-08-26)
+
+Before any fresh pilot row existed, engineering benchmarks on scratch copies of the
+episode-generated dev_02 treatment world showed the simulator throttled at real-time
+factor 1.0 with large headroom: one unthrottled sensor-complete instance reached RTF
+6.72 and six concurrent instances 2.67-2.71 each (aggregate 16.1 simulated seconds
+per wall second, render-bound on the second GPU). The v1.20 failure analysis also
+showed one-row-per-worker admission batches measure a synchronized wave rather than
+the continuous claiming the campaign controller actually performs.
+
+Three committed source changes address this. `configs/sim/physics.yaml` freezes a
+pacing block (stock max_step_size 0.001, real_time_factor 3.0) that
+`prepare_shifted_world` injects into every generated episode world; pacing is
+provenance recorded through `world_sha256` and the configuration hash, never a
+treatment parameter. The episode timeout and `duration_s` are redefined in simulated
+seconds with a 2x wall backstop for a stalled simulator clock, so the frozen outcome
+definition is invariant to pacing; every episode emits a pacing evidence line. The
+campaign controller appends each claim and finish to an append-only per-campaign
+scheduling journal and reports steady-state rate, mean episode wall time and
+worker-slot utilization. No robot limit, sensor rate, Nav2 parameter, treatment
+definition, metric or retention rule changes; all quantities in simulated time are
+unchanged.
+
+Two development-only verification sets are fixed before either execution. First,
+exactly eighteen S3 `dev_02_r0` texture-severity-2 cells use seeds 2100-2117 on six
+workers and domains 60-65 with continuous claiming. Pass requires eighteen exact
+schema-valid successes, complete measurement-v2 fields, positive scans, median
+inference latency strictly below 30 ms, a scheduling journal holding one claim and
+one finish per cell, median achieved episode RTF strictly above 1.5, effective batch
+throughput strictly above 200 episodes/hour, one bridge found and cleanly stopped
+per episode, zero process death or failed termination, no lifecycle,
+acknowledgement or renderer signatures, clean domains and processes, empty NVMe
+scratch and empty SATA archive after cleanup.
+
+Only if six passes, exactly one eight-worker set runs with the same workload, new
+seeds 2200-2223 and domains 60-67. It must pass every corresponding gate and have
+unrounded effective throughput strictly greater than the optimized six-worker set.
+Both manifests and locks must be committed before the first six-worker cell. No cell
+may be rerun or replaced. If eight passes, select eight; if it fails, select the
+passing six; if six fails, v1.21 closes and no pilot starts.
+
+The selected count may then run a separately generated, checksummed and committed
+3,648-cell `pilot_v1_21` with fresh results, NVMe scratch and SATA archive roots,
+zero reused engineering rows and the first-invalid fail-stop rule. No further
+performance, storage or concurrency amendment is permitted before G6. Protected data
+remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

@@ -7,10 +7,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import hashlib
+import json
 import os
 import pathlib
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -87,17 +90,51 @@ def episode_command(row: dict, results_dir: pathlib.Path) -> list[str]:
     ]
 
 
+PACING_LINE = re.compile(
+    r"^pacing sim=(?P<sim>[0-9.]+)s wall=(?P<wall>[0-9.]+)s rtf=(?P<rtf>[0-9.]+)$"
+)
+
+
+def episode_pacing(stdout: str) -> dict | None:
+    """Extract the episode's simulated/wall pacing evidence, if it was printed."""
+    for line in stdout.splitlines():
+        match = PACING_LINE.match(line)
+        if match:
+            return {key: float(value) for key, value in match.groupdict().items()}
+    return None
+
+
 def run_parallel(rows: list[dict], results_dir: pathlib.Path, workers: int,
                  domain_base: int, campaign: str) -> int:
-    """Run an atomic work queue with fixed, isolated worker environments."""
+    """Run an atomic work queue with fixed, isolated worker environments.
+
+    Each worker claims its next row the moment it finishes one; there is no batch
+    barrier.  The append-only scheduling journal records every claim and finish with
+    wall timestamps so batch throughput can be decomposed into steady-state rate,
+    per-episode overhead and end-of-queue drain after the fact.
+    """
     work: queue.Queue[dict] = queue.Queue()
     for row in rows:
         work.put(row)
     progress_lock = threading.Lock()
+    journal_lock = threading.Lock()
+    journal_path = results_dir / f"scheduling_{campaign}.jsonl"
     completed = 0
+    episode_walls: list[float] = []
     started = time.time()
     failures: list[str] = []
     stop = threading.Event()
+
+    def journal(event: str, index: int, row: dict, **extra) -> None:
+        record = {
+            "event": event, "worker": index,
+            "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "route_id": row.get("route_id"), "seed": row.get("seed"),
+            "shift_family": row.get("shift_family"), "severity": row.get("severity"),
+            **extra,
+        }
+        with journal_lock, journal_path.open("a") as fh:
+            fh.write(json.dumps(record) + "\n")
 
     def worker(index: int) -> None:
         nonlocal completed
@@ -108,11 +145,17 @@ def run_parallel(rows: list[dict], results_dir: pathlib.Path, workers: int,
                 row = work.get_nowait()
             except queue.Empty:
                 return
+            journal("claim", index, row)
+            claim_started = time.time()
             result = subprocess.run(
                 episode_command(row, results_dir), env=environment,
                 capture_output=True, text=True,
             )
+            episode_wall = time.time() - claim_started
             wrote_row = any(line.startswith("wrote ") for line in result.stdout.splitlines())
+            journal("finish", index, row, exit=result.returncode,
+                    wrote_row=wrote_row, wall_s=round(episode_wall, 3),
+                    pacing=episode_pacing(result.stdout))
             if not wrote_row:
                 key = dict(zip(KEY, (row[name] for name in KEY)))
                 failures.append(
@@ -135,6 +178,7 @@ def run_parallel(rows: list[dict], results_dir: pathlib.Path, workers: int,
             with progress_lock:
                 if wrote_row:
                     completed += 1
+                    episode_walls.append(episode_wall)
                 rate = completed / max(time.time() - started, 1e-9)
                 eta = (len(rows) - completed) / rate if rate else float("inf")
                 print(
@@ -150,6 +194,15 @@ def run_parallel(rows: list[dict], results_dir: pathlib.Path, workers: int,
         thread.start()
     for thread in threads:
         thread.join()
+    wall = max(time.time() - started, 1e-9)
+    busy = sum(episode_walls)
+    print(
+        f"steady-state: {completed} episodes in {wall:.0f}s wall = "
+        f"{completed * 3600 / wall:.1f} ep/h; mean episode wall "
+        f"{busy / max(completed, 1):.1f}s; worker-slot utilization "
+        f"{busy / (wall * workers) * 100:.0f}%",
+        flush=True,
+    )
     if failures:
         print("PARALLEL CAMPAIGN STOPPED:\n" + "\n".join(failures), file=sys.stderr)
         return 1

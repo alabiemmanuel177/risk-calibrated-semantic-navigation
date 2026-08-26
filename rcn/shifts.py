@@ -157,7 +157,8 @@ def _base_world(root: pathlib.Path, map_id: str, destination: pathlib.Path) -> p
 
 
 def prepare_shifted_world(root: pathlib.Path, map_id: str, route: dict, family: str,
-                          severity: int, seed: int, destination: pathlib.Path) -> tuple[pathlib.Path | None, dict]:
+                          severity: int, seed: int, destination: pathlib.Path,
+                          physics: dict | None = None) -> tuple[pathlib.Path | None, dict]:
     """Return a deterministic, evaluation-labeled treatment world and parameters."""
     params = load_shift(root, family, severity)
     realised = {"family": family, "severity": severity, "seed": seed, **params}
@@ -167,6 +168,17 @@ def prepare_shifted_world(root: pathlib.Path, map_id: str, route: dict, family: 
     world = tree.getroot().find("world")
     if world is None:
         raise ValueError("SDF contains no world")
+    if physics is not None:
+        # Simulation pacing is provenance, not treatment: it is frozen in
+        # configs/sim/physics.yaml (hashed into the campaign lock) and reflected in
+        # world_sha256, so it is deliberately kept out of the realised shift
+        # parameters that must match the immutable manifest.
+        element = ET.SubElement(world, "physics",
+                                {"name": "rcn_pacing", "type": "dart"})
+        ET.SubElement(element, "max_step_size").text = repr(
+            float(physics["max_step_size"]))
+        ET.SubElement(element, "real_time_factor").text = repr(
+            float(physics["real_time_factor"]))
     _label_navigation_world(world)
     rng = np.random.default_rng(seed)
 

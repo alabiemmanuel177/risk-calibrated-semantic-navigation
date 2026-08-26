@@ -7,7 +7,10 @@ median inference latency 9.44 ms. v1.20 is closed by its stopping rule; the
 conditional eight-worker set never ran. The failure is a wave-measurement artifact:
 one-row-per-worker batches finish at the slowest episode's pace, while the campaign
 controller's continuous claiming delivers a higher steady-state rate on long
-manifests. The source retains the v1.12
+manifests. Protocol v1.21 now freezes measured simulator pacing (real_time_factor
+3.0, benchmarked RTF 6.72 single / 2.7 six-way unthrottled), simulated-time episode
+timeout and duration, and steady-state scheduling evidence, with fixed six-then-eight
+worker verification. The source retains the v1.12
 startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
 worker middleware contract inside the campaign controller. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
@@ -27,7 +30,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | STEADY-STATE VERIFICATION PENDING. v1.19 rejected eight and twelve workers; v1.20's six-worker verification passed all safety gates but failed its wave-measured throughput gate (159 vs >166 ep/h) and is closed. v1.21 fixes steady-state (multi-row-per-worker) verification before selecting a pilot count. |
+| G5 pilot | PACED STEADY-STATE VERIFICATION PENDING. v1.20 closed on its wave-measured throughput gate (159 vs >166 ep/h) with all safety gates passing. v1.21 freezes real-time-factor-3.0 pacing, simulated-time outcome definitions and steady-state 18/24-cell six-then-eight-worker verification before selecting a pilot count. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 

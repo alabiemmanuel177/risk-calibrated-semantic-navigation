@@ -46,6 +46,13 @@ from rcn.schema import EpisodeSummary  # noqa: E402
 from rcn.shifts import canonical_params, prepare_shifted_world  # noqa: E402
 
 SETTLE_S = 3.0
+# The episode timeout and duration_s are defined in SIMULATED seconds so that the
+# outcome definition is invariant to the frozen real-time-factor pacing.  The wall
+# backstop bounds a wedged simulator whose /clock has stalled: pacing never runs the
+# simulator slower than half of real time on an admitted worker count, so a healthy
+# episode always hits its simulated deadline first.
+WALL_TIMEOUT_FACTOR = 2.0
+PHYSICS_CONFIG = REPO / "configs" / "sim" / "physics.yaml"
 NAV2_READY_TIMEOUT_S = 90.0
 NAV2_SHUTDOWN_TIMEOUT_S = 15.0
 NAV2_SHUTDOWN_SETTLE_S = 2.0
@@ -296,6 +303,32 @@ def load_system_config(path: pathlib.Path) -> dict:
     for config_path in system_config_chain(path):
         result = _deep_merge(result, yaml.safe_load(config_path.read_text()))
     return result
+
+
+def load_physics_config() -> dict | None:
+    """Return the frozen simulation pacing, or None for stock real-time pacing."""
+    if not PHYSICS_CONFIG.exists():
+        return None
+    spec = yaml.safe_load(PHYSICS_CONFIG.read_text()) or {}
+    step = float(spec["max_step_size"])
+    factor = float(spec["real_time_factor"])
+    if step <= 0:
+        raise ValueError("max_step_size must be positive")
+    if factor < 0:
+        raise ValueError("real_time_factor must be >= 0 (0 means unthrottled)")
+    return {"max_step_size": step, "real_time_factor": factor}
+
+
+def _sim_now_s(monitor) -> float:
+    """The monitor's simulated clock, in seconds."""
+    return monitor.get_clock().now().nanoseconds * 1e-9
+
+
+def episode_deadline_reached(sim_elapsed_s: float, wall_elapsed_s: float,
+                             timeout_s: float) -> bool:
+    """Terminal deadline: simulated timeout, with a wall backstop for a stalled sim."""
+    return (sim_elapsed_s >= timeout_s
+            or wall_elapsed_s >= WALL_TIMEOUT_FACTOR * timeout_s)
 
 
 # --------------------------------------------------------------------------
@@ -734,7 +767,7 @@ def run(req: EpisodeRequest) -> dict:
     nav2_started = False
     shifted_world, shift_params = prepare_shifted_world(
         REPO, map_spec["map_id"], route, req.shift_family, req.severity, req.seed,
-        log_dir / "shifted_world.sdf",
+        log_dir / "shifted_world.sdf", physics=load_physics_config(),
     )
     if req.expected_shift_params_json:
         declared = {key: value for key, value in shift_params.items() if key not in {
@@ -922,6 +955,7 @@ def run(req: EpisodeRequest) -> dict:
             raise EpisodeInvalid("full-body contact detected before goal dispatch")
         monitor.start()
         t0 = time.time()
+        sim_t0 = _sim_now_s(monitor)
 
         # --- 6. dispatch the goal --------------------------------------
         goal = NavigateToPose.Goal()
@@ -937,7 +971,9 @@ def run(req: EpisodeRequest) -> dict:
         goal.pose.pose.orientation.w = math.cos(gyaw / 2.0)
 
         send = nav_client.send_goal_async(goal)
-        while not send.done() and time.time() - t0 < timeout_s:
+        while not send.done() and not episode_deadline_reached(
+            _sim_now_s(monitor) - sim_t0, time.time() - t0, timeout_s
+        ):
             time.sleep(0.1)
         handle = send.result() if send.done() else None
         if handle is None or not handle.accepted:
@@ -949,7 +985,9 @@ def run(req: EpisodeRequest) -> dict:
 
         # --- 7. poll for a terminal condition --------------------------
         terminal = "timeout"
-        while time.time() - t0 < timeout_s:
+        while not episode_deadline_reached(
+            _sim_now_s(monitor) - sim_t0, time.time() - t0, timeout_s
+        ):
             if monitor.snapshot().collision:
                 terminal = "collision"
                 handle.cancel_goal_async()
@@ -981,9 +1019,16 @@ def run(req: EpisodeRequest) -> dict:
         print(f"episode invalid: {exc}", file=sys.stderr)
     finally:
         try:
-            duration = time.time() - t0  # noqa: F821
+            duration = _sim_now_s(monitor) - sim_t0  # noqa: F821
+            wall_duration = time.time() - t0  # noqa: F821
+            if duration > 0 and wall_duration > 0:
+                print(f"pacing sim={duration:.3f}s wall={wall_duration:.3f}s "
+                      f"rtf={duration / wall_duration:.3f}", flush=True)
         except Exception:  # noqa: BLE001
-            duration = 0.0
+            try:
+                duration = time.time() - t0  # noqa: F821
+            except Exception:  # noqa: BLE001
+                duration = 0.0
         try:
             if goal_distance_gt is None:
                 goal_distance_gt = monitor.distance_to(  # noqa: F821
