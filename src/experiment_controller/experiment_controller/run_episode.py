@@ -47,6 +47,7 @@ SETTLE_S = 3.0
 NAV2_READY_TIMEOUT_S = 90.0
 NAV2_SHUTDOWN_TIMEOUT_S = 15.0
 NAV2_SHUTDOWN_SETTLE_S = 2.0
+NAV2_PROCESS_EXIT_TIMEOUT_S = 8.0
 PREFLIGHT_TIMEOUT_S = 90.0
 AMCL_TIMEOUT_S = 60.0
 
@@ -400,13 +401,38 @@ class Stack:
         return p
 
     def shutdown(self) -> None:
+        simulator_procs = []
+        nav2_procs = []
         for name, p in reversed(self.procs):
+            if name == "sim":
+                simulator_procs.append(p)
+                continue
             if p.poll() is not None:
                 continue
             try:
                 os.killpg(os.getpgid(p.pid), signal.SIGINT)
             except Exception:  # noqa: BLE001
                 pass
+            if name == "nav2":
+                nav2_procs.append(p)
+
+        # Keep simulation clock and transport alive until Nav2 has completed the
+        # SIGINT path.  Stopping Gazebo in the same signal loop reproducibly makes
+        # ros2 launch classify all 14 otherwise-clean Nav2 exits as signal deaths.
+        # The staged order matches the six-worker diagnostic that exited cleanly.
+        nav2_deadline = time.time() + NAV2_PROCESS_EXIT_TIMEOUT_S
+        for p in nav2_procs:
+            while p.poll() is None and time.time() < nav2_deadline:
+                time.sleep(0.2)
+
+        for p in simulator_procs:
+            if p.poll() is not None:
+                continue
+            try:
+                os.killpg(os.getpgid(p.pid), signal.SIGINT)
+            except Exception:  # noqa: BLE001
+                pass
+
         deadline = time.time() + 10
         for _, p in self.procs:
             while p.poll() is None and time.time() < deadline:

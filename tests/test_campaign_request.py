@@ -17,7 +17,7 @@ from experiment_controller.run_campaign import (  # noqa: E402
 from experiment_controller.run_episode import (  # noqa: E402
     _bag_paths, _gpu, _parse_rocm_product_csv, _preserve_lidar_precision,
     NAV2_LIFECYCLE_NODES, NAV2_PARAMETER_NODES, NAV2_SHUTDOWN_SETTLE_S,
-    enable_nav2_sim_time,
+    Stack, enable_nav2_sim_time,
     shutdown_nav2_lifecycle, source_tree_dirty, wait_for_lifecycle_active,
     wait_for_nav2_active,
 )
@@ -166,6 +166,48 @@ def test_nav2_shutdown_orders_navigation_before_localization_and_settles(monkeyp
         "/lifecycle_manager_localization/manage_nodes",
     ]
     assert sleeps == [NAV2_SHUTDOWN_SETTLE_S]
+
+
+def test_stack_waits_for_nav2_exit_before_signalling_simulator(tmp_path, monkeypatch):
+    events = []
+
+    class Proc:
+        def __init__(self, name, pid):
+            self.name = name
+            self.pid = pid
+            self.polls = 0
+
+        def poll(self):
+            self.polls += 1
+            events.append(f"poll_{self.name}")
+            if self.name == "nav2" and self.polls >= 2:
+                events.append("nav2_exited")
+                return 0
+            return None if self.polls == 1 else 0
+
+    sim = Proc("sim", 10)
+    nav2 = Proc("nav2", 20)
+    perception = Proc("perception", 30)
+    stack = Stack(tmp_path)
+    stack.procs = [("sim", sim), ("nav2", nav2), ("perception", perception)]
+
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.os.getpgid", lambda pid: pid,
+    )
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.os.killpg",
+        lambda pid, _signal: events.append(f"signal_{pid}"),
+    )
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.sweep_orphans", lambda: None,
+    )
+    monkeypatch.setattr(
+        "experiment_controller.run_episode.time.sleep", lambda _seconds: None,
+    )
+
+    stack.shutdown()
+
+    assert events.index("nav2_exited") < events.index("signal_10")
 
 
 def test_subprocess_command_preserves_manifest_identity():
