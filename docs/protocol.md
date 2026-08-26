@@ -894,6 +894,15 @@ be selected from the observed admission. Either pilot's manifest and execution l
 must be separately committed before its first cell. G6 and protected test data remain
 untouched.
 
+The one permitted v1.18 admission subsequently produced ten exact schema-valid
+measurement-v2 successes with complete perception, positive scans, all ten exact
+bridge markers and clean final domains/processes/bag root. It nevertheless failed two
+locked conditions: effective batch throughput was 128 episodes/hour rather than
+strictly greater than 200, and the bridges for seeds 1603 and 1608 each exited -6 after
+the supervisor's bridge-first SIGINT. Ten workers are therefore rejected. All ten rows
+and both teardown deaths remain preserved; none may be rerun or replaced. Protected
+data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

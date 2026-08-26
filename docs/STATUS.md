@@ -1,8 +1,8 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after issuing the prospective v1.18 ten-worker concurrency
-admission. The protocol-v1.18 implementation retains the passing v1.17 six-worker
-fallback and the 175-test baseline. It retains the v1.12
+Last updated: 2026-08-26, after the v1.18 ten-worker concurrency admission failed its
+locked throughput and zero-death gates. The passing v1.17 six-worker path remains the
+admitted fallback, and the 175-test baseline remains intact. It retains the v1.12
 startup-race containment, repairs evaluation-only lagged-frame pairing and pins the
 worker middleware contract inside the campaign controller. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
@@ -22,7 +22,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | TEN-WORKER ADMISSION PENDING. v1.17 passed 6/6 at six workers and remains the fixed fallback. v1.18 permits one locked ten-worker development admission; pass selects a fresh `pilot_v1_18` at ten, failure returns to `pilot_v1_17` at six. |
+| G5 pilot | SIX-WORKER FALLBACK ADMITTED. v1.18 produced 10/10 successful measurement rows but only 128 ep/h and two `parameter_bridge -6` deaths, so ten workers are rejected. No fresh pilot has started. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
