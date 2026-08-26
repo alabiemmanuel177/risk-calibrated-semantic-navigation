@@ -26,7 +26,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | RE-VERIFICATION PENDING (v1.25). The evaluation monitor was optimized (total six-worker CPU 16.1 to 12.7 cores; EventsExecutor, raw input counting, strided label decode, malloc tuning) after v1.24 admitted six paced workers at sustained 240.8 ep/h. v1.25 re-verifies the optimized source before pilot_v1_25; eight workers measured a wash and stay rejected. |
+| G5 pilot | EXECUTION ADMITTED at six paced workers on the optimized harness (v1.25): 18/18 successes, sustained 259.9 ep/h, median RTF 1.363, 10.4 ms median latency, fully clean teardown. pilot_v1_25 (3,648 cells) ready, expected ~14-18 h. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 

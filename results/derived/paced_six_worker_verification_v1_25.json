@@ -1,0 +1,61 @@
+{
+  "campaign": "paced_six_worker_verification_v1_25",
+  "attempts": 18,
+  "unique_keys": 18,
+  "terminal_states": [
+    "success"
+  ],
+  "successes": 18,
+  "manifest_hash_rows": 18,
+  "measurement_version_2_rows": 18,
+  "complete_perception_rows": 18,
+  "positive_scan_rows": 18,
+  "scan_count_range": [
+    312,
+    814
+  ],
+  "duration_sim_s_range": [
+    31.113,
+    81.355
+  ],
+  "median_inference_latency_ms": 10.424729347229004,
+  "journal_claims": 18,
+  "journal_finishes": 18,
+  "achieved_rtf_range": [
+    1.147,
+    1.444
+  ],
+  "median_achieved_rtf": 1.363,
+  "journal_first_claim_utc": "2026-08-26T17:08:38.780667+00:00",
+  "journal_last_finish_utc": "2026-08-26T17:13:19.616999+00:00",
+  "journal_wall_s": 280.836,
+  "effective_batch_throughput_episodes_per_hour": 230.7,
+  "mean_successful_episode_wall_s": 83.11,
+  "sustained_throughput_episodes_per_hour": 259.9,
+  "episodes_with_bridge_found": 18,
+  "episodes_with_bridge_sigint_acknowledged": 18,
+  "signatures": {
+    "pre_sigint_death_or_escalation": 0,
+    "post_sigint_teardown_noise": 0,
+    "lifecycle_rejection": 0,
+    "ack_timeout": 0,
+    "renderer": 0
+  },
+  "study_processes_after_cleanup": [],
+  "nvme_scratch_entries": [],
+  "sata_archive_entries": [],
+  "spl_range": [
+    0.8453659755183611,
+    1.0
+  ],
+  "collision_rows": 0,
+  "localisation_error_mean_m_max": 0.0468,
+  "protocol_version": "1.25",
+  "protocol_commit_sha": "3e2ee41",
+  "execution_commit_sha": "34a0a27",
+  "optimization_commit_sha": "10b9883",
+  "manifest_sha256": "9d1808879e7cdf3e3dab9fad2d2e4407a7005e6402952216afed1dd424e0d1ee",
+  "protected_data_accessed": false,
+  "admission": "passed",
+  "disposition": "All locked gates pass on the optimized evaluation harness: 18/18 exact schema-valid successes, sustained throughput 259.9 episodes/hour (batch rate 230.7), mean successful-episode wall 83.11 s, median achieved RTF 1.363, median inference latency 10.42 ms, one bridge found and SIGINT-acknowledged per episode, zero pre-SIGINT failures and zero post-SIGINT teardown noise, zero collisions, clean domains, processes, NVMe scratch and SATA archive. Six paced workers on commit 10b9883 are admitted; pilot_v1_25 supersedes pilot_v1_24."
+}

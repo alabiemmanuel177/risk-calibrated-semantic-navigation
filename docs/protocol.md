@@ -1216,6 +1216,13 @@ first-invalid fail-stop rule. If it fails, v1.25 closes and `pilot_v1_24` remain
 runnable only from its admitted commit. No further performance, storage or
 concurrency amendment is permitted before G6. Protected data remain untouched.
 
+The verification passed every locked gate at execution commit `34a0a27`: 18/18
+exact successes, sustained 259.9 episodes/hour (v1.24 reference 240.81), mean
+episode wall 83.11 s, median achieved RTF 1.363, median inference latency
+10.42 ms, zero pre-SIGINT failures, zero post-SIGINT teardown noise and clean
+roots. Six paced workers on commit `10b9883` are admitted and `pilot_v1_25`
+supersedes `pilot_v1_24`. Protected data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
