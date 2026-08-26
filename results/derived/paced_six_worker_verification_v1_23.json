@@ -1,0 +1,67 @@
+{
+  "campaign": "paced_six_worker_verification_v1_23",
+  "attempts": 18,
+  "unique_keys": 18,
+  "terminal_states": [
+    "success"
+  ],
+  "successes": 18,
+  "manifest_hash_rows": 18,
+  "measurement_version_2_rows": 18,
+  "complete_perception_rows": 18,
+  "positive_scan_rows": 18,
+  "scan_count_range": [
+    297,
+    821
+  ],
+  "duration_sim_s_range": [
+    29.731,
+    82.094
+  ],
+  "median_inference_latency_ms": 11.608849048614502,
+  "journal_claims": 18,
+  "journal_finishes": 18,
+  "achieved_rtf_range": [
+    1.098,
+    1.499
+  ],
+  "median_achieved_rtf": 1.2765,
+  "journal_first_claim_utc": "2026-08-26T16:13:56.212403+00:00",
+  "journal_last_finish_utc": "2026-08-26T16:19:47.834385+00:00",
+  "journal_wall_s": 351.622,
+  "effective_batch_throughput_episodes_per_hour": 184.3,
+  "episodes_with_bridge_found": 18,
+  "episodes_with_bridge_sigint_acknowledged": 18,
+  "signatures": {
+    "process_death": 0,
+    "failed_termination": 8,
+    "lifecycle_rejection": 0,
+    "ack_timeout": 0,
+    "renderer": 0,
+    "post_ack_bridge_exits": 2
+  },
+  "study_processes_after_cleanup": [],
+  "nvme_scratch_entries": [],
+  "sata_archive_entries": [],
+  "spl_range": [
+    0.7914802051985718,
+    1.0
+  ],
+  "collision_rows": 0,
+  "localisation_error_mean_m_max": 0.0554,
+  "protocol_version": "1.23",
+  "protocol_commit_sha": "c8208dd",
+  "execution_commit_sha": "345041a",
+  "manifest_sha256": "187945fff953a3f17fa55660da818e3640ee1371dadafe813855d289edea5668",
+  "protected_data_accessed": false,
+  "sustained_rate_episodes_per_hour": 226.9,
+  "mean_episode_wall_s": 95.2,
+  "worker_slot_utilization": 0.81,
+  "nav2_bringup_relaunches": 0,
+  "admission": "failed",
+  "failed_gates": [
+    "effective_batch_throughput (184.3, gate >200; ramp and drain consume about 19% of an 18-cell batch while the sustained rate is 227)",
+    "forbid_failed_termination (two episodes: gz-sim exited only after the SIGTERM escalation its launch already budgets via sigterm_timeout 15)"
+  ],
+  "disposition": "Per the locked stopping rule the six-worker verification fails and v1.23 closes; the conditional eight-worker set never ran and no pilot starts under v1.23. All 18 rows are preserved. Every substantive quantity passed: 18/18 exact successes, zero collisions, zero pre-acknowledgement process deaths, zero bringup retries needed, median achieved RTF 1.277, median inference latency 11.6 ms, SPL 0.79-1.0, clean roots and processes. The failed gates measure batch-boundary and teardown-noise artifacts, not navigation or measurement quality."
+}

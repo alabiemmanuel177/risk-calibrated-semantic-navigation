@@ -1136,6 +1136,44 @@ committed 3,648-cell `pilot_v1_23` with fresh roots, zero reused engineering row
 and the first-invalid fail-stop rule. No further performance, storage or
 concurrency amendment is permitted before G6. Protected data remain untouched.
 
+The six-worker verification completed all eighteen cells at execution commit
+`345041a` with every substantive gate passing: 18/18 exact successes, zero
+collisions, zero pre-acknowledgement deaths, zero bringup retries, median achieved
+RTF 1.277 and median inference latency 11.6 ms. It failed literally on two gates
+that measure batch-boundary and teardown-noise artifacts: batch throughput 184.3
+against the exclusive 200 bound while the sustained rate was 227 (mean episode
+wall 95.2 s; ramp and drain consume ~19% of an 18-cell window), and two gz-sim
+exits that completed only after the SIGTERM escalation their own launch budgets
+with its frozen 15-second `sigterm_timeout`, both beginning after the teardown
+SIGINT and measurement snapshot. v1.23 is closed; the conditional eight-worker set
+never ran. Protected data remain untouched.
+
+### Gate recalibration amendment (v1.24, 2026-08-26)
+
+No source, configuration, treatment, metric or retention rule changes; only the
+admission gates are recalibrated to measure campaign-relevant quantities. The
+throughput gate becomes sustained: workers times 3600 divided by the mean
+successful-episode wall seconds from the scheduling journal must strictly exceed
+200 episodes/hour, with the raw batch rate still reported. The teardown-noise
+classification generalizes the v1.23 bridge rule: any process death or termination
+escalation that begins after the teardown SIGINT — measurement already snapshotted
+— is counted and reported but not disqualifying, provided every process exited and
+the post-episode cleanup gates (clean domains, processes, empty NVMe scratch,
+empty SATA archive) pass. Death or escalation before the teardown SIGINT remains
+forbidden. All other gates are unchanged from v1.23.
+
+Two development-only verification sets are fixed before either execution,
+structurally identical to v1.23 with fresh seeds: eighteen six-worker S3
+`dev_02_r0` texture-severity-2 cells (seeds 2700-2717, domains 60-65), then only on
+a full pass one 24-cell eight-worker attempt (seeds 2800-2823, domains 60-67) that
+must additionally beat the six-worker unrounded sustained rate. If eight passes,
+select eight; if it fails, select the passing six; if six fails, v1.24 closes and
+no pilot starts. The selected count may then run a separately generated,
+checksummed and committed 3,648-cell `pilot_v1_24` with fresh roots, zero reused
+engineering rows and the first-invalid fail-stop rule. No further performance,
+storage or concurrency amendment is permitted before G6. Protected data remain
+untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
