@@ -297,15 +297,25 @@ class EpisodeMonitor(Node):
     def _try_perception_pair(self) -> None:
         if not all(self._perception_buffers.values()) or self._perception is None:
             return
-        label_stamp = max(self._perception_buffers["labels"])
-        selected = {"labels": label_stamp}
-        for kind in ("probabilities", "uncertainty", "latency"):
-            nearest = min(
-                self._perception_buffers[kind], key=lambda t: abs(t - label_stamp)
-            )
-            if abs(nearest - label_stamp) > 2_000_000:
-                return
-            selected[kind] = nearest
+        # Labels arrive at the camera's 10 Hz rate while semantic outputs can lag
+        # under load. Anchoring only on the newest label permanently starves an older
+        # complete output whenever a newer, not-yet-processed label is present. Search
+        # the bounded buffers oldest-first and consume the first complete frame.
+        selected = None
+        for label_stamp in sorted(self._perception_buffers["labels"]):
+            candidate = {"labels": label_stamp}
+            for kind in ("probabilities", "uncertainty", "latency"):
+                nearest = min(
+                    self._perception_buffers[kind], key=lambda t: abs(t - label_stamp)
+                )
+                if abs(nearest - label_stamp) > 2_000_000:
+                    break
+                candidate[kind] = nearest
+            else:
+                selected = candidate
+                break
+        if selected is None:
+            return
         messages = {
             kind: self._perception_buffers[kind].pop(stamp)
             for kind, stamp in selected.items()

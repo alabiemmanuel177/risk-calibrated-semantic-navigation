@@ -1,8 +1,8 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after the v1.12 six-worker containment smoke.
-The protocol-v1.12 implementation has 169 Python tests passing and adds a frozen,
-pre-goal containment for the upstream ROS timer-initialisation race. At the preceding
+Last updated: 2026-08-26, after the v1.13 external-contention fail-stop audit.
+The protocol-v1.13 implementation has 170 Python tests passing. It retains the v1.12
+startup-race containment and repairs evaluation-only lagged-frame pairing. At the preceding
 clean measurement boundary, all 90 generated worlds passed Gazebo's SDF checker, all 7
 ROS packages built, and all 3 native risk-layer tests passed.
 
@@ -20,7 +20,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
 | G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | REOPENED. `pilot_v1_9` has 1,017/3,648 exact unique rows: 1,009 analysable, 3 raw invalid and 5 crash-window external exclusions. The frozen v1.12 containment smoke passed 6/6; six-worker resumption of only the 2,631 incomplete keys is admitted. |
+| G5 pilot | REOPENED. `pilot_v1_9` has 1,024/3,648 exact unique rows: 1,013 analysable, 6 raw invalid and 5 crash-window external exclusions. Three new invalids overlapped an unrelated never-stop Docker workload; 2,624 keys remain stopped pending the v1.13 quiet-host condition and one fixed six-worker smoke. |
 | G6 confirmatory freeze | Not started. |
 | G7 release | Not started. |
 
@@ -219,8 +219,9 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Resume the 2,631 incomplete `pilot_v1_9` keys with the admitted v1.12 six-worker
-   execution boundary.
+1. Stop the unrelated `meta-harness-plus` never-stop workload, satisfy the frozen
+   five-minute quiet-host condition, and run the one v1.13 six-worker recovery smoke.
+   Resume only the 2,624 incomplete `pilot_v1_9` keys if every smoke criterion passes.
    The old v1.3 manifest remains stopped at
    3,563/3,648 and must never be resumed or merged with corrected results.
 2. Complete the corrected pilot with the fail-stop supervisor, estimate

@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.12
+**Protocol version:** 1.13
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -622,6 +622,56 @@ analysis reports the balanced full eligible set and a descriptive execution-phas
 sensitivity analysis (pre-v1.12 versus v1.12) on development/validation data; this
 diagnostic cannot change G6 thresholds, exclusions, models or protected-test handling.
 
+### External-host contention and lagged-frame pairing amendment (v1.13, 2026-08-26)
+
+The admitted v1.12 restart wrote seven further immutable rows and correctly
+fail-stopped at 1,024/3,648. Four rows are non-invalid. Three already-running siblings
+are immutable invalids: one `logging_failure` after 43.073 seconds and two
+`missing_mandatory_topic_before_goal` semantic-output liveness failures. All three raw
+rows, logs, exclusion declarations and the retained bag remain unchanged; none of their
+manifest keys may be rerun.
+
+This run overlapped a separate, non-study host workload launched from
+`/home/eao/Workspace/meta-harness-plus`: `auto_iterate_v2.py --target 26 --never-stop`.
+At audit it had driven Docker to 190 containers (17 running), continuous container
+start/stop churn and load averages 26.12, 51.37 and 55.94 on 24 logical CPUs. This is
+external process interference unrelated to navigation performance under section 10,
+not resource use caused by a tested system. The two pre-goal rows measured semantic
+output rates of 0.4 Hz and, for one required stream, 1.9 Hz against the frozen 2.0 Hz
+floor. The floor, model and six-worker topology do not change.
+
+The retained 297.7 MiB bag for the post-goal logging invalid contains 19 frame stamps
+shared by ground-truth labels, probabilities, uncertainty and inference latency. The
+metrics were nevertheless empty because `EpisodeMonitor` always anchored pairing on
+the newest 10 Hz label. When inference lagged, that newest label had no output yet, so
+the matcher returned without consuming an older complete frame. The evaluation-only
+repair searches the existing bounded buffers oldest-first and consumes the first frame
+with all four streams within the unchanged 2 ms tolerance. It changes no perception
+publisher, model output, navigation input, risk value, controller, endpoint, threshold
+or treatment. A regression reproduces the old starvation, and offline replay of the
+immutable invalid bag recovers all 19 complete frames and finite metrics. The raw row
+remains invalid and is not rewritten or reclassified.
+
+No further episode or smoke may start while the unrelated controller is running.
+Recovery requires all of the following to be committed before execution: no process
+command line contains `meta-harness-plus/scripts/auto_iterate_v2.py`; the one-minute
+load average is at most 12.0 for five consecutive samples one minute apart; and no
+study ROS, Gazebo or campaign process survives. This is a host-admission condition, not
+an outcome-dependent exclusion or concurrency change.
+
+After that condition holds, exactly one six-worker development-only recovery smoke is
+permitted. Its immutable manifest is
+`manifests/host_recovery_pairing_smoke_v1_13.csv`: S3, `dev_02`, route
+`dev_02_r2_repl1`, lighting severity 1, fixed seeds 1000-1005, domains 60-65 and one
+attempt per cell. It admits resumption only if all six rows are exact, schema-valid
+successes with complete measurement-v2 perception metrics and positive scan counts;
+the frozen semantic-output rate gate passes; no process death, lifecycle rejection or
+action acknowledgement timeout occurs; and domains, worker processes and transient
+bags are empty after cleanup. Failure ends the recovery path; no smoke cell is repeated
+or replaced. If admitted, only the 2,624 incomplete pilot keys may be claimed, all
+1,024 completed keys are skipped, six workers remain fixed, and the first invalid still
+fail-stops execution. No protected data is accessed.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -984,6 +1034,8 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.9 | 25 Aug 2026 | Issued | Repair false 20 ms Nav2 action-acknowledgement timeouts and restart the corrected pilot. |
 | 1.10 | 25 Aug 2026 | Issued | Gate dispatch on active Nav2 lifecycle state and resume with six workers. |
 | 1.11 | 26 Aug 2026 | Issued | Preserve and exclude five crash-window rows; require one fixed post-reboot six-worker health smoke. |
+| 1.12 | 26 Aug 2026 | Issued | Contain the Jazzy simulated-time timer startup race and require one fixed six-worker admission smoke. |
+| 1.13 | 26 Aug 2026 | Issued | Preserve external-contention invalids, repair lagged evaluation pairing and require quiet-host recovery plus one fixed smoke. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 

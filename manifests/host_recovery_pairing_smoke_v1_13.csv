@@ -1,0 +1,7 @@
+campaign_id,system_id,map_id,route_id,shortest_path_m,shift_family,severity,seed,shift_params_json
+rcn_v1_13_host_recovery_pairing_smoke,S3,dev_02,dev_02_r2_repl1,9.009,lighting,1,1000,"{""colour_temperature_k"":4200,""family"":""lighting"",""intensity_scale"":0.75,""seed"":1000,""severity"":1}"
+rcn_v1_13_host_recovery_pairing_smoke,S3,dev_02,dev_02_r2_repl1,9.009,lighting,1,1001,"{""colour_temperature_k"":4200,""family"":""lighting"",""intensity_scale"":0.75,""seed"":1001,""severity"":1}"
+rcn_v1_13_host_recovery_pairing_smoke,S3,dev_02,dev_02_r2_repl1,9.009,lighting,1,1002,"{""colour_temperature_k"":4200,""family"":""lighting"",""intensity_scale"":0.75,""seed"":1002,""severity"":1}"
+rcn_v1_13_host_recovery_pairing_smoke,S3,dev_02,dev_02_r2_repl1,9.009,lighting,1,1003,"{""colour_temperature_k"":4200,""family"":""lighting"",""intensity_scale"":0.75,""seed"":1003,""severity"":1}"
+rcn_v1_13_host_recovery_pairing_smoke,S3,dev_02,dev_02_r2_repl1,9.009,lighting,1,1004,"{""colour_temperature_k"":4200,""family"":""lighting"",""intensity_scale"":0.75,""seed"":1004,""severity"":1}"
+rcn_v1_13_host_recovery_pairing_smoke,S3,dev_02,dev_02_r2_repl1,9.009,lighting,1,1005,"{""colour_temperature_k"":4200,""family"":""lighting"",""intensity_scale"":0.75,""seed"":1005,""severity"":1}"
