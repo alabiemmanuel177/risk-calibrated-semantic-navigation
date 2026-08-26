@@ -39,6 +39,13 @@ def test_shifted_world_path_is_explicit(tmp_path):
     assert f"world_path:={world.resolve()}" in command
 
 
+def test_gazebo_has_bounded_extended_sigint_grace():
+    launch_source = (
+        ROOT / "src" / "simulation_worlds" / "launch" / "sim.launch.py"
+    ).read_text()
+    assert 'sigterm_timeout="15"' in launch_source
+
+
 def test_route_definition_map_id_must_match_map_directory(tmp_path, monkeypatch):
     map_dir = tmp_path / "val_01"
     map_dir.mkdir()

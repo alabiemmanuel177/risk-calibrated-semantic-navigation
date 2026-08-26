@@ -61,6 +61,10 @@ def launch_setup(context, *_a, **_kw):
     gz = ExecuteProcess(
         cmd=["gz", "sim", "-r", "-s", "--headless-rendering", "-v", "1", world_sdf],
         output="screen",
+        # Under six-way rendering load Gazebo can need slightly over the launch
+        # default five seconds to finish its clean SIGINT path.  Keep this bounded,
+        # but avoid misclassifying that normal drain as a SIGTERM escalation.
+        sigterm_timeout="15",
     )
 
     spawn = Node(

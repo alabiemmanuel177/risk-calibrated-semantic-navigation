@@ -49,6 +49,7 @@ NAV2_SHUTDOWN_TIMEOUT_S = 15.0
 NAV2_SHUTDOWN_SETTLE_S = 2.0
 NAV2_PROCESS_EXIT_TIMEOUT_S = 8.0
 SIM_BRIDGE_EXIT_TIMEOUT_S = 5.0
+STACK_EXIT_TIMEOUT_S = 20.0
 PREFLIGHT_TIMEOUT_S = 90.0
 AMCL_TIMEOUT_S = 60.0
 
@@ -490,7 +491,7 @@ class Stack:
             except Exception:  # noqa: BLE001
                 pass
 
-        deadline = time.time() + 10
+        deadline = time.time() + STACK_EXIT_TIMEOUT_S
         for _, p in self.procs:
             while p.poll() is None and time.time() < deadline:
                 time.sleep(0.2)
