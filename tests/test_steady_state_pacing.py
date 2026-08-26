@@ -188,3 +188,28 @@ def test_parallel_workers_journal_claims_finishes_and_steady_state(tmp_path, mon
     assert {j["seed"] for j in finishes} == {str(i) for i in range(6)}
     assert all(j["wrote_row"] and j["pacing"]["rtf"] == 3.0 for j in finishes)
     assert "steady-state: 6 episodes" in capsys.readouterr().out
+
+
+def test_shard_filters_are_disjoint_and_jointly_complete():
+    from experiment_controller.run_campaign import parse_shard, shard_rows
+
+    rows = [{"seed": str(i)} for i in range(20)]
+    mac = shard_rows(rows, parse_shard("5/6"))
+    workstation = shard_rows(rows, parse_shard("0,1,2,3,4/6"))
+    assert {r["seed"] for r in mac} == {"5", "11", "17"}
+    mac_seeds = {r["seed"] for r in mac}
+    ws_seeds = {r["seed"] for r in workstation}
+    assert mac_seeds.isdisjoint(ws_seeds)
+    assert mac_seeds | ws_seeds == {str(i) for i in range(20)}
+    assert shard_rows(rows, None) == rows
+
+
+def test_shard_spec_rejects_invalid_residues():
+    import pytest as _pytest
+
+    from experiment_controller.run_campaign import parse_shard
+
+    for bad in ("6/6", "-1/6", "/6", "0/1", "0,1/0"):
+        with _pytest.raises((ValueError, ZeroDivisionError)):
+            parse_shard(bad)
+    assert parse_shard(None) is None

@@ -30,6 +30,31 @@ def manifest_hash(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def parse_shard(spec: str | None) -> tuple[frozenset[int], int] | None:
+    """Parse ``residues/modulus`` (e.g. ``0,1,2,3,4/6``) into a shard filter.
+
+    Sharding assigns every manifest row, by its immutable position in the one
+    frozen manifest, to exactly one host: row index modulo the modulus must be
+    one of the listed residues.  Two hosts running complementary residue sets
+    are disjoint by construction and jointly cover the manifest exactly.
+    """
+    if spec is None:
+        return None
+    residues_text, _, modulus_text = spec.partition("/")
+    modulus = int(modulus_text)
+    residues = frozenset(int(r) for r in residues_text.split(","))
+    if modulus < 2 or not residues or not all(0 <= r < modulus for r in residues):
+        raise ValueError(f"invalid shard spec {spec!r}: need residues in [0, modulus)")
+    return residues, modulus
+
+
+def shard_rows(rows: list[dict], shard: tuple[frozenset[int], int] | None) -> list[dict]:
+    if shard is None:
+        return rows
+    residues, modulus = shard
+    return [row for index, row in enumerate(rows) if index % modulus in residues]
+
+
 def completed_keys(results_dir: pathlib.Path, expected_manifest_hash: str) -> set[tuple]:
     done = set()
     for f in results_dir.rglob("*.csv"):
@@ -221,7 +246,16 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--domain-base", type=int, default=60)
+    ap.add_argument("--shard", default=None,
+                    help="residues/modulus row filter over the frozen manifest, "
+                         "e.g. 0,1,2,3,4/6; hosts with complementary residues "
+                         "are disjoint and jointly complete")
     a = ap.parse_args(argv)
+    try:
+        shard = parse_shard(a.shard)
+    except ValueError as error:
+        print(f"REFUSING: {error}", file=sys.stderr)
+        return 1
     if not 1 <= a.workers <= MAX_WORKERS:
         print(
             f"REFUSING: protocol v1.19 permits 1-{MAX_WORKERS} workers only.",
@@ -254,8 +288,11 @@ def main(argv=None) -> int:
     with mpath.open() as fh:
         rows = list(csv.DictReader(fh))
 
-    todo = [r for r in rows if tuple(str(r[k]) for k in KEY) not in done]
+    sharded = shard_rows(rows, shard)
+    todo = [r for r in sharded if tuple(str(r[k]) for k in KEY) not in done]
     print(f"manifest {mpath} hash {mhash[:12]}")
+    if shard is not None:
+        print(f"shard {a.shard}: {len(sharded)} of {len(rows)} manifest rows")
     print(f"{len(rows)} episodes total, {len(done)} already complete, {len(todo)} to run")
     if a.dry_run:
         return 0
