@@ -1223,6 +1223,14 @@ episode wall 83.11 s, median achieved RTF 1.363, median inference latency
 roots. Six paced workers on commit `10b9883` are admitted and `pilot_v1_25`
 supersedes `pilot_v1_24`. Protected data remain untouched.
 
+A post-admission engineering proposal at commit `c7c015f` partitioned the frozen
+manifest by raw row index for multi-host execution. Pre-execution audit rejected
+that proposal: because severity and seed are the innermost manifest dimensions,
+the proposed secondary-host residue contained every shifted severity-3/seed-1
+cell and split 24 clean paired-system cells across hosts. No pilot cell ran under
+that source. The controller was restored to the admitted single-host source;
+v1.25 remains a six-worker campaign with no sharding or additional host.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

@@ -15,7 +15,7 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | G2 | Logging: every run has complete provenance and terminal state | PASSED 2026-08-25 under measurement v2: 57/57 treatment rows exact, complete and schema-valid; collision endpoint exercised |
 | G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED 2026-08-24 (paired Gazebo): mIoU 0.777 vs 0.066 baseline; ECE 0.0587 -> 0.0445 and NLL 0.3698 -> 0.3198 |
 | G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24 (live): dual-frame grids at 10.72 Hz; correct global/local consumers; committed S3 development route succeeded without collision |
-| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | PENDING: v1.19 rejected 8 and 12 workers. v1.20 optimizes the measured CPU hotspot and NVMe active bag path, then requires one finite six-then-eight verification before a fresh pilot. |
+| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | EXECUTION ADMITTED: v1.25 passed 18/18 at six paced workers, sustained 259.9 ep/h with clean teardown; fresh 3,648-cell pilot pending execution. |
 | G6 | Confirmatory freeze: manifest and analysis plan timestamped | NOT PASSED |
 | G7 | Release: independent rerun regenerates key result table | NOT PASSED |
 
