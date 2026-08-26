@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.18
+**Protocol version:** 1.19
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -903,6 +903,41 @@ the supervisor's bridge-first SIGINT. Ten workers are therefore rejected. All te
 and both teardown deaths remain preserved; none may be rerun or replaced. Protected
 data remain untouched.
 
+### Fixed eight-versus-twelve concurrency tournament (v1.19, 2026-08-26)
+
+After v1.18 rejected ten workers, the user requested finite trials at exactly eight and
+twelve workers. This is an explicit prospective amendment to v1.18's fallback rule;
+the v1.18 rows and failure remain immutable and are not reclassified. Protocol v1.19
+raises only the campaign orchestration ceiling from ten to twelve. No study system,
+controller, sensor, treatment, map, route, threshold, outcome, generator setting or
+analysis rule changes.
+
+Both development-only admissions, their order and their selection rule must be frozen
+before either begins. The eight-worker attempt runs first using S3 `dev_02_r0`, texture
+severity 2, seeds 1700-1707, domains 60-67 and fresh result/bag roots. The twelve-worker
+attempt then runs exactly once using the same workload, new seeds 1800-1811, domains
+60-71 and its own fresh roots. Every fixed cell receives one attempt; rows are never
+rerun or replaced. Both attempts run even if the first fails so the requested finite
+comparison is complete.
+
+Each candidate requires all of its cells to be exact unique schema-valid successes
+with complete measurement-v2 perception, positive scans, healthy clock and semantic
+gates, exactly one bridge found and cleanly stopped per worker, zero process deaths,
+failed-termination escalations, lifecycle rejections, action-acknowledgement timeouts
+and renderer/device errors, clean isolated domains/processes and an empty bag root.
+Each must also achieve effective batch throughput strictly greater than the v1.17
+six-worker reference of 166 episodes/hour. Twelve workers pass the comparative
+throughput gate only if their unrounded rate is at least the unrounded eight-worker
+rate when eight otherwise passes; if eight fails, twelve need only exceed 166.
+
+After both immutable attempts, select twelve workers only if all twelve-worker gates
+pass. Otherwise select eight only if all eight-worker gates pass. If neither passes,
+retain the already-admitted six-worker v1.17 fallback. No other concurrency test or
+data-dependent worker count is permitted before G6. The selected path receives a
+separately generated, checksummed and committed 3,648-cell `pilot_v1_19` manifest and
+execution lock, fresh result/bag roots, zero reused engineering rows and the existing
+first-invalid fail-stop rule. G6 and protected test data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1272,6 +1307,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.16 | 26 Aug 2026 | Issued | Fix duplicate launch-group SIGINT, require zero teardown deaths and permit one fresh finite admission before a zero-reuse pilot. |
 | 1.17 | 26 Aug 2026 | Issued | Stop the simulator bridge before Gazebo, extend its bounded grace and require one zero-death admission before a zero-reuse pilot. |
 | 1.18 | 26 Aug 2026 | Issued | Permit one finite ten-worker concurrency admission before choosing the precommitted ten-worker pilot or six-worker fallback. |
+| 1.19 | 26 Aug 2026 | Issued | Precommit one eight-worker and one twelve-worker admission and a finite throughput-and-health selection rule. |
 | 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 

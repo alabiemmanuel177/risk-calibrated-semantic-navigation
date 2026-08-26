@@ -20,7 +20,7 @@ REPO = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
 KEY = ("system_id", "map_id", "route_id", "shift_family", "severity", "seed")
-MAX_WORKERS = 10
+MAX_WORKERS = 12
 
 
 def manifest_hash(path: pathlib.Path) -> str:
@@ -166,7 +166,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if not 1 <= a.workers <= MAX_WORKERS:
         print(
-            f"REFUSING: protocol v1.18 permits 1-{MAX_WORKERS} workers only.",
+            f"REFUSING: protocol v1.19 permits 1-{MAX_WORKERS} workers only.",
             file=sys.stderr,
         )
         return 1

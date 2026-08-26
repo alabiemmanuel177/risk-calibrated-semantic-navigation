@@ -36,9 +36,9 @@ def test_episode_request_requires_the_manifest_route_id():
 
 
 def test_parallel_workers_have_disjoint_middleware_and_logs():
-    environments = [worker_environment(index, 60, "pilot") for index in range(10)]
+    environments = [worker_environment(index, 60, "pilot") for index in range(12)]
     assert {env["ROS_DOMAIN_ID"] for env in environments} == {
-        "60", "61", "62", "63", "64", "65", "66", "67", "68", "69",
+        "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71",
     }
     assert len({env["GZ_PARTITION"] for env in environments}) == MAX_WORKERS
     assert len({env["RCN_WORKER_ID"] for env in environments}) == MAX_WORKERS
