@@ -1055,6 +1055,42 @@ teardown, and a correct NVMe-to-SATA failure-bag archival are preserved as
 engineering evidence. The conditional eight-worker set never ran and no `pilot_v1_21`
 starts. Protected data remain untouched.
 
+### Bounded pacing amendment (v1.22, 2026-08-26)
+
+Both v1.21 failure causes receive committed fixes before any fresh cell.
+`results/bag_scratch/` joins the evidence paths in `.gitignore` with a regression
+test, so live MCAP recording by concurrent episodes can no longer dirty the
+clean-tree guard of an episode starting mid-batch. The frozen pacing cap in
+`configs/sim/physics.yaml` drops from real_time_factor 3.0 to 1.5, bounding
+six-worker aggregate demand to about nine real-time equivalents against the
+measured sustainable eight, so control loops keep their simulated-time rates. No
+other source, configuration, treatment, metric or retention rule changes.
+
+Two development-only verification sets are fixed before either execution, identical
+in structure to v1.21 with fresh seeds. First, exactly eighteen S3 `dev_02_r0`
+texture-severity-2 cells use seeds 2300-2317 on six workers and domains 60-65 with
+continuous claiming. Pass requires eighteen exact schema-valid successes, complete
+measurement-v2 fields, positive scans, median inference latency strictly below
+30 ms, a scheduling journal holding one claim and one finish per cell, median
+achieved episode RTF strictly above 1.15, effective batch throughput strictly above
+200 episodes/hour, one bridge found and cleanly stopped per episode, zero process
+death or failed termination, no lifecycle, acknowledgement or renderer signatures,
+clean domains and processes, empty NVMe scratch and empty SATA archive after
+cleanup.
+
+Only if six passes, exactly one eight-worker set runs with the same workload, new
+seeds 2400-2423 and domains 60-67. It must pass every corresponding gate and have
+unrounded effective throughput strictly greater than the passing six-worker set.
+Both manifests and locks must be committed before the first six-worker cell. No
+cell may be rerun or replaced. If eight passes, select eight; if it fails, select
+the passing six; if six fails, v1.22 closes and no pilot starts.
+
+The selected count may then run a separately generated, checksummed and committed
+3,648-cell `pilot_v1_22` with fresh results, NVMe scratch and SATA archive roots,
+zero reused engineering rows and the first-invalid fail-stop rule. No further
+performance, storage or concurrency amendment is permitted before G6. Protected
+data remain untouched.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

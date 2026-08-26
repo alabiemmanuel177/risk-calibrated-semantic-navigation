@@ -14,6 +14,9 @@ data/**/raw/
 results/raw/
 results/logs/
 results/bags/
+# Live MCAP recording writes here mid-episode; with steady-state claiming another
+# episode can start while these exist, and its clean-tree guard must not refuse.
+results/bag_scratch/
 results/derived/*.parquet
 results/derived/*.csv
 !results/derived/.gitkeep

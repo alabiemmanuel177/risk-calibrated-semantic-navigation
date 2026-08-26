@@ -83,6 +83,16 @@ def test_pacing_line_parses_only_the_exact_evidence_format():
     assert episode_pacing("") is None
 
 
+def test_live_bag_scratch_cannot_dirty_the_clean_tree_guard():
+    # Steady-state claiming starts episodes while siblings are still recording to
+    # results/bag_scratch; those live bags must be invisible to git or the new
+    # episode's clean-tree guard refuses (v1.21 six-worker verification failure).
+    probe = subprocess.run(
+        ["git", "check-ignore", "results/bag_scratch/run-x/data.mcap"],
+        cwd=ROOT, capture_output=True, text=True)
+    assert probe.returncode == 0
+
+
 def test_parallel_workers_journal_claims_finishes_and_steady_state(tmp_path, monkeypatch, capsys):
     def fake_run(command, **_kwargs):
         seed = command[command.index("--seed") + 1]
