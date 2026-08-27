@@ -24,7 +24,7 @@
     "nll_practical_floor": 0.02,
     "version": "3.0"
   },
-  "generated_at_utc": "2026-08-27T21:58:24.938937+00:00",
+  "generated_at_utc": "2026-08-27T22:11:34.517238+00:00",
   "manifest": {
     "conditions": 19,
     "path": "manifests/confirmatory.csv",
@@ -220,11 +220,11 @@
       }
     ]
   },
-  "source_commit_before_freeze_record": "fd3c7872b0d667222a4355cc3712035cbe2e3ce3",
+  "source_commit_before_freeze_record": "0b570eca46227a58a3dc27d6b6fda892163a4f22",
   "tree_hashes": {
-    "analysis": "a12d11afa4deda2be3c953fad988eb233a5103212aed0173ce96d2acb2fd99c6",
+    "analysis": "90ee5092e3fbfb4b3916089448a95dfb3c60d80fb1765145b0a399666483fcda",
     "configs": "112929fbb8ef96635c76be5740f56814a9ea2640cd2261ecdebfe018a0d192b5",
     "models": "a138c699bdd577d40c70822b0a34f09d445986f8d237f116692d69e235fea0cc",
-    "src": "e8db5ba6a147f11fe743be8f561968010b72d48c8c9b7d85d81f0aa6536230d1"
+    "src": "0a81effa7878e1340f04850219e7a544e2452840306902239f54fb5189ab43ac"
   }
 }

@@ -21,7 +21,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G3 perception | PASSED (paired Gazebo). Five-member model mIoU 0.7777 vs 0.0658 trivial baseline; S3 ECE 0.0572 -> 0.0450 and NLL 0.3548 -> 0.3129. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
 | G5 pilot | PASSED. `pilot_v1_25` completed 3,648/3,648 immutable rows; all keys, UUIDs, schema rows, exclusions and journal events reconcile. Terminal states: 3,133 success, 299 collision, 110 planner failure, 84 false arrival, 17 invalid and 5 timeout. |
-| G6 confirmatory freeze | IN PROGRESS. The 6,840-row manifest, v2.0 preregistration, measurement-v3 logger and frozen H1-H4 analysis code exist; clean committed smoke, lock, timestamp and G6 commit remain. |
+| G6 confirmatory freeze | PASSED. Protocol v2.0 and manifest SHA `6de6fb3a4538...` freeze 6,840 rows, measurement v3, H1-H4, power, exclusions and two route analysis sets. The corrective six-worker smoke passed 6/6 before protected execution. |
 | G7 release | Not started. |
 
 G0-G5 have evidence. The complete v1.25 pilot uses measurement contract 2.0 and remains
@@ -217,16 +217,16 @@ that cannot be traced to a commit is not evidence.
 
 ---
 
-## Work remaining before G6
+## Work remaining after G6
 
-1. Commit protocol v2.0, measurement-v3, manifest-generation, and frozen analysis code.
-2. Generate the clean-tree G6 lock and hash inventory against that commit, then commit
-   the lock/timestamp without changing source, configs, models, thresholds, or manifest.
-3. Run one declared development-only measurement-v3 smoke and audit its raw/calibrated
-   bins, snapshot marker, teardown diagnostics, bag policy and full-key scheduler journal.
-4. If and only if the smoke passes, record the final G6 timestamp/commit and start the
-   immutable 6,840-row protected campaign at six workers. On the first invalid row,
-   fail-stop before another claim; after host recovery resume incomplete keys only.
+1. Commit the final G6 lock and timestamp without changing source, configs, models,
+   thresholds, analysis code, or manifest.
+2. Run the immutable 6,840-row protected campaign at exactly six workers. On the first
+   invalid row, fail-stop before another claim; after documented host recovery resume
+   incomplete keys only. Never stop based on observed outcomes.
+3. Run the exact-once/schema/exclusion/host audit, derive the frozen balanced and
+   original-only analysis sets, then execute H1-H4 and all mandatory sensitivities.
+4. Complete G7 by independently regenerating the key result table and release evidence.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because

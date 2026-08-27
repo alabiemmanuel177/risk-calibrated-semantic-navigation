@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 2.0 (G6 draft; issued only by the freeze commit)
+**Protocol version:** 2.0
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -1658,7 +1658,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.23 | 26 Aug 2026 | Issued | Admit the corrected optimized six-worker path after fixed comparative checks. |
 | 1.24 | 26 Aug 2026 | Issued | Preserve prior admission evidence and require one final zero-reuse verification. |
 | 1.25 | 26 Aug 2026 | Issued | Admit and execute the fresh 3,648-cell optimized six-worker pilot. |
-| 2.0 | 27 Aug 2026 | G6 draft | Freeze the 6,840-row confirmatory design, measurement v3, power assumptions and analysis plan. Issued only by the recorded G6 commit. |
+| 2.0 | 27 Aug 2026 | Issued at G6 | Freeze the 6,840-row confirmatory design, measurement v3, power assumptions and analysis plan. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
 **Final principle.** The admissions signal comes from research judgement, not project size. A smaller study with protected test data, fair baselines, honest negative results and full reproducibility is stronger than a visually impressive robot demo with weak evidence.

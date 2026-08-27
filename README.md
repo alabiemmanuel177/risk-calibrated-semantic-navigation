@@ -16,7 +16,7 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED; five-member paired Gazebo mIoU 0.7777 vs 0.0658 baseline; S3 ECE 0.0572 -> 0.0450 and NLL 0.3548 -> 0.3129 |
 | G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24 (live): dual-frame grids at 10.72 Hz; correct global/local consumers; committed S3 development route succeeded without collision |
 | G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | PASSED 2026-08-27: all 3,648 v1.25 rows complete, unique, schema-valid and exclusion-reconciled; exact journal/process audit passed |
-| G6 | Confirmatory freeze: manifest and analysis plan timestamped | IN PROGRESS: 6,840-row manifest and v2.0 analysis plan generated; final clean smoke, timestamp and commit still required |
+| G6 | Confirmatory freeze: manifest and analysis plan timestamped | PASSED 2026-08-27: protocol v2.0, 6,840-row manifest, models, thresholds, exclusions and analysis code hash-locked before protected execution |
 | G7 | Release: independent rerun regenerates key result table | NOT PASSED |
 
 Update this table only when the gate's evidence exists. Do not advance on optimism.

@@ -1,6 +1,6 @@
 # Confirmatory preregistration — protocol v2.0
 
-Status: **DRAFT UNTIL THE G6 COMMIT IS RECORDED BELOW.** No protected confirmatory
+Status: **FROZEN AT G6.** No protected confirmatory
 episode may start before this file, the manifest, analysis code, and freeze evidence are
 committed together.
 
@@ -97,7 +97,7 @@ manifest denominator plus invalids separately; there is no replacement or imputa
 ## Frozen artefacts
 
 - Confirmatory manifest: `manifests/confirmatory.csv`
-- Manifest SHA-256: **TO BE GENERATED AT G6**
+- Manifest SHA-256: `6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5`
 - Map/route/config/model hash inventory: `results/derived/g6_freeze_evidence.json`
 - Analysis code: committed `analysis/` tree at the G6 commit
 - S2 temperature: `1.6464415767995646`
@@ -106,6 +106,10 @@ manifest denominator plus invalids separately; there is no replacement or imputa
 
 ## Timestamp
 
-Frozen at: **NOT YET FROZEN**
+Frozen at: **2026-08-27T22:11:34.470429+00:00**
 
-Commit: **NOT YET FROZEN**
+Frozen source/config/analysis commit: `0b570eca46227a58a3dc27d6b6fda892163a4f22`
+
+The immediately following G6 metadata commit adds only this timestamp, the lock, and
+status/evidence records; its locked `src`, `configs`, `analysis`, model and manifest
+hashes are those recorded in `manifests/confirmatory.lock.json`.
