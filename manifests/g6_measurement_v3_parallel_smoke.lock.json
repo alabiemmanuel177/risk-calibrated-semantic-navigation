@@ -1,0 +1,29 @@
+{
+  "campaign": "g6_measurement_v3_parallel_smoke",
+  "protocol_version": "2.0-draft",
+  "frozen_at_utc": "2026-08-27T22:07:34.200731+00:00",
+  "commit_sha": "b0320f67f1725cbbfa5d50443152980031a163c1",
+  "dirty": false,
+  "configs_hash": "112929fbb8ef96635c76be5740f56814a9ea2640cd2261ecdebfe018a0d192b5",
+  "src_hash": "0a81effa7878e1340f04850219e7a544e2452840306902239f54fb5189ab43ac",
+  "analysis_hash": "90ee5092e3fbfb4b3916089448a95dfb3c60d80fb1765145b0a399666483fcda",
+  "manifest_sha256": "5297d5b45e4e1d223dba6d752577c420d654029182a88c36fd011a2c23ef884d",
+  "manifest_rows": 6,
+  "split": "development",
+  "system_id": "S2",
+  "measurement_version": "3.0",
+  "workers": 6,
+  "ros_domain_ids": [60, 61, 62, 63, 64, 65],
+  "protected_data_accessed": false,
+  "reuse_first_smoke_row": false,
+  "pass_criteria": {
+    "exact_unique_schema_valid_rows": 6,
+    "terminal_state": "success",
+    "raw_calibrated_bins_present": [10, 15, 20],
+    "snapshot_before_teardown": true,
+    "full_key_claim_and_finish_per_row": true,
+    "one_shared_session_uuid": true,
+    "postrun_processes_empty": true
+  },
+  "stopping_rule": "Run six different development rows exactly once at six workers. On the first invalid row stop before another claim; already-running siblings may finish. Never rerun or replace a row. Failure blocks G6."
+}
