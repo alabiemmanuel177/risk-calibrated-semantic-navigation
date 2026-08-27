@@ -1,0 +1,28 @@
+{
+  "campaign": "g6_measurement_v3_smoke",
+  "protocol_version": "2.0",
+  "frozen_at_utc": "2026-08-27T22:04:07.930876+00:00",
+  "commit_sha": "cfbe82cb6a2002af5341f29b1a0c519ba79106e5",
+  "dirty": false,
+  "configs_hash": "112929fbb8ef96635c76be5740f56814a9ea2640cd2261ecdebfe018a0d192b5",
+  "src_hash": "0a81effa7878e1340f04850219e7a544e2452840306902239f54fb5189ab43ac",
+  "analysis_hash": "67597c4dc06192d784ca1fda740db5ab899dc811c2e3b091d7f5649ec5445365",
+  "manifest_sha256": "2f063f82d5eaf88bca6e3b04f9d06e1d4e744a70a71570cfd89dc503e8593267",
+  "manifest_rows": 1,
+  "split": "development",
+  "system_id": "S2",
+  "measurement_version": "3.0",
+  "workers": 1,
+  "retain_success_bag": true,
+  "protected_data_accessed": false,
+  "pass_criteria": {
+    "exact_unique_schema_valid_rows": 1,
+    "terminal_state": "success",
+    "raw_calibrated_bins_present": [10, 15, 20],
+    "snapshot_before_teardown": true,
+    "full_key_and_session_journal": true,
+    "success_bag_retained": true,
+    "postrun_processes_empty": true
+  },
+  "stopping_rule": "Run this one development-only row exactly once. Do not rerun or replace it. A failure blocks G6 until prospectively amended."
+}
