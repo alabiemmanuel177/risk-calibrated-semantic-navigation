@@ -1,5 +1,13 @@
 method: temperature_scaling
-temperature: 1.6614911575890858
+s2:
+  members: 1
+  member: 0
+  temperature: 1.6464415767995646
+  aggregation: member_0_softmax
+s3:
+  members: 5
+  temperature: 1.6011450212498115
+  aggregation: mean_per_member_temperature_scaled_probabilities
 fit_split: Gazebo validation scenes [0:15]
 evaluation_split: Gazebo validation scenes [15:30]
 dataset_root: data/semantic_gazebo
@@ -10,3 +18,7 @@ member_sha256:
 - 6c2bed612ddd4dd804640154cc0f1e72083adb27a376e33367e90e6027c40212
 - b42c71f171687b63c4afd4ed97c32c287956743198665efea30c493e12d8a263
 - 17adba2100a46899cdb37f2e6c76674e4cec81f60d0ee516d223435cb9df1285
+- 12f9c2dd2a34f2d965085b1043ac2ffeeac6d94eec6dc3260648a5bdde7c3c40
+- fd502981d071a2b8c3681ec66c5afe7b5205188898bdaf1b7afe55a86700cec8
+training_seed: 20260824
+protected_data_used: false

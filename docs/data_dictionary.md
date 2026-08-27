@@ -65,6 +65,12 @@ One row per attempted navigation episode. Written by `episode_logger`. Immutable
 | inference_latency_ms_median | float | Median perception wall-clock latency |
 | inference_latency_ms_p95 | float | 95th percentile latency |
 | missed_frame_rate | float | Fraction of camera frames dropped by perception |
+| raw_ece | float or null | S2 same-frame uncalibrated ECE reconstructed exactly from the published temperature-scaled probabilities; null for other systems |
+| raw_nll | float or null | S2 same-frame uncalibrated mean negative log-likelihood; null for other systems |
+| raw_brier | float or null | S2 same-frame uncalibrated multiclass Brier score; null for other systems |
+| perception_frame_count | int | Number of complete probability/label/uncertainty/latency frame tuples evaluated |
+| perception_pixel_count | int | Number of valid labelled pixels contributing to perception metrics |
+| calibration_bins_json | str | S2 sufficient statistics for calibrated and raw ECE at the frozen 10, 15 and 20-bin resolutions |
 
 ## Navigation
 
@@ -88,7 +94,9 @@ One row per attempted navigation episode. Written by `episode_logger`. Immutable
 | gazebo_version | str | e.g. Harmonic 8.x |
 | package_lock_hash | str | SHA256 of the resolved package lock |
 | manifest_hash | str | SHA256 of the manifest file the row came from |
-| measurement_version | str | Measurement contract version; corrected campaigns use `2.0` |
+| measurement_snapshot_complete | bool | True only when the immutable measurement snapshot completed before stack teardown began |
+| teardown_diagnostics_json | str | JSON counts for simulator bridges found, bridges that disappeared after signal, and stack processes requiring forced kill; disappearance is not represented as a clean exit code |
+| measurement_version | str | Measurement contract version; the completed pilot uses `2.0`, and the confirmatory campaign uses `3.0` |
 
 ## Failure taxonomy codes
 

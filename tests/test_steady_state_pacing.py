@@ -186,5 +186,12 @@ def test_parallel_workers_journal_claims_finishes_and_steady_state(tmp_path, mon
     finishes = [j for j in journal if j["event"] == "finish"]
     assert len(claims) == 6 and len(finishes) == 6
     assert {j["seed"] for j in finishes} == {str(i) for i in range(6)}
+    assert len({j["session_id"] for j in journal}) == 1
+    assert all(
+        all(name in item for name in (
+            "system_id", "map_id", "route_id", "shift_family", "severity", "seed",
+        ))
+        for item in journal
+    )
     assert all(j["wrote_row"] and j["pacing"]["rtf"] == 3.0 for j in finishes)
     assert "steady-state: 6 episodes" in capsys.readouterr().out

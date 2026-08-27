@@ -18,6 +18,7 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 
 REPO = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
@@ -47,12 +48,16 @@ def request_from_row(row: dict, results_dir: pathlib.Path):
     split = {"dev": "development", "val": "validation", "test": "test"}[
         row["map_id"].split("_", 1)[0]
     ]
+    retain_success = str(row.get("retain_success_bag", "")).strip().lower() in {
+        "1", "true", "yes",
+    }
     return EpisodeRequest(
         system=f"configs/systems/{row['system_id'].lower()}.yaml",
         map_dir=str(REPO / "data" / split / row["map_id"]),
         route_id=row["route_id"], shift_family=row["shift_family"],
         severity=int(row["severity"]), seed=int(row["seed"]),
         out_dir=str(results_dir), record_bag=True,
+        keep_bag_on_success=retain_success,
         expected_shift_params_json=row.get("shift_params_json"),
     )
 
@@ -85,7 +90,7 @@ def worker_environment(worker_index: int, domain_base: int, campaign: str) -> di
 def episode_command(row: dict, results_dir: pathlib.Path) -> list[str]:
     """Build the argument-vector form of a manifest row; no shell interpolation."""
     request = request_from_row(row, results_dir)
-    return [
+    command = [
         sys.executable, "-m", "experiment_controller.run_episode",
         "--system", request.system, "--map", request.map_dir,
         "--route", request.route_id, "--shift", request.shift_family,
@@ -93,6 +98,9 @@ def episode_command(row: dict, results_dir: pathlib.Path) -> list[str]:
         "--out", request.out_dir, "--record-bag",
         "--expected-shift-params-json", request.expected_shift_params_json,
     ]
+    if request.keep_bag_on_success:
+        command.append("--keep-bag-on-success")
+    return command
 
 
 PACING_LINE = re.compile(
@@ -129,13 +137,13 @@ def run_parallel(rows: list[dict], results_dir: pathlib.Path, workers: int,
     started = time.time()
     failures: list[str] = []
     stop = threading.Event()
+    session_id = str(uuid.uuid4())
 
     def journal(event: str, index: int, row: dict, **extra) -> None:
         record = {
-            "event": event, "worker": index,
+            "event": event, "session_id": session_id, "worker": index,
             "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "route_id": row.get("route_id"), "seed": row.get("seed"),
-            "shift_family": row.get("shift_family"), "severity": row.get("severity"),
+            **{name: row.get(name) for name in KEY},
             **extra,
         }
         with journal_lock, journal_path.open("a") as fh:

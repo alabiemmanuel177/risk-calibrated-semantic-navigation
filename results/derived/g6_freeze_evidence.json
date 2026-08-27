@@ -1,0 +1,230 @@
+{
+  "fixed_execution": {
+    "fail_stop_on_first_invalid": true,
+    "outcome_early_stop": false,
+    "ros_domain_ids": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "workers": 6
+  },
+  "fixed_measurement": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20260827,
+    "ece_practical_floor": 0.01,
+    "ece_primary_bins": 15,
+    "ece_sensitivity_bins": [
+      10,
+      20
+    ],
+    "nll_practical_floor": 0.02,
+    "version": "3.0"
+  },
+  "generated_at_utc": "2026-08-27T21:58:24.938937+00:00",
+  "manifest": {
+    "conditions": 19,
+    "path": "manifests/confirmatory.csv",
+    "retained_success_bag_candidates": 76,
+    "rows": 6840,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sha256": "6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5",
+    "systems": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "protected_outcomes_accessed": false,
+  "protocol_version": "2.0",
+  "routes": {
+    "balanced_count": 18,
+    "difficulty_strata_by_map": {
+      "test_00": {
+        "long": 2,
+        "medium": 2,
+        "short": 2
+      },
+      "test_01": {
+        "long": 2,
+        "medium": 2,
+        "short": 2
+      },
+      "test_02": {
+        "long": 2,
+        "medium": 2,
+        "short": 2
+      }
+    },
+    "original_failures_preserved": [
+      "dev_02_r2",
+      "dev_05_r2",
+      "test_01_r3"
+    ],
+    "original_only_count": 17,
+    "replacement_geometry_and_difficulty_constraints_pass": true,
+    "selected_routes": [
+      {
+        "length_class": "short",
+        "map_hash": "524821d38cf87440ac290723d9af80c5aeb545b2f16a379be65bd5ca6c4b66cc",
+        "map_id": "test_00",
+        "replacement_seed": null,
+        "route_id": "test_00_r0",
+        "shortest_path_m": 4.246
+      },
+      {
+        "length_class": "short",
+        "map_hash": "524821d38cf87440ac290723d9af80c5aeb545b2f16a379be65bd5ca6c4b66cc",
+        "map_id": "test_00",
+        "replacement_seed": null,
+        "route_id": "test_00_r1",
+        "shortest_path_m": 5.257
+      },
+      {
+        "length_class": "medium",
+        "map_hash": "524821d38cf87440ac290723d9af80c5aeb545b2f16a379be65bd5ca6c4b66cc",
+        "map_id": "test_00",
+        "replacement_seed": null,
+        "route_id": "test_00_r2",
+        "shortest_path_m": 7.097
+      },
+      {
+        "length_class": "medium",
+        "map_hash": "524821d38cf87440ac290723d9af80c5aeb545b2f16a379be65bd5ca6c4b66cc",
+        "map_id": "test_00",
+        "replacement_seed": null,
+        "route_id": "test_00_r3",
+        "shortest_path_m": 9.473
+      },
+      {
+        "length_class": "long",
+        "map_hash": "524821d38cf87440ac290723d9af80c5aeb545b2f16a379be65bd5ca6c4b66cc",
+        "map_id": "test_00",
+        "replacement_seed": null,
+        "route_id": "test_00_r4",
+        "shortest_path_m": 11.186
+      },
+      {
+        "length_class": "long",
+        "map_hash": "524821d38cf87440ac290723d9af80c5aeb545b2f16a379be65bd5ca6c4b66cc",
+        "map_id": "test_00",
+        "replacement_seed": null,
+        "route_id": "test_00_r5",
+        "shortest_path_m": 12.827
+      },
+      {
+        "length_class": "short",
+        "map_hash": "a8da2d97061b1b129461fc79d25976aee36dde647b95a6af3bfc18f2d1a1f96f",
+        "map_id": "test_01",
+        "replacement_seed": null,
+        "route_id": "test_01_r0",
+        "shortest_path_m": 6.191
+      },
+      {
+        "length_class": "short",
+        "map_hash": "a8da2d97061b1b129461fc79d25976aee36dde647b95a6af3bfc18f2d1a1f96f",
+        "map_id": "test_01",
+        "replacement_seed": null,
+        "route_id": "test_01_r1",
+        "shortest_path_m": 8.262
+      },
+      {
+        "length_class": "medium",
+        "map_hash": "a8da2d97061b1b129461fc79d25976aee36dde647b95a6af3bfc18f2d1a1f96f",
+        "map_id": "test_01",
+        "replacement_seed": null,
+        "route_id": "test_01_r2",
+        "shortest_path_m": 11.163
+      },
+      {
+        "length_class": "long",
+        "map_hash": "a8da2d97061b1b129461fc79d25976aee36dde647b95a6af3bfc18f2d1a1f96f",
+        "map_id": "test_01",
+        "replacement_seed": null,
+        "route_id": "test_01_r4",
+        "shortest_path_m": 16.681
+      },
+      {
+        "length_class": "long",
+        "map_hash": "a8da2d97061b1b129461fc79d25976aee36dde647b95a6af3bfc18f2d1a1f96f",
+        "map_id": "test_01",
+        "replacement_seed": null,
+        "route_id": "test_01_r5",
+        "shortest_path_m": 19.149
+      },
+      {
+        "length_class": "medium",
+        "map_hash": "a8da2d97061b1b129461fc79d25976aee36dde647b95a6af3bfc18f2d1a1f96f",
+        "map_id": "test_01",
+        "replacement_seed": 1002004,
+        "route_id": "test_01_r3_repl1",
+        "shortest_path_m": 12.554
+      },
+      {
+        "length_class": "short",
+        "map_hash": "d8d02b87dd1232b36d64319773db1ab18efa9d360f5ea5fa76ad74ff33c85add",
+        "map_id": "test_02",
+        "replacement_seed": null,
+        "route_id": "test_02_r0",
+        "shortest_path_m": 5.796
+      },
+      {
+        "length_class": "short",
+        "map_hash": "d8d02b87dd1232b36d64319773db1ab18efa9d360f5ea5fa76ad74ff33c85add",
+        "map_id": "test_02",
+        "replacement_seed": null,
+        "route_id": "test_02_r1",
+        "shortest_path_m": 7.369
+      },
+      {
+        "length_class": "medium",
+        "map_hash": "d8d02b87dd1232b36d64319773db1ab18efa9d360f5ea5fa76ad74ff33c85add",
+        "map_id": "test_02",
+        "replacement_seed": null,
+        "route_id": "test_02_r2",
+        "shortest_path_m": 10.489
+      },
+      {
+        "length_class": "medium",
+        "map_hash": "d8d02b87dd1232b36d64319773db1ab18efa9d360f5ea5fa76ad74ff33c85add",
+        "map_id": "test_02",
+        "replacement_seed": null,
+        "route_id": "test_02_r3",
+        "shortest_path_m": 12.71
+      },
+      {
+        "length_class": "long",
+        "map_hash": "d8d02b87dd1232b36d64319773db1ab18efa9d360f5ea5fa76ad74ff33c85add",
+        "map_id": "test_02",
+        "replacement_seed": null,
+        "route_id": "test_02_r4",
+        "shortest_path_m": 16.423
+      },
+      {
+        "length_class": "long",
+        "map_hash": "d8d02b87dd1232b36d64319773db1ab18efa9d360f5ea5fa76ad74ff33c85add",
+        "map_id": "test_02",
+        "replacement_seed": null,
+        "route_id": "test_02_r5",
+        "shortest_path_m": 18.62
+      }
+    ]
+  },
+  "source_commit_before_freeze_record": "fd3c7872b0d667222a4355cc3712035cbe2e3ce3",
+  "tree_hashes": {
+    "analysis": "a12d11afa4deda2be3c953fad988eb233a5103212aed0173ce96d2acb2fd99c6",
+    "configs": "112929fbb8ef96635c76be5740f56814a9ea2640cd2261ecdebfe018a0d192b5",
+    "models": "a138c699bdd577d40c70822b0a34f09d445986f8d237f116692d69e235fea0cc",
+    "src": "e8db5ba6a147f11fe743be8f561968010b72d48c8c9b7d85d81f0aa6536230d1"
+  }
+}

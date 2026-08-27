@@ -1,0 +1,2 @@
+campaign_id,system_id,map_id,route_id,shortest_path_m,shift_family,severity,seed,shift_params_json,retain_success_bag
+g6_measurement_v3_smoke,S2,dev_01,dev_01_r0,4.859,clean,0,0,"{""family"":""clean"",""seed"":0,""severity"":0}",True

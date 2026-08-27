@@ -1,5 +1,6 @@
 """Schema invariants. A malformed row must never reach results/raw."""
 import dataclasses
+import json
 
 import pytest
 
@@ -24,6 +25,7 @@ def make(**over):
         goal_distance_gt_m=0.12,
         host="ws", gpu="cpu", ros_distro="jazzy", gazebo_version="harmonic",
         package_lock_hash="lock", manifest_hash="mhash",
+        measurement_version="2.0",
     )
     base.update(over)
     return EpisodeSummary(**base)
@@ -88,7 +90,7 @@ def test_every_field_is_documented():
 
 def test_schema_field_count_is_stable():
     # Changing the schema is allowed, but it must be a deliberate, recorded act.
-    assert len(dataclasses.fields(EpisodeSummary)) == 53
+    assert len(dataclasses.fields(EpisodeSummary)) == 61
 
 
 def test_spl_is_consistent_with_the_stored_path_length():
@@ -119,3 +121,53 @@ def test_false_arrival_with_success_false_is_valid():
     row = make(terminal_state="false_arrival", success=False, timeout=False,
                spl=0.0, goal_distance_gt_m=3.4)
     assert row.validate() == []
+
+
+def _v3_s2_bins(pixel_count=2):
+    payload = {}
+    for count in (10, 15, 20):
+        counts = [0] * count
+        counts[-1] = pixel_count
+        payload[str(count)] = {
+            kind: {
+                "count": counts,
+                "confidence_sum": [0.0] * count,
+                "correct_sum": [0.0] * count,
+            }
+            for kind in ("calibrated", "raw")
+        }
+    return json.dumps(payload)
+
+
+def test_v3_s2_requires_and_accepts_h1_sufficient_statistics():
+    row = make(
+        system_id="S2", perception_ckpt="model", calibration_ckpt="temperature",
+        miou=.7, ece=.1, nll=.3, brier=.2, mean_uncertainty=.05,
+        p95_uncertainty=.1, inference_latency_ms_median=8.0,
+        inference_latency_ms_p95=10.0, missed_frame_rate=0.0,
+        raw_ece=.12, raw_nll=.35, raw_brier=.25,
+        perception_frame_count=1, perception_pixel_count=2,
+        calibration_bins_json=_v3_s2_bins(),
+        measurement_snapshot_complete=True,
+        teardown_diagnostics_json=json.dumps({
+            "bridge_found": 1, "bridge_disappeared_after_signal": 1,
+            "forced_kill_count": 0,
+        }),
+        measurement_version="3.0",
+    )
+    assert row.validate() == []
+    assert any(
+        "sufficient statistics" in problem
+        for problem in dataclasses.replace(row, calibration_bins_json="").validate()
+    )
+
+
+def test_v3_valid_row_requires_snapshot_before_teardown():
+    row = make(
+        measurement_version="3.0",
+        teardown_diagnostics_json=json.dumps({
+            "bridge_found": 1, "bridge_disappeared_after_signal": 1,
+            "forced_kill_count": 0,
+        }),
+    )
+    assert any("complete measurement snapshot" in problem for problem in row.validate())

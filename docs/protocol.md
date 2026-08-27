@@ -1,7 +1,7 @@
 # Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 **Researcher:** Emmanuel Alabi Olasubomi
-**Protocol version:** 1.20
+**Protocol version:** 2.0 (G6 draft; issued only by the freeze commit)
 **Prepared:** 24 August 2026
 **Primary platform:** ROS 2 Jazzy, Gazebo Harmonic, Nav2
 **Target duration:** 12 weeks to a complete preprint
@@ -84,7 +84,7 @@ This study connects three layers that are often evaluated separately: predictive
 | H2 | Risk-aware semantic navigation reduces collisions under distribution shift. | Compare S0-S3 collision outcomes using a mixed-effects logistic model. | S3 odds of collision are lower than S1, with no data leakage. |
 | H3 | Safety gains do not require unacceptable efficiency loss in-distribution. | Compare SPL and completion time in the no-shift condition. | S3 median SPL is no more than 10% below S0 unless collision reduction justifies it. |
 | H4 | The benefit of calibrated uncertainty increases with shift severity. | Test system-by-severity interaction. | Interaction direction supports increasing relative benefit at higher severity. |
-| H5 | Uncertainty-triggered recovery improves mission completion. | Compare S3 with S4 in a prespecified secondary analysis. | Higher completion with bounded false-stop and recovery rates. |
+| H5 | Withdrawn before G6: no distinct S4 recovery controller was implemented and admitted. | No confirmatory test. | Not applicable; S4 is absent from the protected manifest. |
 
 ---
 
@@ -1231,14 +1231,44 @@ cell and split 24 clean paired-system cells across hosts. No pilot cell ran unde
 that source. The controller was restored to the admitted single-host source;
 v1.25 remains a six-worker campaign with no sharding or additional host.
 
+### Confirmatory-freeze amendment (v2.0, 2026-08-27)
+
+The complete `pilot_v1_25` contains 3,648 immutable rows and passed its exact-once,
+schema, exclusion-ledger, journal and host-cleanliness audits. Development/validation
+analysis selected the finite five-seed cap without protected-outcome access. Protocol
+v2.0 freezes 3 held-out maps, 6 eligible route slots per map, 4 systems, 19 conditions
+and 5 seeds: 6,840 protected rows. The balanced primary analysis retains the single
+approved deterministic test replacement; a mandatory sensitivity analysis drops all
+replacements and uses only originally eligible routes.
+
+H5 is withdrawn because S4 has no distinct runtime recovery controller admitted before
+G6. No recovery extension will run. H1 uses measurement contract 3.0: for S2 only, the
+published calibrated probability `q` is paired with the exact same-frame raw
+reconstruction `normalize(q ** T)`. Per-episode rows store pixel counts, raw and
+calibrated NLL/Brier, and calibration-bin sufficient statistics at 10, 15 and 20 bins.
+The primary H1 thresholds are raw-minus-calibrated improvements of 0.01 ECE and 0.02
+NLL. The primary bin count is 15, with 10 and 20 mandatory sensitivities; the
+hierarchical bootstrap uses 10,000 replicates and seed 20260827.
+
+The H2 minimum practically important collision risk reduction is 5 percentage points.
+Power simulation from development/validation only selected the predeclared five-seed
+cap (estimated power 0.8418; no permitted candidate reached 0.90). The primary model,
+priors, GEE sensitivity, exclusions and success criteria are fixed in
+`docs/preregistration.md`. Every scheduling claim and finish now records the full
+six-field key plus a session UUID. Measurement snapshot completion is recorded before
+teardown; a bridge disappearing after signal is not described as a known clean exit.
+Every failure bag is retained, plus the 76 prospectively fixed successful-bag candidates
+at `test_00_r0`, seed 0. No early stopping, further replacement, seed addition,
+threshold change or protected tuning is permitted after G6.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
 | --- | --- | --- |
 | Clean reference | 4 primary systems x 3 maps x 6 routes x 5 seeds | 360 |
 | Single-family shifts | 4 systems x 6 shifts x 3 severities x 3 maps x 6 routes x 5 seeds | 6,480 |
-| S4 recovery extension | 1 system x selected 3 shifts x 3 severities x 3 maps x 6 routes x 5 seeds | 810 |
-| **Total maximum** | Full confirmatory plus recovery extension | **7,650** |
+| S4 recovery extension | Withdrawn before G6 because no distinct controller was admitted | 0 |
+| **Frozen total** | Four-system confirmatory campaign | **6,840** |
 
 This is the ideal full campaign and may be computationally heavy. Use a two-stage design. First run a balanced pilot with two seeds and three routes per map. Use that pilot only to verify variance, runtime and feasibility. Then determine the final seed and route count before unblinding held-out results. If resources are limited, preserve maps and seeds before preserving every secondary shift.
 
@@ -1342,7 +1372,8 @@ Planner timeout, perception node failure, localisation divergence and resource e
 - S3 versus S2 to isolate the additional value of uncertainty cost.
 - S2 versus S1 to isolate post-hoc calibration.
 - S3 versus S0 in the clean condition for the efficiency non-inferiority check.
-- S4 versus S3 for recovery benefit and caution burden.
+- No S4 contrast: H5 was withdrawn before G6 because a distinct recovery controller
+  was not implemented and admitted.
 
 ### Multiplicity and reporting
 
@@ -1602,7 +1633,12 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.18 | 26 Aug 2026 | Issued | Permit one finite ten-worker concurrency admission before choosing the precommitted ten-worker pilot or six-worker fallback. |
 | 1.19 | 26 Aug 2026 | Issued | Precommit one eight-worker and one twelve-worker admission and a finite throughput-and-health selection rule. |
 | 1.20 | 26 Aug 2026 | Issued | Remove redundant live-ensemble allocations, use NVMe active bag scratch with SATA failure archive, and require one finite six-then-eight verification. |
-| 2.0 | After corrected pilot | Planned | Freeze confirmatory manifest, power assumptions and analysis plan at G6. |
+| 1.21 | 26 Aug 2026 | Issued | Freeze paced six-worker steady-state admission and exact fail-stop handling. |
+| 1.22 | 26 Aug 2026 | Issued | Reissue the bounded paced admission after host recovery with fresh seeds. |
+| 1.23 | 26 Aug 2026 | Issued | Admit the corrected optimized six-worker path after fixed comparative checks. |
+| 1.24 | 26 Aug 2026 | Issued | Preserve prior admission evidence and require one final zero-reuse verification. |
+| 1.25 | 26 Aug 2026 | Issued | Admit and execute the fresh 3,648-cell optimized six-worker pilot. |
+| 2.0 | 27 Aug 2026 | G6 draft | Freeze the 6,840-row confirmatory design, measurement v3, power assumptions and analysis plan. Issued only by the recorded G6 commit. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
 **Final principle.** The admissions signal comes from research judgement, not project size. A smaller study with protected test data, fair baselines, honest negative results and full reproducibility is stronger than a visually impressive robot demo with weak evidence.

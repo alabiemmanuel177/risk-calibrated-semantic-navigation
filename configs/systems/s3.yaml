@@ -6,10 +6,10 @@ perception:
   ontology: configs/ontology.yaml
 calibration:
   method: temperature_scaling
-  temperature: 1.6614911575890858
+  temperature: 1.6011450212498115  # runtime-aligned five-member probability mean
 uncertainty:
   method: deep_ensemble
-  members: 3                  # pilot; increase to 5 before the final freeze
+  members: 5
   report: [predictive_entropy, mutual_information]
 costmap:
   layers: [static_layer, obstacle_layer, semantic_risk_layer, inflation_layer]
@@ -19,8 +19,8 @@ risk:
   class_weights: configs/ontology.yaml   # w_k lives with the ontology
   lambda_u: 0.25              # engineering pilot starting point; not final-frozen
   # Validation scenes 15-29 p95 mutual information. Values at/above this receive the
-  # full lambda_u contribution; see results/derived/uncertainty_scale_v1_4.json.
-  uncertainty_scale: 0.007825160399079323
+  # full lambda_u contribution; see results/derived/uncertainty_scale_v2_0.json.
+  uncertainty_scale: 0.008082988671958447
   uncertainty_scale_rule: validation_p95_mi_clip_0_1
   lambda_a: 0.10
   temporal_smoothing:

@@ -1,6 +1,7 @@
 import importlib.util
 import pathlib
 
+import numpy as np
 import pandas as pd
 
 from rcn.exclusions import Exclusion, read_exclusions
@@ -40,3 +41,18 @@ def test_analysis_drops_raw_and_posthoc_invalid_rows():
     assert dict(zip(excluded.run_id, excluded.analysis_exclusion_reason)) == {
         "raw": "logging_failure", "crash": "external_interruption",
     }
+
+
+def test_hierarchical_bootstrap_resamples_routes_before_episode_rows():
+    frame = pd.DataFrame([
+        {"map_id": "m", "route_id": "r0", "value": 0.0},
+        {"map_id": "m", "route_id": "r0", "value": 0.0},
+        {"map_id": "m", "route_id": "r1", "value": 1.0},
+        {"map_id": "m", "route_id": "r1", "value": 1.0},
+    ])
+    draws = metrics._hierarchical_bootstrap_statistics(
+        frame, "value", n_boot=200, seed=7
+    )
+    # Two routes are sampled as clusters, so their means can only be 0, 0.5 or 1.
+    assert set(np.unique(draws)) <= {0.0, 0.5, 1.0}
+    assert {0.0, 0.5, 1.0} <= set(np.unique(draws))

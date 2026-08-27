@@ -5,6 +5,8 @@ documented in docs/data_dictionary.md; `tests/test_schema.py` enforces that.
 """
 from __future__ import annotations
 
+import json
+import math
 from dataclasses import dataclass, field, asdict, fields
 from typing import Optional
 
@@ -121,7 +123,17 @@ class EpisodeSummary:
     minimum_lidar_range_m: Optional[float] = None
     minimum_clearance_censored: Optional[bool] = None
     scan_count: int = 0
-    measurement_version: str = "2.0"
+
+    # --- measurement-v3 additions (confirmatory campaign) ---
+    raw_ece: Optional[float] = None
+    raw_nll: Optional[float] = None
+    raw_brier: Optional[float] = None
+    perception_frame_count: int = 0
+    perception_pixel_count: int = 0
+    calibration_bins_json: str = ""
+    measurement_snapshot_complete: bool = False
+    teardown_diagnostics_json: str = ""
+    measurement_version: str = "3.0"
 
     def validate(self) -> list[str]:
         """Return a list of problems. Empty list means the row is well formed."""
@@ -204,7 +216,7 @@ class EpisodeSummary:
         elif self.terminal_state != "invalid":
             for name in perception_fields:
                 value = getattr(self, name)
-                if value is None or not __import__("math").isfinite(value):
+                if value is None or not math.isfinite(value):
                     p.append(f"valid semantic episode requires finite {name}")
             for name in ("miou", "ece", "mean_uncertainty", "p95_uncertainty",
                          "missed_frame_rate"):
@@ -216,10 +228,55 @@ class EpisodeSummary:
                 value = getattr(self, name)
                 if value is not None and value < 0:
                     p.append(f"{name} must be non-negative")
+        if self.measurement_version not in {"2.0", "3.0"}:
+            p.append("measurement_version must be '2.0' or '3.0'")
+        if self.measurement_version == "3.0":
+            if self.terminal_state != "invalid" and not self.measurement_snapshot_complete:
+                p.append("valid v3 episodes require a complete measurement snapshot")
+            try:
+                teardown = json.loads(self.teardown_diagnostics_json)
+                required_teardown = {
+                    "bridge_found", "bridge_disappeared_after_signal",
+                    "forced_kill_count",
+                }
+                if not isinstance(teardown, dict) or not required_teardown <= teardown.keys():
+                    p.append("v3 teardown diagnostics are incomplete")
+            except (json.JSONDecodeError, TypeError):
+                p.append("v3 teardown diagnostics must be valid JSON")
+
+            if self.system_id == "S0":
+                if self.perception_frame_count != 0 or self.perception_pixel_count != 0:
+                    p.append("S0 must have zero perception frame and pixel counts")
+                if self.calibration_bins_json:
+                    p.append("S0 must not report calibration-bin statistics")
+                for name in ("raw_ece", "raw_nll", "raw_brier"):
+                    if getattr(self, name) is not None:
+                        p.append(f"S0 must not report {name}")
+            elif self.terminal_state != "invalid":
+                if self.perception_frame_count < 1 or self.perception_pixel_count < 1:
+                    p.append("valid semantic v3 episodes require frame and pixel counts")
+                if self.system_id == "S2":
+                    for name in ("raw_ece", "raw_nll", "raw_brier"):
+                        value = getattr(self, name)
+                        if value is None or not math.isfinite(value) or value < 0:
+                            p.append(f"valid S2 v3 episode requires finite {name}")
+                    try:
+                        bins = json.loads(self.calibration_bins_json)
+                        if set(bins) != {"10", "15", "20"}:
+                            raise ValueError("expected frozen 10/15/20-bin statistics")
+                        for bin_count in (10, 15, 20):
+                            for kind in ("calibrated", "raw"):
+                                totals = bins[str(bin_count)][kind]
+                                for name in ("count", "confidence_sum", "correct_sum"):
+                                    if len(totals[name]) != bin_count:
+                                        raise ValueError("calibration-bin array length mismatch")
+                                if sum(totals["count"]) != self.perception_pixel_count:
+                                    raise ValueError("calibration-bin pixel count mismatch")
+                    except (json.JSONDecodeError, KeyError, TypeError, ValueError):
+                        p.append("S2 calibration-bin sufficient statistics are malformed")
+
         if self.gpu.startswith("device,") or self.gpu.startswith("Card Series,"):
             p.append("gpu provenance contains a CSV header rather than a device")
-        if self.measurement_version != "2.0":
-            p.append("new episode rows require measurement_version='2.0'")
 
         for f in ("commit_sha", "manifest_hash", "risk_config_hash", "run_id"):
             if not getattr(self, f):

@@ -1,0 +1,66 @@
+{
+  "alpha_two_sided": 0.05,
+  "calibrated_s3_log_odds_shift": -2.1982746039988337,
+  "candidate_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "critical_t": 4.302652729749462,
+  "fitted_baseline_probability": 0.10128849878751175,
+  "maps": 3,
+  "minimum_practical_absolute_reduction": 0.05,
+  "monte_carlo_seed": 20260827,
+  "parameter_report": "results/derived/pilot_v1_25/power_parameters.json",
+  "parameter_report_sha256": "6f3b80e0f9bbb37db428442570a4dae7fe82c0db20499511bdddfd41b10e1fed",
+  "power_by_seeds": [
+    {
+      "episodes_per_system_shifted": 324,
+      "estimated_power": 0.5226,
+      "mean_simulated_risk_difference": 0.05008888888888889,
+      "monte_carlo_standard_error": 0.007063840881560117,
+      "seeds": 1
+    },
+    {
+      "episodes_per_system_shifted": 648,
+      "estimated_power": 0.692,
+      "mean_simulated_risk_difference": 0.05013858024691358,
+      "monte_carlo_standard_error": 0.006528950911134193,
+      "seeds": 2
+    },
+    {
+      "episodes_per_system_shifted": 972,
+      "estimated_power": 0.776,
+      "mean_simulated_risk_difference": 0.050165226337448555,
+      "monte_carlo_standard_error": 0.005896168247260249,
+      "seeds": 3
+    },
+    {
+      "episodes_per_system_shifted": 1296,
+      "estimated_power": 0.8194,
+      "mean_simulated_risk_difference": 0.0501304012345679,
+      "monte_carlo_standard_error": 0.00544028749240332,
+      "seeds": 4
+    },
+    {
+      "episodes_per_system_shifted": 1620,
+      "estimated_power": 0.8418,
+      "mean_simulated_risk_difference": 0.050120493827160495,
+      "monte_carlo_standard_error": 0.0051608673689603765,
+      "seeds": 5
+    }
+  ],
+  "protected_data_used": false,
+  "reason": null,
+  "replicates": 5000,
+  "routes_per_map": 6,
+  "selected_seeds": 5,
+  "selection_rule": "no candidate reached 0.90; use capped five-seed design",
+  "shift_conditions": 18,
+  "status": "estimable",
+  "target_power": 0.9,
+  "target_probability": 0.05128849878751175,
+  "test": "paired risk difference; map then route nested design; t reference df=2"
+}

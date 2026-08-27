@@ -1,0 +1,26 @@
+{
+  "development_only": true,
+  "protected_test_maps_present": false,
+  "manifest": "manifests/pilot_v1_25.csv",
+  "manifest_sha256": "ead3be03716c5cc43260e3348dc91de4252941d7ba2dba904e04ee08572fca99",
+  "raw_rows": 3648,
+  "excluded_rows": 17,
+  "analysed_rows": 3631,
+  "maps": [
+    "dev_01",
+    "dev_02",
+    "dev_03",
+    "dev_04",
+    "dev_05",
+    "val_00",
+    "val_01",
+    "val_02"
+  ],
+  "routes": 24,
+  "bootstrap_hierarchy": [
+    "map",
+    "route",
+    "episode"
+  ],
+  "clearance_rule": "censored zeros excluded from continuous median; censor fraction and raw LiDAR range reported"
+}

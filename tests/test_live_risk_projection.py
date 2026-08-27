@@ -25,7 +25,7 @@ def test_system_ablations_change_only_calibration_and_ensemble_terms():
     s3 = inference_settings(systems["s3"])
     assert s1 == (1, 1.0, 0.0)
     assert s2[0] == 1 and s2[1] > 1.0 and s2[2] == 0.0
-    assert s3[0] == 3 and s3[1] == s2[1] and s3[2] == 0.25
+    assert s3[0] == 5 and s3[1] != s2[1] and s3[2] == 0.25
 
 
 def test_pixel_risk_is_monotonic_in_hazard_and_uncertainty():
@@ -43,7 +43,12 @@ def test_pixel_risk_is_monotonic_in_hazard_and_uncertainty():
 def test_validation_scaled_uncertainty_has_material_frozen_weight():
     weights = np.asarray([0.0, 1.0, 1.0, 0.2, 0.8, 0.5])
     floor = np.asarray([[[1.0, 0, 0, 0, 0, 0]]], dtype=np.float32)
-    scale = 0.007825160399079323
+    report = __import__("json").loads(
+        (ROOT / "results/derived/uncertainty_scale_v2_0.json").read_text()
+    )
+    scale = report["mi_p95"]
+    system = yaml.safe_load((ROOT / "configs/systems/s3.yaml").read_text())
+    assert np.isclose(scale, system["risk"]["uncertainty_scale"])
     at_p95 = pixel_risk(floor, weights, np.asarray([[scale]]), .25, scale)
     above = pixel_risk(floor, weights, np.asarray([[10 * scale]]), .25, scale)
     assert np.isclose(at_p95.item(), .25)

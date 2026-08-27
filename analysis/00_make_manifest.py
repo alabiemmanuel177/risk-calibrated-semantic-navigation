@@ -166,6 +166,10 @@ CAMPAIGNS = {
         seeds=2, routes=3, systems=SYSTEMS, shifts=SHIFTS,
         severities=[1, 2, 3],
     ),
+    "g6_measurement_v3_smoke": dict(
+        splits=["development"], maps=["dev_01"], seeds=1, routes=1,
+        systems=["S2"], shifts=[], severities=[], retain_all_success_bags=True,
+    ),
     "confirmatory": dict(splits=["test"], maps=["test_00", "test_01", "test_02"],
                          seeds=5, routes=6, systems=SYSTEMS,
                          shifts=SHIFTS, severities=[1, 2, 3]),
@@ -259,6 +263,14 @@ def main() -> int:
         return 1
 
     rows = []
+    def retain_success_bag(map_id, route_id, seed):
+        # One prospectively fixed route/seed across all 19 conditions and four
+        # systems: 76 possible successful bags. Failures are always retained by the
+        # runner independently of this flag.
+        return bool(cfg.get("retain_all_success_bags")) or (
+            map_id == "test_00" and route_id == "test_00_r0" and seed == 0
+        )
+
     def treatment(family, severity, seed):
         return canonical_params({"family": family, "severity": severity, "seed": seed,
                                  **load_shift(ROOT, family, severity)})
@@ -269,7 +281,8 @@ def main() -> int:
         rows.append(dict(campaign_id=args.campaign,
                          system_id=system, map_id=map_id, route_id=route_id,
                          shortest_path_m=shortest, shift_family="clean", severity=0, seed=seed,
-                         shift_params_json=treatment("clean", 0, seed)))
+                         shift_params_json=treatment("clean", 0, seed),
+                         retain_success_bag=retain_success_bag(map_id, route_id, seed)))
     # Single-family shifts.
     for (map_id, route_id, shortest), system, fam, sev, seed in itertools.product(
         routes, cfg["systems"], cfg["shifts"], cfg["severities"], range(cfg["seeds"])
@@ -277,7 +290,8 @@ def main() -> int:
         rows.append(dict(campaign_id=args.campaign,
                          system_id=system, map_id=map_id, route_id=route_id,
                          shortest_path_m=shortest, shift_family=fam, severity=sev, seed=seed,
-                         shift_params_json=treatment(fam, sev, seed)))
+                         shift_params_json=treatment(fam, sev, seed),
+                         retain_success_bag=retain_success_bag(map_id, route_id, seed)))
 
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

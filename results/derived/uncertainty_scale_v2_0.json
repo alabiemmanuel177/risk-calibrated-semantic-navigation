@@ -1,0 +1,26 @@
+{
+  "protocol_version": "2.0",
+  "selection_scope": "validation scenes 15-29 only",
+  "selection_rule": "p95 mutual information; normalize by scale and clip to [0,1]",
+  "pixel_count": 288000,
+  "members": 5,
+  "temperature": 1.6011450212498115,
+  "runtime_aggregation": "mean_per_member_temperature_scaled_probabilities",
+  "mi_mean": 0.0019214579369872808,
+  "mi_p95": 0.008082988671958447,
+  "normalized_mi_mean": 0.19919857382774353,
+  "normalized_mi_p95": 0.9999996423721313,
+  "lambda_u": 0.25,
+  "mean_risk_contribution": 0.04979964345693588,
+  "p95_risk_contribution": 0.24999991059303284,
+  "validation_dataset_sha256": "29dd65487d852097900cc43ec2b2d44d1e6b21d5c7bdd06e580f952be743232a",
+  "member_sha256": [
+    "6c2bed612ddd4dd804640154cc0f1e72083adb27a376e33367e90e6027c40212",
+    "b42c71f171687b63c4afd4ed97c32c287956743198665efea30c493e12d8a263",
+    "17adba2100a46899cdb37f2e6c76674e4cec81f60d0ee516d223435cb9df1285",
+    "12f9c2dd2a34f2d965085b1043ac2ffeeac6d94eec6dc3260648a5bdde7c3c40",
+    "fd502981d071a2b8c3681ec66c5afe7b5205188898bdaf1b7afe55a86700cec8"
+  ],
+  "calibration_sha256": "f11b92d7e4a16e2857373426c82bf4413be0fc2f88176ee79bfdbd28ff677a45",
+  "protected_data_used": false
+}

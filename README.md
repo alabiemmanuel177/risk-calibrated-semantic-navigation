@@ -13,10 +13,10 @@ Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing co
 | G0 | Environment: fresh setup launches a headless smoke test | PASSED 2026-08-24 |
 | G1 | Baseline: S0 >= 90% success on clean validation routes | PASSED 2026-08-24: 17/18 (94.4%); legacy collision values are not evidence |
 | G2 | Logging: every run has complete provenance and terminal state | PASSED 2026-08-25 under measurement v2: 57/57 treatment rows exact, complete and schema-valid; collision endpoint exercised |
-| G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED 2026-08-24 (paired Gazebo): mIoU 0.777 vs 0.066 baseline; ECE 0.0587 -> 0.0445 and NLL 0.3698 -> 0.3198 |
+| G3 | Perception: model beats trivial baseline, calibration evaluable | PASSED; five-member paired Gazebo mIoU 0.7777 vs 0.0658 baseline; S3 ECE 0.0572 -> 0.0450 and NLL 0.3548 -> 0.3129 |
 | G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24 (live): dual-frame grids at 10.72 Hz; correct global/local consumers; committed S3 development route succeeded without collision |
-| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | EXECUTION ADMITTED: v1.25 passed 18/18 at six paced workers, sustained 259.9 ep/h with clean teardown; fresh 3,648-cell pilot pending execution. |
-| G6 | Confirmatory freeze: manifest and analysis plan timestamped | NOT PASSED |
+| G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | PASSED 2026-08-27: all 3,648 v1.25 rows complete, unique, schema-valid and exclusion-reconciled; exact journal/process audit passed |
+| G6 | Confirmatory freeze: manifest and analysis plan timestamped | IN PROGRESS: 6,840-row manifest and v2.0 analysis plan generated; final clean smoke, timestamp and commit still required |
 | G7 | Release: independent rerun regenerates key result table | NOT PASSED |
 
 Update this table only when the gate's evidence exists. Do not advance on optimism.
@@ -45,7 +45,7 @@ make analyse                       # regenerate every table and figure
 | S1 | Semantic Nav2, raw max-softmax confidence | uncalibrated |
 | S2 | Semantic Nav2, temperature-scaled | calibrated cost, no ensemble |
 | S3 | Risk-calibrated semantic navigation | calibrated + ensemble disagreement adds cost |
-| S4 | S3 plus uncertainty-triggered recovery | also triggers slowdown / replan / abstain |
+| S4 | Withdrawn before G6 | no distinct recovery controller was admitted; absent from confirmatory manifest |
 
 All variants share identical maps, routes, velocity limits, localisation, planner family
 and controller family. Only the prespecified treatment component changes.

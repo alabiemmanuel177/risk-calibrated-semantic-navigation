@@ -1,16 +1,10 @@
 # Status and handoff
 
-Last updated: 2026-08-26, after protocol v1.24 admitted six paced workers for the
-G5 pilot. The day's optimization arc: v1.20 closed on a wave-measured throughput
-gate; v1.21 froze simulator pacing and simulated-time outcomes but closed on an
-ungitignored bag scratch and a controller starved by the 3.0 cap; v1.22 bounded the
-cap to 1.5 (15/15 clean navigation successes) but closed on a Nav2 bringup service
-race and literal teardown-noise gates; v1.23 added a bounded bringup retry and ran
-18/18 clean but closed on batch-boundary gate calibration; v1.24 recalibrated the
-two gates and passed everything, sustaining 240.8 episodes/hour at six workers with
-median achieved RTF 1.38 and 9.26 ms median inference latency. Eight workers were
-rejected a third time. The steady-state scheduling journal, NVMe-scratch/SATA-
-archive bag path, bringup retry and pacing cap are all verified under load.
+Last updated: 2026-08-27, after the complete 3,648-row `pilot_v1_25` exact-once audit,
+development/validation analysis, five-member recalibration, power simulation, and
+generation of the 6,840-row protocol-v2.0 confirmatory manifest. No protected
+confirmatory outcome has run or been inspected. The host reboot did not lose pilot
+data; there is intentionally no campaign process while G6 is being frozen.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
@@ -24,16 +18,16 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G0 environment | PASSED. Gazebo Sim 8.11.0 Harmonic, Nav2 1.3.12, all 7 packages build. |
 | G1 baseline | PASSED. S0 completed 17/18 clean validation episodes (94.4%; gate requires at least 90%). The remaining route passed on rerun. |
 | G2 logging | PASSED under measurement v2. All 57 v1.6 treatment rows are exact, complete and schema-valid; the full-body collision endpoint fired on novelty severity 3. |
-| G3 perception | PASSED (paired Gazebo). Three-member model mIoU 0.7775 vs 0.0658 trivial baseline; held-out ECE 0.0445 and NLL 0.3198 both improve after calibration. |
+| G3 perception | PASSED (paired Gazebo). Five-member model mIoU 0.7777 vs 0.0658 trivial baseline; S3 ECE 0.0572 -> 0.0450 and NLL 0.3548 -> 0.3129. |
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
-| G5 pilot | EXECUTION ADMITTED at six paced workers on the optimized harness (v1.25): 18/18 successes, sustained 259.9 ep/h, median RTF 1.363, 10.4 ms median latency, fully clean teardown. pilot_v1_25 (3,648 cells) ready, expected ~14-18 h. |
-| G6 confirmatory freeze | Not started. |
+| G5 pilot | PASSED. `pilot_v1_25` completed 3,648/3,648 immutable rows; all keys, UUIDs, schema rows, exclusions and journal events reconcile. Terminal states: 3,133 success, 299 collision, 110 planner failure, 84 false arrival, 17 invalid and 5 timeout. |
+| G6 confirmatory freeze | IN PROGRESS. The 6,840-row manifest, v2.0 preregistration, measurement-v3 logger and frozen H1-H4 analysis code exist; clean committed smoke, lock, timestamp and G6 commit remain. |
 | G7 release | Not started. |
 
-G0-G4 now retain or have regained their engineering evidence. G5 remains reopened by
-the pre-G6 measurement audit. Protocol v1.6 preserves the old pilot and failed v1.4/v1.5
-treatment runs as immutable aborted engineering evidence and requires a new balanced
-pilot under measurement contract 2.0.
+G0-G5 have evidence. The complete v1.25 pilot uses measurement contract 2.0 and remains
+immutable. Measurement contract 3.0 is prospective for the protected campaign because
+it adds same-frame raw/calibrated sufficient statistics required by H1 plus explicit
+snapshot-before-teardown provenance; it does not retroactively alter pilot rows.
 
 The protocol-v1.3 pre-pilot shift-treatment check completed all 57 immutable S3 cells across the
 three validation maps passed treatment-integrity validation with 45 successes, 12
@@ -225,19 +219,14 @@ that cannot be traced to a commit is not evidence.
 
 ## Work remaining before G6
 
-1. Preserve the failed v1.13 smoke and its five invalid rows. Do not rerun or replace a
-   smoke cell, claim any incomplete `pilot_v1_9` key, or merge an old pilot row into a
-   new campaign.
-2. Preserve the six successful v1.14 smoke rows. Its literal process-death criterion
-   failed on two post-success teardown SIGSEGVs, so do not rerun or replace a cell and
-   do not generate, freeze or start `pilot_v1_14`.
-3. Preserve all six successful v1.15 smoke rows. Three signal-driven exits in processes
-   other than `collision_monitor` fall outside its exact prospective exception, so do
-   not rerun or replace a cell and do not generate, freeze or start `pilot_v1_15`.
-4. Preserve every admission and engineering row separately. Freeze both v1.20
-   optimized verification sets before running six then, conditionally, eight exactly
-   once. Apply the locked rule and freeze a fresh 3,648-cell `pilot_v1_20` at the
-   selected count. G6 and protected outcomes remain untouched.
+1. Commit protocol v2.0, measurement-v3, manifest-generation, and frozen analysis code.
+2. Generate the clean-tree G6 lock and hash inventory against that commit, then commit
+   the lock/timestamp without changing source, configs, models, thresholds, or manifest.
+3. Run one declared development-only measurement-v3 smoke and audit its raw/calibrated
+   bins, snapshot marker, teardown diagnostics, bag policy and full-key scheduler journal.
+4. If and only if the smoke passes, record the final G6 timestamp/commit and start the
+   immutable 6,840-row protected campaign at six workers. On the first invalid row,
+   fail-stop before another claim; after host recovery resume incomplete keys only.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because

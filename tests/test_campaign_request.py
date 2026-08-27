@@ -251,6 +251,17 @@ def test_subprocess_command_preserves_manifest_identity():
     assert command[command.index("--expected-shift-params-json") + 1] == row["shift_params_json"]
 
 
+def test_manifest_can_predeclare_success_bag_retention():
+    row = {
+        "system_id": "S2", "map_id": "test_00", "route_id": "test_00_r0",
+        "shift_family": "clean", "severity": "0", "seed": "0",
+        "shift_params_json": "{}", "retain_success_bag": "true",
+    }
+    request = request_from_row(row, ROOT / "results" / "raw")
+    assert request.keep_bag_on_success is True
+    assert "--keep-bag-on-success" in episode_command(row, ROOT / "results" / "raw")
+
+
 def test_parallel_queue_claims_each_row_once(tmp_path, monkeypatch):
     seen = []
     lock = threading.Lock()

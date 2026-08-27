@@ -96,7 +96,8 @@ class EpisodeMonitor(Node):
     """Accumulates ground-truth measurements for exactly one episode."""
 
     def __init__(self, sim_clock: bool = True, perception_enabled: bool = False,
-                 perception_input_topic: str = "/camera/image"):
+                 perception_input_topic: str = "/camera/image",
+                 raw_temperature: float | None = None):
         super().__init__("rcn_episode_monitor")
         if sim_clock:
             self.set_parameters([rclpy.parameter.Parameter(
@@ -116,7 +117,10 @@ class EpisodeMonitor(Node):
         self._prestart_collision = False
         self._near_clearance = False
         self._active = False
-        self._perception = PerceptionAccumulator() if perception_enabled else None
+        self._perception = (
+            PerceptionAccumulator(raw_temperature=raw_temperature)
+            if perception_enabled else None
+        )
         self._perception_buffers: dict[str, dict[int, Image]] = {
             key: {} for key in ("probabilities", "uncertainty", "latency", "labels")
         }

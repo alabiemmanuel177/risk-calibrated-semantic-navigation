@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import json
 
 import numpy as np
 
@@ -9,15 +10,35 @@ import numpy as np
 class PerceptionAccumulator:
     """Accumulate frame-matched metrics without retaining episode-sized tensors."""
 
-    def __init__(self, classes: int = 6, ece_bins: int = 15) -> None:
+    def __init__(self, classes: int = 6, ece_bins: int = 15,
+                 raw_temperature: float | None = None,
+                 calibration_bin_counts: tuple[int, ...] = (10, 15, 20)) -> None:
         self.classes = int(classes)
         self.ece_bins = int(ece_bins)
+        self.raw_temperature = (
+            float(raw_temperature) if raw_temperature is not None else None
+        )
+        if self.raw_temperature is not None and self.raw_temperature <= 0:
+            raise ValueError("raw_temperature must be positive")
+        self.calibration_bin_counts = tuple(sorted(set(
+            int(value) for value in (*calibration_bin_counts, self.ece_bins)
+        )))
         self.confusion = np.zeros((classes, classes), dtype=np.int64)
-        self.ece_count = np.zeros(ece_bins, dtype=np.int64)
-        self.ece_confidence = np.zeros(ece_bins, dtype=np.float64)
-        self.ece_correct = np.zeros(ece_bins, dtype=np.float64)
+        self.calibration_bins = {
+            kind: {
+                count: {
+                    "count": np.zeros(count, dtype=np.int64),
+                    "confidence_sum": np.zeros(count, dtype=np.float64),
+                    "correct_sum": np.zeros(count, dtype=np.float64),
+                }
+                for count in self.calibration_bin_counts
+            }
+            for kind in ("calibrated", "raw")
+        }
         self.nll_sum = 0.0
         self.brier_sum = 0.0
+        self.raw_nll_sum = 0.0
+        self.raw_brier_sum = 0.0
         self.pixel_count = 0
         self.uncertainty_values: list[np.ndarray] = []
         self.latencies_ms: list[float] = []
@@ -54,16 +75,23 @@ class PerceptionAccumulator:
 
         pred = probs.argmax(axis=1)
         np.add.at(self.confusion, (truth, pred), 1)
-        confidence = probs.max(axis=1)
-        correct = pred == truth
-        bins = np.minimum((confidence * self.ece_bins).astype(int), self.ece_bins - 1)
-        np.add.at(self.ece_count, bins, 1)
-        np.add.at(self.ece_confidence, bins, confidence)
-        np.add.at(self.ece_correct, bins, correct.astype(float))
+        self._observe_calibration("calibrated", probs, truth)
         selected = np.clip(probs[np.arange(len(truth)), truth], 1e-12, 1.0)
         self.nll_sum += float(-np.log(selected).sum())
         one_hot = np.eye(self.classes, dtype=np.float64)[truth]
         self.brier_sum += float(np.square(probs - one_hot).sum(axis=1).sum())
+        if self.raw_temperature is not None:
+            # The runtime publishes q=softmax(logits/T).  Its exact uncalibrated
+            # counterpart is normalize(q**T), so H1 compares the same pixels and
+            # frames without logging a second full probability tensor.
+            raw = np.power(np.clip(probs, 1e-300, 1.0), self.raw_temperature)
+            raw /= raw.sum(axis=1, keepdims=True)
+            self._observe_calibration("raw", raw, truth)
+            raw_selected = np.clip(raw[np.arange(len(truth)), truth], 1e-12, 1.0)
+            self.raw_nll_sum += float(-np.log(raw_selected).sum())
+            self.raw_brier_sum += float(
+                np.square(raw - one_hot).sum(axis=1).sum()
+            )
         self.pixel_count += len(truth)
         # One deterministic stride sample per frame bounds memory while preserving the
         # pixel distribution far better than averaging each frame first.
@@ -72,29 +100,66 @@ class PerceptionAccumulator:
         self.latencies_ms.append(float(latency_ms))
         self.output_frames += 1
 
-    def snapshot(self) -> dict[str, float | None]:
+    def _observe_calibration(self, kind: str, probabilities: np.ndarray,
+                             truth: np.ndarray) -> None:
+        pred = probabilities.argmax(axis=1)
+        confidence = probabilities.max(axis=1)
+        correct = (pred == truth).astype(float)
+        for count, totals in self.calibration_bins[kind].items():
+            indices = np.minimum((confidence * count).astype(int), count - 1)
+            np.add.at(totals["count"], indices, 1)
+            np.add.at(totals["confidence_sum"], indices, confidence)
+            np.add.at(totals["correct_sum"], indices, correct)
+
+    def _ece(self, kind: str, count: int) -> float:
+        totals = self.calibration_bins[kind][count]
+        occupied = totals["count"] > 0
+        accuracy = np.divide(
+            totals["correct_sum"], totals["count"],
+            out=np.zeros(count), where=occupied,
+        )
+        confidence = np.divide(
+            totals["confidence_sum"], totals["count"],
+            out=np.zeros(count), where=occupied,
+        )
+        return float(np.sum(
+            totals["count"][occupied] / self.pixel_count
+            * np.abs(accuracy[occupied] - confidence[occupied])
+        ))
+
+    def _bins_json(self) -> str:
+        if self.raw_temperature is None:
+            return ""
+        payload = {}
+        for count in self.calibration_bin_counts:
+            payload[str(count)] = {}
+            for kind in ("calibrated", "raw"):
+                totals = self.calibration_bins[kind][count]
+                payload[str(count)][kind] = {
+                    "count": totals["count"].tolist(),
+                    "confidence_sum": totals["confidence_sum"].tolist(),
+                    "correct_sum": totals["correct_sum"].tolist(),
+                }
+        return json.dumps(payload, sort_keys=True, separators=(",", ":"))
+
+    def snapshot(self) -> dict[str, float | int | str | None]:
         if self.pixel_count == 0 or not self.latencies_ms:
-            return {key: None for key in (
+            result = {key: None for key in (
                 "miou", "ece", "nll", "brier", "mean_uncertainty",
                 "p95_uncertainty", "inference_latency_ms_median",
                 "inference_latency_ms_p95", "missed_frame_rate",
             )}
+            result.update({
+                "raw_ece": None, "raw_nll": None, "raw_brier": None,
+                "perception_frame_count": 0, "perception_pixel_count": 0,
+                "calibration_bins_json": "",
+            })
+            return result
         union = self.confusion.sum(axis=0) + self.confusion.sum(axis=1) \
             - np.diag(self.confusion)
         present = union > 0
         iou = np.diag(self.confusion)[present] / union[present]
-        occupied = self.ece_count > 0
-        accuracy = np.divide(
-            self.ece_correct, self.ece_count, out=np.zeros(self.ece_bins), where=occupied
-        )
-        confidence = np.divide(
-            self.ece_confidence, self.ece_count,
-            out=np.zeros(self.ece_bins), where=occupied,
-        )
-        ece = np.sum(
-            self.ece_count[occupied] / self.pixel_count
-            * np.abs(accuracy[occupied] - confidence[occupied])
-        )
+        ece = self._ece("calibrated", self.ece_bins)
         uncertainty = np.concatenate(self.uncertainty_values)
         latency = np.asarray(self.latencies_ms, dtype=float)
         missed = max(0, self.input_frames - self.output_frames)
@@ -103,14 +168,37 @@ class PerceptionAccumulator:
             "ece": float(ece),
             "nll": self.nll_sum / self.pixel_count,
             "brier": self.brier_sum / self.pixel_count,
+            "raw_ece": (
+                self._ece("raw", self.ece_bins)
+                if self.raw_temperature is not None else None
+            ),
+            "raw_nll": (
+                self.raw_nll_sum / self.pixel_count
+                if self.raw_temperature is not None else None
+            ),
+            "raw_brier": (
+                self.raw_brier_sum / self.pixel_count
+                if self.raw_temperature is not None else None
+            ),
             "mean_uncertainty": float(np.mean(uncertainty)),
             "p95_uncertainty": float(np.percentile(uncertainty, 95)),
             "inference_latency_ms_median": float(np.median(latency)),
             "inference_latency_ms_p95": float(np.percentile(latency, 95)),
             "missed_frame_rate": missed / max(1, self.input_frames),
+            "perception_frame_count": self.output_frames,
+            "perception_pixel_count": self.pixel_count,
+            "calibration_bins_json": self._bins_json(),
         }
 
 
-def validate_metric_snapshot(values: dict[str, float | None]) -> bool:
+def validate_metric_snapshot(values: dict[str, object]) -> bool:
     """Return true only when every required semantic metric is finite."""
-    return all(value is not None and math.isfinite(float(value)) for value in values.values())
+    required = (
+        "miou", "ece", "nll", "brier", "mean_uncertainty",
+        "p95_uncertainty", "inference_latency_ms_median",
+        "inference_latency_ms_p95", "missed_frame_rate",
+    )
+    return all(
+        values.get(name) is not None and math.isfinite(float(values[name]))
+        for name in required
+    )

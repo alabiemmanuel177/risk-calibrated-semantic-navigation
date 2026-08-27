@@ -80,18 +80,22 @@ def test_systems_use_validated_gazebo_checkpoint_and_temperature():
         (ROOT / "models/semantic/g3_gazebo_ensemble/calibration.yaml").read_text()
     )
     assert calibration["capture_commit_sha"] == "7d709cf6f946e2a1a9b16ea3c34775e2a03d5053"
-    assert len(calibration["member_sha256"]) == 3
+    assert calibration["protected_data_used"] is False
+    assert len(calibration["member_sha256"]) == 5
     assert calibration["member_sha256"] == [
         hashlib.sha256(
             (ROOT / f"models/semantic/g3_gazebo_ensemble/member_{index}.npz").read_bytes()
         ).hexdigest()
-        for index in range(3)
+        for index in range(5)
     ]
     for stem in ("s1", "s2", "s3"):
         system = yaml.safe_load((ROOT / f"configs/systems/{stem}.yaml").read_text())
         assert system["perception"]["checkpoint"] == "models/semantic/g3_gazebo_ensemble"
-        if stem in {"s2", "s3"}:
-            assert system["calibration"]["temperature"] == calibration["temperature"]
+        if stem == "s2":
+            assert system["calibration"]["temperature"] == calibration["s2"]["temperature"]
+        if stem == "s3":
+            assert system["calibration"]["temperature"] == calibration["s3"]["temperature"]
+            assert system["uncertainty"]["members"] == calibration["s3"]["members"] == 5
 
 
 def test_navigation_code_does_not_consume_semantic_ground_truth():

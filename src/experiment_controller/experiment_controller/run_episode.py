@@ -545,6 +545,11 @@ class Stack:
         self.log_dir = log_dir
         self.log_dir.mkdir(parents=True, exist_ok=True)
         self.procs: list[tuple[str, subprocess.Popen]] = []
+        self.teardown_diagnostics = {
+            "bridge_found": 0,
+            "bridge_disappeared_after_signal": 0,
+            "forced_kill_count": 0,
+        }
 
     def launch(self, name: str, cmd: list[str]) -> subprocess.Popen:
         log = (self.log_dir / f"{name}.log").open("a")
@@ -582,7 +587,7 @@ class Stack:
         self.procs = kept
         return self.launch(name, cmd)
 
-    def shutdown(self) -> None:
+    def shutdown(self) -> dict[str, int]:
         simulator_procs = []
         nav2_procs = []
         for name, p in reversed(self.procs):
@@ -613,13 +618,18 @@ class Stack:
         for p in simulator_procs:
             if p.poll() is not None:
                 continue
-            bridge_count, clean_bridge_count = shutdown_sim_bridges(
+            bridge_count, disappeared_bridge_count = shutdown_sim_bridges(
                 p.pid, SIM_BRIDGE_EXIT_TIMEOUT_S
             )
+            self.teardown_diagnostics["bridge_found"] += bridge_count
+            self.teardown_diagnostics[
+                "bridge_disappeared_after_signal"
+            ] += disappeared_bridge_count
             with (self.log_dir / "controller.log").open("a") as fh:
                 fh.write(
                     "sim bridge shutdown "
-                    f"found={bridge_count} clean={clean_bridge_count}\n"
+                    f"found={bridge_count} "
+                    f"disappeared_after_signal={disappeared_bridge_count}\n"
                 )
             try:
                 os.kill(p.pid, signal.SIGINT)
@@ -632,12 +642,14 @@ class Stack:
                 time.sleep(0.2)
         for name, p in self.procs:
             if p.poll() is None:
+                self.teardown_diagnostics["forced_kill_count"] += 1
                 try:
                     os.killpg(os.getpgid(p.pid), signal.SIGKILL)
                 except Exception:  # noqa: BLE001
                     pass
         sweep_orphans()
         self.procs.clear()
+        return dict(self.teardown_diagnostics)
 
 
 # --------------------------------------------------------------------------
@@ -827,6 +839,8 @@ def run(req: EpisodeRequest) -> dict:
     invalid_reason = "logging_failure"
     duration = 0.0
     measurements = None
+    measurement_snapshot_complete = False
+    teardown_diagnostics = dict(stack.teardown_diagnostics)
     planning_failures = 0
     goal_distance_gt = None
     nav2_started = False
@@ -920,6 +934,10 @@ def run(req: EpisodeRequest) -> dict:
         monitor = EpisodeMonitor(
             perception_enabled=perception_enabled,
             perception_input_topic=perception_input_topic,
+            raw_temperature=(
+                float(system["calibration"]["temperature"])
+                if system_id == "S2" else None
+            ),
         )
         executor = make_monitor_executor()
         (log_dir / "controller.log").open("a").write(
@@ -1113,6 +1131,9 @@ def run(req: EpisodeRequest) -> dict:
                     float(route["goal"]["x"]), float(route["goal"]["y"]))
             measurements = monitor.snapshot()  # noqa: F821
             monitor.stop()  # noqa: F821
+            measurement_snapshot_complete = True
+            with (log_dir / "controller.log").open("a") as fh:
+                fh.write("measurement snapshot complete\n")
         except Exception:  # noqa: BLE001
             measurements = None
         try:
@@ -1131,7 +1152,7 @@ def run(req: EpisodeRequest) -> dict:
             pass
         if rclpy.ok():
             rclpy.shutdown()
-        stack.shutdown()
+        teardown_diagnostics = stack.shutdown()
 
     # --- 8. one immutable row ------------------------------------------
     m = measurements
@@ -1147,6 +1168,16 @@ def run(req: EpisodeRequest) -> dict:
                     "p95_uncertainty", "inference_latency_ms_median",
                     "inference_latency_ms_p95", "missed_frame_rate",
                 )
+            ))
+            or (system_id != "S0" and (
+                int(perception_metrics.get("perception_frame_count") or 0) < 1
+                or int(perception_metrics.get("perception_pixel_count") or 0) < 1
+            ))
+            or (system_id == "S2" and (
+                any(perception_metrics.get(name) is None for name in (
+                    "raw_ece", "raw_nll", "raw_brier",
+                ))
+                or not perception_metrics.get("calibration_bins_json")
             ))
         )
     )
@@ -1229,6 +1260,23 @@ def run(req: EpisodeRequest) -> dict:
         ),
         inference_latency_ms_p95=perception_metrics.get("inference_latency_ms_p95"),
         missed_frame_rate=perception_metrics.get("missed_frame_rate"),
+        raw_ece=perception_metrics.get("raw_ece"),
+        raw_nll=perception_metrics.get("raw_nll"),
+        raw_brier=perception_metrics.get("raw_brier"),
+        perception_frame_count=int(
+            perception_metrics.get("perception_frame_count") or 0
+        ),
+        perception_pixel_count=int(
+            perception_metrics.get("perception_pixel_count") or 0
+        ),
+        calibration_bins_json=str(
+            perception_metrics.get("calibration_bins_json") or ""
+        ),
+        measurement_snapshot_complete=measurement_snapshot_complete,
+        teardown_diagnostics_json=json.dumps(
+            teardown_diagnostics, sort_keys=True, separators=(",", ":")
+        ),
+        measurement_version="3.0",
         minimum_lidar_range_m=(
             _preserve_lidar_precision(m.final_lidar_range) if m else None
         ),

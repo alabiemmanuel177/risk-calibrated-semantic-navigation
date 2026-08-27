@@ -1,0 +1,145 @@
+{
+  "condition_fixed_logits": [
+    -7.501523187798227,
+    -6.2033053153209785,
+    -5.963310407870819,
+    -9.367035187428687,
+    -8.068817314951438,
+    -7.828822407501279,
+    -9.367035799934325,
+    -8.068817927457076,
+    -7.828823020006916,
+    -9.367035213112485,
+    -8.068817340635237,
+    -7.828822433185077,
+    -0.4200889962512506,
+    0.8781288762259987,
+    1.1181237836761584,
+    -9.367035749752999,
+    -8.06881787727575,
+    -7.82882296982559
+  ],
+  "condition_order": [
+    {
+      "severity": 1,
+      "shift_family": "lighting"
+    },
+    {
+      "severity": 2,
+      "shift_family": "lighting"
+    },
+    {
+      "severity": 3,
+      "shift_family": "lighting"
+    },
+    {
+      "severity": 1,
+      "shift_family": "camera"
+    },
+    {
+      "severity": 2,
+      "shift_family": "camera"
+    },
+    {
+      "severity": 3,
+      "shift_family": "camera"
+    },
+    {
+      "severity": 1,
+      "shift_family": "dynamic"
+    },
+    {
+      "severity": 2,
+      "shift_family": "dynamic"
+    },
+    {
+      "severity": 3,
+      "shift_family": "dynamic"
+    },
+    {
+      "severity": 1,
+      "shift_family": "layout"
+    },
+    {
+      "severity": 2,
+      "shift_family": "layout"
+    },
+    {
+      "severity": 3,
+      "shift_family": "layout"
+    },
+    {
+      "severity": 1,
+      "shift_family": "novelty"
+    },
+    {
+      "severity": 2,
+      "shift_family": "novelty"
+    },
+    {
+      "severity": 3,
+      "shift_family": "novelty"
+    },
+    {
+      "severity": 1,
+      "shift_family": "texture"
+    },
+    {
+      "severity": 2,
+      "shift_family": "texture"
+    },
+    {
+      "severity": 3,
+      "shift_family": "texture"
+    }
+  ],
+  "empirical_collision_probability": 0.08912037037037036,
+  "events": 77,
+  "fitted_marginal_collision_probability": 0.10128849878751175,
+  "fixed_effect_posterior_means": {
+    "C(severity, Treatment(2))[T.1]": -1.2982178724772493,
+    "C(severity, Treatment(2))[T.3]": 0.23999490745015972,
+    "C(shift_family, Treatment('lighting'))[T.camera]": -1.8655119996304594,
+    "C(shift_family, Treatment('lighting'))[T.dynamic]": -1.8655126121360972,
+    "C(shift_family, Treatment('lighting'))[T.layout]": -1.865512025314258,
+    "C(shift_family, Treatment('lighting'))[T.novelty]": 7.081434191546977,
+    "C(shift_family, Treatment('lighting'))[T.texture]": -1.865512561954771,
+    "Intercept": -6.2033053153209785
+  },
+  "fixed_effect_posterior_sds": {
+    "C(severity, Treatment(2))[T.1]": 0.4020637758351362,
+    "C(severity, Treatment(2))[T.3]": 0.37656405846760804,
+    "C(shift_family, Treatment('lighting'))[T.camera]": 1.2091969338604227,
+    "C(shift_family, Treatment('lighting'))[T.dynamic]": 1.2091970338004547,
+    "C(shift_family, Treatment('lighting'))[T.layout]": 1.209196275035399,
+    "C(shift_family, Treatment('lighting'))[T.novelty]": 0.24651596526836383,
+    "C(shift_family, Treatment('lighting'))[T.texture]": 1.2091973795135509,
+    "Intercept": 0.22626221690479825
+  },
+  "fixed_effect_prior_sd": 2.0,
+  "formula": "collision ~ C(shift_family, Treatment('lighting')) + C(severity, Treatment(2))",
+  "log_random_sd_prior_sd": 1.0,
+  "maps": 8,
+  "minimum_practical_absolute_reduction": 0.05,
+  "optimizer_message": "Optimization terminated successfully.",
+  "protected_data_used": false,
+  "random_effects": {
+    "map": "0 + C(map_id)",
+    "route": "0 + C(route_id)"
+  },
+  "random_intercept_sd": {
+    "map": 0.32889540686076013,
+    "route": 2.5729517657466348
+  },
+  "random_log_sd_posterior_sds": {
+    "map": 0.2601490780927218,
+    "route": 0.14017939733741563
+  },
+  "reason": null,
+  "routes": 24,
+  "rows": 864,
+  "source": "results/derived/pilot_v1_25/episodes.parquet",
+  "source_sha256": "37903c731f2758309f105ebbcdd3fec9b81f939ef53f53109906d31ea6a43ccc",
+  "status": "estimable",
+  "target_marginal_collision_probability": 0.05128849878751175
+}

@@ -57,3 +57,31 @@ def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
     if not result.success:
         raise RuntimeError(f"temperature fit failed: {result.message}")
     return float(np.exp(result.x))
+
+
+def ensemble_probabilities(member_logits: np.ndarray, temperature: float) -> np.ndarray:
+    """Runtime-aligned mean of per-member temperature-scaled probabilities."""
+    values = np.asarray(member_logits)
+    if values.ndim < 3:
+        raise ValueError("member_logits must have shape members x samples... x classes")
+    return softmax(values, temperature).mean(axis=0)
+
+
+def fit_ensemble_temperature(member_logits: np.ndarray, labels: np.ndarray) -> float:
+    """Fit T for the exact aggregation performed by ``ensemble_predict``.
+
+    ``softmax(mean(logits) / T)`` is not equal to the runtime's
+    ``mean(softmax(member_logits / T))``.  Optimizing the former and executing the
+    latter would make the calibration evidence describe a different model.
+    """
+    values = np.asarray(member_logits)
+    if values.ndim < 3 or values.shape[0] < 2:
+        raise ValueError("ensemble calibration requires at least two member logits")
+    result = minimize_scalar(
+        lambda log_t: nll(ensemble_probabilities(values, np.exp(log_t)), labels),
+        bounds=(np.log(0.05), np.log(20.0)), method="bounded",
+        options={"xatol": 1e-5},
+    )
+    if not result.success:
+        raise RuntimeError(f"ensemble temperature fit failed: {result.message}")
+    return float(np.exp(result.x))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit the protocol-v1.4 MI scale on validation data only."""
+"""Fit the protocol-v2.0 five-member MI scale on validation data only."""
 from __future__ import annotations
 
 import argparse
@@ -9,13 +9,13 @@ import pathlib
 import sys
 
 import numpy as np
+import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "semantic_perception"))
 
 from semantic_perception.model import GaussianPixelModel, ensemble_predict  # noqa: E402
 
-TEMPERATURE = 1.6614911575890858
 LAMBDA_U = 0.25
 
 
@@ -23,22 +23,30 @@ def sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def compute() -> dict:
-    dataset_path = ROOT / "data/semantic_gazebo/validation/dataset.npz"
-    checkpoint = ROOT / "models/semantic/g3_gazebo_ensemble"
+def compute(
+    dataset_path: pathlib.Path | None = None,
+    checkpoint: pathlib.Path | None = None,
+) -> dict:
+    dataset_path = dataset_path or ROOT / "data/semantic_gazebo/validation/dataset.npz"
+    checkpoint = checkpoint or ROOT / "models/semantic/g3_gazebo_ensemble"
+    calibration = yaml.safe_load((checkpoint / "calibration.yaml").read_text())
+    members = int(calibration["s3"]["members"])
+    temperature = float(calibration["s3"]["temperature"])
     with np.load(dataset_path) as data:
         images = data["images"][15:30]
-    member_paths = [checkpoint / f"member_{index}.npz" for index in range(3)]
+    member_paths = [checkpoint / f"member_{index}.npz" for index in range(members)]
     models = [GaussianPixelModel.load(path) for path in member_paths]
-    _, _, uncertainty = ensemble_predict(models, images, TEMPERATURE)
+    _, _, uncertainty = ensemble_predict(models, images, temperature)
     scale = float(np.percentile(uncertainty, 95))
     normalized = np.clip(uncertainty / scale, 0.0, 1.0)
     return {
-        "protocol_version": "1.4",
+        "protocol_version": "2.0",
         "selection_scope": "validation scenes 15-29 only",
         "selection_rule": "p95 mutual information; normalize by scale and clip to [0,1]",
         "pixel_count": int(uncertainty.size),
-        "temperature": TEMPERATURE,
+        "members": members,
+        "temperature": temperature,
+        "runtime_aggregation": calibration["s3"]["aggregation"],
         "mi_mean": float(uncertainty.mean()),
         "mi_p95": scale,
         "normalized_mi_mean": float(normalized.mean()),
@@ -57,7 +65,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--out", type=pathlib.Path,
-        default=ROOT / "results/derived/uncertainty_scale_v1_4.json",
+        default=ROOT / "results/derived/uncertainty_scale_v2_0.json",
     )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import numpy as np
 
 from episode_logger.monitor import EpisodeMonitor
@@ -22,6 +24,28 @@ def test_streaming_metrics_are_complete_and_frame_loss_is_measured():
 
 def test_empty_semantic_metrics_are_not_valid():
     assert not validate_metric_snapshot(PerceptionAccumulator().snapshot())
+
+
+def test_s2_snapshot_preserves_same_frame_raw_and_calibrated_sufficient_stats():
+    temperature = 2.0
+    raw = np.asarray([[[.8, .2], [.3, .7]]], dtype=np.float64)
+    calibrated = np.power(raw, 1.0 / temperature)
+    calibrated /= calibrated.sum(axis=2, keepdims=True)
+    acc = PerceptionAccumulator(classes=2, raw_temperature=temperature)
+    acc.observe_input()
+    acc.observe(
+        calibrated, np.asarray([[0, 1]]), np.asarray([[.01, .03]]), 8.0,
+    )
+    result = acc.snapshot()
+    assert result["perception_frame_count"] == 1
+    assert result["perception_pixel_count"] == 2
+    assert result["raw_nll"] < result["nll"]
+    assert result["raw_brier"] < result["brier"]
+    bins = json.loads(result["calibration_bins_json"])
+    assert set(bins) == {"10", "15", "20"}
+    for count in (10, 15, 20):
+        for kind in ("calibrated", "raw"):
+            assert sum(bins[str(count)][kind]["count"]) == 2
 
 
 def test_monitor_pairs_oldest_complete_semantic_frame_before_newer_label():
