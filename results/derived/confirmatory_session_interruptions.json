@@ -1,0 +1,29 @@
+{
+  "campaign": "confirmatory",
+  "manifest_sha256": "6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5",
+  "events": [
+    {
+      "session_id": "2d205a8b-41c9-420f-978e-da42c06c643c",
+      "claim_utc": "2026-08-27T22:37:07.871517+00:00",
+      "finish_utc": "2026-08-27T22:37:08.402144+00:00",
+      "worker": 1,
+      "key": {
+        "system_id": "S0",
+        "map_id": "test_01",
+        "route_id": "test_01_r1",
+        "shift_family": "clean",
+        "severity": 0,
+        "seed": 3
+      },
+      "exit": 1,
+      "wrote_row": false,
+      "wall_seconds": 0.531,
+      "classification": "pre-run clean-source guard refusal during release-only Makefile edit",
+      "immutable_row_created": false,
+      "exclusion_row_required": false,
+      "resume_treatment": "incomplete key may be claimed once from the next clean session"
+    }
+  ],
+  "completed_keys_rerun": 0,
+  "raw_rows_modified_or_deleted": 0
+}
