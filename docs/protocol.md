@@ -1275,6 +1275,12 @@ rule applies; no rerun or replacement is allowed. Failure blocks G6. This amendm
 changes no model, controller, threshold, map, protected route, generator setting,
 confirmatory manifest or analysis rule and accesses no protected outcome.
 
+The corrective smoke subsequently passed all six frozen criteria at commit `ad93da4`:
+6/6 schema-valid measurement-v3 successes, complete H1 sufficient statistics and
+snapshot markers, six full-key claims and finishes under one session UUID, six
+zero-exit workers, and an empty postrun host. It achieved 273.3 episodes/hour. G6 may
+therefore proceed without another admission run.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

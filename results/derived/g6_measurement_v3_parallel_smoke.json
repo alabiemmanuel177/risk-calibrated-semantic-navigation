@@ -1,0 +1,43 @@
+{
+  "campaign": "g6_measurement_v3_parallel_smoke",
+  "protocol_version": "2.0-draft",
+  "execution_commit_sha": "ad93da4",
+  "protected_data_accessed": false,
+  "manifest_sha256": "5297d5b45e4e1d223dba6d752577c420d654029182a88c36fd011a2c23ef884d",
+  "manifest_rows": 6,
+  "result_rows": 6,
+  "terminal_states": {"success": 6},
+  "measurement_versions": {"3.0": 6},
+  "schema_valid": 6,
+  "unique_full_keys": 6,
+  "h1_sufficient_statistics_complete": 6,
+  "measurement_snapshot_markers": 6,
+  "journal": {
+    "sha256": "86c2f1e0fb4d87ad04250a3a9a72cd0edef01ee1ae92ac9bb6c9197baad17de1",
+    "claims": 6,
+    "finishes": 6,
+    "claim_finish_keys_equal": true,
+    "full_six_field_keys": true,
+    "session_ids": ["f9801823-d4b2-415c-a15c-08a0f19eee30"],
+    "worker_exit_zero": 6,
+    "immutable_rows_written": 6
+  },
+  "performance": {
+    "wall_seconds": 79,
+    "episodes_per_hour": 273.3,
+    "mean_episode_wall_seconds": 67.5,
+    "worker_slot_utilization_percent": 85
+  },
+  "teardown": {
+    "snapshot_preceded_teardown_for_every_row": true,
+    "bridge_found": 6,
+    "bridge_disappeared_after_signal": 6,
+    "forced_kill_count": 6,
+    "postrun_study_processes": 0,
+    "postrun_ros_domain_nodes_60_through_65": 0
+  },
+  "success_bags_declared_for_retention": 0,
+  "success_bags_present": 0,
+  "admission": "passed",
+  "stopping_rule_exhausted": true
+}
