@@ -59,6 +59,12 @@ and controller family. Only the prespecified treatment component changes.
    the protocol, section 10, and are recorded in `results/exclusions.log`.
 5. Every result row resolves to a committed config hash and model checkpoint hash.
 
+`make analyse` is hard-scoped to `manifests/confirmatory.csv`; it must never pool raw
+rows from eligibility, smoke, aborted, pilot, and confirmatory campaigns. The completed
+v1.25 pilot rows use measurement contract 2.0. Release validation must apply the v2
+schema defaults to those historical rows rather than retroactively requiring v3-only
+H1 and teardown fields.
+
 ## Layout
 
 ```
