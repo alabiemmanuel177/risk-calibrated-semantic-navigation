@@ -170,6 +170,10 @@ CAMPAIGNS = {
         splits=["development"], maps=["dev_01"], seeds=1, routes=1,
         systems=["S2"], shifts=[], severities=[], retain_all_success_bags=True,
     ),
+    "g6_measurement_v3_parallel_smoke": dict(
+        splits=["development"], maps=["dev_03"], seeds=1, routes=6,
+        systems=["S2"], shifts=[], severities=[],
+    ),
     "confirmatory": dict(splits=["test"], maps=["test_00", "test_01", "test_02"],
                          seeds=5, routes=6, systems=SYSTEMS,
                          shifts=SHIFTS, severities=[1, 2, 3]),

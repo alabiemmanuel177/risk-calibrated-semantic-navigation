@@ -1,0 +1,32 @@
+{
+  "campaign": "g6_measurement_v3_smoke",
+  "protocol_version": "2.0-draft",
+  "protected_data_accessed": false,
+  "manifest_sha256": "2f063f82d5eaf88bca6e3b04f9d06e1d4e744a70a71570cfd89dc503e8593267",
+  "run_id": "65e3852c-47a9-45cf-89ba-02942a764a71",
+  "result_sha256": "299f14f7247629221a6e2a5dec11f50b6812a1328f150ebbbd16fa6c3d5779b7",
+  "result": {
+    "terminal_state": "success",
+    "measurement_version": "3.0",
+    "raw_ece": 0.10158305369809814,
+    "calibrated_ece": 0.05233704891554083,
+    "raw_nll": 0.532711923279259,
+    "calibrated_nll": 0.46447818359202886,
+    "perception_frames": 100,
+    "perception_pixels": 1920000,
+    "calibration_bin_counts": [10, 15, 20],
+    "measurement_snapshot_complete": true,
+    "teardown": {
+      "bridge_found": 1,
+      "bridge_disappeared_after_signal": 1,
+      "forced_kill_count": 1
+    },
+    "postrun_processes_empty": true,
+    "success_bag_retained": true,
+    "success_bag_sha256": "fb90543c3a4d6c84d12de87b32b5d47c14aad8d29a66e8ba7ce731dc6048ff0d"
+  },
+  "admission": "failed",
+  "failed_criterion": "full_key_and_session_journal",
+  "reason": "The frozen one-worker invocation selected the sequential controller path, which does not create a scheduling journal. The measurement row passed every measurement and retention criterion, but the literal smoke lock requires the journal.",
+  "stopping_rule_applied": "The row is preserved and will not be rerun or replaced. A new prospective six-worker smoke uses different development routes."
+}

@@ -1261,6 +1261,20 @@ Every failure bag is retained, plus the 76 prospectively fixed successful-bag ca
 at `test_00_r0`, seed 0. No early stopping, further replacement, seed addition,
 threshold change or protected tuning is permitted after G6.
 
+The first prospective measurement-v3 smoke used one S2 development row and one worker.
+Its immutable row succeeded with complete raw/calibrated statistics, retained bag,
+snapshot marker and empty postrun host, but the smoke lock also required a full-key
+scheduling journal. The one-worker invocation selects the sequential controller path,
+which does not create that journal. Applied literally, the smoke fails. Its row is
+preserved and may not be rerun or replaced.
+
+Before G6, one corrective smoke is permitted on six different `dev_03` routes, S2 clean
+seed 0, at exactly six workers. It must exercise the parallel scheduler and pass all six
+measurement, full-key/session-journal and cleanup checks. The first-invalid fail-stop
+rule applies; no rerun or replacement is allowed. Failure blocks G6. This amendment
+changes no model, controller, threshold, map, protected route, generator setting,
+confirmatory manifest or analysis rule and accesses no protected outcome.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |

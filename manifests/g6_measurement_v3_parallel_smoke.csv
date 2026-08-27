@@ -1,0 +1,7 @@
+campaign_id,system_id,map_id,route_id,shortest_path_m,shift_family,severity,seed,shift_params_json,retain_success_bag
+g6_measurement_v3_parallel_smoke,S2,dev_03,dev_03_r0,4.173,clean,0,0,"{""family"":""clean"",""seed"":0,""severity"":0}",False
+g6_measurement_v3_parallel_smoke,S2,dev_03,dev_03_r1,4.868,clean,0,0,"{""family"":""clean"",""seed"":0,""severity"":0}",False
+g6_measurement_v3_parallel_smoke,S2,dev_03,dev_03_r2,7.282,clean,0,0,"{""family"":""clean"",""seed"":0,""severity"":0}",False
+g6_measurement_v3_parallel_smoke,S2,dev_03,dev_03_r3,9.088,clean,0,0,"{""family"":""clean"",""seed"":0,""severity"":0}",False
+g6_measurement_v3_parallel_smoke,S2,dev_03,dev_03_r4,11.505,clean,0,0,"{""family"":""clean"",""seed"":0,""severity"":0}",False
+g6_measurement_v3_parallel_smoke,S2,dev_03,dev_03_r5,12.76,clean,0,0,"{""family"":""clean"",""seed"":0,""severity"":0}",False
