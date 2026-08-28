@@ -7,10 +7,13 @@ import csv
 import hashlib
 import json
 import pathlib
+import sys
 
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from rcn.exclusions import read_exclusions  # noqa: E402
 BOOTSTRAP_SEED = 20260827
 PRIMARY_BINS = 15
 SENSITIVITY_BINS = (10, 20)
@@ -34,12 +37,14 @@ def ece(count: np.ndarray, confidence: np.ndarray,
     ))
 
 
-def prepare(rows: list[dict], route_ids: set[str]) -> list[dict]:
+def prepare(rows: list[dict], route_ids: set[str],
+            excluded_run_ids: set[str] | None = None) -> list[dict]:
     prepared = []
+    excluded_run_ids = excluded_run_ids or set()
     for row in rows:
         if row["system_id"] != "S2" or row["route_id"] not in route_ids:
             continue
-        if row["terminal_state"] == "invalid":
+        if row["terminal_state"] == "invalid" or row.get("run_id") in excluded_run_ids:
             continue
         if row.get("measurement_version") != "3.0":
             raise ValueError("H1 requires measurement_version 3.0 for every valid S2 row")
@@ -119,7 +124,8 @@ def hierarchical_bootstrap(rows: list[dict], bin_count: int,
     }
 
 
-def analyze(rows: list[dict], route_sets: dict, replicates: int = 10_000) -> dict:
+def analyze(rows: list[dict], route_sets: dict, replicates: int = 10_000,
+            excluded_run_ids: set[str] | None = None) -> dict:
     report = {"hypothesis": "H1", "measurement_version": "3.0", "sets": {}}
     definitions = {
         "balanced_replacement": set(route_sets["balanced_replacement_set"]["test"]),
@@ -128,7 +134,7 @@ def analyze(rows: list[dict], route_sets: dict, replicates: int = 10_000) -> dic
         ),
     }
     for name, route_ids in definitions.items():
-        prepared = prepare(rows, route_ids)
+        prepared = prepare(rows, route_ids, excluded_run_ids)
         estimates = {
             str(bin_count): hierarchical_bootstrap(prepared, bin_count, replicates)
             for bin_count in (PRIMARY_BINS, *SENSITIVITY_BINS)
@@ -168,6 +174,8 @@ def main(argv=None) -> int:
                         default=ROOT / "manifests/confirmatory.lock.json")
     parser.add_argument("--route-sets", type=pathlib.Path,
                         default=ROOT / "results/derived/route_analysis_sets_v1_1.json")
+    parser.add_argument("--exclusions", type=pathlib.Path,
+                        default=ROOT / "results/exclusions.log")
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--replicates", type=int, default=10_000)
     args = parser.parse_args(argv)
@@ -178,10 +186,14 @@ def main(argv=None) -> int:
     if lock.get("protocol_version") != "2.0" or lock.get("manifest_sha256") != manifest_hash:
         raise SystemExit("REFUSING: G6 lock does not bind protocol v2.0 to this manifest")
     rows = read_rows(args.results, manifest_hash)
+    declared = read_exclusions(args.exclusions)
+    relevant_run_ids = {row.get("run_id") for row in rows}
+    excluded_run_ids = set(declared) & relevant_run_ids
     route_sets = json.loads(args.route_sets.read_text())
-    report = analyze(rows, route_sets, args.replicates)
+    report = analyze(rows, route_sets, args.replicates, excluded_run_ids)
     report["manifest_sha256"] = manifest_hash
     report["source_rows"] = len(rows)
+    report["declared_exclusions_applied"] = sorted(excluded_run_ids)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(f"wrote {args.out}; primary H1 success={report['primary_success']}")

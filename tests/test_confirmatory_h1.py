@@ -43,6 +43,7 @@ def _bins():
 
 def _rows():
     return [{
+        "run_id": f"{map_id}-{route_id}",
         "system_id": "S2", "map_id": map_id, "route_id": route_id,
         "terminal_state": "success", "measurement_version": "3.0",
         "perception_pixel_count": "10", "nll": ".3", "raw_nll": ".5",
@@ -71,3 +72,12 @@ def test_hierarchical_h1_bootstrap_is_deterministic_and_applies_floors():
     assert first["primary_success"] is True
     assert first["sets"]["balanced_replacement"]["routes"] == 4
     assert first["sets"]["originally_eligible"]["routes"] == 3
+
+
+def test_declared_external_interruption_is_excluded_from_h1():
+    rows = _rows()
+    excluded = {rows[0]["run_id"]}
+    prepared = h1.prepare(
+        rows, {row["route_id"] for row in rows}, excluded_run_ids=excluded
+    )
+    assert len(prepared) == len(rows) - 1

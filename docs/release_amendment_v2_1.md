@@ -43,6 +43,9 @@ count, model formulas, or G6 success criteria.
 7. Statsmodels' variational-fit initialization is explicitly seeded with the already
    frozen analysis seed, `20260827`, while restoring the caller's RNG state afterward.
    This removes run-to-run optimizer drift without changing the model or priors.
+8. H1 applies the same append-only exclusion ledger as the manifest-scoped metrics
+   input used by H2-H4. Thus a declared non-invalid external interruption cannot enter
+   H1 merely because H1 reconstructs calibration statistics directly from raw rows.
 
 The balanced replacement set remains primary. The originally eligible set remains the
 mandatory sensitivity analysis. Both are always emitted in the same key-result table.

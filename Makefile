@@ -67,6 +67,7 @@ analyse:
 		--exclusions $(CONFIRMATORY_EXCLUSIONS)
 	python3 analysis/14_confirmatory_h1.py --results $(CONFIRMATORY_RESULTS) \
 		--manifest $(CONFIRMATORY_MANIFEST) --g6-lock $(CONFIRMATORY_G6_LOCK) \
+		--exclusions $(CONFIRMATORY_EXCLUSIONS) \
 		--route-sets $(CONFIRMATORY_ROUTE_SETS) \
 		--out $(CONFIRMATORY_DERIVED)/confirmatory_h1.json
 	python3 analysis/15_confirmatory_navigation.py \
