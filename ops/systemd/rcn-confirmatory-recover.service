@@ -1,0 +1,11 @@
+[Unit]
+Description=Guarded recovery for an unrecovered confirmatory-campaign GPU failure
+Documentation=file:///home/eao/risk-calibrated-nav/docs/operations.md
+After=rcn-confirmatory.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /home/eao/risk-calibrated-nav/ops/rcn-confirmatory-recover.sh
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=rcn-confirmatory-recover

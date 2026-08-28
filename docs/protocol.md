@@ -1659,6 +1659,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.24 | 26 Aug 2026 | Issued | Preserve prior admission evidence and require one final zero-reuse verification. |
 | 1.25 | 26 Aug 2026 | Issued | Admit and execute the fresh 3,648-cell optimized six-worker pilot. |
 | 2.0 | 27 Aug 2026 | Issued at G6 | Freeze the 6,840-row confirmatory design, measurement v3, power assumptions and analysis plan. |
+| 2.1 | 28 Aug 2026 | Operational clarification | Automate only kernel-confirmed unrecovered AMDGPU host recovery and exact-key continuation, with a 15-minute cooldown and four-reboots-per-24-hours ceiling. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
 **Final principle.** The admissions signal comes from research judgement, not project size. A smaller study with protected test data, fair baselines, honest negative results and full reproducibility is stronger than a visually impressive robot demo with weak evidence.

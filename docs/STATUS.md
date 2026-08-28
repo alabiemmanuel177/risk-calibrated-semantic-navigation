@@ -1,10 +1,11 @@
 # Status and handoff
 
-Last updated: 2026-08-27, after the complete 3,648-row `pilot_v1_25` exact-once audit,
-development/validation analysis, five-member recalibration, power simulation, and
-generation of the 6,840-row protocol-v2.0 confirmatory manifest. No protected
-confirmatory outcome has run or been inspected. The host reboot did not lose pilot
-data; there is intentionally no campaign process while G6 is being frozen.
+Last updated: 2026-08-28. G6 is frozen and the protected confirmatory campaign has
+written 344/6,840 immutable rows. It fail-stopped correctly after an unrecovered AMDGPU
+reset; 334 rows are successes, six are invalid, one is a planner failure and three are
+false arrivals. All six invalid keys remain preserved and will never be rerun. Protocol
+v2.1 adds bounded, kernel-gated host recovery and automatic continuation of only the
+6,496 incomplete keys without changing any experimental factor or frozen analysis.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
@@ -22,7 +23,7 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
 | G5 pilot | PASSED. `pilot_v1_25` completed 3,648/3,648 immutable rows; all keys, UUIDs, schema rows, exclusions and journal events reconcile. Terminal states: 3,133 success, 299 collision, 110 planner failure, 84 false arrival, 17 invalid and 5 timeout. |
 | G6 confirmatory freeze | PASSED. Protocol v2.0 and manifest SHA `6de6fb3a4538...` freeze 6,840 rows, measurement v3, H1-H4, power, exclusions and two route analysis sets. The corrective six-worker smoke passed 6/6 before protected execution. |
-| G7 release | Not started. |
+| G7 release | In progress. The one-command manifest-scoping defect is fixed; final independent regeneration waits for confirmatory completion. |
 
 G0-G5 have evidence. The complete v1.25 pilot uses measurement contract 2.0 and remains
 immutable. Measurement contract 3.0 is prospective for the protected campaign because

@@ -5,6 +5,7 @@ converts calibrated perception uncertainty into navigation cost so the planner b
 more cautious precisely when perception becomes unreliable.
 
 Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing code.
+Long-running campaign recovery and operator controls: [`docs/operations.md`](docs/operations.md).
 
 ## Status
 
