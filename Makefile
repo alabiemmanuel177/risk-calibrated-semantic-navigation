@@ -66,6 +66,9 @@ analyse:
 	python3 analysis/02_compute_metrics.py --results $(CONFIRMATORY_RESULTS) \
 		--out $(CONFIRMATORY_DERIVED) --manifest $(CONFIRMATORY_MANIFEST) \
 		--exclusions $(CONFIRMATORY_EXCLUSIONS)
+	python3 analysis/13_failure_taxonomy.py \
+		--episodes $(CONFIRMATORY_DERIVED)/episodes.parquet \
+		--out $(CONFIRMATORY_DERIVED)/taxonomy.csv
 	python3 analysis/14_confirmatory_h1.py --results $(CONFIRMATORY_RESULTS) \
 		--manifest $(CONFIRMATORY_MANIFEST) --g6-lock $(CONFIRMATORY_G6_LOCK) \
 		--exclusions $(CONFIRMATORY_EXCLUSIONS) \

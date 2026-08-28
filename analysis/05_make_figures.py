@@ -83,20 +83,26 @@ def main() -> int:
     fig.savefig(figs / "fig5_pareto.pdf")
     plt.close(fig)
 
-    # Figure 7: failure taxonomy, if the analyst has coded it.
+    # Figure 7: complete deterministic failure taxonomy.
     tax = d / "taxonomy.csv"
     if tax.exists():
         t = pd.read_csv(tax)
-        counts = t.groupby(["system_id", "failure_code"]).size().unstack(fill_value=0)
         fig, ax = plt.subplots(figsize=(6.5, 3.6))
-        counts.plot(kind="bar", stacked=True, ax=ax)
+        if t.empty:
+            ax.text(.5, .5, "No non-success episodes", ha="center", va="center")
+            ax.set_xticks([])
+        else:
+            counts = t.groupby(["system_id", "failure_code"]).size().unstack(fill_value=0)
+            counts.plot(kind="bar", stacked=True, ax=ax)
         ax.set_ylabel("episodes")
         ax.set_title("Failure taxonomy by system")
         fig.tight_layout()
         fig.savefig(figs / "fig7_taxonomy.png", dpi=200)
+        fig.savefig(figs / "fig7_taxonomy.pdf")
         plt.close(fig)
     else:
-        print("note: results/derived/taxonomy.csv absent, skipping figure 7")
+        print("REFUSING: taxonomy.csv absent; run 13_failure_taxonomy.py", file=sys.stderr)
+        return 1
 
     print(f"wrote figures to {figs}")
     return 0

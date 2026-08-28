@@ -103,3 +103,10 @@ One row per attempted navigation episode. Written by `episode_logger`. Immutable
 F-PER perception, F-CAL calibration, F-LOC localisation, F-PLN planning,
 F-CTL control, F-DYN dynamic interaction, F-REC recovery, F-SYS system.
 Assigned during analysis, not at logging time. Stored in `results/derived/taxonomy.csv`.
+The confirmatory summary-level coding hierarchy is frozen in protocol amendment v2.1:
+dynamic-condition collision -> F-DYN; other collision -> F-CTL; localisation failure or
+false arrival -> F-LOC; planner failure -> F-PLN; timeout with planning failures ->
+F-PLN; other timeout with recovery activity -> F-REC; otherwise timeout -> F-CTL.
+Invalid and externally interrupted attempts are excluded before taxonomy coding. F-PER
+and F-CAL are reserved for separately labelled diagnostic case review and are never
+inferred from an outcome-dependent threshold.

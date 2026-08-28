@@ -50,6 +50,10 @@ count, model formulas, or G6 success criteria.
    inventory of immutable summaries, confirmatory run logs, retained bags, the journal,
    manifest and exclusion ledger. A separate verifier requires byte-identical frozen
    H1-H4 JSON and key-result tables from the independent clean-clone rerun.
+10. Every included non-success episode receives exactly one proximal failure code using
+    a frozen hierarchy of terminal state and logged planning/recovery events. No
+    protected-data-derived threshold or subjective post-hoc recoding is permitted, and
+    Figure 7 now fails closed if the taxonomy was not generated.
 
 The balanced replacement set remains primary. The originally eligible set remains the
 mandatory sensitivity analysis. Both are always emitted in the same key-result table.
