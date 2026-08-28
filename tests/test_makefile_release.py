@@ -21,3 +21,11 @@ def test_make_analyse_is_hard_scoped_to_confirmatory_manifest():
     assert "15_confirmatory_navigation.py" in analyse
     assert "16_make_confirmatory_table.py" in analyse
     assert "03_fit_models.py" not in analyse
+
+
+def test_readme_documents_clean_clone_release_verification():
+    readme = (ROOT / "README.md").read_text()
+    assert "requirements-analysis.lock.txt" in readme
+    assert "make analyse" in readme
+    assert "verify_release_reproduction.py" in readme
+    assert "release_data_inventory.json" in readme

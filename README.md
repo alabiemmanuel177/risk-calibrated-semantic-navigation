@@ -36,6 +36,7 @@ make manifest CAMPAIGN=pilot_v1_6  # corrected 3,648-episode development/validat
 make campaign MANIFEST=manifests/pilot_v1_6.csv WORKERS=3 DOMAIN_BASE=60
 make validate                      # check logs for missing/duplicate runs
 make analyse                       # regenerate every table and figure
+make inventory                     # checksum the external release dataset
 ```
 
 ## System variants
@@ -66,6 +67,37 @@ v1.25 pilot rows use measurement contract 2.0. Release validation must apply the
 schema defaults to those historical rows rather than retroactively requiring v3-only
 H1 and teardown fields.
 
+## Reproduce the release
+
+The 6,840 immutable summaries, per-run process logs and retained MCAP bags are release
+data, not Git source. Place the released `results/` tree at the repository root (or
+override the `CONFIRMATORY_*` Make variables). Its content must match
+`results/derived/confirmatory/release_data_inventory.json`.
+
+```bash
+python3 -m pip install --user --break-system-packages --upgrade \
+  -r requirements-analysis.lock.txt
+make analyse
+```
+
+`make analyse` first checks the exact analysis environment, complete manifest coverage,
+schema, exclusions, scheduling journal, teardown ordering, and retained-bag policy. It
+then runs the frozen H1 and H2-H4 analyses for both the balanced replacement set and the
+originally eligible sensitivity set, followed by every release table and figure. It
+never invokes the obsolete pre-G6 model runner.
+
+For G7, run the command in a clean clone and compare it with the reference output:
+
+```bash
+python3 scripts/verify_release_reproduction.py \
+  --reference /path/to/reference/results/derived/confirmatory \
+  --candidate results/derived/confirmatory \
+  --out results/derived/confirmatory/independent_reproduction.json
+```
+
+The verifier requires byte-identical H1-H4 JSON and key-result tables. Paths and file
+timestamps are not treated as evidence.
+
 ## Layout
 
 ```
@@ -74,7 +106,7 @@ docker/        reproducible environment
 src/           ROS 2 packages
 configs/       system variants, shift families, routes
 manifests/     immutable experiment manifests
-analysis/      numbered pipeline, 01 validate -> 05 figures
+analysis/      numbered pipeline, validation/audit -> frozen inference -> release
 tests/         unit tests and metric fixtures
 results/       raw summaries and derived tables
 data/          development / validation / test splits
