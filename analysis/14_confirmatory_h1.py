@@ -90,6 +90,31 @@ def estimate(rows: list[dict], bin_count: int) -> tuple[float, float]:
     return eces["raw"] - eces["calibrated"], float(nll_improvement)
 
 
+def reliability(rows: list[dict], bin_count: int) -> dict:
+    """Pool the frozen sufficient statistics for a release reliability diagram."""
+    result = {}
+    for kind in ("raw", "calibrated"):
+        count = np.zeros(bin_count, dtype=int)
+        confidence = np.zeros(bin_count, dtype=float)
+        correct = np.zeros(bin_count, dtype=float)
+        for row in rows:
+            values = row["bins"][bin_count][kind]
+            count += values[0]
+            confidence += values[1]
+            correct += values[2]
+        occupied = count > 0
+        result[kind] = {
+            "count": count.tolist(),
+            "mean_confidence": np.divide(
+                confidence, count, out=np.zeros_like(confidence), where=occupied
+            ).tolist(),
+            "accuracy": np.divide(
+                correct, count, out=np.zeros_like(correct), where=occupied
+            ).tolist(),
+        }
+    return {"bin_count": bin_count, **result}
+
+
 def hierarchical_bootstrap(rows: list[dict], bin_count: int,
                            replicates: int = 10_000) -> dict:
     rng = np.random.default_rng(BOOTSTRAP_SEED)
@@ -145,6 +170,7 @@ def analyze(rows: list[dict], route_sets: dict, replicates: int = 10_000,
             "pixels": sum(row["pixels"] for row in prepared),
             "routes": len({row["route_id"] for row in prepared}),
             "estimates": estimates,
+            "reliability_15_bins": reliability(prepared, PRIMARY_BINS),
             "success": (
                 primary["ece_bootstrap_95_interval"][0] > ECE_FLOOR
                 and primary["nll_bootstrap_95_interval"][0] > NLL_FLOOR

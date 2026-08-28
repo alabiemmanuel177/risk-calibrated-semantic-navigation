@@ -10,7 +10,7 @@ paper. No figure or table is ever edited by hand.
 | `02_compute_metrics.py` | Manifest-scoped raw summaries to `episodes.parquet`, `excluded_episodes.csv` and `by_condition.csv`, with hierarchical bootstrap CIs. |
 | `03_fit_models.py` | Legacy pre-G6 exploratory models; never used for confirmatory inference. |
 | `04_make_tables.py` | Tables 1-3 in csv, markdown and LaTeX. |
-| `05_make_figures.py` | Figures 4, 5 and 7. Figures 1-3 and 6 come from bags and the ablation campaign. |
+| `05_make_figures.py` | Figures 3-7 from H1 and manifest-scoped derived outcomes. Figure 6 is limited to the admitted S1-S3 component staircase. |
 | `13_failure_taxonomy.py` | Deterministic proximal failure code for every non-success episode. |
 | `14_confirmatory_h1.py` | Frozen H1 same-frame calibration analysis for both route sets. |
 | `15_confirmatory_navigation.py` | Frozen H2-H4 models and sensitivities for both route sets. |

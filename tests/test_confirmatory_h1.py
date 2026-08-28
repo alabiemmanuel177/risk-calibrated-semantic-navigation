@@ -58,6 +58,15 @@ def test_pixel_pooled_h1_effect_has_the_declared_direction():
     ece_improvement, nll_improvement = h1.estimate(rows, 15)
     assert abs(ece_improvement - .25) < 1e-12
     assert abs(nll_improvement - .2) < 1e-12
+    diagram = h1.reliability(rows, 15)
+    assert sum(diagram["raw"]["count"]) == 40
+    assert sum(diagram["calibrated"]["count"]) == 40
+    raw_bin = next(i for i, count in enumerate(diagram["raw"]["count"]) if count)
+    calibrated_bin = next(
+        i for i, count in enumerate(diagram["calibrated"]["count"]) if count
+    )
+    assert diagram["raw"]["mean_confidence"][raw_bin] == .95
+    assert diagram["calibrated"]["accuracy"][calibrated_bin] == .7
 
 
 def test_hierarchical_h1_bootstrap_is_deterministic_and_applies_floors():

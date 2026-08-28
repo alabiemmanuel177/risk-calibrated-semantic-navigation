@@ -80,7 +80,8 @@ analyse:
 		--route-sets $(CONFIRMATORY_ROUTE_SETS) \
 		--out $(CONFIRMATORY_DERIVED)/confirmatory_navigation.json
 	python3 analysis/04_make_tables.py --derived $(CONFIRMATORY_DERIVED)
-	python3 analysis/05_make_figures.py --derived $(CONFIRMATORY_DERIVED)
+	python3 analysis/05_make_figures.py --derived $(CONFIRMATORY_DERIVED) \
+		--h1 $(CONFIRMATORY_DERIVED)/confirmatory_h1.json
 	python3 analysis/16_make_confirmatory_table.py \
 		--h1 $(CONFIRMATORY_DERIVED)/confirmatory_h1.json \
 		--navigation $(CONFIRMATORY_DERIVED)/confirmatory_navigation.json \

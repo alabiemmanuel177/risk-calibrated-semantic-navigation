@@ -54,6 +54,10 @@ count, model formulas, or G6 success criteria.
     a frozen hierarchy of terminal state and logged planning/recovery events. No
     protected-data-derived threshold or subjective post-hoc recoding is permitted, and
     Figure 7 now fails closed if the taxonomy was not generated.
+11. Figure 3 is generated from H1's frozen 15-bin same-frame sufficient statistics.
+    Figure 6 is limited to the admitted S1 raw-confidence, S2 calibrated and S3
+    disagreement component staircase; it does not imply that an unadmitted temporal-
+    smoothing or alternative-ensemble treatment was executed.
 
 The balanced replacement set remains primary. The originally eligible set remains the
 mandatory sensitivity analysis. Both are always emitted in the same key-result table.

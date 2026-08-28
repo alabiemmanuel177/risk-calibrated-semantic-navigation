@@ -13,6 +13,7 @@ Minimum figure set from the protocol:
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import sys
 
@@ -27,6 +28,7 @@ SYSTEM_ORDER = ["S0", "S1", "S2", "S3", "S4"]
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--derived", default="results/derived")
+    ap.add_argument("--h1", type=pathlib.Path, required=True)
     args = ap.parse_args()
     d = pathlib.Path(args.derived)
     src = d / "by_condition.csv"
@@ -34,8 +36,34 @@ def main() -> int:
         print(f"{src} not found. Run 02_compute_metrics.py first.", file=sys.stderr)
         return 1
     agg = pd.read_csv(src)
+    h1 = json.loads(args.h1.read_text())
     figs = d / "figures"
     figs.mkdir(exist_ok=True)
+
+    # Figure 3: same-frame S2 reliability before and after frozen calibration.
+    reliability = h1["sets"]["balanced_replacement"]["reliability_15_bins"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4), sharex=True, sharey=True)
+    for ax, kind, title in zip(
+        axes, ("raw", "calibrated"), ("Raw S2", "Temperature-scaled S2")
+    ):
+        values = reliability[kind]
+        count = pd.Series(values["count"], dtype=float)
+        occupied = count > 0
+        confidence = pd.Series(values["mean_confidence"], dtype=float)[occupied]
+        accuracy = pd.Series(values["accuracy"], dtype=float)[occupied]
+        sizes = 18 + 82 * count[occupied] / max(float(count.max()), 1.0)
+        ax.plot([0, 1], [0, 1], linestyle="--", color="0.5", linewidth=1)
+        ax.scatter(confidence, accuracy, s=sizes, alpha=.8)
+        ax.set_title(title)
+        ax.set_xlabel("Mean confidence")
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+    axes[0].set_ylabel("Empirical accuracy")
+    fig.suptitle("Held-out S2 reliability (15 frozen bins)")
+    fig.tight_layout()
+    fig.savefig(figs / "fig3_reliability.png", dpi=200)
+    fig.savefig(figs / "fig3_reliability.pdf")
+    plt.close(fig)
 
     # Figure 4: severity trend per shift family, one panel each.
     families = [f for f in agg.shift_family.unique() if f != "clean"]
@@ -82,6 +110,32 @@ def main() -> int:
     fig.savefig(figs / "fig5_pareto.png", dpi=200)
     fig.savefig(figs / "fig5_pareto.pdf")
     plt.close(fig)
+
+    # Figure 6: admitted component staircase. No unadmitted smoothing ablation is implied.
+    shifted = agg[(agg.severity.astype(int) > 0) & agg.system_id.isin(["S1", "S2", "S3"])]
+    systems = [system for system in ("S1", "S2", "S3") if system in set(shifted.system_id)]
+    if systems:
+        pooled = {}
+        for system in systems:
+            subset = shifted[shifted.system_id == system]
+            pooled[system] = {
+                metric: float((subset[metric] * subset["n"]).sum() / subset["n"].sum())
+                for metric in ("collision_mean", "success_mean")
+            }
+        fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4))
+        labels = ["S1\nraw confidence", "S2\n+ calibration", "S3\n+ disagreement"]
+        for ax, metric, title in zip(
+            axes, ("collision_mean", "success_mean"),
+            ("Shifted collision rate", "Shifted task success"),
+        ):
+            ax.bar(labels[:len(systems)], [pooled[s][metric] for s in systems])
+            ax.set_ylim(0, 1)
+            ax.set_title(title)
+        fig.suptitle("Admitted system-component ablation")
+        fig.tight_layout()
+        fig.savefig(figs / "fig6_admitted_system_ablation.png", dpi=200)
+        fig.savefig(figs / "fig6_admitted_system_ablation.pdf")
+        plt.close(fig)
 
     # Figure 7: complete deterministic failure taxonomy.
     tax = d / "taxonomy.csv"
