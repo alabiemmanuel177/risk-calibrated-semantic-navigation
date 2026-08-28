@@ -37,7 +37,8 @@ available_kib="$(df --output=avail "$RCN_REPO" | awk 'NR == 2 {print $1}')"
 timeout 20 "$RCN_ROCM_SMI" --showproductname >/dev/null 2>&1 || \
   fail "GPU health query failed"
 
-mkdir -p "$RCN_RESULTS" \
+mkdir -p "$RCN_STATE_DIR" \
+  "$RCN_RESULTS" \
   "$RCN_REPO/results/bag_scratch/confirmatory" \
   "$RCN_REPO/results/bags/confirmatory"
 
