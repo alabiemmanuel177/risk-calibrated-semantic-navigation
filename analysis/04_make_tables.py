@@ -44,7 +44,10 @@ def main() -> int:
 
     # Table 3: caution burden and latency.
     cost_cols = [c for c in ("recoveries_median", "near_collision_count_median",
-                             "duration_s_median", "minimum_clearance_m_median",
+                             "duration_s_median",
+                             "minimum_clearance_m_uncensored_median",
+                             "minimum_clearance_censored_fraction",
+                             "minimum_lidar_range_m_median",
                              "inference_latency_ms_p95_mean") if c in agg]
     if cost_cols:
         t3 = agg[["system_id", "shift_family", "severity", "n", *cost_cols]]

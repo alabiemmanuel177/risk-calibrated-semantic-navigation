@@ -8,9 +8,12 @@ paper. No figure or table is ever edited by hand.
 | `00_make_manifest.py` | Emit an immutable manifest. Refuses while shift parameters are null or routes unfrozen. |
 | `01_validate_logs.py` | Gate G2. Manifest coverage, duplicates, schema, provenance, raw and post-reboot exclusion reconciliation. `--allow-incomplete` audits a resumable campaign without waiving unexpected-row checks. |
 | `02_compute_metrics.py` | Manifest-scoped raw summaries to `episodes.parquet`, `excluded_episodes.csv` and `by_condition.csv`, with hierarchical bootstrap CIs. |
-| `03_fit_models.py` | Preregistered mixed models and confirmatory contrasts. |
+| `03_fit_models.py` | Legacy pre-G6 exploratory models; never used for confirmatory inference. |
 | `04_make_tables.py` | Tables 1-3 in csv, markdown and LaTeX. |
 | `05_make_figures.py` | Figures 4, 5 and 7. Figures 1-3 and 6 come from bags and the ablation campaign. |
+| `14_confirmatory_h1.py` | Frozen H1 same-frame calibration analysis for both route sets. |
+| `15_confirmatory_navigation.py` | Frozen H2-H4 models and sensitivities for both route sets. |
+| `16_make_confirmatory_table.py` | Deterministic key-result table from frozen H1-H4 outputs. |
 
 Run the whole chain with `make analyse`.
 

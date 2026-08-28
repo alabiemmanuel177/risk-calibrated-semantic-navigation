@@ -21,8 +21,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       python3-colcon-common-extensions python3-pip \
  && rm -rf /var/lib/apt/lists/*
 
+COPY requirements-analysis.lock.txt /tmp/requirements-analysis.lock.txt
 RUN python3 -m pip install --break-system-packages --no-cache-dir \
-      numpy pandas pyarrow scipy statsmodels matplotlib pyyaml pytest
+      -r /tmp/requirements-analysis.lock.txt pytest==7.4.4
 
 ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ENV GZ_SIM_HEADLESS=1

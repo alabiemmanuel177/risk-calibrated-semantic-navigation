@@ -48,6 +48,17 @@ def write(tmp_path, rows):
     return d
 
 
+def write_with_fields(tmp_path, rows, fields):
+    d = tmp_path / "raw"
+    d.mkdir(parents=True, exist_ok=True)
+    for i, row in enumerate(rows):
+        with (d / f"{i}.csv").open("w", newline="") as fh:
+            writer = csv.DictWriter(fh, fieldnames=list(fields))
+            writer.writeheader()
+            writer.writerow({key: row.get(key, "") for key in fields})
+    return d
+
+
 def run_validate(results_dir, *extra):
     return subprocess.run(
         [sys.executable, str(VALIDATE), "--results", str(results_dir), *extra],
@@ -58,6 +69,29 @@ def run_validate(results_dir, *extra):
 def test_clean_results_pass(tmp_path):
     d = write(tmp_path, [GOOD])
     assert run_validate(d) == 0
+
+
+def test_measurement_v2_header_may_omit_only_v3_fields(tmp_path):
+    legacy_fields = [
+        name for name in FIELD_NAMES if name not in vl.V3_ONLY_FIELDS
+    ]
+    assert run_validate(write_with_fields(tmp_path, [GOOD], legacy_fields)) == 0
+
+
+def test_measurement_v2_header_still_requires_v2_fields(tmp_path):
+    legacy_fields = [
+        name for name in FIELD_NAMES
+        if name not in vl.V3_ONLY_FIELDS and name != "scan_count"
+    ]
+    assert run_validate(write_with_fields(tmp_path, [GOOD], legacy_fields)) != 0
+
+
+def test_measurement_v3_header_requires_v3_fields(tmp_path):
+    legacy_fields = [
+        name for name in FIELD_NAMES if name not in vl.V3_ONLY_FIELDS
+    ]
+    row = dict(GOOD, measurement_version="3.0")
+    assert run_validate(write_with_fields(tmp_path, [row], legacy_fields)) != 0
 
 
 def test_duplicate_treatment_cell_is_rejected(tmp_path):

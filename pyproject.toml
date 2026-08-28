@@ -7,7 +7,13 @@ name = "rcn"
 version = "0.1.0"
 description = "Shared schema and metrics for risk-calibrated semantic navigation"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "pyarrow", "pyyaml", "scipy"]
+dependencies = [
+  "numpy>=2.4,<2.5",
+  "pandas>=3.0,<3.1",
+  "pyarrow>=25,<26",
+  "pyyaml>=6,<7",
+  "scipy>=1.18,<1.19",
+]
 
 [tool.setuptools]
 packages = ["rcn"]

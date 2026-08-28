@@ -41,8 +41,8 @@ sudo apt-get install -y \
   python3-colcon-common-extensions python3-vcstool python3-rosdep
 
 # Analysis stack
-python3 -m pip install --user --break-system-packages \
-  numpy pandas pyarrow scipy statsmodels matplotlib pyyaml pytest
+python3 -m pip install --user --break-system-packages --upgrade \
+  -r requirements-analysis.lock.txt pytest==7.4.4
 
 echo
 echo "Installed. Verify with:"

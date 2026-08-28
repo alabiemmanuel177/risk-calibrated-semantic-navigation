@@ -36,6 +36,44 @@ def row_key(record: dict, fields: tuple[str, ...] = KEY) -> tuple[str, ...]:
     return tuple(str(record.get(name, "")) for name in fields)
 
 
+def truthy(value) -> bool:
+    return str(value).strip().lower() in {"1", "true", "yes"}
+
+
+def read_interruption_declarations(
+    path: pathlib.Path | None, manifest_hash: str,
+) -> tuple[set[tuple[str, int, tuple[str, ...]]], list[str]]:
+    """Load explicitly declared scheduler finishes that created no immutable row."""
+    if path is None:
+        return set(), []
+    problems: list[str] = []
+    try:
+        payload = json.loads(path.read_text())
+    except Exception as exc:  # noqa: BLE001
+        return set(), [f"could not read interruption declarations: {exc}"]
+    if payload.get("manifest_sha256") != manifest_hash:
+        problems.append("interruption declarations do not match the manifest hash")
+    declarations: set[tuple[str, int, tuple[str, ...]]] = set()
+    for index, event in enumerate(payload.get("events", []), 1):
+        try:
+            signature = row_key(event["key"])
+            marker = (str(event["session_id"]), int(event["worker"]), signature)
+        except (KeyError, TypeError, ValueError) as exc:
+            problems.append(f"interruption declaration {index} is malformed: {exc}")
+            continue
+        if any(not value for value in signature):
+            problems.append(f"interruption declaration {index} lacks a full key")
+        if event.get("wrote_row") is not False \
+                or event.get("immutable_row_created") is not False:
+            problems.append(
+                f"interruption declaration {index} does not describe a no-row finish"
+            )
+        if marker in declarations:
+            problems.append(f"duplicate interruption declaration {index}")
+        declarations.add(marker)
+    return declarations, problems
+
+
 def read_single_row_csvs(root: pathlib.Path) -> tuple[list[dict], list[str]]:
     rows: list[dict] = []
     problems: list[str] = []
@@ -66,11 +104,12 @@ def journal_audit(
     workers: int,
     expected_finishes: int,
     require_full_key: bool = False,
+    declared_no_row: set[tuple[str, int, tuple[str, ...]]] | None = None,
 ) -> tuple[dict, list[str]]:
     """Audit claim/finish ordering without overstating a legacy journal's identity."""
     active: dict[int, tuple[str, ...]] = {}
     active_session: str | None = None
-    claims = finishes = 0
+    claims = finishes = immutable_finishes = 0
     per_worker_claims: Counter = Counter()
     exits: Counter = Counter()
     claim_signatures: Counter = Counter()
@@ -82,6 +121,8 @@ def journal_audit(
     previous_utc: datetime | None = None
     previous_record: dict | None = None
     problems: list[str] = []
+    declared_no_row = declared_no_row or set()
+    matched_no_row: set[tuple[str, int, tuple[str, ...]]] = set()
     fields = KEY if require_full_key else LEGACY_JOURNAL_KEY
 
     for line_number, line in enumerate(path.read_text().splitlines(), 1):
@@ -163,9 +204,17 @@ def journal_audit(
                 problems.append(
                     f"journal line {line_number}: finish {signature} != claim {expected}"
                 )
-            finish_signatures[signature] += 1
-            if record.get("wrote_row") is not True:
-                problems.append(f"journal line {line_number}: finish wrote no immutable row")
+            if record.get("wrote_row") is True:
+                immutable_finishes += 1
+                finish_signatures[signature] += 1
+            else:
+                marker = (session, worker, signature)
+                if marker in declared_no_row:
+                    matched_no_row.add(marker)
+                else:
+                    problems.append(
+                        f"journal line {line_number}: undeclared finish wrote no immutable row"
+                    )
             if not isinstance(record.get("exit"), int):
                 problems.append(f"journal line {line_number}: finish lacks integer exit")
             exits[str(record.get("exit"))] += 1
@@ -186,8 +235,15 @@ def journal_audit(
             "claims do not reconcile with finishes plus recovery-interrupted claims: "
             f"{claims}/{finishes}/{len(interrupted_claims)}"
         )
-    if finishes != expected_finishes:
-        problems.append(f"journal finishes {finishes} != expected {expected_finishes}")
+    undeclared_missing = declared_no_row - matched_no_row
+    if undeclared_missing:
+        problems.append(
+            f"{len(undeclared_missing)} interruption declarations have no journal finish"
+        )
+    if immutable_finishes != expected_finishes:
+        problems.append(
+            f"journal immutable finishes {immutable_finishes} != expected {expected_finishes}"
+        )
     if require_full_key:
         duplicate_finished = {
             signature: count for signature, count in finish_signatures.items() if count != 1
@@ -200,6 +256,8 @@ def journal_audit(
         "full_manifest_key_recorded": require_full_key,
         "claims": claims,
         "finishes": finishes,
+        "immutable_row_finishes": immutable_finishes,
+        "declared_no_row_finishes": len(matched_no_row),
         "claims_per_worker": dict(sorted(per_worker_claims.items())),
         "exit_codes": dict(sorted(exits.items())),
         "execution_segments": len(recovery_boundaries) + 1,
@@ -266,33 +324,51 @@ def teardown_audit(rows: list[dict], logs: pathlib.Path) -> tuple[dict, list[str
 
 
 def bag_audit(
-    rows: list[dict], scratch: pathlib.Path | None, archive: pathlib.Path | None,
+    rows: list[dict], manifest: list[dict], scratch: pathlib.Path | None,
+    archive: pathlib.Path | None,
 ) -> tuple[dict, list[str]]:
     problems: list[str] = []
-    failed = {row["run_id"]: row for row in rows if row.get("success", "").lower() != "true"}
+    failed = {row["run_id"]: row for row in rows if not truthy(row.get("success"))}
+    results_by_key = {row_key(row): row for row in rows}
+    retained_candidate_keys = {
+        row_key(row) for row in manifest if truthy(row.get("retain_success_bag"))
+    }
+    retained_successes = {
+        result["run_id"]
+        for key in retained_candidate_keys
+        if (result := results_by_key.get(key)) is not None
+        and truthy(result.get("success"))
+    }
+    expected_archive = set(failed) | retained_successes
     scratch_items = sorted(path.name for path in scratch.iterdir()) if scratch and scratch.exists() else []
     archive_items = {path.name for path in archive.iterdir()} if archive and archive.exists() else set()
-    unexpected = sorted(archive_items - set(failed))
-    missing = sorted(set(failed) - archive_items)
+    unexpected = sorted(archive_items - expected_archive)
+    missing = sorted(expected_archive - archive_items)
     allowed_no_bag = sorted(
         run_id for run_id in missing
-        if failed[run_id].get("terminal_state") == "invalid"
+        if run_id in failed
+        and failed[run_id].get("terminal_state") == "invalid"
         and failed[run_id].get("invalid_reason") in PREFLIGHT_WITHOUT_BAG
     )
     unexplained_missing = sorted(set(missing) - set(allowed_no_bag))
     if scratch_items:
         problems.append(f"active bag scratch is not empty ({len(scratch_items)} entries)")
     if unexpected:
-        problems.append(f"archive has {len(unexpected)} bags not belonging to failures")
+        problems.append(f"archive has {len(unexpected)} bags not prospectively retained")
     if unexplained_missing:
-        problems.append(f"{len(unexplained_missing)} failure bags are missing without preflight reason")
+        problems.append(
+            f"{len(unexplained_missing)} required retained bags are missing"
+        )
     return {
         "non_success_rows": len(failed),
+        "prospective_success_bag_candidates": len(retained_candidate_keys),
+        "successful_candidate_bags_expected": len(retained_successes),
+        "successful_candidate_bags_retained": len(retained_successes & archive_items),
         "retained_archive_bags": len(archive_items),
         "preflight_invalid_attempts_before_bag_start": allowed_no_bag,
         "scratch_entries": scratch_items,
         "unexpected_archive_entries": unexpected,
-        "unexplained_missing_failure_bags": unexplained_missing,
+        "unexplained_missing_required_bags": unexplained_missing,
     }, problems
 
 
@@ -305,6 +381,7 @@ def audit(
     require_full_key: bool = False,
     scratch: pathlib.Path | None = None,
     archive: pathlib.Path | None = None,
+    interruptions: pathlib.Path | None = None,
 ) -> tuple[dict, list[str]]:
     manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
     with manifest_path.open() as handle:
@@ -330,11 +407,15 @@ def audit(
     if row_hashes != Counter({manifest_hash: len(rows)}):
         problems.append(f"row manifest hashes disagree: {dict(row_hashes)}")
 
+    declared_no_row, interruption_problems = read_interruption_declarations(
+        interruptions, manifest_hash
+    )
     journal_report, journal_problems = journal_audit(
-        journal, workers, len(rows), require_full_key
+        journal, workers, len(rows), require_full_key, declared_no_row
     )
     teardown_report, teardown_problems = teardown_audit(rows, logs)
-    bag_report, bag_problems = bag_audit(rows, scratch, archive)
+    bag_report, bag_problems = bag_audit(rows, manifest, scratch, archive)
+    problems.extend(interruption_problems)
     problems.extend(journal_problems)
     problems.extend(teardown_problems)
     problems.extend(bag_problems)
@@ -375,11 +456,13 @@ def main() -> int:
     parser.add_argument("--require-full-key", action="store_true")
     parser.add_argument("--bag-scratch", type=pathlib.Path)
     parser.add_argument("--bag-archive", type=pathlib.Path)
+    parser.add_argument("--interruptions", type=pathlib.Path)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     report, problems = audit(
         args.manifest, args.results, args.journal, args.logs, args.workers,
         args.require_full_key, args.bag_scratch, args.bag_archive,
+        args.interruptions,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

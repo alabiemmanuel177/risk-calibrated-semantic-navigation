@@ -22,6 +22,22 @@ RANDOM_FORMULAS = {"map": "0 + C(map_id)", "route": "0 + C(route_id)"}
 SYSTEM_LEVELS = ["S0", "S1", "S2", "S3"]
 FAMILY_LEVELS = ["lighting", "texture", "camera", "novelty", "dynamic", "layout"]
 SEVERITY_LEVELS = [1, 2, 3]
+SECONDARY_FDR_Q = 0.05
+
+
+def benjamini_hochberg_adjusted(p_values: list[float]) -> list[float]:
+    """Return monotone Benjamini-Hochberg adjusted p-values."""
+    values = np.asarray(p_values, dtype=float)
+    if values.ndim != 1 or not len(values) or not np.isfinite(values).all():
+        raise ValueError("BH requires a finite one-dimensional p-value vector")
+    if ((values < 0) | (values > 1)).any():
+        raise ValueError("BH p-values must lie in [0, 1]")
+    order = np.argsort(values)
+    ranked = values[order] * len(values) / np.arange(1, len(values) + 1)
+    ranked = np.minimum.accumulate(ranked[::-1])[::-1]
+    adjusted = np.empty_like(ranked)
+    adjusted[order] = np.minimum(ranked, 1.0)
+    return [float(value) for value in adjusted]
 
 
 def categorical(frame: pd.DataFrame) -> pd.DataFrame:
@@ -115,6 +131,9 @@ def fit_h2_h4(frame: pd.DataFrame, posterior_draws: int = 10_000) -> dict:
     }
     h4_slope = (h4_by_severity[3] - h4_by_severity[1]) / 2.0
     h4_interval = interval(h4_slope)
+    h4_tail_probability = float(
+        (np.count_nonzero(h4_slope >= 0) + 1) / (len(h4_slope) + 1)
+    )
     result = {
         "formula": FORMULA, "random_effects": RANDOM_FORMULAS,
         "fixed_effect_prior_sd": 2.0, "log_random_sd_prior_sd": 1.0,
@@ -142,6 +161,8 @@ def fit_h2_h4(frame: pd.DataFrame, posterior_draws: int = 10_000) -> dict:
                 for severity, values in h4_by_severity.items()
             },
             "slope_interval": h4_interval,
+            "directional_tail_probability": h4_tail_probability,
+            "tail_probability_definition": "Pr_posterior(slope >= 0)",
             "success": h4_interval[2] < 0,
         },
     }
@@ -208,10 +229,16 @@ def h3_spl(frame: pd.DataFrame, replicates: int = 10_000) -> dict:
         draws[replicate] = np.median(sample[:, 1]) / denominator if denominator else np.nan
     point = float(pivot["S3"].median() / pivot["S0"].median())
     ci = [float(value) for value in np.nanpercentile(draws, [2.5, 97.5])]
+    finite = draws[np.isfinite(draws)]
+    tail_probability = float(
+        (np.count_nonzero(finite <= 0.90) + 1) / (len(finite) + 1)
+    )
     return {
         "paired_cells": len(pivot), "median_s3_s0_spl_ratio": point,
         "bootstrap_95_interval": ci, "bootstrap_replicates": replicates,
         "bootstrap_seed": RNG_SEED, "noninferiority_margin": 0.90,
+        "directional_tail_probability": tail_probability,
+        "tail_probability_definition": "Pr_bootstrap(S3/S0 median SPL ratio <= 0.90)",
         "success": ci[0] >= 0.90,
     }
 
@@ -233,6 +260,20 @@ def analyze(frame: pd.DataFrame, route_sets: dict, posterior_draws: int = 10_000
     report = {"hypotheses": ["H2", "H3", "H4"], "analysis_sets": {}}
     for name, route_ids in definitions.items():
         subset = frame[frame["route_id"].isin(route_ids)].copy()
+        model = fit_h2_h4(subset, posterior_draws)
+        h3 = h3_spl(subset, bootstrap_replicates)
+        raw_p_values = [
+            h3["directional_tail_probability"],
+            model["h4"]["directional_tail_probability"],
+        ]
+        adjusted = benjamini_hochberg_adjusted(raw_p_values)
+        rejected = [value <= SECONDARY_FDR_Q for value in adjusted]
+        h3["bh_adjusted_p"] = adjusted[0]
+        h3["multiplicity_success"] = bool(h3["success"] and rejected[0])
+        model["h4"]["bh_adjusted_p"] = adjusted[1]
+        model["h4"]["multiplicity_success"] = bool(
+            model["h4"]["success"] and rejected[1]
+        )
         report["analysis_sets"][name] = {
             "rows": len(subset), "routes": int(subset["route_id"].nunique()),
             "terminal_states": {
@@ -243,8 +284,16 @@ def analyze(frame: pd.DataFrame, route_sets: dict, posterior_draws: int = 10_000
                 str(key): float(value)
                 for key, value in subset.groupby("system_id", observed=True)["collision"].mean().items()
             },
-            "model": fit_h2_h4(subset, posterior_draws),
-            "h3": h3_spl(subset, bootstrap_replicates),
+            "model": model,
+            "h3": h3,
+            "secondary_multiplicity": {
+                "method": "Benjamini-Hochberg",
+                "q": SECONDARY_FDR_Q,
+                "hypothesis_order": ["H3", "H4"],
+                "directional_tail_probabilities": raw_p_values,
+                "adjusted_p_values": adjusted,
+                "rejected": rejected,
+            },
         }
     return report
 

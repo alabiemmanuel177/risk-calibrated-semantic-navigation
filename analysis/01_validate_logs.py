@@ -18,6 +18,18 @@ from rcn.schema import EpisodeSummary, FIELD_NAMES  # noqa: E402
 from rcn.exclusions import read_exclusions  # noqa: E402
 
 KEY = ("system_id", "map_id", "route_id", "shift_family", "severity", "seed")
+V3_ONLY_FIELDS = {
+    "raw_ece", "raw_nll", "raw_brier", "perception_frame_count",
+    "perception_pixel_count", "calibration_bins_json",
+    "measurement_snapshot_complete", "teardown_diagnostics_json",
+}
+
+
+def required_fields(row: dict) -> tuple[str, ...]:
+    """Return the fields required by the row's prospective measurement contract."""
+    if str(row.get("measurement_version", "")).strip() == "2.0":
+        return tuple(name for name in FIELD_NAMES if name not in V3_ONLY_FIELDS)
+    return tuple(FIELD_NAMES)
 
 
 def read_results(results_dir: pathlib.Path) -> list[dict]:
@@ -74,7 +86,7 @@ def main() -> int:
 
     # Schema.
     for r in rows:
-        missing = [f for f in FIELD_NAMES if f not in r]
+        missing = [f for f in required_fields(r) if f not in r]
         if missing:
             problems.append(f"{r.get('_file')}: missing fields {missing}")
             continue

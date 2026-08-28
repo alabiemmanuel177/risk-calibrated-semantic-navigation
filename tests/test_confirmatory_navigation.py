@@ -52,3 +52,16 @@ def test_h3_hierarchical_bootstrap_is_deterministic():
     assert first == second
     assert first["median_s3_s0_spl_ratio"] == 1.0
     assert first["success"] is True
+    assert first["directional_tail_probability"] == 1 / 26
+
+
+def test_benjamini_hochberg_adjustment_is_monotone_in_rank_order():
+    adjusted = nav.benjamini_hochberg_adjusted([.01, .04, .03])
+    assert np.allclose(adjusted, [.03, .04, .04])
+
+
+def test_benjamini_hochberg_rejects_invalid_probabilities():
+    import pytest
+
+    with pytest.raises(ValueError):
+        nav.benjamini_hochberg_adjusted([-.1, .2])

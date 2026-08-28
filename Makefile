@@ -5,6 +5,19 @@ MANIFEST ?= manifests/pilot.csv
 WORKERS ?= 1
 DOMAIN_BASE ?= 60
 CONFIRMATORY_MANIFEST ?= manifests/confirmatory.csv
+CONFIRMATORY_RESULTS ?= results/raw/confirmatory
+CONFIRMATORY_DERIVED ?= results/derived/confirmatory
+CONFIRMATORY_JOURNAL ?= results/raw/confirmatory/scheduling_confirmatory.jsonl
+CONFIRMATORY_LOGS ?= results/logs
+CONFIRMATORY_BAG_SCRATCH ?= results/bag_scratch/confirmatory
+CONFIRMATORY_BAG_ARCHIVE ?= results/bags/confirmatory
+CONFIRMATORY_EXCLUSIONS ?= results/exclusions.log
+CONFIRMATORY_INTERRUPTION_DECLARATIONS ?= results/derived/confirmatory_session_interruptions.json
+CONFIRMATORY_ROUTE_SETS ?= results/derived/route_analysis_sets_v1_1.json
+CONFIRMATORY_G6_LOCK ?= manifests/confirmatory.lock.json
+CONFIRMATORY_WORKERS ?= 6
+MPLCONFIGDIR ?= /tmp/rcn-matplotlib-cache
+export MPLCONFIGDIR
 
 .PHONY: help setup build smoke manifest campaign validate analyse test clean gates
 
@@ -39,11 +52,35 @@ validate:
 	python3 analysis/01_validate_logs.py --manifest $(MANIFEST) --results results/raw
 
 analyse:
-	python3 analysis/02_compute_metrics.py --results results/raw --out results/derived \
-		--manifest $(CONFIRMATORY_MANIFEST)
-	python3 analysis/03_fit_models.py      --derived results/derived
-	python3 analysis/04_make_tables.py     --derived results/derived
-	python3 analysis/05_make_figures.py    --derived results/derived
+	python3 scripts/check_analysis_environment.py
+	python3 analysis/01_validate_logs.py --manifest $(CONFIRMATORY_MANIFEST) \
+		--results $(CONFIRMATORY_RESULTS) --exclusions $(CONFIRMATORY_EXCLUSIONS)
+	python3 analysis/09_audit_campaign.py --manifest $(CONFIRMATORY_MANIFEST) \
+		--results $(CONFIRMATORY_RESULTS) --journal $(CONFIRMATORY_JOURNAL) \
+		--logs $(CONFIRMATORY_LOGS) --workers $(CONFIRMATORY_WORKERS) \
+		--require-full-key --bag-scratch $(CONFIRMATORY_BAG_SCRATCH) \
+		--bag-archive $(CONFIRMATORY_BAG_ARCHIVE) \
+		--interruptions $(CONFIRMATORY_INTERRUPTION_DECLARATIONS) \
+		--out $(CONFIRMATORY_DERIVED)/campaign_audit.json
+	python3 analysis/02_compute_metrics.py --results $(CONFIRMATORY_RESULTS) \
+		--out $(CONFIRMATORY_DERIVED) --manifest $(CONFIRMATORY_MANIFEST) \
+		--exclusions $(CONFIRMATORY_EXCLUSIONS)
+	python3 analysis/14_confirmatory_h1.py --results $(CONFIRMATORY_RESULTS) \
+		--manifest $(CONFIRMATORY_MANIFEST) --g6-lock $(CONFIRMATORY_G6_LOCK) \
+		--route-sets $(CONFIRMATORY_ROUTE_SETS) \
+		--out $(CONFIRMATORY_DERIVED)/confirmatory_h1.json
+	python3 analysis/15_confirmatory_navigation.py \
+		--episodes $(CONFIRMATORY_DERIVED)/episodes.parquet \
+		--manifest $(CONFIRMATORY_MANIFEST) --g6-lock $(CONFIRMATORY_G6_LOCK) \
+		--route-sets $(CONFIRMATORY_ROUTE_SETS) \
+		--out $(CONFIRMATORY_DERIVED)/confirmatory_navigation.json
+	python3 analysis/04_make_tables.py --derived $(CONFIRMATORY_DERIVED)
+	python3 analysis/05_make_figures.py --derived $(CONFIRMATORY_DERIVED)
+	python3 analysis/16_make_confirmatory_table.py \
+		--h1 $(CONFIRMATORY_DERIVED)/confirmatory_h1.json \
+		--navigation $(CONFIRMATORY_DERIVED)/confirmatory_navigation.json \
+		--scope $(CONFIRMATORY_DERIVED)/analysis_scope.json \
+		--out $(CONFIRMATORY_DERIVED)/tables
 
 test:
 	python3 -m pytest tests -q
