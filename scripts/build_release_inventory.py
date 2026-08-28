@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import pathlib
@@ -90,8 +91,16 @@ def main(argv=None) -> int:
     run_ids = [path.stem for path in result_paths]
     if len(run_ids) != len(set(run_ids)):
         raise SystemExit("REFUSING: immutable-summary filenames are not unique")
+    with args.manifest.open(newline="") as handle:
+        manifest_rows = sum(1 for _ in csv.DictReader(handle))
+    if len(result_paths) != manifest_rows:
+        raise SystemExit(
+            "REFUSING: release inventory requires complete manifest coverage "
+            f"({len(result_paths)}/{manifest_rows} summaries)"
+        )
     payload = {
         "schema_version": 1,
+        "manifest_rows": manifest_rows,
         "manifest_sha256": sha256(args.manifest),
         "manifest_bytes": args.manifest.stat().st_size,
         "journal_sha256": sha256(args.journal),

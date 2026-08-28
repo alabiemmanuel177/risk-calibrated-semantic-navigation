@@ -63,3 +63,28 @@ def test_selected_log_inventory_ignores_other_campaigns(tmp_path):
     selected = inventory_module.selected_directory_inventory(logs, ["wanted"])
     assert selected["file_count"] == 1
     assert selected["files"][0]["path"] == "wanted/sim.log"
+
+
+def test_inventory_cli_refuses_incomplete_manifest(tmp_path):
+    manifest = tmp_path / "manifest.csv"
+    manifest.write_text("run\n1\n2\n")
+    results = tmp_path / "results"
+    results.mkdir()
+    (results / "only-one.csv").write_text("run_id\nonly-one\n")
+    journal = tmp_path / "journal.jsonl"
+    journal.write_text("")
+    exclusions = tmp_path / "exclusions.log"
+    exclusions.write_text("")
+    logs = tmp_path / "logs"
+    bags = tmp_path / "bags"
+    logs.mkdir()
+    bags.mkdir()
+    import pytest
+
+    with pytest.raises(SystemExit, match="complete manifest coverage"):
+        inventory_module.main([
+            "--manifest", str(manifest), "--results", str(results),
+            "--journal", str(journal), "--exclusions", str(exclusions),
+            "--logs", str(logs), "--bags", str(bags),
+            "--out", str(tmp_path / "out.json"),
+        ])
