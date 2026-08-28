@@ -40,6 +40,9 @@ count, model formulas, or G6 success criteria.
    `q=0.05` within each prespecified route set. The existing interval and practical
    criterion must also pass; multiplicity adjustment cannot turn a failed effect
    criterion into success.
+7. Statsmodels' variational-fit initialization is explicitly seeded with the already
+   frozen analysis seed, `20260827`, while restoring the caller's RNG state afterward.
+   This removes run-to-run optimizer drift without changing the model or priors.
 
 The balanced replacement set remains primary. The originally eligible set remains the
 mandatory sensitivity analysis. Both are always emitted in the same key-result table.

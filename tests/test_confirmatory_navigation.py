@@ -65,3 +65,19 @@ def test_benjamini_hochberg_rejects_invalid_probabilities():
 
     with pytest.raises(ValueError):
         nav.benjamini_hochberg_adjusted([-.1, .2])
+
+
+def test_variational_fit_initialization_is_seeded_and_restores_rng_state():
+    class FakeModel:
+        def fit_vb(self):
+            return np.random.random(4)
+
+    np.random.seed(123)
+    state = np.random.get_state()
+    first = nav.deterministic_fit_vb(FakeModel())
+    after = np.random.random()
+    np.random.set_state(state)
+    expected_after = np.random.random()
+    second = nav.deterministic_fit_vb(FakeModel())
+    assert np.array_equal(first, second)
+    assert after == expected_after

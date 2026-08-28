@@ -40,6 +40,16 @@ def benjamini_hochberg_adjusted(p_values: list[float]) -> list[float]:
     return [float(value) for value in adjusted]
 
 
+def deterministic_fit_vb(model):
+    """Seed statsmodels' global-RNG initialization without leaking RNG state."""
+    state = np.random.get_state()
+    try:
+        np.random.seed(RNG_SEED)
+        return model.fit_vb()
+    finally:
+        np.random.set_state(state)
+
+
 def categorical(frame: pd.DataFrame) -> pd.DataFrame:
     frame = frame.copy()
     frame["system_id"] = pd.Categorical(frame["system_id"], categories=SYSTEM_LEVELS)
@@ -91,7 +101,7 @@ def fit_h2_h4(frame: pd.DataFrame, posterior_draws: int = 10_000) -> dict:
     model = BinomialBayesMixedGLM.from_formula(
         FORMULA, RANDOM_FORMULAS, shifted, vcp_p=1.0, fe_p=2.0
     )
-    fit = model.fit_vb()
+    fit = deterministic_fit_vb(model)
     if not fit.optim_retvals.get("success", False):
         raise RuntimeError(
             "primary Bayesian logistic mixed model failed to converge: "
@@ -138,6 +148,7 @@ def fit_h2_h4(frame: pd.DataFrame, posterior_draws: int = 10_000) -> dict:
         "formula": FORMULA, "random_effects": RANDOM_FORMULAS,
         "fixed_effect_prior_sd": 2.0, "log_random_sd_prior_sd": 1.0,
         "posterior_draws": posterior_draws, "posterior_seed": RNG_SEED,
+        "optimizer_initialization_seed": RNG_SEED,
         "optimizer_message": str(fit.optim_retvals.get("message", "")),
         "fixed_effect_posterior_mean": dict(zip(
             model.exog_names, map(float, fit.fe_mean)
