@@ -5,6 +5,8 @@ After=rcn-confirmatory.service
 
 [Service]
 Type=oneshot
+Environment=HOME=/home/eao
+Environment=RCN_RECOVERY_STATE_DIR=/home/eao/.local/state/rcn-confirmatory
 ExecStart=/usr/bin/bash /home/eao/risk-calibrated-nav/ops/rcn-confirmatory-recover.sh
 StandardOutput=journal
 StandardError=journal

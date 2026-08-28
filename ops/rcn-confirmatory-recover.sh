@@ -3,7 +3,7 @@
 set -euo pipefail
 
 readonly RCN_REPO="${RCN_RECOVERY_REPO:-/home/eao/risk-calibrated-nav}"
-readonly RCN_STATE_DIR="${RCN_RECOVERY_STATE_DIR:-/var/lib/rcn-confirmatory}"
+readonly RCN_STATE_DIR="${RCN_RECOVERY_STATE_DIR:-/home/eao/.local/state/rcn-confirmatory}"
 readonly RCN_ARMED_FILE="$RCN_STATE_DIR/armed"
 readonly RCN_HISTORY_FILE="$RCN_STATE_DIR/reboot-history"
 readonly RCN_LOCK_FILE="$RCN_STATE_DIR/recovery.lock"
@@ -77,4 +77,8 @@ if [[ "${RCN_RECOVERY_DRY_RUN:-0}" == "1" ]]; then
   exit 0
 fi
 
-systemctl --no-block reboot
+if ! systemctl --no-block reboot; then
+  rm -f "$RCN_ARMED_FILE"
+  record_event "suppressed" "reboot_authorization_failed"
+  exit 1
+fi

@@ -6,7 +6,7 @@ readonly RCN_REPO="/home/eao/risk-calibrated-nav"
 readonly RCN_MANIFEST="$RCN_REPO/manifests/confirmatory.csv"
 readonly RCN_RESULTS="$RCN_REPO/results/raw/confirmatory"
 readonly RCN_EXPECTED_MANIFEST_SHA="6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5"
-readonly RCN_STATE_DIR="${RCN_RECOVERY_STATE_DIR:-/var/lib/rcn-confirmatory}"
+readonly RCN_STATE_DIR="${RCN_RECOVERY_STATE_DIR:-/home/eao/.local/state/rcn-confirmatory}"
 readonly RCN_ARMED_FILE="$RCN_STATE_DIR/armed"
 readonly RCN_ROCM_SMI="${RCN_ROCM_SMI:-/opt/rocm/bin/rocm-smi}"
 

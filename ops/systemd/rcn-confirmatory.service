@@ -1,18 +1,15 @@
 [Unit]
 Description=Risk-calibrated navigation confirmatory campaign
 Documentation=file:///home/eao/risk-calibrated-nav/docs/operations.md
-After=local-fs.target
-ConditionPathExists=/var/lib/rcn-confirmatory/armed
+After=default.target
+ConditionPathExists=/home/eao/.local/state/rcn-confirmatory/armed
 OnFailure=rcn-confirmatory-recover.service
 
 [Service]
 Type=simple
-User=eao
-Group=eao
-SupplementaryGroups=render video
 WorkingDirectory=/home/eao/risk-calibrated-nav
 Environment=HOME=/home/eao
-Environment=RCN_RECOVERY_STATE_DIR=/var/lib/rcn-confirmatory
+Environment=RCN_RECOVERY_STATE_DIR=/home/eao/.local/state/rcn-confirmatory
 ExecStart=/usr/bin/bash /home/eao/risk-calibrated-nav/ops/run_confirmatory_campaign.sh
 KillMode=control-group
 TimeoutStopSec=15min
@@ -24,4 +21,4 @@ LimitNOFILE=1048576
 TasksMax=infinity
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target

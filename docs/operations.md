@@ -1,8 +1,9 @@
 # Confirmatory campaign operations
 
-The protected campaign runs as the persistent `rcn-confirmatory.service`. It always
-uses the frozen `manifests/confirmatory.csv`, six workers, ROS domains 60–65, and the
-NVMe-backed bag roots inside this repository. The controller's exact-key resume logic
+The protected campaign runs as the persistent user `rcn-confirmatory.service`. User
+lingering is enabled on this host, so it starts during boot without a graphical login.
+It always uses the frozen `manifests/confirmatory.csv`, six workers, ROS domains 60–65,
+and the NVMe-backed bag roots inside this repository. The controller's exact-key resume logic
 skips every immutable result, including invalid rows, and runs only incomplete keys.
 
 ## Automatic host recovery
@@ -20,8 +21,8 @@ The service remains fail-stop. Any failed campaign invokes a separate recovery c
   incomplete keys automatically. Clean manifest completion removes the marker.
 - Recovery decisions are appended to
   `results/raw/confirmatory/recovery_events.jsonl`; system output is available through
-  `journalctl -u rcn-confirmatory.service` and
-  `journalctl -u rcn-confirmatory-recover.service`.
+  `journalctl --user -u rcn-confirmatory.service` and
+  `journalctl --user -u rcn-confirmatory-recover.service`.
 
 The boot preflight verifies the immutable manifest hash, a clean source tree except for
 the append-only exclusion ledger, at least 50 GiB of NVMe space, and a bounded successful
@@ -32,22 +33,22 @@ ROCm GPU query before any key can be claimed.
 Inspect without changing state:
 
 ```bash
-systemctl status rcn-confirmatory.service
-journalctl -u rcn-confirmatory.service -n 100 --no-pager
+systemctl --user status rcn-confirmatory.service
+journalctl --user -u rcn-confirmatory.service -n 100 --no-pager
 ```
 
 Stop and prevent continuation:
 
 ```bash
-sudo systemctl stop rcn-confirmatory.service
-sudo rm -f /var/lib/rcn-confirmatory/armed
+systemctl --user stop rcn-confirmatory.service
+rm -f ~/.local/state/rcn-confirmatory/armed
 ```
 
 Arm and start after a documented manual recovery:
 
 ```bash
-sudo install -o eao -g eao -m 0640 /dev/null /var/lib/rcn-confirmatory/armed
-sudo systemctl start rcn-confirmatory.service
+install -m 0640 /dev/null ~/.local/state/rcn-confirmatory/armed
+systemctl --user start rcn-confirmatory.service
 ```
 
 ## Codex terminal convenience
