@@ -17,6 +17,12 @@ paper. No figure or table is ever edited by hand.
 
 Run the whole chain with `make analyse`.
 
+After the immutable campaign is complete, `make inventory` emits content hashes for
+the external raw-summary, process-log and retained-bag dataset. An independent clean
+clone regenerates the release outputs and compares them with
+`scripts/verify_release_reproduction.py`; paths and file timestamps are never used as
+identity.
+
 ## Injected-fixture check (gate G5)
 
 Before trusting the pipeline on real data, inject a known-bad episode into a copy of the

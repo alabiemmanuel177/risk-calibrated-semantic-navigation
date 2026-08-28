@@ -19,7 +19,7 @@ CONFIRMATORY_WORKERS ?= 6
 MPLCONFIGDIR ?= /tmp/rcn-matplotlib-cache
 export MPLCONFIGDIR
 
-.PHONY: help setup build smoke manifest campaign validate analyse test clean gates
+.PHONY: help setup build smoke manifest campaign validate analyse inventory test clean gates
 
 help:
 	@echo "setup     install Gazebo Harmonic, Nav2, ros_gz (needs sudo)"
@@ -29,6 +29,7 @@ help:
 	@echo "campaign  run every row of \$$(MANIFEST)"
 	@echo "validate  check logs for missing, duplicate or malformed runs"
 	@echo "analyse   regenerate every table and figure from derived data"
+	@echo "inventory checksum the released summaries, logs and retained bags"
 	@echo "test      unit tests and metric fixtures"
 	@echo "gates     print acceptance gate status"
 
@@ -82,6 +83,13 @@ analyse:
 		--navigation $(CONFIRMATORY_DERIVED)/confirmatory_navigation.json \
 		--scope $(CONFIRMATORY_DERIVED)/analysis_scope.json \
 		--out $(CONFIRMATORY_DERIVED)/tables
+
+inventory:
+	python3 scripts/build_release_inventory.py \
+		--manifest $(CONFIRMATORY_MANIFEST) --results $(CONFIRMATORY_RESULTS) \
+		--journal $(CONFIRMATORY_JOURNAL) --exclusions $(CONFIRMATORY_EXCLUSIONS) \
+		--logs $(CONFIRMATORY_LOGS) --bags $(CONFIRMATORY_BAG_ARCHIVE) \
+		--out $(CONFIRMATORY_DERIVED)/release_data_inventory.json
 
 test:
 	python3 -m pytest tests -q

@@ -46,6 +46,10 @@ count, model formulas, or G6 success criteria.
 8. H1 applies the same append-only exclusion ledger as the manifest-scoped metrics
    input used by H2-H4. Thus a declared non-invalid external interruption cannot enter
    H1 merely because H1 reconstructs calibration statistics directly from raw rows.
+9. The external release dataset receives a deterministic, path-independent SHA-256
+   inventory of immutable summaries, confirmatory run logs, retained bags, the journal,
+   manifest and exclusion ledger. A separate verifier requires byte-identical frozen
+   H1-H4 JSON and key-result tables from the independent clean-clone rerun.
 
 The balanced replacement set remains primary. The originally eligible set remains the
 mandatory sensitivity analysis. Both are always emitted in the same key-result table.

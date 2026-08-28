@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Create a deterministic content inventory for the external G7 release dataset."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+
+
+def sha256(path: pathlib.Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def inventory(root: pathlib.Path, pattern: str = "**/*") -> dict:
+    if not root.is_dir():
+        raise ValueError(f"dataset root is absent: {root}")
+    files = []
+    for path in sorted(root.glob(pattern)):
+        if path.is_symlink():
+            raise ValueError(f"release dataset contains a symlink: {path}")
+        if not path.is_file():
+            continue
+        relative = path.relative_to(root).as_posix()
+        files.append({
+            "path": relative,
+            "bytes": path.stat().st_size,
+            "sha256": sha256(path),
+        })
+    tree = hashlib.sha256()
+    for item in files:
+        tree.update(
+            f"{item['sha256']}  {item['bytes']}  {item['path']}\n".encode()
+        )
+    return {
+        "files": files,
+        "file_count": len(files),
+        "total_bytes": sum(item["bytes"] for item in files),
+        "tree_sha256": tree.hexdigest(),
+    }
+
+
+def selected_directory_inventory(root: pathlib.Path, names: list[str]) -> dict:
+    """Inventory only named run directories inside a shared multi-campaign root."""
+    if not root.is_dir():
+        raise ValueError(f"dataset root is absent: {root}")
+    files = []
+    for name in sorted(names):
+        directory = root / name
+        if not directory.is_dir():
+            raise ValueError(f"required run directory is absent: {directory}")
+        for path in sorted(directory.rglob("*")):
+            if path.is_symlink():
+                raise ValueError(f"release dataset contains a symlink: {path}")
+            if path.is_file():
+                files.append({
+                    "path": path.relative_to(root).as_posix(),
+                    "bytes": path.stat().st_size,
+                    "sha256": sha256(path),
+                })
+    tree = hashlib.sha256()
+    for item in files:
+        tree.update(
+            f"{item['sha256']}  {item['bytes']}  {item['path']}\n".encode()
+        )
+    return {
+        "files": files,
+        "file_count": len(files),
+        "total_bytes": sum(item["bytes"] for item in files),
+        "tree_sha256": tree.hexdigest(),
+    }
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=pathlib.Path, required=True)
+    parser.add_argument("--results", type=pathlib.Path, required=True)
+    parser.add_argument("--journal", type=pathlib.Path, required=True)
+    parser.add_argument("--exclusions", type=pathlib.Path, required=True)
+    parser.add_argument("--logs", type=pathlib.Path, required=True)
+    parser.add_argument("--bags", type=pathlib.Path, required=True)
+    parser.add_argument("--out", type=pathlib.Path, required=True)
+    args = parser.parse_args(argv)
+
+    result_paths = sorted(args.results.glob("*.csv"))
+    run_ids = [path.stem for path in result_paths]
+    if len(run_ids) != len(set(run_ids)):
+        raise SystemExit("REFUSING: immutable-summary filenames are not unique")
+    payload = {
+        "schema_version": 1,
+        "manifest_sha256": sha256(args.manifest),
+        "manifest_bytes": args.manifest.stat().st_size,
+        "journal_sha256": sha256(args.journal),
+        "journal_bytes": args.journal.stat().st_size,
+        "exclusions_sha256": sha256(args.exclusions),
+        "exclusions_bytes": args.exclusions.stat().st_size,
+        "collections": {
+            "immutable_summaries": inventory(args.results, "*.csv"),
+            "process_logs": selected_directory_inventory(args.logs, run_ids),
+            "retained_bags": inventory(args.bags),
+        },
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    print(
+        "wrote release inventory: "
+        + ", ".join(
+            f"{name}={values['file_count']} files"
+            for name, values in payload["collections"].items()
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
