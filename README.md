@@ -144,12 +144,12 @@ pipeline, not production-grade semantic perception or physical-robot safety.
 
 ## Downstream landmark-perception boundary
 
-Research 1 provides RGB-D streams, TF, Gazebo environments, maps, routes, and Nav2, but it
-does not produce persistent chair, sign, door, or entrance instances. A producer for
-`semantic-observation/v1`, stable entity/region identifiers, confidence-bearing poses and
-covariance, route-linked semantic catalogues, and human-labelled calibration data is a new
-[landmark-perception bridge](docs/landmark-perception-bridge.md). It may extend this stack or
-run as a separate component; it is not unfinished Research 1 work.
+Research 1 provides RGB-D streams, TF, Gazebo environments, maps, routes, and Nav2. The
+separately versioned [landmark-perception bridge](docs/landmark-perception-bridge.md) now
+adds an opt-in `semantic-observation/v1` RGB-D producer, stable entity/region identifiers,
+confidence-bearing map poses and covariance, and route-linked development/validation
+catalogues. It is not part of the frozen Research 1 experiment. Live capture and genuine
+human review are still required before Research 3 may freeze landmark calibration.
 
 ## Layout
 

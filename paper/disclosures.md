@@ -64,9 +64,9 @@ The protocol, amendments, immutable manifest, exact dependency lock, model/confi
 hashes, analysis code, exclusion ledger, scheduling journal, and release inventory are
 versioned. `make analyse` is hard-scoped to `manifests/confirmatory.csv`. A clean-clone G7
 test reproduced H1-H4 JSON and key tables byte-for-byte with 249 tests passing. The current
-release suite passes 251 tests after adding recovery-guard regressions for minimal-PATH
-portability and fail-closed kernel-log scanning. The 1 TB retained-bag corpus is packaged
-separately from the compact summary release;
+release suite passes 258 tests after adding recovery-guard regressions and the separately
+scoped Research 3 bridge checks. The 1 TB retained-bag corpus is packaged separately from
+the compact summary release;
 release users must verify every external file against the inventory before analysis.
 
 The confirmatory core dataset is archived at

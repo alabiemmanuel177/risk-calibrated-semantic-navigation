@@ -20,7 +20,7 @@ CONFIRMATORY_WORKERS ?= 6
 MPLCONFIGDIR ?= /tmp/rcn-matplotlib-cache
 export MPLCONFIGDIR
 
-.PHONY: help setup build smoke manifest campaign validate analyse inventory test clean gates publication-assets week12-verify week12-package
+.PHONY: help setup build smoke manifest campaign validate analyse inventory test clean gates publication-assets week12-verify week12-package research3-handoff
 
 help:
 	@echo "setup     install Gazebo Harmonic, Nav2, ros_gz (needs sudo)"
@@ -33,6 +33,7 @@ help:
 	@echo "inventory checksum the released summaries, logs and retained bags"
 	@echo "test      unit tests and metric fixtures"
 	@echo "gates     print acceptance gate status"
+	@echo "research3-handoff validate the opt-in landmark bridge and non-protected catalogues"
 	@echo "publication-assets  regenerate publication figures and 90-second video"
 	@echo "week12-verify       validate the local dissemination package"
 	@echo "week12-package      build source/core-data archives and checksums"
@@ -118,6 +119,10 @@ week12-verify:
 
 week12-package:
 	python3 scripts/package_week12_release.py
+
+research3-handoff:
+	python3 scripts/build_research3_landmark_catalogs.py
+	python3 scripts/verify_research3_landmark_handoff.py
 
 clean:
 	rm -rf build install log

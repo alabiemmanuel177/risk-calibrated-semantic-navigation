@@ -30,13 +30,13 @@ externally reviewed or preprint-submitted until those remaining items are resolv
 
 ## Downstream integration boundary
 
-Persistent landmark instances are outside the completed Research 1 contract. Research 1
-already supplies RGB-D, TF, Gazebo, maps, routes, and Nav2. A downstream system needing
-chairs, signs, doors, or entrances must add the separately versioned
-[`semantic-observation/v1` landmark-perception bridge](landmark-perception-bridge.md),
-including stable entity/region identifiers, confidence-bearing poses and covariance,
-route-linked catalogues, and human-labelled development/validation calibration evidence.
-This is a new workstream, not a reopened Research 1 gate.
+Persistent landmark instances remain outside the completed Research 1 experiment. The
+separately versioned [`semantic-observation/v1` landmark-perception
+bridge](landmark-perception-bridge.md) is now implemented as an opt-in extension: nine
+non-protected scene catalogues, nine matching semantic-route catalogues, 14 Research 3
+routes, and 98 stable instances. The RGB-D producer supplies confidence-bearing map poses
+and covariance without consuming Gazebo segmentation truth. Real live capture and human
+review remain required for Research 3 calibration; this does not reopen a Research 1 gate.
 
 ---
 

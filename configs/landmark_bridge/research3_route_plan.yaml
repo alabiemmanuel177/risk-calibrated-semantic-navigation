@@ -1,0 +1,129 @@
+schema_version: landmark-bridge-route-plan/v1
+protected_test_routes_used: false
+routes:
+  - base_instruction_id: base-r001
+    platform_route_id: dev_01_r0
+    map_id: dev_01
+    partition: development
+    anchor_entity_id: dev_01-r001-red-chair
+    chair_color: red
+    terminal_category: laboratory_entrance
+    terminal_region_id: dev_01-r001-terminal
+    side: left
+  - base_instruction_id: base-r002
+    platform_route_id: dev_01_r1
+    map_id: dev_01
+    partition: development
+    anchor_entity_id: dev_01-r002-blue-chair
+    chair_color: blue
+    terminal_category: office_entrance
+    terminal_region_id: dev_01-r002-terminal
+    side: right
+  - base_instruction_id: base-r003
+    platform_route_id: dev_02_r0
+    map_id: dev_02
+    partition: development
+    anchor_entity_id: dev_02-r003-green-chair
+    chair_color: green
+    terminal_category: laboratory_entrance
+    terminal_region_id: dev_02-r003-terminal
+    side: left
+  - base_instruction_id: base-r004
+    platform_route_id: dev_02_r1
+    map_id: dev_02
+    partition: development
+    anchor_entity_id: dev_02-r004-yellow-chair
+    chair_color: yellow
+    terminal_category: office_entrance
+    terminal_region_id: dev_02-r004-terminal
+    side: right
+  - base_instruction_id: base-r005
+    platform_route_id: dev_03_r0
+    map_id: dev_03
+    partition: development
+    anchor_entity_id: dev_03-r005-red-chair
+    chair_color: red
+    terminal_category: laboratory_entrance
+    terminal_region_id: dev_03-r005-terminal
+    side: right
+  - base_instruction_id: base-r006
+    platform_route_id: dev_03_r1
+    map_id: dev_03
+    partition: development
+    anchor_entity_id: dev_03-r006-blue-chair
+    chair_color: blue
+    terminal_category: office_entrance
+    terminal_region_id: dev_03-r006-terminal
+    side: left
+  - base_instruction_id: base-r007
+    platform_route_id: dev_04_r0
+    map_id: dev_04
+    partition: development
+    anchor_entity_id: dev_04-r007-green-chair
+    chair_color: green
+    terminal_category: laboratory_entrance
+    terminal_region_id: dev_04-r007-terminal
+    side: right
+  - base_instruction_id: base-r008
+    platform_route_id: dev_04_r1
+    map_id: dev_04
+    partition: development
+    anchor_entity_id: dev_04-r008-yellow-chair
+    chair_color: yellow
+    terminal_category: office_entrance
+    terminal_region_id: dev_04-r008-terminal
+    side: left
+  - base_instruction_id: base-r009
+    platform_route_id: dev_05_r0
+    map_id: dev_05
+    partition: development
+    anchor_entity_id: dev_05-r009-red-chair
+    chair_color: red
+    terminal_category: laboratory_entrance
+    terminal_region_id: dev_05-r009-terminal
+    side: left
+  - base_instruction_id: base-r010
+    platform_route_id: dev_00_r0
+    map_id: dev_00
+    partition: development
+    anchor_entity_id: dev_00-r010-blue-chair
+    chair_color: blue
+    terminal_category: office_entrance
+    terminal_region_id: dev_00-r010-terminal
+    side: right
+  - base_instruction_id: base-r011
+    platform_route_id: val_01_r0
+    map_id: val_01
+    partition: validation
+    anchor_entity_id: val_01-r011-green-chair
+    chair_color: green
+    terminal_category: laboratory_entrance
+    terminal_region_id: val_01-r011-terminal
+    side: left
+  - base_instruction_id: base-r012
+    platform_route_id: val_01_r1
+    map_id: val_01
+    partition: validation
+    anchor_entity_id: val_01-r012-yellow-chair
+    chair_color: yellow
+    terminal_category: office_entrance
+    terminal_region_id: val_01-r012-terminal
+    side: right
+  - base_instruction_id: base-r013
+    platform_route_id: val_02_r0
+    map_id: val_02
+    partition: validation
+    anchor_entity_id: val_02-r013-red-chair
+    chair_color: red
+    terminal_category: laboratory_entrance
+    terminal_region_id: val_02-r013-terminal
+    side: right
+  - base_instruction_id: base-r014
+    platform_route_id: val_00_r0
+    map_id: val_00
+    partition: validation
+    anchor_entity_id: val_00-r014-blue-chair
+    chair_color: blue
+    terminal_category: office_entrance
+    terminal_region_id: val_00-r014-terminal
+    side: left
