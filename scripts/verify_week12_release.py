@@ -25,6 +25,7 @@ REQUIRED = [
     "paper/video/risk_calibrated_nav_demo_90s.mp4", "paper/video/voiceover.md",
     "portfolio/index.html", "portfolio/styles.css", "release/DATASET.md",
     "release/RELEASE_CHECKLIST.md", "docs/review/reviewer-packet.md",
+    "docs/landmark-perception-bridge.md",
 ]
 
 
@@ -54,6 +55,9 @@ def main() -> None:
         if term.lower() not in readme.lower(): problems.append(f"README omits scope qualification: {term}")
     for path in ["README.md", "paper/manuscript.md", "release/PUBLICATION_RECORD.md"]:
         if DATASET_DOI not in (ROOT / path).read_text(): problems.append(f"{path} omits the dataset DOI")
+    bridge = (ROOT / "docs/landmark-perception-bridge.md").read_text()
+    for term in ["semantic-observation/v1", "entity_id", "region_id", "not a missing Research 1 deliverable"]:
+        if term.lower() not in bridge.lower(): problems.append(f"landmark bridge omits boundary term: {term}")
     if problems:
         raise SystemExit("Week 12 verification failed:\n- " + "\n- ".join(problems))
     status = subprocess.run(["git", "diff", "--check"], cwd=ROOT, text=True, capture_output=True)

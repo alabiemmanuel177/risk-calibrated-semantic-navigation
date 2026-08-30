@@ -134,6 +134,14 @@ Example instruction: *"Go through the corridor, turn left after the red chair an
 
 The robot should reason about which landmarks have actually been observed, which are only predicted from the instruction, ambiguous spatial language, contradictory visual and linguistic information, and the confidence assigned to each hypothesis.
 
+**Perception dependency:** Research 1 supplies RGB-D, TF, Gazebo, maps, routes, and Nav2,
+but not persistent landmark instances. Research 3 therefore requires the separately scoped
+[`semantic-observation/v1` landmark-perception bridge](landmark-perception-bridge.md): a
+producer for chairs, signs, doors, and entrances; stable entity and region identifiers;
+confidence-bearing poses and covariance; route-linked semantic catalogues; and
+human-labelled development/validation detections for calibration. This is a new Research 3
+input or Research 1 extension, not unfinished Research 1 work.
+
 **Compare:** classical navigation with no language; direct vision-language model action generation; language converted into fixed semantic goals; a probabilistic language-informed map or belief-space planner.
 
 **Test conditions:** missing landmarks; incorrect landmark colours; ambiguous instructions; previously unseen buildings; paraphrased instructions; instructions containing one deliberately false statement.

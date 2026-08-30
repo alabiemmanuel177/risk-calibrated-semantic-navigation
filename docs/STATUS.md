@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated: 2026-08-30. The protected confirmatory campaign and G7 release sequence
+Last updated: 2026-08-31. The protected confirmatory campaign and G7 release sequence
 are complete. The archive has 6,840/6,840 unique schema-valid rows, 20 reconciled
 infrastructure-invalid rows and 6,820 analyzed rows. Clean-clone regeneration produced
 byte-identical H1-H4 JSON and key-result tables. Protocol v2.2 discloses three
@@ -27,6 +27,16 @@ The study is complete as an experiment and locally complete as a dissemination p
 Research 1 should be called **source-and-data published and publication-ready**, but not
 externally reviewed or preprint-submitted until those remaining items are resolved. Run
 `make week12-verify` before and after any editorial revision.
+
+## Downstream integration boundary
+
+Persistent landmark instances are outside the completed Research 1 contract. Research 1
+already supplies RGB-D, TF, Gazebo, maps, routes, and Nav2. A downstream system needing
+chairs, signs, doors, or entrances must add the separately versioned
+[`semantic-observation/v1` landmark-perception bridge](landmark-perception-bridge.md),
+including stable entity/region identifiers, confidence-bearing poses and covariance,
+route-linked catalogues, and human-labelled development/validation calibration evidence.
+This is a new workstream, not a reopened Research 1 gate.
 
 ---
 

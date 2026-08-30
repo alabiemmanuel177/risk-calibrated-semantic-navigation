@@ -142,6 +142,15 @@ The scope is simulation-only: three protected Gazebo maps and a lightweight
 diagonal-Gaussian pixel classifier. The work demonstrates a frozen experimental and systems
 pipeline, not production-grade semantic perception or physical-robot safety.
 
+## Downstream landmark-perception boundary
+
+Research 1 provides RGB-D streams, TF, Gazebo environments, maps, routes, and Nav2, but it
+does not produce persistent chair, sign, door, or entrance instances. A producer for
+`semantic-observation/v1`, stable entity/region identifiers, confidence-bearing poses and
+covariance, route-linked semantic catalogues, and human-labelled calibration data is a new
+[landmark-perception bridge](docs/landmark-perception-bridge.md). It may extend this stack or
+run as a separate component; it is not unfinished Research 1 work.
+
 ## Layout
 
 ```
