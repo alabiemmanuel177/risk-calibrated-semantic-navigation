@@ -209,3 +209,51 @@ def test_undeclared_no_row_guard_refusal_fails(tmp_path):
     )
     assert problems
     assert any("undeclared finish wrote no immutable row" in item for item in problems)
+
+
+def test_declared_reexecution_and_torn_prefix_are_reconciled_but_not_exact_once(
+    tmp_path,
+):
+    manifest, results, journal, logs, scratch, archive = fixture(tmp_path)
+    records = journal.read_text().splitlines()
+    claim = json.loads(records[0])
+    finish = json.loads(records[1])
+    claim.update(session_id="recovery", utc="2026-08-27T00:01:00+00:00")
+    finish.update(session_id="recovery", utc="2026-08-27T00:01:01+00:00")
+    journal.write_bytes(
+        (records[0] + "\n" + records[1] + "\n").encode()
+        + b"\0\0" + (json.dumps(claim) + "\n").encode()
+        + (json.dumps(finish) + "\n").encode()
+    )
+    deviation = tmp_path / "deviation.json"
+    deviation.write_text(json.dumps({
+        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "reexecuted_keys": [{
+            "key": {name: claim[name] for name in campaign_audit.KEY},
+            "journal_finish_count": 2,
+        }],
+        "empty_csv_artifacts": [],
+        "allowed_archive_entries": [],
+    }))
+    report, problems = campaign_audit.audit(
+        manifest, results, journal, logs, 1, True, scratch, archive,
+        execution_deviations=deviation,
+    )
+    assert not problems
+    assert report["result_exact_once_pass"] is True
+    assert report["execution_exact_once_pass"] is False
+    assert report["journal"]["declared_reexecuted_keys"] == 1
+    assert report["journal"]["recovered_torn_prefixes"] == [
+        {"line": 3, "nul_prefix_bytes": 2}
+    ]
+
+
+def test_empty_csv_requires_exact_declaration(tmp_path):
+    manifest, results, journal, logs, scratch, archive = fixture(tmp_path)
+    (results / "torn.csv").write_bytes(b"")
+    report, problems = campaign_audit.audit(
+        manifest, results, journal, logs, 1, True, scratch, archive
+    )
+    assert problems
+    assert report["empty_csv_artifacts"] == ["torn.csv"]
+    assert any("empty CSV artifacts disagree" in item for item in problems)

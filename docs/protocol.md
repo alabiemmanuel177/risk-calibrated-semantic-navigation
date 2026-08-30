@@ -1281,6 +1281,23 @@ snapshot markers, six full-key claims and finishes under one session UUID, six
 zero-exit workers, and an empty postrun host. It achieved 273.3 episodes/hour. G6 may
 therefore proceed without another admission run.
 
+### Confirmatory durability-deviation amendment (v2.2, 2026-08-30)
+
+The post-campaign structural audit found 6,840/6,840 unique surviving manifest rows and
+20 immutable invalid rows reconciled to the append-only exclusion ledger. It also found
+three journal-proven reexecutions after an unclean host shutdown made the first result
+files non-durable. The exact affected keys, both session IDs, finish timestamps, empty
+artifacts and retained recovery entries are frozen in
+`manifests/confirmatory_execution_deviations_v2_2.json` before aggregate analysis.
+
+The primary balanced and originally-eligible analyses retain the surviving rows because
+the loss and automatic rescheduling were outcome-independent. A mandatory sensitivity
+drops the three affected map-route-shift-severity-seed strata across all four systems,
+preserving balance. Raw evidence is unchanged. Release language must distinguish exact
+surviving result coverage from execution-attempt exact once, which failed for three
+keys. Full scope and the timing disclosure are in
+`docs/release_amendment_v2_2.md`.
+
 ### Recommended confirmatory episode budget
 
 | Component | Calculation | Episodes |
@@ -1660,6 +1677,7 @@ Read the official platform documentation first, then the uncertainty and calibra
 | 1.25 | 26 Aug 2026 | Issued | Admit and execute the fresh 3,648-cell optimized six-worker pilot. |
 | 2.0 | 27 Aug 2026 | Issued at G6 | Freeze the 6,840-row confirmatory design, measurement v3, power assumptions and analysis plan. |
 | 2.1 | 28 Aug 2026 | Operational clarification | Automate only kernel-confirmed unrecovered AMDGPU host recovery and exact-key continuation, with a 15-minute cooldown and four-reboots-per-24-hours ceiling. |
+| 2.2 | 30 Aug 2026 | Post-execution deviation frozen before aggregate analysis | Declare three journal-proven reexecutions after non-durable writes and require a balanced matched-stratum sensitivity. |
 | 3.0 | After study | Planned | Record deviations, final methods and archived artefact identifiers. |
 
 **Final principle.** The admissions signal comes from research judgement, not project size. A smaller study with protected test data, fair baselines, honest negative results and full reproducibility is stronger than a visually impressive robot demo with weak evidence.

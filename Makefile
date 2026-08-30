@@ -13,6 +13,7 @@ CONFIRMATORY_BAG_SCRATCH ?= results/bag_scratch/confirmatory
 CONFIRMATORY_BAG_ARCHIVE ?= results/bags/confirmatory
 CONFIRMATORY_EXCLUSIONS ?= results/exclusions.log
 CONFIRMATORY_INTERRUPTION_DECLARATIONS ?= results/derived/confirmatory_session_interruptions.json
+CONFIRMATORY_EXECUTION_DEVIATIONS ?= manifests/confirmatory_execution_deviations_v2_2.json
 CONFIRMATORY_ROUTE_SETS ?= results/derived/route_analysis_sets_v1_1.json
 CONFIRMATORY_G6_LOCK ?= manifests/confirmatory.lock.json
 CONFIRMATORY_WORKERS ?= 6
@@ -62,6 +63,7 @@ analyse:
 		--require-full-key --bag-scratch $(CONFIRMATORY_BAG_SCRATCH) \
 		--bag-archive $(CONFIRMATORY_BAG_ARCHIVE) \
 		--interruptions $(CONFIRMATORY_INTERRUPTION_DECLARATIONS) \
+		--execution-deviations $(CONFIRMATORY_EXECUTION_DEVIATIONS) \
 		--out $(CONFIRMATORY_DERIVED)/campaign_audit.json
 	python3 analysis/02_compute_metrics.py --results $(CONFIRMATORY_RESULTS) \
 		--out $(CONFIRMATORY_DERIVED) --manifest $(CONFIRMATORY_MANIFEST) \

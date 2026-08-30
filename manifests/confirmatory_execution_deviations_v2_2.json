@@ -1,0 +1,71 @@
+{
+  "protocol_version": "2.2",
+  "manifest_sha256": "6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5",
+  "frozen_at": "2026-08-30T17:15:29+01:00",
+  "basis": "Outcome-independent scheduling journal, file durability, service and reboot evidence inspected before aggregate confirmatory analysis",
+  "reexecuted_keys": [
+    {
+      "key": {
+        "system_id": "S3",
+        "map_id": "test_00",
+        "route_id": "test_00_r4",
+        "shift_family": "lighting",
+        "severity": "3",
+        "seed": "0"
+      },
+      "journal_finish_count": 2,
+      "first_session_id": "684a8f24-de42-47be-8757-b92d3fd61ab4",
+      "first_finish_utc": "2026-08-28T13:09:13.315529+00:00",
+      "recovery_session_id": "2042384b-dd0d-45a6-9705-0eddff56f473",
+      "recovery_finish_utc": "2026-08-28T18:44:04.809551+00:00"
+    },
+    {
+      "key": {
+        "system_id": "S3",
+        "map_id": "test_00",
+        "route_id": "test_00_r4",
+        "shift_family": "lighting",
+        "severity": "3",
+        "seed": "1"
+      },
+      "journal_finish_count": 2,
+      "first_session_id": "684a8f24-de42-47be-8757-b92d3fd61ab4",
+      "first_finish_utc": "2026-08-28T13:09:20.628245+00:00",
+      "recovery_session_id": "2042384b-dd0d-45a6-9705-0eddff56f473",
+      "recovery_finish_utc": "2026-08-28T18:44:05.664972+00:00"
+    },
+    {
+      "key": {
+        "system_id": "S3",
+        "map_id": "test_00",
+        "route_id": "test_00_r4",
+        "shift_family": "lighting",
+        "severity": "3",
+        "seed": "2"
+      },
+      "journal_finish_count": 2,
+      "first_session_id": "684a8f24-de42-47be-8757-b92d3fd61ab4",
+      "first_finish_utc": "2026-08-28T13:09:37.492165+00:00",
+      "recovery_session_id": "2042384b-dd0d-45a6-9705-0eddff56f473",
+      "recovery_finish_utc": "2026-08-28T18:44:05.232922+00:00"
+    }
+  ],
+  "empty_csv_artifacts": [
+    "07bc5737-4bf6-4eb9-9568-7a9c4f473c2a.csv",
+    "33bcc32b-7a4f-4c68-bfd3-ad0e692b1585.csv",
+    "515705f1-ef08-4ab6-8e85-4b400c666cca.csv",
+    "8b12ffcc-70e2-4041-ade0-e5118b6c81ca.csv",
+    "96949dc1-6a69-4ed7-b6d0-9df185bb54b5.csv",
+    "c98648ab-651c-4579-90b9-7990decb39f3.csv",
+    "d6e93c39-4c6d-4b7f-8293-f43cecbe2ab8.csv"
+  ],
+  "allowed_archive_entries": [
+    "96949dc1-6a69-4ed7-b6d0-9df185bb54b5",
+    "interrupted_before_boot_20260829T1814WAT"
+  ],
+  "analysis_policy": {
+    "primary": "Retain the surviving frozen-manifest row for every key; no result was selected based on its outcome",
+    "mandatory_sensitivity": "Drop the three affected map-route-shift-severity-seed strata across all four systems",
+    "interpretation": "Result-table exact-once coverage passes; execution-attempt exact-once does not pass for three keys"
+  }
+}

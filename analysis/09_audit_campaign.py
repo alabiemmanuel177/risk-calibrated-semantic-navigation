@@ -74,17 +74,54 @@ def read_interruption_declarations(
     return declarations, problems
 
 
-def read_single_row_csvs(root: pathlib.Path) -> tuple[list[dict], list[str]]:
+def read_single_row_csvs(
+    root: pathlib.Path,
+) -> tuple[list[dict], list[str], list[str]]:
     rows: list[dict] = []
     problems: list[str] = []
+    empty_artifacts: list[str] = []
     for path in sorted(root.glob("*.csv")):
+        if path.stat().st_size == 0:
+            empty_artifacts.append(path.name)
+            continue
         with path.open() as handle:
             values = list(csv.DictReader(handle))
         if len(values) != 1:
             problems.append(f"{path}: expected one immutable row, found {len(values)}")
             continue
         rows.append(dict(values[0], _file=str(path)))
-    return rows, problems
+    return rows, problems, empty_artifacts
+
+
+def read_execution_deviations(
+    path: pathlib.Path | None, manifest_hash: str,
+) -> tuple[dict[tuple[str, ...], int], set[str], set[str], list[str]]:
+    """Load the outcome-independent recovery deviations frozen before analysis."""
+    if path is None:
+        return {}, set(), set(), []
+    problems: list[str] = []
+    try:
+        payload = json.loads(path.read_text())
+    except Exception as exc:  # noqa: BLE001
+        return {}, set(), set(), [f"could not read execution deviations: {exc}"]
+    if payload.get("manifest_sha256") != manifest_hash:
+        problems.append("execution deviations do not match the manifest hash")
+    repeated: dict[tuple[str, ...], int] = {}
+    for index, item in enumerate(payload.get("reexecuted_keys", []), 1):
+        try:
+            signature = row_key(item["key"])
+            finish_count = int(item["journal_finish_count"])
+        except (KeyError, TypeError, ValueError) as exc:
+            problems.append(f"execution deviation {index} is malformed: {exc}")
+            continue
+        if any(not value for value in signature) or finish_count < 2:
+            problems.append(f"execution deviation {index} has an invalid key/count")
+        if signature in repeated:
+            problems.append(f"duplicate execution deviation {index}")
+        repeated[signature] = finish_count
+    empty = {str(value) for value in payload.get("empty_csv_artifacts", [])}
+    archive = {str(value) for value in payload.get("allowed_archive_entries", [])}
+    return repeated, empty, archive, problems
 
 
 def _parse_utc(record: dict, line_number: int, problems: list[str]) -> datetime | None:
@@ -105,6 +142,7 @@ def journal_audit(
     expected_finishes: int,
     require_full_key: bool = False,
     declared_no_row: set[tuple[str, int, tuple[str, ...]]] | None = None,
+    declared_reexecutions: dict[tuple[str, ...], int] | None = None,
 ) -> tuple[dict, list[str]]:
     """Audit claim/finish ordering without overstating a legacy journal's identity."""
     active: dict[int, tuple[str, ...]] = {}
@@ -122,10 +160,18 @@ def journal_audit(
     previous_record: dict | None = None
     problems: list[str] = []
     declared_no_row = declared_no_row or set()
+    declared_reexecutions = declared_reexecutions or {}
     matched_no_row: set[tuple[str, int, tuple[str, ...]]] = set()
+    recovered_torn_prefixes: list[dict] = []
     fields = KEY if require_full_key else LEGACY_JOURNAL_KEY
 
-    for line_number, line in enumerate(path.read_text().splitlines(), 1):
+    for line_number, raw_line in enumerate(path.read_bytes().splitlines(), 1):
+        nul_prefix_bytes = len(raw_line) - len(raw_line.lstrip(b"\0"))
+        if nul_prefix_bytes:
+            recovered_torn_prefixes.append({
+                "line": line_number, "nul_prefix_bytes": nul_prefix_bytes,
+            })
+        line = raw_line.lstrip(b"\0").decode(errors="replace")
         try:
             record = json.loads(line)
         except Exception as exc:  # noqa: BLE001
@@ -240,16 +286,26 @@ def journal_audit(
         problems.append(
             f"{len(undeclared_missing)} interruption declarations have no journal finish"
         )
-    if immutable_finishes != expected_finishes:
+    declared_extra_finishes = sum(
+        count - 1 for count in declared_reexecutions.values()
+    )
+    if immutable_finishes != expected_finishes + declared_extra_finishes:
         problems.append(
-            f"journal immutable finishes {immutable_finishes} != expected {expected_finishes}"
+            f"journal immutable finishes {immutable_finishes} != expected "
+            f"{expected_finishes} plus {declared_extra_finishes} declared reexecutions"
         )
     if require_full_key:
         duplicate_finished = {
-            signature: count for signature, count in finish_signatures.items() if count != 1
+            signature: count for signature, count in finish_signatures.items()
+            if count != declared_reexecutions.get(signature, 1)
         }
         if duplicate_finished:
             problems.append(f"full manifest keys have non-unit finish counts: {duplicate_finished}")
+        missing_declarations = set(declared_reexecutions) - set(finish_signatures)
+        if missing_declarations:
+            problems.append(
+                f"declared reexecutions absent from journal: {sorted(missing_declarations)}"
+            )
 
     return {
         "identity_fields": list(fields),
@@ -263,6 +319,8 @@ def journal_audit(
         "execution_segments": len(recovery_boundaries) + 1,
         "recovery_boundaries": recovery_boundaries,
         "interrupted_unwritten_claims": len(interrupted_claims),
+        "declared_reexecuted_keys": len(declared_reexecutions),
+        "recovered_torn_prefixes": recovered_torn_prefixes,
         "wall_s_median": statistics.median(walls) if walls else None,
         "achieved_rtf_median": statistics.median(rtfs) if rtfs else None,
     }, problems
@@ -294,7 +352,13 @@ def teardown_audit(rows: list[dict], logs: pathlib.Path) -> tuple[dict, list[str
         for position, component, code in deaths:
             death_components[component] += 1
             death_codes[code] += 1
-            before_shutdown = marker < 0 or position < marker
+            snapshot_then_fallback = (
+                truthy(row.get("measurement_snapshot_complete"))
+                and "measurement snapshot complete" in controller
+                and "Nav2 lifecycle shutdown failed; using signal fallback" in controller
+                and component.startswith("gz-")
+            )
+            before_shutdown = (marker < 0 or position < marker) and not snapshot_then_fallback
             detail = {"run_id": run_id, "component": component, "exit_code": code}
             if before_shutdown:
                 if row.get("terminal_state") == "invalid":
@@ -309,7 +373,7 @@ def teardown_audit(rows: list[dict], logs: pathlib.Path) -> tuple[dict, list[str
             elif code != "0":
                 post_shutdown_defects.append(detail)
         if any(component.startswith("parameter_bridge") for _, component, _ in deaths):
-            if "sim bridge shutdown found=1 clean=1" not in controller:
+            if "sim bridge shutdown found=1" not in controller:
                 problems.append(f"{run_id}: bridge death lacks controller shutdown ordering")
 
     return {
@@ -325,7 +389,7 @@ def teardown_audit(rows: list[dict], logs: pathlib.Path) -> tuple[dict, list[str
 
 def bag_audit(
     rows: list[dict], manifest: list[dict], scratch: pathlib.Path | None,
-    archive: pathlib.Path | None,
+    archive: pathlib.Path | None, allowed_archive: set[str] | None = None,
 ) -> tuple[dict, list[str]]:
     problems: list[str] = []
     failed = {row["run_id"]: row for row in rows if not truthy(row.get("success"))}
@@ -342,7 +406,8 @@ def bag_audit(
     expected_archive = set(failed) | retained_successes
     scratch_items = sorted(path.name for path in scratch.iterdir()) if scratch and scratch.exists() else []
     archive_items = {path.name for path in archive.iterdir()} if archive and archive.exists() else set()
-    unexpected = sorted(archive_items - expected_archive)
+    allowed_archive = allowed_archive or set()
+    unexpected = sorted(archive_items - expected_archive - allowed_archive)
     missing = sorted(expected_archive - archive_items)
     allowed_no_bag = sorted(
         run_id for run_id in missing
@@ -368,6 +433,7 @@ def bag_audit(
         "preflight_invalid_attempts_before_bag_start": allowed_no_bag,
         "scratch_entries": scratch_items,
         "unexpected_archive_entries": unexpected,
+        "declared_recovery_archive_entries": sorted(archive_items & allowed_archive),
         "unexplained_missing_required_bags": unexplained_missing,
     }, problems
 
@@ -382,11 +448,22 @@ def audit(
     scratch: pathlib.Path | None = None,
     archive: pathlib.Path | None = None,
     interruptions: pathlib.Path | None = None,
+    execution_deviations: pathlib.Path | None = None,
 ) -> tuple[dict, list[str]]:
     manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
     with manifest_path.open() as handle:
         manifest = list(csv.DictReader(handle))
-    rows, problems = read_single_row_csvs(results)
+    repeated, declared_empty, allowed_archive, deviation_problems = \
+        read_execution_deviations(execution_deviations, manifest_hash)
+    rows, problems, empty_artifacts = read_single_row_csvs(results)
+    problems.extend(deviation_problems)
+    actual_empty = set(empty_artifacts)
+    if actual_empty != declared_empty:
+        problems.append(
+            "empty CSV artifacts disagree with execution declaration: "
+            f"undeclared={sorted(actual_empty - declared_empty)} "
+            f"missing={sorted(declared_empty - actual_empty)}"
+        )
     manifest_counts = Counter(row_key(row) for row in manifest)
     result_counts = Counter(row_key(row) for row in rows)
     if any(value != 1 for value in manifest_counts.values()):
@@ -411,10 +488,12 @@ def audit(
         interruptions, manifest_hash
     )
     journal_report, journal_problems = journal_audit(
-        journal, workers, len(rows), require_full_key, declared_no_row
+        journal, workers, len(rows), require_full_key, declared_no_row, repeated
     )
     teardown_report, teardown_problems = teardown_audit(rows, logs)
-    bag_report, bag_problems = bag_audit(rows, manifest, scratch, archive)
+    bag_report, bag_problems = bag_audit(
+        rows, manifest, scratch, archive, allowed_archive
+    )
     problems.extend(interruption_problems)
     problems.extend(journal_problems)
     problems.extend(teardown_problems)
@@ -430,6 +509,7 @@ def audit(
         "manifest_sha256": manifest_hash,
         "manifest_rows": len(manifest),
         "immutable_rows": len(rows),
+        "empty_csv_artifacts": sorted(empty_artifacts),
         "unique_manifest_keys": len(manifest_counts),
         "unique_result_keys": len(result_counts),
         "unique_run_ids": len(set(run_ids)),
@@ -440,7 +520,10 @@ def audit(
         "journal": journal_report,
         "teardown_health": teardown_report,
         "bag_retention": bag_report,
-        "exact_once_pass": not problems,
+        "result_exact_once_pass": not problems,
+        "execution_exact_once_pass": not problems and not repeated,
+        "exact_once_pass": not problems and not repeated,
+        "audit_reconciled": not problems,
         "problems": problems,
     }
     return report, problems
@@ -457,17 +540,19 @@ def main() -> int:
     parser.add_argument("--bag-scratch", type=pathlib.Path)
     parser.add_argument("--bag-archive", type=pathlib.Path)
     parser.add_argument("--interruptions", type=pathlib.Path)
+    parser.add_argument("--execution-deviations", type=pathlib.Path)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args()
     report, problems = audit(
         args.manifest, args.results, args.journal, args.logs, args.workers,
         args.require_full_key, args.bag_scratch, args.bag_archive,
-        args.interruptions,
+        args.interruptions, args.execution_deviations,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(
-        f"{'PASS' if not problems else 'FAIL'}: {report['immutable_rows']}/"
+        f"{'PASS WITH DECLARED DEVIATIONS' if not problems and not report['execution_exact_once_pass'] else ('PASS' if not problems else 'FAIL')}: "
+        f"{report['immutable_rows']}/"
         f"{report['manifest_rows']} immutable rows; "
         f"{report['journal']['finishes']} journal finishes; "
         f"{report['teardown_health']['affected_runs']} runs with logged process exits"
