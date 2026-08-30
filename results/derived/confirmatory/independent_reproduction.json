@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "artifact": "confirmatory_h1.json",
+      "candidate_sha256": "8610ac4c351800ef0774bec2aef57172530cdb5afe4a255f242e7f299f29f5e1",
+      "match": true,
+      "reference_sha256": "8610ac4c351800ef0774bec2aef57172530cdb5afe4a255f242e7f299f29f5e1"
+    },
+    {
+      "artifact": "confirmatory_navigation.json",
+      "candidate_sha256": "ca87a1f4a0f5f042cc0ff13de5da9328359a71560ba54d9ab4169abf8f47bd49",
+      "match": true,
+      "reference_sha256": "ca87a1f4a0f5f042cc0ff13de5da9328359a71560ba54d9ab4169abf8f47bd49"
+    },
+    {
+      "artifact": "tables/table0_confirmatory_key_results.csv",
+      "candidate_sha256": "7086a9257bb7ab57a12445c9abb870d225d3f2d6a9f93e8c859ff31f634954c1",
+      "match": true,
+      "reference_sha256": "7086a9257bb7ab57a12445c9abb870d225d3f2d6a9f93e8c859ff31f634954c1"
+    },
+    {
+      "artifact": "tables/table0_confirmatory_key_results.md",
+      "candidate_sha256": "1d5507e0b03ec597eb1477e45bedcfb32a92636d44927d846d9fe014f4325be3",
+      "match": true,
+      "reference_sha256": "1d5507e0b03ec597eb1477e45bedcfb32a92636d44927d846d9fe014f4325be3"
+    },
+    {
+      "artifact": "tables/table0_confirmatory_key_results.tex",
+      "candidate_sha256": "ea6f6140975191eab1c0aa11820d342f1d74b9a68190ee838e009c9ad2ceb39a",
+      "match": true,
+      "reference_sha256": "ea6f6140975191eab1c0aa11820d342f1d74b9a68190ee838e009c9ad2ceb39a"
+    },
+    {
+      "artifact": "tables/table0_confirmatory_key_results.inventory.json",
+      "candidate_sha256": "5a4739c4d7450614951b52124d0e8e848c07506e0616ca82f9cfed04c1f00749",
+      "match": true,
+      "reference_sha256": "5a4739c4d7450614951b52124d0e8e848c07506e0616ca82f9cfed04c1f00749"
+    }
+  ],
+  "passed": true,
+  "schema_version": 1
+}

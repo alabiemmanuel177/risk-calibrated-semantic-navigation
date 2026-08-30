@@ -18,9 +18,26 @@ Long-running campaign recovery and operator controls: [`docs/operations.md`](doc
 | G4 | Integration: risk cost monotonic, hard obstacle safety preserved | PASSED 2026-08-24 (live): dual-frame grids at 10.72 Hz; correct global/local consumers; committed S3 development route succeeded without collision |
 | G5 | Pilot: campaign runs unattended, analysis detects injected fixtures | PASSED 2026-08-27: all 3,648 v1.25 rows complete, unique, schema-valid and exclusion-reconciled; exact journal/process audit passed |
 | G6 | Confirmatory freeze: manifest and analysis plan timestamped | PASSED 2026-08-27: protocol v2.0, 6,840-row manifest, models, thresholds, exclusions and analysis code hash-locked before protected execution |
-| G7 | Release: independent rerun regenerates key result table | NOT PASSED |
+| G7 | Release: independent rerun regenerates key result table | PASSED 2026-08-30: clean-clone H1-H4 JSON and all key-table artifacts byte-identical; v2.2 execution deviation disclosed |
 
 Update this table only when the gate's evidence exists. Do not advance on optimism.
+
+## Confirmatory result
+
+The manifest-scoped campaign produced 6,840/6,840 unique schema-valid rows. Twenty
+prespecified infrastructure-invalid rows are reconciled to the append-only ledger, so
+6,820 rows enter analysis. H1 calibration and H3 clean-SPL noninferiority pass; H2's
+5-point collision-reduction claim and H4's severity-slope claim do not pass. The
+balanced replacement, originally eligible, and execution-integrity sensitivity sets
+agree on every hypothesis decision.
+
+The post-campaign audit also found three journal-proven automatic reexecutions after an
+unclean shutdown made the first writes non-durable. Surviving result coverage is exact,
+but execution-attempt exact once is not. Protocol v2.2 preserves that evidence and
+drops the three affected matched strata across all systems as a mandatory sensitivity.
+The teardown audit also records post-snapshot nonzero process exits in 442 runs (mostly
+the known Gazebo bridge allocator defect); no valid row has a pre-snapshot process
+death, and these defects are retained rather than reclassified.
 
 ## Quick start
 
@@ -58,7 +75,9 @@ and controller family. Only the prespecified treatment component changes.
 2. Temperature and risk weights are fit on validation maps only.
 3. `data/test/` is never used for tuning. See the warning file in that directory.
 4. No episode is manually rerun or deleted. Invalid episodes follow the frozen rules in
-   the protocol, section 10, and are recorded in `results/exclusions.log`.
+   the protocol, section 10, and are recorded in `results/exclusions.log`. The three
+   automatic recovery reexecutions discovered post-campaign are disclosed by protocol
+   v2.2 and are never represented as execution-level exact once.
 5. Every result row resolves to a committed config hash and model checkpoint hash.
 
 `make analyse` is hard-scoped to `manifests/confirmatory.csv`; it must never pool raw
@@ -82,8 +101,9 @@ make analyse
 
 `make analyse` first checks the exact analysis environment, complete manifest coverage,
 schema, exclusions, scheduling journal, teardown ordering, and retained-bag policy. It
-then runs the frozen H1 and H2-H4 analyses for both the balanced replacement set and the
-originally eligible sensitivity set, followed by every release table and figure. It
+then runs the frozen H1 and H2-H4 analyses for the balanced replacement set, the
+originally eligible sensitivity set, and the v2.2 matched-stratum execution-integrity
+sensitivity, followed by every release table and figure. It
 never invokes the obsolete pre-G6 model runner.
 
 For G7, run the command in a clean clone and compare it with the reference output:

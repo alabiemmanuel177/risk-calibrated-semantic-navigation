@@ -1,0 +1,16 @@
+analysis_set,hypothesis,estimand,estimate,ci_lower,ci_upper,criterion,criterion_pass,hypothesis_pass
+balanced_replacement,H1,ECE raw - calibrated (15 bins),0.06356385463202668,0.060817440257321345,0.06611661457677694,lower 95% bound > 0.01,True,True
+balanced_replacement,H1,NLL raw - calibrated,0.8459423626266496,0.7515471472210087,0.965955047239901,lower 95% bound > 0.02,True,True
+balanced_replacement,H2,S3 - S1 shifted collision risk,-0.0007892287450379509,-0.010061293514135707,0.009478951331955244,upper 95% bound < 0 and estimate <= -0.05,False,False
+balanced_replacement,H3,median clean SPL ratio S3 / S0,0.9906288309659802,0.9823343788799945,1.0033986868565787,lower 95% bound >= 0.90; BH q=0.05,True,True
+balanced_replacement,H4,severity slope of S3 - S2 collision risk,0.0033205726031775955,-0.0067650597110638306,0.013876536498515725,upper 95% bound < 0; BH q=0.05,False,False
+originally_eligible,H1,ECE raw - calibrated (15 bins),0.06336456586569184,0.060761005078325096,0.06596584973687679,lower 95% bound > 0.01,True,True
+originally_eligible,H1,NLL raw - calibrated,0.8359451976062401,0.7368829655763677,0.9598868735283317,lower 95% bound > 0.02,True,True
+originally_eligible,H2,S3 - S1 shifted collision risk,-0.0008112584318289984,-0.010513375693846772,0.009873336182102194,upper 95% bound < 0 and estimate <= -0.05,False,False
+originally_eligible,H3,median clean SPL ratio S3 / S0,0.9957737878909835,0.9828013473335999,1.0046169094307904,lower 95% bound >= 0.90; BH q=0.05,True,True
+originally_eligible,H4,severity slope of S3 - S2 collision risk,0.0034952470669469514,-0.00705176538222533,0.01454645750515832,upper 95% bound < 0; BH q=0.05,False,False
+execution_integrity_sensitivity,H1,ECE raw - calibrated (15 bins),0.06358596300893543,0.06088206875477143,0.0661646503956993,lower 95% bound > 0.01,True,True
+execution_integrity_sensitivity,H1,NLL raw - calibrated,0.8451042362180233,0.7497133958996699,0.9661480683044782,lower 95% bound > 0.02,True,True
+execution_integrity_sensitivity,H2,S3 - S1 shifted collision risk,-0.0007887644842740071,-0.010061521211903563,0.009479955522186969,upper 95% bound < 0 and estimate <= -0.05,False,False
+execution_integrity_sensitivity,H3,median clean SPL ratio S3 / S0,0.9906288309659802,0.9823343788799945,1.0033986868565787,lower 95% bound >= 0.90; BH q=0.05,True,True
+execution_integrity_sensitivity,H4,severity slope of S3 - S2 collision risk,0.0033210377069722644,-0.006766051079492191,0.013878326834612287,upper 95% bound < 0; BH q=0.05,False,False

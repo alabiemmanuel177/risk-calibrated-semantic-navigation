@@ -1,11 +1,11 @@
 # Status and handoff
 
-Last updated: 2026-08-28. G6 is frozen and the protected confirmatory campaign has
-written 344/6,840 immutable rows. It fail-stopped correctly after an unrecovered AMDGPU
-reset; 334 rows are successes, six are invalid, one is a planner failure and three are
-false arrivals. All six invalid keys remain preserved and will never be rerun. Protocol
-v2.1 adds bounded, kernel-gated host recovery and automatic continuation of only the
-6,496 incomplete keys without changing any experimental factor or frozen analysis.
+Last updated: 2026-08-30. The protected confirmatory campaign and G7 release sequence
+are complete. The archive has 6,840/6,840 unique schema-valid rows, 20 reconciled
+infrastructure-invalid rows and 6,820 analyzed rows. Clean-clone regeneration produced
+byte-identical H1-H4 JSON and key-result tables. Protocol v2.2 discloses three
+journal-proven automatic reexecutions after non-durable pre-reboot writes; surviving
+result coverage is exact, but execution-attempt exact once is false for those keys.
 
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
@@ -23,9 +23,9 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 | G4 integration | PASSED (live). Dual-frame risk grids sustained 10.72 Hz with correct Nav2 consumers; committed S3 development motion check succeeded without collision. |
 | G5 pilot | PASSED. `pilot_v1_25` completed 3,648/3,648 immutable rows; all keys, UUIDs, schema rows, exclusions and journal events reconcile. Terminal states: 3,133 success, 299 collision, 110 planner failure, 84 false arrival, 17 invalid and 5 timeout. |
 | G6 confirmatory freeze | PASSED. Protocol v2.0 and manifest SHA `6de6fb3a4538...` freeze 6,840 rows, measurement v3, H1-H4, power, exclusions and two route analysis sets. The corrective six-worker smoke passed 6/6 before protected execution. |
-| G7 release | In progress. The one-command manifest-scoping defect is fixed; final independent regeneration waits for confirmatory completion. |
+| G7 release | PASSED 2026-08-30. Exact dependencies and 249 tests pass; manifest-scoped clean-clone regeneration produced byte-identical H1-H4 JSON and all key-table artifacts. The v2.2 three-key execution deviation is explicit. |
 
-G0-G5 have evidence. The complete v1.25 pilot uses measurement contract 2.0 and remains
+G0-G7 have evidence. The complete v1.25 pilot uses measurement contract 2.0 and remains
 immutable. Measurement contract 3.0 is prospective for the protected campaign because
 it adds same-frame raw/calibrated sufficient statistics required by H1 plus explicit
 snapshot-before-teardown provenance; it does not retroactively alter pilot rows.
@@ -218,16 +218,17 @@ that cannot be traced to a commit is not evidence.
 
 ---
 
-## Work remaining after G6
+## Post-G7 handoff
 
-1. Commit the final G6 lock and timestamp without changing source, configs, models,
-   thresholds, analysis code, or manifest.
-2. Run the immutable 6,840-row protected campaign at exactly six workers. On the first
-   invalid row, fail-stop before another claim; after documented host recovery resume
-   incomplete keys only. Never stop based on observed outcomes.
-3. Run the exact-once/schema/exclusion/host audit, derive the frozen balanced and
-   original-only analysis sets, then execute H1-H4 and all mandatory sensitivities.
-4. Complete G7 by independently regenerating the key result table and release evidence.
+The study gates are complete. Preserve the external raw summaries, process logs and
+retained bags against `results/derived/confirmatory/release_data_inventory.json`. Any
+paper or portfolio claim must report H1 and H3 as supported, H2 and H4 as unsupported,
+and the v2.2 execution-integrity deviation. No further confirmatory rerun, replacement,
+threshold change or protected-data tuning is permitted.
+
+The campaign audit retains 442 runs with post-snapshot nonzero teardown exits, mostly
+the known Gazebo bridge allocator defect. It found zero valid rows with a pre-snapshot
+process death. These are disclosed teardown defects, not silently cleaned logs.
 
 Three isolated workers previously measured approximately 281 episodes/hour while using
 about 26% CPU, 9 GiB memory and 3-39% GPU. Protocol v1.5 returns to that topology because

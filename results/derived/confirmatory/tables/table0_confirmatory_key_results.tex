@@ -1,0 +1,21 @@
+\begin{tabular}{lllrrrlrr}
+\toprule
+analysis\_set & hypothesis & estimand & estimate & ci\_lower & ci\_upper & criterion & criterion\_pass & hypothesis\_pass \\
+\midrule
+balanced\_replacement & H1 & ECE raw - calibrated (15 bins) & 0.063564 & 0.060817 & 0.066117 & lower 95\% bound > 0.01 & True & True \\
+balanced\_replacement & H1 & NLL raw - calibrated & 0.845942 & 0.751547 & 0.965955 & lower 95\% bound > 0.02 & True & True \\
+balanced\_replacement & H2 & S3 - S1 shifted collision risk & -0.000789 & -0.010061 & 0.009479 & upper 95\% bound < 0 and estimate <= -0.05 & False & False \\
+balanced\_replacement & H3 & median clean SPL ratio S3 / S0 & 0.990629 & 0.982334 & 1.003399 & lower 95\% bound >= 0.90; BH q=0.05 & True & True \\
+balanced\_replacement & H4 & severity slope of S3 - S2 collision risk & 0.003321 & -0.006765 & 0.013877 & upper 95\% bound < 0; BH q=0.05 & False & False \\
+originally\_eligible & H1 & ECE raw - calibrated (15 bins) & 0.063365 & 0.060761 & 0.065966 & lower 95\% bound > 0.01 & True & True \\
+originally\_eligible & H1 & NLL raw - calibrated & 0.835945 & 0.736883 & 0.959887 & lower 95\% bound > 0.02 & True & True \\
+originally\_eligible & H2 & S3 - S1 shifted collision risk & -0.000811 & -0.010513 & 0.009873 & upper 95\% bound < 0 and estimate <= -0.05 & False & False \\
+originally\_eligible & H3 & median clean SPL ratio S3 / S0 & 0.995774 & 0.982801 & 1.004617 & lower 95\% bound >= 0.90; BH q=0.05 & True & True \\
+originally\_eligible & H4 & severity slope of S3 - S2 collision risk & 0.003495 & -0.007052 & 0.014546 & upper 95\% bound < 0; BH q=0.05 & False & False \\
+execution\_integrity\_sensitivity & H1 & ECE raw - calibrated (15 bins) & 0.063586 & 0.060882 & 0.066165 & lower 95\% bound > 0.01 & True & True \\
+execution\_integrity\_sensitivity & H1 & NLL raw - calibrated & 0.845104 & 0.749713 & 0.966148 & lower 95\% bound > 0.02 & True & True \\
+execution\_integrity\_sensitivity & H2 & S3 - S1 shifted collision risk & -0.000789 & -0.010062 & 0.009480 & upper 95\% bound < 0 and estimate <= -0.05 & False & False \\
+execution\_integrity\_sensitivity & H3 & median clean SPL ratio S3 / S0 & 0.990629 & 0.982334 & 1.003399 & lower 95\% bound >= 0.90; BH q=0.05 & True & True \\
+execution\_integrity\_sensitivity & H4 & severity slope of S3 - S2 collision risk & 0.003321 & -0.006766 & 0.013878 & upper 95\% bound < 0; BH q=0.05 & False & False \\
+\bottomrule
+\end{tabular}

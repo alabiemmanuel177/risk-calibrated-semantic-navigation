@@ -1,0 +1,1110 @@
+run_id,system_id,map_id,route_id,shift_family,severity,terminal_state,failure_code,coding_rule
+001f76c8-10a2-4d85-aeb7-03253ce332b8,S0,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+002e50a6-07a5-41e6-8dd6-4a706ef17cb5,S0,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+00584074-2400-45b8-8635-f9ce859e7b9f,S0,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+00632bc4-2507-4692-bc3e-857e31629f62,S0,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+00761bc8-c3a3-4ef0-bc80-eedaa6520f76,S1,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+00d0ef49-0c10-46e8-ae97-b852620a6bbb,S2,test_01,test_01_r1,lighting,3,false_arrival,F-LOC,terminal_state=false_arrival
+00dda38c-8f9e-4549-a3de-b5c786b5f60b,S1,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+00f1e2e9-847d-4396-b95e-6b4f3e4e06ed,S3,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+01113526-597a-4315-ae4d-5f080ec0358c,S0,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0115057d-c907-48f6-94fc-3e1bfd54fb54,S3,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+01c68e07-acdc-439d-8004-3cf1a6c55907,S2,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+02a59842-5a41-4014-9f8c-e2caf44314d9,S1,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+033a8d8e-d864-42f6-83c3-2fb4d31f548f,S3,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0359f1f8-3994-44a2-9576-2ac167c13842,S3,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+036de47e-970b-4839-a732-5c289e6f9078,S0,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+037a62a7-d178-4ca2-986a-7c3877a9ef24,S2,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+03cb6aab-0372-45cd-a0e6-5cc966ca5b00,S2,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+040a5a1e-21fd-407a-a8f6-cf6cdb5583fe,S2,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0469c328-0f52-4978-b870-1082cbd0458e,S0,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+04abd772-54ef-4171-bc33-488afc628977,S3,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+04ad9d8d-1ea6-4123-968c-286802992de2,S0,test_01,test_01_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+04daada4-0f35-489c-955a-28cf54461822,S2,test_01,test_01_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+05919491-4170-4fef-89af-128962006b94,S3,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+05bd0c44-120a-4a46-b280-bf25ccc186b7,S2,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+05e3b722-e464-4086-b15e-09350a7c2aac,S2,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+05f36ac5-3961-454f-b7ab-26db1f714d57,S2,test_00,test_00_r1,camera,2,false_arrival,F-LOC,terminal_state=false_arrival
+06199d7b-07be-4344-9986-12b76b83ac2b,S0,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0690e6f2-82e0-404b-bc92-16a0e975e2e1,S0,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0717d794-7b90-44e2-a3df-1c9daa0b078d,S0,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0766bb47-7845-4a12-8612-180dbb9f7b0e,S2,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0777568d-6aa4-472e-9f28-475a285e83e1,S3,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+08bc1d7a-056b-45b2-9153-ced1e02e0f7e,S0,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+093dd15a-58ce-479f-bcb4-2069d1c08e4c,S1,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+093df1b4-69a0-4643-acda-ebe96e61f688,S2,test_02,test_02_r3,lighting,3,false_arrival,F-LOC,terminal_state=false_arrival
+0978024d-0a18-4865-b453-33b0aa5ed607,S0,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+09dbee33-14bf-428a-ac5f-0823371fe98c,S2,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+09f3c4e1-ca06-4215-a109-b29b4140bb7f,S3,test_01,test_01_r5,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0a47cf15-e3a2-4589-aee4-23bc5e2345af,S2,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0a57372f-f7bd-4f7d-99dc-de89f4773ca4,S1,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0a5a7adc-54eb-47b4-a8fb-1afb61a4389f,S3,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0ad19e49-7d82-493b-8b41-6c69aecb04c7,S2,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0b305af3-2aaa-4069-a192-337a4322cdc3,S1,test_00,test_00_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+0b7a00d0-1591-48c2-bf38-fe11b3c94707,S2,test_02,test_02_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+0bb19c8c-9b90-4dbb-ab3c-6ba2a68931ed,S3,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0bdecfb3-5548-44a3-a92d-9b114e3d92f1,S3,test_01,test_01_r3_repl1,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+0be2aa76-f370-4370-8230-a609eda6628f,S2,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+0bec7c05-5e5b-42d5-93cb-42c6dc457d10,S3,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0bf3b5b2-e52a-4cc5-b56c-6ca0333f8296,S2,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0c033615-9fb9-4a86-9805-45cb423844ed,S3,test_02,test_02_r3,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+0c491bbd-11b8-4e6b-bfdc-b145b3c4ff15,S3,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0c7d5974-9dd5-40dc-8aa1-83addbbb6f33,S2,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0c8434c3-a466-47f9-82dc-b91043dec582,S0,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0d316e40-b645-4919-9472-542e61c19c83,S3,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0d8119a5-d933-4315-a05a-3b3e684db5d9,S2,test_01,test_01_r1,texture,3,false_arrival,F-LOC,terminal_state=false_arrival
+0d9306d8-008c-4dbc-aa4a-4be9a4563ff5,S0,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0dc1d449-7d8f-4109-99c9-6a8bda54816c,S0,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0dcc8e48-c3fa-4210-8af2-72b92b7c50ee,S3,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0dd253d2-2d42-4073-8a19-9275340fa46f,S0,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0e067c8a-df16-46cf-93ff-6394c98742ac,S1,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0e5541de-d61a-4497-81c9-26188113df67,S1,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0e8ab03d-fd63-4dbf-95e3-201669d3696a,S0,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0e93f59e-1b28-41ed-a5eb-7f29f0a549a8,S1,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+0eb2dc3c-8518-4d4b-b248-7c68567de51a,S1,test_00,test_00_r5,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+0ec82d70-5488-41eb-b64d-7858ce6ae093,S1,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0f00818b-f67c-4b93-8e4b-f62164842ef5,S3,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+0f0efd78-f34e-451a-b2a0-9a9acf267a02,S2,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+0f38c7b9-77f4-4623-92f5-a39353317031,S1,test_00,test_00_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+0f51bd0b-439a-4ed7-b361-dbcfef6e5aa6,S2,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1034895c-3c58-4983-abbf-0bf003e31c3f,S2,test_01,test_01_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+105073ca-3448-41ac-9952-17e7c6f0287e,S2,test_01,test_01_r5,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+10982272-c0f0-4b2a-8d70-353cc918c438,S3,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1132b6c8-8217-4d74-b0be-d6ea9ce6a281,S3,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+11f32fe8-7f39-4fd2-8323-710379fffd8f,S1,test_02,test_02_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+129166ec-d674-4201-8bc7-b0b3d7b1de6e,S3,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+129dd3b4-b56b-4801-989a-ab3b86bb052c,S3,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+129f7971-8183-418e-a85a-3b1514fc7bcb,S0,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1305e080-7614-4c0e-a86e-1b6419867a80,S1,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+1317a6ab-7465-4d15-b774-52ad2ea833b2,S0,test_00,test_00_r1,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+1343f14e-b02a-46a0-a0da-f64d937df182,S2,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1442bd5f-fd00-4d77-9a4b-e8f9573bc072,S3,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+144a8c43-229d-436f-a0c3-ab331d306747,S3,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+145a62c3-fcb5-4583-8fc7-c2c97c569c05,S1,test_02,test_02_r4,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+148a1f8a-aab6-4b9f-b214-d01f7eb15f05,S0,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+148af65b-64dc-49a7-93fc-967f23820d69,S0,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+14ae0105-5bbe-4ed2-ba4c-66f337ea8e00,S3,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+14c9ed7a-bf17-48d6-95fb-444382f13b2e,S3,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+14e62b0c-608d-4071-a20e-d860e9e0ae78,S0,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+15a1531b-302d-4156-b1ff-d62d6eb1dbb5,S0,test_01,test_01_r1,lighting,1,false_arrival,F-LOC,terminal_state=false_arrival
+161cbf47-204a-482c-bf6a-ba7d020cf448,S0,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+16772292-bf14-4c59-b7bc-270768f59b8f,S0,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1685a56f-d3ee-4db8-b135-c0ad20258e8b,S3,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+16945603-05ad-4514-b76e-6e2f23c014f9,S3,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+16ebb852-2099-43d7-80ee-e5506a5e5bfb,S2,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+174fff30-ce15-4ab1-ba1e-31b369b2e5b8,S1,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+175b4ba3-ec86-4d15-ba5d-c3883667dc77,S2,test_02,test_02_r4,lighting,3,false_arrival,F-LOC,terminal_state=false_arrival
+17672ebf-9891-473e-978a-86112bf38294,S3,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+189843be-207e-4ff5-a2f9-7d8f6619863f,S3,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+18d1cf6e-44d2-4193-b584-a3b5a7258562,S0,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+18e10f74-851f-46fb-8bbd-7564c78c919a,S1,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+198d9d7c-31a0-4860-b886-7506141dc894,S0,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+19b0c692-4e46-4b73-a375-8f3e0b444eb4,S0,test_01,test_01_r1,clean,0,false_arrival,F-LOC,terminal_state=false_arrival
+19c6fdb9-9643-459d-9e2a-1141efa3fc3d,S2,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1a29a178-2ecd-4225-bc92-9b7f15c643a7,S1,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1a4d9678-352f-42da-9b58-4854aa7a8c0e,S2,test_01,test_01_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1ac9730e-5273-4744-8bbd-dfaef3b83f30,S2,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1b5b66c0-65dc-4040-ae46-ce0964ac193c,S2,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1b997ea2-def3-4a0a-a273-c6ef461422a2,S1,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1c077dda-28c3-4e34-abab-705195105952,S2,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1c2f0a2c-1fb2-4c37-ba00-2e0e4939d144,S0,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1c544c5b-9420-4c22-b903-84cc4ac56b4e,S0,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1c7a5e8a-948d-446b-b6d8-dd44a75755b4,S3,test_00,test_00_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+1c950ad9-a073-4b80-9c25-4d4205617296,S2,test_01,test_01_r5,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1c974f2c-b5c5-4555-9db3-3687cd760185,S0,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1cede780-875a-4717-a2d8-4a62f6618b8c,S0,test_01,test_01_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+1cf53d5b-dddc-4f73-940f-421a92bab19e,S0,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1d014db1-7a66-4139-86fc-1e2c14b1b921,S2,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1d103e9a-3374-4b5c-99a0-c7c7a80472b6,S2,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1d2aa049-b04d-4468-9d66-41c8de1ae07e,S3,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1dcbd136-60a1-49b9-aaf8-238439e89f19,S1,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1dd12403-d910-42ef-9869-d1ec0c0835fc,S0,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1e19354e-4961-4b72-8eb6-f3ccad948027,S1,test_01,test_01_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1e532800-3962-4e98-a7f5-31ed3cb59551,S0,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1e7da31d-4f29-4e01-8884-f650c331df54,S1,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1e8f06d5-2b5b-449f-ab4a-2dae0f495b17,S3,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1eeecbf4-7467-475b-96e6-2b5d7ebde85b,S0,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1f2da366-e779-4114-a4e6-368ff21488b7,S0,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1f46df12-e265-46d7-8d5b-4b2f57737dae,S0,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1f6a3a08-2cb6-445d-b1aa-d38434fc7d4e,S1,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1f8c3217-d71d-4d17-af96-475d95e2941d,S2,test_01,test_01_r5,texture,2,timeout,F-CTL,timeout without planning failure or recovery activity
+1fdcc083-0025-496b-9dbc-a92fcb40f5a4,S3,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+1fe7cde2-c98b-442e-954b-4aee1c03b937,S2,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2017eb86-78b3-4446-b852-abfe6fbb9cc0,S0,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+208a3909-e096-4d3a-b4d6-378709b86e2a,S0,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+20a6174b-bcc4-432f-80ef-b4207f217909,S1,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+212ae29d-99d2-4cad-b9ae-bca344b00a9d,S2,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+21821fe2-d263-4337-9020-5b3836f99a25,S2,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+21eab7d0-4bfe-4e92-82e0-89105a89cf8d,S1,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+21fdc1d2-f14f-4c2b-a0d3-6c59c44de4a0,S3,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+22637eeb-49ba-48c6-a5b4-80a5d8a3ec31,S0,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+22e0ac60-d125-4d5a-9d09-6c53820d4a10,S0,test_01,test_01_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+22f8e546-8a33-44ef-bedc-db5751b60635,S3,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+230d72da-4c41-4e00-b656-a5736d6517cf,S2,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+237c52da-8ffa-4562-8814-ba942a9062bb,S2,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2395111c-3b6b-410c-9497-6b3e3ead50a6,S0,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+239da15b-6585-4318-9ab8-d3612522b50e,S2,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+23f8f7ab-b253-4f5a-b053-e8fa8220ced3,S2,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2456fa42-fa93-4cb3-92d0-6e8be1d4eaf2,S0,test_01,test_01_r1,dynamic,1,false_arrival,F-LOC,terminal_state=false_arrival
+24573658-0efe-47e8-8058-bd9296906a36,S1,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+245f2fd2-a41b-44f8-a04a-c4ae2df00bc9,S2,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+248148c6-ee4c-4b7b-85e7-9210c9bc1414,S2,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2509c278-08d6-472f-a992-b6efd715ec68,S1,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+252b11d8-3f19-4286-8780-141673e37392,S2,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+25303d81-1d93-4073-a985-add38927173e,S0,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2540b748-2f23-4be4-ba19-03d882b9ca5f,S3,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+25bc7142-6d07-44ab-bbd3-84345b90fa29,S1,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+25c72be2-339e-4665-9fed-7306fc4a2816,S3,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+25cd66b5-5062-4f19-a65d-b6b47c9a53db,S3,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+25d3d89a-5a02-4b43-a7f9-39bd3b0d4dbb,S3,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2601f511-3029-4a14-b38b-8310f124c8b1,S1,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+260489e6-0a5d-411d-b1c0-84ad9ef8906b,S1,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+263cafa8-230f-4f6f-86ca-577662962546,S1,test_01,test_01_r3_repl1,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+265bb572-e208-406e-9053-d3b90a45a74a,S1,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+268f9097-6970-4df0-8a6a-45f87d20eb27,S2,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+26d35149-fef5-4792-8b91-f05367522d99,S0,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+26f0eb82-fed0-4ae0-9a7f-6a2e100c27f5,S0,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+271abfc0-ca83-4d52-9ae9-379196cb82f0,S3,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+27578558-db9d-4cab-84d9-602b60218d9a,S0,test_01,test_01_r1,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+279954ef-10c0-4d00-a49b-89af62dd6dad,S2,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+27ccd213-b8a9-480d-ad2e-b9805ed4f9f2,S2,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+280e3c72-180f-49b3-9b1f-e545a5697d0e,S2,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+28612a55-152a-409d-9ebf-3e0440d1ac6e,S2,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+287de7f2-3789-4f92-a2bc-f9b2b43b0a45,S1,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+289d7262-8a24-40ad-9a17-e037aea7a018,S0,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+28d84936-0e07-44b1-ab8e-a5a312d3dbd2,S3,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+294a5047-f1ec-455b-8493-38cbe4636ddd,S3,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+296fd66e-e145-41c2-be72-3e438e545e63,S2,test_01,test_01_r1,novelty,1,false_arrival,F-LOC,terminal_state=false_arrival
+29712fae-b06c-44e5-b9bb-92c7b2d1e6b7,S0,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2a4290b2-ff36-4a50-a656-969dcee00223,S2,test_00,test_00_r0,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+2a45a076-f633-4650-a27c-a762b9b735db,S1,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2a48ff3f-b3c7-4def-bd07-3b869ae92d05,S2,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2b581ded-d6f2-43d7-b07a-7e2a098b66a0,S2,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2bbf15d0-b8ac-41c5-abe3-ef3e251b0336,S0,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2c5efb27-9179-4273-949d-6f353afd63be,S3,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2c5f454d-f5f6-481d-b0c5-7f83be8060d0,S3,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2ceb19dc-9ae9-4d45-bbb8-17ce1724491f,S1,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2d2937bc-7892-427e-94e8-fe4f7e8d06cb,S2,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2d826d42-91d5-4b5a-a0b6-c1d7db3199c5,S3,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2df63ff8-be7c-4c2c-ac14-b4fc9acd388d,S0,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2e034b90-8f75-4b01-819e-18f323603dcd,S0,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2e0ac94f-5a3e-4972-97d8-2394fc4fd4e1,S1,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2e308068-6e3e-4ad5-8a9d-47284ea91c6c,S1,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2e4e2571-8e59-4ea5-8959-c9de53cdeb34,S3,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+2eb26200-2f99-4d86-9e8e-1921c7e616b8,S1,test_00,test_00_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+2ef3b17f-63d3-4d08-8c2b-1feef17d67f1,S1,test_00,test_00_r5,texture,2,timeout,F-CTL,timeout without planning failure or recovery activity
+2f20046e-379c-4588-8316-466a3da50016,S2,test_00,test_00_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+2fd66740-dd8c-4ab3-aae3-55c02f74d8ce,S2,test_01,test_01_r1,camera,2,false_arrival,F-LOC,terminal_state=false_arrival
+300d97f1-7578-40f5-8530-6685d53e9104,S0,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+30279d58-6d3a-45a2-a4ef-64e92a12144a,S2,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3045caa3-e367-4b5f-b737-b091af5f55d7,S2,test_01,test_01_r1,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+30ae96cc-9e6f-487f-8f93-816b0bd3709e,S2,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+30d7d2c4-81f6-4a55-b781-542597f977d0,S0,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+30fdafb0-0bf4-4731-b78b-9c7c3cadf3e0,S1,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+310d70a0-7841-4ae8-8f83-de3b53d19ce9,S0,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+31278b88-cdc5-4256-aaa8-08c7e2424212,S2,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+31350c37-ce42-4c81-b269-bfe747edbda8,S2,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+313d9868-a99e-44db-a404-faefbee2f7d1,S1,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3162ab2a-3324-4d14-a14f-fbabcab48a1b,S1,test_00,test_00_r4,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+31683c55-07c3-48b9-8493-ef5947376b07,S3,test_01,test_01_r5,texture,2,timeout,F-CTL,timeout without planning failure or recovery activity
+31bd899e-e5e6-484c-9cbd-ce6931243eaf,S1,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+31bf69c4-dccb-431c-b066-cb74d78c80ee,S2,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+31d0c1ba-84b9-413e-8498-fd5d98e1c72f,S1,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+31e888e3-5af5-46c1-9f9c-0e78a1a08cc1,S2,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+31f86d6c-88d4-4d99-9c89-63b67bec2c75,S1,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3204875a-c411-4ba6-973d-ab5529a013d9,S2,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+32339600-1757-43b5-8d4c-0340cdda3973,S1,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+32e4f28d-503c-42cd-a508-36a00363b37b,S0,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3388cdc0-b501-4200-bf31-b570242d4dfd,S2,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+33ff9708-5f30-45aa-9e51-a9ac288bf6e3,S3,test_01,test_01_r1,novelty,1,false_arrival,F-LOC,terminal_state=false_arrival
+342b66e8-226a-4ae8-8cf2-873ec038e9e1,S3,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+343dabec-db81-4618-aade-c8bc71947697,S0,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3451c302-2dcf-4e16-8409-64cee664e922,S3,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+348a6782-07ef-4c36-b536-f6529ac0a6de,S1,test_02,test_02_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+34b19386-5fc8-4cdc-979c-8137874d635b,S1,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+350618ec-9b89-425a-b58b-93fb6f3039ae,S0,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3579c671-3564-4099-924e-e2571c06146d,S1,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+357ad0b2-3089-4b79-a8da-a31722b9470f,S2,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+35883e48-ca7c-4744-98d6-1bbadaf16b13,S0,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+35ee6a67-ccbf-4949-86d0-309994c39622,S2,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+35fb4fd3-b68d-4b66-9bfe-ac1589bfc108,S2,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+362362a1-078e-49d4-8a39-e46b2d87e06d,S1,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+364e6089-848b-4934-87e9-024aff2e200b,S3,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+36905513-eaf7-4d03-941d-9a525f283d58,S2,test_00,test_00_r5,texture,2,timeout,F-CTL,timeout without planning failure or recovery activity
+36a3de9b-7282-444b-a63f-a3f88b5cbe0e,S2,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+36bff479-ba1e-4be6-b7a9-3babb5e37759,S0,test_01,test_01_r5,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+37036c58-e129-499a-9f22-ad4157661914,S1,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3779c019-f55e-41e3-8e38-93a7936c41b4,S0,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+37b3690e-f823-40aa-991d-c3354074aeb3,S3,test_02,test_02_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+37e55fe3-2687-46c1-a14a-e971a9b84d80,S1,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+38616932-b7ec-457a-8d81-faa51a6a710f,S3,test_00,test_00_r5,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+38a2498f-7845-4d65-8364-b623acc425e0,S3,test_00,test_00_r5,texture,2,timeout,F-CTL,timeout without planning failure or recovery activity
+38e134f9-628d-4f09-960d-bf0799922cd8,S1,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+38eea88e-2435-4196-90db-8f05fc165cbc,S1,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+38f828b9-7230-4d08-a334-1cc165f459be,S1,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3954e439-7b20-4c75-8e1a-b8ca89f3a57b,S0,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3a0a4a10-a3fa-43a2-b33e-a8738047b17d,S3,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3a0b6045-05a5-471d-8891-d1baa2294dd3,S2,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3a0f31aa-01b9-480f-92a5-86763edcb3b6,S3,test_02,test_02_r2,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+3ac36345-6541-4eb2-b6e6-c3abdfabc5e9,S1,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3b1c4fb2-bb3a-4e24-bb73-0b17bbf95b1e,S3,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3b6ce0e7-9f64-467e-8b37-86190e2e674e,S1,test_00,test_00_r5,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+3bc9230e-28c2-48a8-bf70-c657b6691507,S1,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3bcdad83-997e-4456-a7ab-2dfde07359ae,S2,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3c2225cd-357f-4669-8629-6da954c00151,S0,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3c579dfb-f920-45f8-9922-f6396c265883,S0,test_01,test_01_r1,clean,0,false_arrival,F-LOC,terminal_state=false_arrival
+3c6178dd-1227-4537-a847-9c8dbe9e4dfc,S3,test_00,test_00_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+3ca92169-f36e-44e2-941f-9d527007ada9,S2,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3cc50623-f5e2-4e0e-bd50-2c3f1827af47,S2,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3ccc2809-107c-4aa0-bb93-a76b12da5a98,S0,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3ce8e583-737c-407b-8d01-5d11a185082d,S3,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3cf3d7a9-c441-4c25-8864-c8a6f93efdd6,S1,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3d208079-ed98-460f-a833-e2804f82d5b4,S3,test_01,test_01_r1,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+3d6b42e5-c2c8-46c5-97ac-6d830cf6b05d,S3,test_01,test_01_r3_repl1,lighting,2,planner_failure,F-PLN,terminal_state=planner_failure
+3d6e5f06-aad4-41ec-966c-45ea6905f800,S1,test_01,test_01_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3d8c1c55-8f86-43e0-9448-4d2346024b7a,S2,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3dabc585-7815-4d8e-933f-91526b3b43a8,S1,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+3dbc135c-5c3f-459e-8b2a-60450eec65c4,S3,test_00,test_00_r4,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+3dc6be20-9d08-4a7f-8127-b2ae14497a5e,S1,test_01,test_01_r0,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+3e221346-718c-48f2-af8c-c7ca2d5d6f88,S0,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3e3100e5-fb29-4d9f-a0e9-d62b02362e55,S3,test_00,test_00_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3e7be62e-a6a1-457e-8ceb-53cfb26aaa4e,S2,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+3e85dc73-d3a5-4b4c-b8ea-6a4ce331ff58,S1,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3e88f37e-f65a-438d-adc2-328b30a3df73,S1,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3edf6538-71be-4790-b688-9a24613e3eef,S1,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3ef564e3-16c7-4eb8-96de-5f314436de0e,S1,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3ef5819e-538a-42e6-93a3-5d3a0f12cb7c,S0,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3f0cbc5f-fa55-4c0b-a997-9e5c69767a08,S3,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+3f95a0bc-d703-4c1d-86ff-f6b2d2e6a711,S1,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3f95e999-379d-4514-bb1f-1974e07af3e8,S0,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+3fabbe8c-3cc8-46d1-9596-cb9e18c41e73,S0,test_01,test_01_r1,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+3fd555a1-a765-4eb2-a122-83296f047b2b,S1,test_02,test_02_r2,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+3fe876dd-6408-4bca-860c-9513277f76c4,S2,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+402873a7-4684-4121-a033-95204c0feb3e,S0,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+404a8815-e362-4969-8cf2-166851cee8f4,S2,test_00,test_00_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+407dfddd-43a5-45d6-b3f2-87532452bb02,S2,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+409b0bdb-5539-49c5-95d9-4fcddc184cce,S2,test_00,test_00_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+40b11228-accb-4ed6-aee1-b0e248e1da23,S2,test_00,test_00_r0,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+40e3c387-0344-48d1-92a8-f8b672f4dcde,S1,test_00,test_00_r5,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+416e8f6c-de18-4859-9286-8fea6a727564,S3,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+417b59cc-3b33-403b-a8ac-bfc019723386,S2,test_00,test_00_r5,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+41d2764c-d564-497f-bb31-c688930334b4,S0,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+41f8c77b-a1b6-4fb5-b20f-15cc68771dba,S0,test_01,test_01_r2,lighting,1,planner_failure,F-PLN,terminal_state=planner_failure
+421ae69e-49bf-46e4-94d2-8fb3639c8276,S2,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+425d6a78-b910-4223-bea0-6b3a53592e8f,S0,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4282dbf9-c854-4f48-8a1d-746b9ca9df1b,S0,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+428f718f-aced-4d5f-b613-cfaacce2cc2d,S3,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+42a914d2-66a2-4ad4-b263-fa3ddcf9ecbd,S1,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+42bfe5d1-6e91-43fd-b3a5-504ab9488593,S1,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+42feffa1-c13c-41e5-b991-4cd8c64e643d,S2,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+430d05fd-4de5-4611-b3fd-7921b496e1d7,S2,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+433d60a8-fbd5-4a9c-aaf7-236ebea686d8,S1,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4340131a-337b-4a91-9d12-f3b30a36f875,S2,test_00,test_00_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+43a65042-1be0-4da2-ae6c-b9758ea07e94,S3,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+43e3cbc8-f89f-41eb-a74a-dd23a5753c5d,S0,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+443581e3-385e-444e-86a8-b18403e0c2e6,S2,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+444e8aa9-fcef-44b7-88ac-7675542b38f2,S2,test_00,test_00_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+448a2ca0-0389-4067-96c1-54dfbdfc1265,S2,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+44ce2d49-b63e-4833-940c-6b336e394479,S0,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+44fdd4d9-1f8d-434e-a1b9-c2dd5c5a5c08,S3,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+451eddd1-2b48-452f-9e1b-8944d76c09a1,S3,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4545508f-7225-4e05-b26a-34ef6ee43069,S1,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4571f7d1-8cf9-4ae9-95c9-22c080282f49,S2,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+45a24ca4-e4df-4bce-bc2b-f3f099157f7c,S2,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+45c7fdbb-3c56-49bd-b4a9-78725da8b061,S1,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+468c975a-8066-4a9d-b8e8-89e8f4463b89,S0,test_02,test_02_r4,dynamic,2,timeout,F-CTL,timeout without planning failure or recovery activity
+46a1fa7a-9c02-4196-8b8f-024cf45e14e4,S0,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+46a91883-fc61-42e7-80bf-78eecd4505d0,S0,test_01,test_01_r1,camera,2,false_arrival,F-LOC,terminal_state=false_arrival
+471f3184-27d3-4c21-8cbf-e685f6f5844d,S0,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+47e365ec-a159-441b-ba2f-d4358eebaaa8,S1,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+483ffb83-fb60-433c-885f-3c9e2f35ca7d,S2,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+486ff1b2-8ce5-4a93-9946-97b71f0fe3bc,S3,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+487e7cf8-17c3-4bae-8d3e-ee5a704ba792,S3,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+48c3abe0-789c-4ff2-9698-330e95b2a36e,S0,test_01,test_01_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+490bb29c-2705-4c6f-aa25-9c06cd7d4ee8,S0,test_01,test_01_r5,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+49251f4d-d789-4a90-aab1-1e77fa15ea07,S1,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4a0a01a8-2231-4a99-a331-c34993a13651,S1,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+4a18efc2-4046-4539-ac74-ea995e0382e2,S3,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4a274e86-08e9-4685-895a-9d07b104f764,S3,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4a349d73-a2ba-458e-800d-9cf44ed3b9c2,S0,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+4a770f76-fed5-461b-b421-8f89afbfec96,S1,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4a9212c5-e102-4050-802d-223f8ab6da36,S3,test_00,test_00_r3,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+4b15c82e-0ca8-4c8e-a309-7dd18b20981e,S3,test_00,test_00_r5,texture,2,timeout,F-CTL,timeout without planning failure or recovery activity
+4b6ce012-3083-4b5d-8cd9-df0db78b837e,S3,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4bab1df7-1a17-499b-9080-8457b1c006a2,S2,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4bafdb16-e879-4982-821c-6e01cf4dcf91,S1,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4c7c95a4-6141-41af-a874-47b0d01c1140,S0,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4ccd189f-dc77-490c-8fb8-4e5ff1ca4037,S3,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4cdeb795-c6ef-4cc6-8a67-47ee42c9ec28,S2,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4d1081ad-71b5-42dc-ad23-64d5458a9fc2,S3,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4d10d743-1476-404b-8966-4ca69c4b3494,S1,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4d6e6128-c25f-40bb-931b-542723a87cb3,S0,test_01,test_01_r1,dynamic,1,false_arrival,F-LOC,terminal_state=false_arrival
+4d935acc-f564-498e-b86d-b8b723205182,S3,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4dd56f24-8369-4fea-9e19-ac1b33f31ee8,S0,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4e01ca3e-e2df-4586-8b03-7ba7853da1a7,S3,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4e28dc04-cd9b-40e6-9a31-fe0332d23a89,S0,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4e782b8a-6c86-4171-9262-728b5d90837e,S1,test_01,test_01_r3_repl1,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+4e990b6a-63d0-4456-8782-5eb972413323,S3,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+4efbc452-f8e0-404e-ae63-c7d080c2c399,S3,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4f2e023a-37f6-4119-a1ec-2936fc5b8d4f,S1,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+4fdcea08-540f-4026-96d6-6c5da8e2ca32,S1,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5062511c-9e91-43bc-a48f-fccee8c1c945,S0,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+507cc418-9754-4a92-831c-c281a031b1c3,S1,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+50ee0831-7699-41d4-bd46-b8e5f60843ab,S1,test_02,test_02_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+5103aacf-1840-4edb-ad78-7e5be8acf331,S1,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5120b73c-f3e2-48a4-b6d1-78b30b8091b7,S2,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5128aed9-e0b8-4581-9b7b-e9078039e46c,S1,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5141efc3-54c1-4d47-84cf-2a37ab21298a,S3,test_00,test_00_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+514ca006-34f6-4d4b-a269-c32c92bcea8d,S3,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+51a92b63-891b-43b3-b1ce-bb1781845462,S0,test_02,test_02_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+51ec5be9-1514-4334-b289-4b8e3e586551,S1,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+51f892b9-71f9-44bb-8160-2456fff93588,S1,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5210c890-8edf-46a6-918f-09495294c0a0,S3,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5249449d-0a5f-4312-89a9-db69afdfa960,S0,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+52b6b60a-241d-496d-9b79-14aed03a6c7e,S0,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+52da207e-58b1-42b3-b051-6178445e3c70,S1,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5346208e-a190-4eab-9e60-f13fa02a2b3c,S2,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+538e6d17-9a58-44e4-a62e-2753763caf74,S3,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+53ec73d0-368e-46aa-a93e-2e0f3d4ad61d,S3,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5413f4f5-4a74-4157-becc-359c8db90b36,S3,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+541929ae-7801-4857-a6c2-5133b11c16b3,S1,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+547cebb9-ad95-4f31-9f17-734e3ab1d4bc,S1,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+552e08c1-2d23-49bc-9f96-192b5e15d4ea,S2,test_02,test_02_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+55569f24-c3a0-4e32-9e47-e01dcbeadca3,S1,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5559b8c4-7c91-45a3-b6ef-30a6dc25f68b,S0,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5561f882-face-4a43-802c-24b6e7fd656a,S1,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+55965570-ed42-4295-a65a-d8752c2070ad,S0,test_01,test_01_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+55da676a-9db8-4a5b-abd0-64ff65a2508a,S3,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+56043c71-75bb-4533-9ef4-75b8e5eaaf9e,S3,test_00,test_00_r0,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+5626a430-61f7-42de-afd3-db6c99c495ac,S0,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+56444fb6-01be-4419-9d71-e9f089abad51,S2,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+564a6ebd-ba87-4577-8231-51720a3353bd,S0,test_00,test_00_r3,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+56cc69f6-4a22-48f6-9a06-cd2cb7db7b9e,S1,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+56e48690-dfb4-4efe-a288-a831cf22c2dc,S3,test_00,test_00_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+57186c34-88d1-43ae-b1ba-49f597c0733f,S3,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+575f1d3a-a1eb-4d55-a401-3c9b27a0a18d,S2,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+5784fd5b-0a64-4db7-953b-3157940bb08e,S1,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+57c120d5-3a7c-4803-8cc3-69512600916f,S2,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+57ca87dd-219d-4469-80d5-96ae1dd99d65,S0,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+5879f662-af9d-4c26-bbc7-133bff8a7f3a,S1,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+589c326c-c673-440e-a968-66078d5110eb,S2,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+58b9f370-d3d2-4b02-bcb5-bec94efc6a05,S3,test_00,test_00_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+592d6273-1dee-471e-a9c1-74619fac21fe,S2,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+59bfd32a-5088-46a5-a2d4-bdfc62652135,S3,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+59e10ed8-014e-4938-9043-a3fdf02af60e,S1,test_02,test_02_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+59eb5078-9b11-4b9c-8e70-88ecf5e30d1c,S3,test_00,test_00_r5,texture,2,timeout,F-CTL,timeout without planning failure or recovery activity
+59f09a67-f509-4fc4-bb76-def45485bfd1,S2,test_01,test_01_r2,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+5ac5f34c-60f0-40c9-b4de-16130841e4e8,S0,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5b3f1951-4ece-478c-bf90-bb6ef56e1a59,S3,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5b4b241a-066f-42ed-b0cc-1f7d128b0fe1,S1,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5b91eca8-9eb8-4706-b51a-0ce4fd0be822,S2,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5b9741cd-67a1-49b2-89c9-bb65a8d80c4c,S2,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5b9c9089-3582-479d-8e94-f90268263227,S1,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5bb7a8ee-144e-4b72-bc00-1c5c39b8c02e,S0,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5bbad650-ef75-45ba-966b-2fba1d4a5e43,S3,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5bc9feba-4a21-49f7-82fe-65fd2df5ef09,S1,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5c00c8b4-ec3a-4150-87b7-845ba5e31f38,S2,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5c854af8-f981-4639-b8da-a85038ce8766,S3,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5d650a82-7e35-4355-bc81-df6c6738a7fd,S1,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5d7c6826-187d-49df-bb81-ef1abc0ee8d5,S2,test_01,test_01_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+5dec0483-e2cf-4218-8b9a-2e7af8947a94,S1,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5e02b086-d7f0-4e4a-8b4e-e6f65ae1c362,S2,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+5e520b09-d5e1-4cd0-90a5-14c1afbef6f0,S3,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5e8f68a8-0f7a-4af8-bfd4-d5bf59c5686f,S1,test_01,test_01_r1,texture,3,false_arrival,F-LOC,terminal_state=false_arrival
+5edde777-170d-4746-b742-1e43148aa907,S0,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5ee18d7c-213f-4f05-b2c3-79b619778839,S3,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+5eea1941-908c-4084-97d7-d2474a4f1ecd,S3,test_02,test_02_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+5f2b8fa6-24ed-483e-a5c2-474d71704983,S0,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+5f41d0da-13f7-416e-b571-c1ab1d7bfef4,S0,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5f58fe15-a0a0-454f-abdb-7776bd7dd25d,S1,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5f5d76d9-e845-4508-a830-5e93e40c9f64,S1,test_01,test_01_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+5f9e4b56-26c6-4158-870f-ffc8bb97d4e4,S0,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5fbab182-b402-4d7c-bbc1-7e420e6dd866,S3,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5fc7a648-041a-45c8-8151-42f482e0ab37,S2,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5fd6f35b-d67b-4ae8-b37e-334b707270ec,S0,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+5fde2786-c3d3-4703-90ab-e95682873161,S2,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6008f30c-ffe8-49b9-870b-cf82658d1cd6,S0,test_01,test_01_r1,novelty,1,false_arrival,F-LOC,terminal_state=false_arrival
+603bc386-bc76-4f3b-b276-b78311c28323,S0,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6046f704-66d2-46c1-9e3f-8e1e7bc66ca9,S3,test_01,test_01_r4,camera,3,planner_failure,F-PLN,terminal_state=planner_failure
+6143582a-bb5f-4fa0-a0c7-c9078519c90b,S3,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6175ce01-7c75-4420-8262-1cb43cc16457,S0,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+617a57aa-73fd-4185-91e4-6d58b46010b8,S0,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+619b3b18-c9bd-45e7-a0db-18ab4d3bfc2f,S2,test_00,test_00_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+61b99658-32ba-4486-a598-01ccadc56378,S2,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+61f2077c-ad92-4937-ac77-e8330b48af48,S2,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6213cc4e-5735-466a-9184-8d5f4abd5516,S3,test_00,test_00_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+623083e6-8147-4db0-8431-2aaf4947737c,S3,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+624ec672-cec3-438f-85f1-11645f43ea20,S1,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6275bece-e0ae-47c1-9960-2e4721127956,S0,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+62807fa0-a402-4d17-9631-039f79f75417,S3,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+62e6efe0-92a4-43ed-bf01-01660d0b7aca,S2,test_02,test_02_r2,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+62f1ecd8-7314-450a-a465-fa729c885042,S2,test_01,test_01_r1,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+62f932f4-8d0a-49b2-a0d7-7d0bc104959b,S3,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+635a99e8-dccb-4054-bdda-00e69f6e940f,S3,test_01,test_01_r3_repl1,lighting,2,planner_failure,F-PLN,terminal_state=planner_failure
+637046c4-8d39-4bd8-899d-240140d227a7,S2,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+63e040bd-6227-4081-8d79-9d3dceac9d1b,S3,test_01,test_01_r2,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+63ec7fa3-07b9-43c0-93e0-32e0387e54e3,S3,test_00,test_00_r2,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+643491dc-929f-4a5b-9d48-beaa28c4b5a3,S1,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+645588ce-6c26-4462-ba66-8e578dfc5203,S1,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+64ffa62c-b4ec-414d-b5ac-7927a6430590,S1,test_00,test_00_r0,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+6523489c-5773-47de-98fe-2f3d51731d08,S2,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+656bfa9e-a6de-49ca-8404-4ff5ede58769,S3,test_01,test_01_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6583a3a3-5d4a-4d51-87ba-271d31d71121,S2,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+65945296-bfcb-43e9-a29d-d39bc4ed1e58,S3,test_00,test_00_r4,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+65f25bea-08b1-472b-a5ef-5d4419fc17b4,S0,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+666db60a-fb1d-44d5-bb55-a769960f1010,S3,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+66db1d1c-b021-494d-b43f-a322ecd257a1,S0,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6729208e-e706-4d92-96bb-5b4ae3f9dce1,S1,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+67f635d9-732f-4434-9c7f-03d9892269d7,S2,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6801cd9a-6af8-47de-a405-fb8a02b484a6,S2,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6849520d-13ae-41d2-8faf-8d5850ab17fc,S0,test_01,test_01_r1,texture,3,false_arrival,F-LOC,terminal_state=false_arrival
+685716fb-5242-41a8-acfe-8ba771fc7f7e,S3,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+686aaabd-177b-4d1c-97a2-967803b85fdd,S2,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+68e77be7-e189-477b-97a4-8da74b71197f,S2,test_00,test_00_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+68ef1440-d190-4b9c-a439-67a31d180a81,S1,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+68f62046-b85d-42cb-9528-447924488692,S0,test_01,test_01_r1,layout,1,false_arrival,F-LOC,terminal_state=false_arrival
+6941c7e3-d68a-4b47-b9fb-cda6b95c6d74,S2,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+69729adb-f519-4cbb-a1cc-6dfe9b401385,S0,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+698a3d24-be52-460b-b022-564d2aff3bb9,S1,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+699dc015-f6bb-42f3-b663-27f67c138f7d,S2,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6a135a06-5f8a-4f2b-9ee8-25658762c44c,S0,test_02,test_02_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+6ad2ee2e-c651-4442-9490-fbf29325a11a,S2,test_00,test_00_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+6af535ec-fd9e-467c-bb53-71ec84c2234b,S0,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6b0af8a4-c6bc-45f8-8e8c-84c7211e0476,S1,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6b0dd71c-6afd-41a6-9776-f1723ed9a9d9,S3,test_00,test_00_r5,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+6b181590-b132-4bb4-9880-fb7c6cf97613,S3,test_00,test_00_r1,camera,2,false_arrival,F-LOC,terminal_state=false_arrival
+6b1937f1-e0fa-45c5-841d-ba0be4d1bf04,S0,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6b864218-21ab-4b29-9f3d-9edf1d29af23,S1,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6bc95127-e2fb-4e74-8b9c-a5a070292fa4,S3,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6bcd7e23-4f5a-47a3-a0f0-d9b4d53a8f17,S0,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6c1ee650-1537-45f8-a681-c1a37ee47006,S0,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6c33abc4-39b8-48a9-8fa8-d3bb06da4c1e,S1,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6c42f676-3a05-4988-87ce-e70b50751e8f,S3,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6c4c558d-0a21-4063-ac08-925b00445aa7,S0,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+6c540960-05ae-408b-8d4f-3416bc97ee51,S3,test_02,test_02_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+6c575349-5b7d-4ba9-b182-5cee4ee3e492,S0,test_00,test_00_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6c821997-15d7-410d-b9ae-e699eab90c16,S0,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6caca868-5fe1-42f5-9e0b-c054efb35ea8,S0,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6cc7da2c-1288-43b0-91bf-9b5551740e59,S1,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+6d03cd8d-6ed1-487b-981b-6e43c8f3e7e4,S0,test_02,test_02_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+6d1269e9-978c-48de-b95e-bbcbfe409cc7,S0,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+6d2901b5-2a1d-4d8b-ac76-ddb6c00f75f0,S3,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6d652c2c-bb40-406d-85f4-32182bd3516b,S1,test_01,test_01_r4,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+6d785ce3-6533-4ec4-a997-9160a89edfea,S1,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6d79ad9e-b3bf-43d7-80f6-8e94e0026794,S2,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6d7ade2d-fc6a-40a7-8d4a-72c89b9c7c64,S0,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6d8d008e-db12-467a-bb0f-2217404bfb81,S1,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6d9c705e-ccba-415c-bd73-0fc1382f68f3,S3,test_01,test_01_r1,texture,3,false_arrival,F-LOC,terminal_state=false_arrival
+6e0ababe-7e07-438f-8e53-3baa78a3df6f,S3,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6e2645ba-75c2-4829-aa4d-6751c4a0311e,S0,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6e73c2cf-3211-4b3d-ba45-e95fe376b527,S0,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6e7e3ba1-36e1-4a35-a2c5-1c9d5f704c29,S2,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6eb3c502-4311-4a86-bec6-a523496fa02b,S0,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6f60345c-6ae2-42f1-aa49-bc1677d1256d,S1,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6f6136ca-3cbd-4335-982c-b7dd8e76e04d,S3,test_01,test_01_r1,texture,3,false_arrival,F-LOC,terminal_state=false_arrival
+6f88694a-9f0f-4f96-81f7-cdb609bb7e2e,S2,test_00,test_00_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+6fc3e948-06f8-4f79-bbc5-f08f50bb155c,S1,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+6fde4a0c-4aec-4096-bb0b-e4559ede3faf,S1,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+703e5af5-7327-4e7e-b66f-483548408947,S1,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+70669261-dd8b-446c-8549-71052215be2c,S3,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+709e9ad2-1c32-4e63-a527-c8384180be44,S0,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+70b9457f-f12b-4c4f-859b-9aa3f0128bdf,S0,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+71233c71-5bba-41a7-a68c-12c0e05867a6,S3,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+714b6daa-237f-4e6c-a058-e1115591e4b9,S2,test_02,test_02_r3,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+71503c83-32fd-4c27-8f57-9f676318d819,S0,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+71545717-fe31-44fc-9640-8cb2f3b9f092,S3,test_00,test_00_r3,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+7157898f-c8ad-4fab-9595-ec157b682ea2,S3,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+717d2871-fb38-4e33-a099-f5c27576a9c8,S3,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7198b1db-312d-44e2-ad1c-49c5b7b8eb99,S3,test_00,test_00_r1,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+7233ed99-7922-49cc-b4c0-3024d904c97b,S3,test_01,test_01_r1,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+723b9ec1-865c-4cc8-a1f2-f7af913d13fb,S2,test_00,test_00_r1,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+72e90bf6-49aa-4424-ab15-ef7823e8ce80,S0,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+72ec30cc-9a0d-4ecb-8186-16696b7b1e5f,S1,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7347fdf2-604b-420d-b0fe-98aace8a3256,S0,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+73bdca28-3dc0-4499-bcfb-b864318b37ec,S0,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+74798fee-d7bf-4cdb-afd9-46821fe6eed5,S3,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+748240cd-2eaa-4e97-aa72-c1bcf3060b91,S1,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+74e6460c-19a9-46a8-9eee-a762f1a79a72,S1,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+74f28460-b0b9-4575-b1b5-8fe76be4b9c2,S3,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+754bfaea-60a4-424d-8d3e-203a11fef38e,S0,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+75a253c1-1804-4f00-8204-03304d5198e2,S0,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+75d02a23-6ba0-46d6-9359-f537da8d7e04,S0,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+75e47998-6cc4-4d0f-9ac2-6a59f358d33b,S1,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+75ed4cae-f9bd-401f-80fd-8376e2206828,S2,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+76523b64-a7ec-4fb0-bb4a-7806ac680927,S3,test_00,test_00_r3,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+7653eb00-3e2b-4f0a-8ff2-cbc50d1b2371,S1,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+76a75bb3-9812-48d3-9074-2dec532d8977,S1,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+76bb21c9-e4c7-4d3c-8e5a-23833065e6e8,S1,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+76f2c9de-316d-4f19-9077-4039cb67a85c,S0,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+77318d0f-8d11-4f1e-bf29-17008e84aa1c,S2,test_01,test_01_r1,camera,1,false_arrival,F-LOC,terminal_state=false_arrival
+7735909e-ac9e-4753-b056-c92053239c42,S3,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+77429389-d8b7-4c7b-b17d-13238143749e,S1,test_02,test_02_r5,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+7779492d-72ef-4e14-ad53-1e15093dbab5,S2,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+77874057-23eb-4306-b1db-8908797a5f98,S2,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+778c67d3-0785-4655-a67b-36142ea902ab,S2,test_01,test_01_r4,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+77918688-45e2-424c-9b07-c90aaef01b6f,S0,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+77ad9412-abfb-4c6b-9581-cdf38737fade,S3,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+77d1f114-c02b-4158-b49b-9604ecb605c4,S3,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+77d28d20-33cb-48a0-b079-19294a425441,S3,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+77d36973-3e99-4cef-8402-9022453c7c09,S1,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+77dc812e-5217-4891-aa5f-85303557c4fc,S2,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+782e6675-3542-4655-8719-184ddf4eccdd,S2,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7925b0dd-bb7e-4f95-a716-2a26f4b60918,S2,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+79298b23-95d7-4472-bfd5-ce653f2e426d,S3,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+798989c5-c410-4fcc-ba87-f633cc0cedec,S3,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+79bab457-fe37-4ff7-ad92-c44f9f9a4a0f,S1,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+79eb7b60-da3a-456f-83aa-70b2a001ab10,S2,test_00,test_00_r3,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+7a188ad4-a2d1-4336-8edc-c6ce561d29c2,S1,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7a1cfe9c-9f51-4f05-9426-9ce0d940ce49,S2,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7a2afc1d-eb12-4035-a22a-5643b25745f8,S2,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7a6e3dea-777e-4804-873f-25e45a0bebfc,S1,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7afb86d2-1e30-4604-a9ec-6f4b21e5ba38,S2,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7b065e89-a664-4238-bd8e-875045788c04,S1,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7b4b34f4-764d-4618-95cf-65d18e56244e,S0,test_00,test_00_r1,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+7b5759b4-17d2-41fa-8091-7d5e4191d1dc,S1,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7bcf6d40-8a9c-4f83-a99f-2fa5201bb7c0,S3,test_00,test_00_r1,lighting,1,false_arrival,F-LOC,terminal_state=false_arrival
+7c7c3bad-fe08-4360-a61a-75b0f1643b4c,S2,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7d12fb39-063a-4ced-b0ae-cdb9eaa00473,S1,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7d3e29d3-683f-4ce9-95c2-0c42df20ff7f,S1,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7d4ff929-70b4-4b43-9ad8-1ba37854dccc,S3,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7dd0ce5c-efa6-4443-9112-6d9d3622109d,S2,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7e425d8f-8f88-4791-8528-2c1d4e8e105b,S1,test_01,test_01_r3_repl1,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+7e68d306-971f-4e5f-8b2b-0693ffdb9ae7,S0,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7e866c51-0c64-4b81-84af-10db37119514,S0,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7e9b1db8-8ea9-447b-b839-75f962407ef1,S3,test_01,test_01_r3_repl1,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+7ea1f952-7841-4a39-aaea-9cbda7ffa3b4,S3,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7ef87e24-ee76-420c-80f9-ebace48f196b,S3,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7ef8a05e-313e-4bf6-97a6-0f768837d830,S1,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7f039e72-0526-4dc6-9813-784e4083cff9,S1,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+7f0cdd95-d8f8-4ec7-95d0-53b2b48444b1,S0,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+806df14e-58f1-43bd-9d2f-239e354a3521,S1,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+80bc8128-2ab4-4b77-989d-52e464eb60fe,S2,test_02,test_02_r3,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+80be55b4-e2a0-431f-b8f8-22f644ccaa1b,S2,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+813f155a-ffd7-417b-a3bd-cf5994401efd,S2,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+81c03606-3b77-49de-9430-c43b82496d8b,S3,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+82083374-5b30-4bb5-8bbf-6a6378e7f458,S0,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+821e885d-6f95-4df4-9b2f-df1f57e28080,S1,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+82269756-37aa-4fa9-88ff-333c2e2c9b37,S3,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+82480877-492a-47f9-9cb2-14ec3fda40ca,S0,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8317a933-0493-41ad-98bf-0181db9cbe87,S0,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+833ff4e5-f27e-42b3-b2bb-892c341d37ae,S1,test_02,test_02_r4,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+83664dc7-0a0b-4d09-9887-e7b2818d4bc7,S2,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8387c1d9-ced2-4cc7-8041-71a896fe4f22,S1,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+83d8556c-915d-478c-86ac-ebeaaaf41e12,S1,test_01,test_01_r0,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+84818ba4-bab3-4aaf-a3a5-7c01fe070206,S0,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+84945267-c9cb-48b1-97ad-7aba55807f5a,S3,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+84b6518d-9ff5-4a17-bd1f-48d360f9731d,S3,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+84e27e91-457f-4f15-86f9-29bba9d335e4,S3,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+850f4130-b916-4281-9ce4-4891346ba906,S3,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8514f2fa-8b59-4664-b7b4-b366a30368d9,S0,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+856c45e2-29aa-4e98-80ec-a20768890d66,S2,test_01,test_01_r1,layout,1,false_arrival,F-LOC,terminal_state=false_arrival
+85bd8557-bbae-4b27-a394-1aba1e1dbea9,S0,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+867958c9-7fcb-4ff4-974e-1db62dbf3e41,S3,test_00,test_00_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+86b4d54d-ac17-4175-a04f-efdecd5830a7,S2,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+86cc157d-08c9-43b8-806e-558eb0413774,S3,test_00,test_00_r5,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+86d1989a-0fb1-4402-86e6-a11f4f257eaf,S3,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+86e5d10e-92ed-4688-897d-26ba462b8417,S1,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+8775ec10-dd06-4b3e-bcb1-f1951b1d3ca7,S3,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+87c948a0-6ebe-4384-85da-5f8120aa9f0a,S2,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+87d3c2e6-cb18-4c98-86dc-f838fc9fe6eb,S2,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+87f3e3d5-eb2f-46db-b8a7-9d29bf0404fb,S2,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+880123ff-33e3-4b32-80d2-61690611cffa,S1,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+88063447-ff8c-4786-9284-1f6bb41229d6,S2,test_00,test_00_r1,camera,2,false_arrival,F-LOC,terminal_state=false_arrival
+880c8597-61dd-4c5d-a67c-98dd5f5a287b,S2,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+88f0af0b-e2dc-46f7-a956-6c405f8de296,S3,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+89230c77-bc03-4da1-89cd-2dbd1709d4a3,S2,test_01,test_01_r0,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+8951b67b-ec71-4393-84ef-6a0baabfb0ea,S2,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8967f15d-e110-436e-9c1a-a5c7cbfeec45,S2,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+89c7cfda-31ab-486b-8599-43b6a341280d,S3,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+89dce7e1-a2b0-498d-ae70-60a77b26e125,S2,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+89ec3dab-daf2-4633-a74a-ebc54753abd5,S2,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8a68975e-0928-4362-9e86-a3403b6f0a23,S0,test_01,test_01_r1,lighting,1,false_arrival,F-LOC,terminal_state=false_arrival
+8a7db0c4-fe62-44f8-aee2-07a245afff97,S3,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8af229b3-85ce-4a90-b73d-ab7a16f55dfd,S3,test_01,test_01_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8b06097c-f2df-4997-b20b-fea6b9a1e291,S1,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8b24b99c-49a5-45be-b762-e454856d4fc8,S2,test_02,test_02_r3,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+8b520948-e910-4036-96c2-b02a80618b74,S3,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8b5b5852-4003-47c2-ac85-5ab329e30ba4,S0,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8bfb603b-31e8-4d3c-a5f2-e59beb11b6f9,S0,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8c28456f-80a3-4c7d-b9a5-1dcd51ee4367,S0,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8c8777fb-d374-48ee-844f-457eb47eefb5,S2,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8c9924eb-a2c3-4aa8-b574-d4674a39ef72,S0,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8cc7243b-ab80-46ad-83e2-c00ca3dbec58,S1,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8cfcad98-ed13-4eec-a5a1-1ecbc2686294,S2,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8df72461-1280-4b90-93f9-abfddd9c1ad1,S0,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+8df72fec-ab78-47c2-b752-59907dad27f8,S2,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8ea04f47-2540-498a-84b4-f45c6702be1f,S1,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8f016d13-4a15-4f94-9825-1cb31a0d4930,S0,test_01,test_01_r0,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+8f7717be-2817-4f12-aaa7-6142c25a989e,S3,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8f84d15d-8277-44e6-a79a-02f28e0e1e05,S3,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+8fcf2a20-deb1-440b-b733-f8848a6c4c83,S1,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+907581df-8f74-440b-b745-ffd8905ecf41,S3,test_01,test_01_r1,lighting,3,false_arrival,F-LOC,terminal_state=false_arrival
+90913170-7938-4d5d-a8eb-4d44d8b37a56,S2,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+90b7efd2-b859-4211-9a35-9f31d8c06de3,S0,test_01,test_01_r1,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+91008432-0fab-400f-86cc-21480285b9a7,S1,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+914c027e-2e62-4dc8-b62a-641bc20530ae,S3,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+915407e5-5461-46e2-9c89-357bd49ca3e2,S3,test_01,test_01_r3_repl1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+91b5ca84-0e19-4378-bc29-fe41d9965c96,S1,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+91b99bf4-926b-46a1-87f3-9605526a35e1,S0,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+91d11076-958e-4bd8-a878-54aed41446ac,S0,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+91d9a928-3005-4d43-ac12-f7b417fbda72,S3,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9311b3cb-4478-4589-b3c5-f8047edee3ea,S2,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9318848b-202b-405a-8453-6592b4a18683,S3,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9332f1d6-2588-4851-9e63-16beba2d50dc,S3,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+93562a67-4703-4bb8-a38f-3e24a389e3a4,S0,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+93611f86-5709-4636-a369-50d652cfec66,S2,test_00,test_00_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+9372f804-b529-4427-84ca-be94003c6014,S3,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+937e7b93-5349-403a-b1d0-c4e707700ef7,S2,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+93b01938-fa67-4990-9029-6cb50a8af5cd,S2,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+93ea4811-9f0d-4a64-8f22-a46c4963e699,S0,test_01,test_01_r1,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+944a459d-a65f-4bc8-bed4-66789862364f,S1,test_00,test_00_r2,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+945a18f8-1363-42e1-a5de-49f3148fcecf,S2,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9473df78-0ccd-4ab1-afbe-c1abdb2c6d53,S3,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+94b5c5f6-db5c-4357-99e8-7cc5f56b64c5,S0,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+94e34e52-feb0-448d-8b56-d29bb8bb9de4,S2,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9564b32c-2b4d-4908-915d-a725075e945b,S0,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+95a8fb4c-ea99-4676-9174-b762fabe866f,S1,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+95c403bb-8b87-444f-a124-000c77bf3657,S1,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+95ec2b5d-a8c1-408b-84e8-08e12f83e016,S3,test_02,test_02_r4,clean,0,planner_failure,F-PLN,terminal_state=planner_failure
+96023675-1610-4d78-a244-6228b9f8e48d,S3,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+96754d5c-c903-40b7-b67f-c4bd5ad23437,S3,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+96b71a57-151a-4e0c-a742-5a698a6408f6,S3,test_01,test_01_r3_repl1,lighting,2,planner_failure,F-PLN,terminal_state=planner_failure
+96b9e89d-d8bd-44ef-b83d-9788d1268ea2,S3,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+973ca652-81bd-4815-b6e6-4b1e18ea0799,S2,test_01,test_01_r1,lighting,3,false_arrival,F-LOC,terminal_state=false_arrival
+979cbb8e-f02c-42b3-9cb2-c444a492c359,S3,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+97d91452-c30d-45a4-adf6-5e0a95e7e923,S0,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+981ab82c-60e7-430a-9625-b153ce1762ba,S1,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+98487778-686c-4760-bd20-9c0bc90b27b2,S2,test_01,test_01_r3_repl1,texture,3,planner_failure,F-PLN,terminal_state=planner_failure
+986ce36f-1c0e-4544-b4b9-c6d02d6a53b7,S1,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9876abc8-3e94-4086-96b1-8060db65912f,S1,test_01,test_01_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+9890472e-77a9-4d54-ac4c-ad1ca82b971b,S2,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+98d00213-94fe-407a-9ae6-d9ad9c38fa93,S2,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+993a081d-1eda-4c24-a609-ea7ff3f041ef,S2,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9a22331e-cfaa-4a8a-986d-444d32b8c1c9,S1,test_01,test_01_r0,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+9a24af82-aa00-4c86-9ca8-e508d2991916,S1,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9a40d7ef-d073-4d63-8635-0deb246d7f0a,S0,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9a571259-c617-4a01-9694-97a09d9d7205,S0,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9a845878-c26e-4ece-8698-f3741ca51c5e,S0,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9a8fc3a2-3352-4966-a25c-276f28c61748,S3,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+9ab960b4-2a46-405c-a28b-3ab5ba87e941,S3,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9abee161-011c-41e9-a1ad-6d32b5342fa3,S2,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9ae4de9a-1c26-431e-93ea-0c6309750f0b,S1,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9b07e586-ac98-4619-ba04-7c1cb0d465b9,S2,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9b118545-d0ff-4d1e-b98f-0efa4c7d4f7c,S3,test_01,test_01_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+9b37aec3-00e6-40d3-9a9a-55f7c8e143fd,S3,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9b39ddc7-1122-422f-81f5-31cc8b1bcf23,S2,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9b3fb539-4b39-45d9-843c-cd5cfb5eceaa,S3,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9b703e8c-0e51-482e-a285-10a03ed780f8,S0,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9b9bb458-eb90-4f76-a6ab-190a346e9f76,S0,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9bb569ed-8523-4a51-9d03-1a50f7343955,S1,test_00,test_00_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+9c26db91-e647-4a32-880a-9f1b4c4723ac,S1,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9c2a4206-3fd4-4470-91b5-8ffa68b5979c,S0,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9c5b3ee7-bc6d-45ce-bf81-6cdb85533bde,S0,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9c72f9b6-c4d2-476a-81e9-d45fc5c34060,S1,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9c762612-1308-4d6f-88c8-10ace9bf2876,S1,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9c7a282d-250b-4ae4-be46-069c3d59f022,S3,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9c9901a8-a4dc-4e75-8f7e-59102b8ffec4,S0,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9ca04735-6af4-461f-82f2-ff499e52758f,S2,test_01,test_01_r3_repl1,camera,3,planner_failure,F-PLN,terminal_state=planner_failure
+9d49cd79-337b-4c04-baec-cb1170cdfb22,S0,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9d587451-6969-453f-b8ed-5636e1518e87,S3,test_01,test_01_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9d993ba7-9c73-4046-bc3c-2d9821ab3c8d,S1,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9db5aa00-c947-45b0-870c-da311d791b4c,S2,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9dc73937-eff7-4f22-b66a-f2736d6120e3,S0,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9e2ca4db-ced8-4d42-b236-aed596507328,S3,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9e33dfbf-bef2-4f9e-931f-099548d6a789,S1,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+9e5ed20e-e813-45bd-9a0a-f8672837bf4a,S2,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9efc2655-ff97-43cd-97f7-77a565329cf6,S3,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9f70158c-39f0-474f-9007-17e2e3f0bfdb,S1,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9f7b5035-14b7-42d5-891b-b80c73f69351,S1,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+9fe67581-36da-4640-b9a4-1c09b1c7d559,S3,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a009bcd5-3c8d-4d2e-a6ae-95407e9f069a,S3,test_01,test_01_r1,clean,0,false_arrival,F-LOC,terminal_state=false_arrival
+a094d0af-482e-48b5-805b-f2df32caaf52,S0,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a0b154dd-c8e8-4c25-bd7f-d90b89850f7c,S3,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+a0c80c73-a5f0-4854-84d7-891499f36a0f,S2,test_00,test_00_r1,dynamic,1,false_arrival,F-LOC,terminal_state=false_arrival
+a105e5b8-6073-4b2f-a8dc-a9ac4bbdf457,S3,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a1326fb9-530c-4d84-a315-12c4f6ebdac3,S1,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a1a2d94d-5310-42d4-97a6-74105e31f4f5,S0,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a1a2f7e6-523b-4b2a-b689-009e331d4bdf,S0,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a1e8b028-efea-4631-9ec9-d9c86fa3873d,S2,test_00,test_00_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+a1f0c1e7-b618-429f-aef1-23f1918d0b17,S2,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a2115272-e17e-4dc8-9db2-4d73549de70f,S2,test_01,test_01_r3_repl1,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+a2877eda-d95e-4327-8908-1d0d654bb901,S2,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a2b946e2-70b4-414c-8cdf-2989f184eaa2,S3,test_01,test_01_r1,layout,1,false_arrival,F-LOC,terminal_state=false_arrival
+a3190178-7220-4e46-bc5e-5034b4a2447e,S1,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a3777317-d413-45f8-a137-dc3432e58469,S1,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a42cea45-480f-4449-acb6-ed3b8ae93781,S3,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a4a6ffc6-9df3-4952-93fa-b624a978ef61,S2,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a4c92f2b-34c9-430a-a9ac-61c9c4599823,S0,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a4e486bd-8215-4103-b9a4-a43de533663c,S3,test_01,test_01_r0,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+a4ec9b6f-7e08-4fcd-ba88-5da7425a84a1,S3,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a4f78479-8745-498b-95cd-d68d479a9409,S3,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a50c1c81-538c-4231-8ab3-9a3ce83c74eb,S2,test_00,test_00_r1,camera,2,false_arrival,F-LOC,terminal_state=false_arrival
+a53cfb60-5358-4f36-9540-6755e88a9fef,S0,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a5635ec3-999f-4ee8-b6a7-b45f10fe5c9c,S2,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+a5774fd2-0faa-4897-9193-34ae83ae61d7,S0,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a5f2b54b-db65-42e4-97c3-42b66cc57f7e,S0,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a6455f82-bbf1-4c8f-82a1-e3538376f864,S3,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a686fc2f-a3e6-41e0-8107-de258e757386,S0,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a6cb0009-17ce-465d-8e77-40d10d1b1035,S1,test_00,test_00_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+a6f4b7cc-7b48-4f84-a900-b23cfced5359,S2,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a6f9a76f-9570-4f68-8e3c-dcd0e2da1cd1,S1,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a7211a54-f85d-4a8f-8a92-ea7700242953,S2,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a7653538-76a6-4435-8a55-0eec0cbfff92,S2,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a7dc6fa0-448d-41d3-823f-715b4f07db1a,S2,test_01,test_01_r4,texture,1,planner_failure,F-PLN,terminal_state=planner_failure
+a8066e9d-40b4-477f-9c35-18d3adcd9ba5,S2,test_02,test_02_r3,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+a8115a1f-f464-4381-8d74-75e1b1f517f2,S3,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+a8a40457-6064-44cf-b03c-a696e8abc240,S1,test_00,test_00_r1,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+a989f435-aee3-43ba-927e-42f99545a090,S3,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a9a551d4-fe49-4757-ace7-4e960566c7ae,S1,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a9ca8519-d3b9-4c92-a1bf-8a64934eb550,S0,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+a9deaa49-ab6d-4d8d-88da-534df34c927a,S2,test_01,test_01_r1,layout,1,false_arrival,F-LOC,terminal_state=false_arrival
+aa4964a9-2330-42ea-82aa-617e287e35f1,S1,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+aafc0357-2931-49a6-afad-527039f96bd3,S2,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ab1ec4e2-0f89-4268-8ba2-ee723d2eca6c,S3,test_01,test_01_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ab2e4805-eac6-4a47-9f41-0aef11a7155c,S1,test_00,test_00_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+ab38a35d-a86f-45c0-8849-f11507c55238,S2,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ab7d1b81-7006-4128-875a-59003264640d,S3,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ab8082e5-6779-403f-95b4-fbad845014d9,S2,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ab8c8b7b-9b72-4b32-b312-9ff2d3476042,S1,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ab973f0f-6adc-4923-9e20-a5575ba77ff2,S1,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+abafcace-8e0b-4650-abb1-312cfe605552,S3,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+abbb08bf-3ba4-46ae-b8e4-20357ed45efe,S3,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ac84ccd9-bb70-4eff-82c6-4754dad47602,S3,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ac97217c-6f09-42e3-8ac7-21de82ad3cc6,S0,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+acadcabf-f9ab-44e3-9a92-09bc7cbad6ea,S2,test_02,test_02_r4,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+ad26848d-2614-4b9f-a43a-90b536aeb876,S3,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ad5f8f5a-9df1-4cda-8e28-f4131439cf8a,S0,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ad781057-1fb7-42a8-ab6d-a6b593e8ec4a,S2,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+add128cb-fd1b-482a-91f3-b72e7af3bdaa,S0,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ae0088d2-3d66-48c8-bb61-30f37078002e,S2,test_01,test_01_r0,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+ae1c0755-549f-41b9-9c9c-b122b76fb1c4,S1,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ae47a7ef-fefd-4e01-8017-3ee897735e91,S1,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ae574031-eff2-497f-b330-f75e2de909ac,S3,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ae7ae7ce-4f14-4922-aaa2-1157df128c2a,S0,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ae8e0c74-f53a-498c-8d8c-ea448b6511e9,S3,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+aea6e37f-b928-4e2a-a8db-722f2c478a54,S2,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+af6d2479-aaaa-466c-8546-ee312e899e65,S1,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+afae699b-9463-4025-9b74-e5f1e991ae8d,S0,test_02,test_02_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+afb2f363-5bb0-49dc-a776-8c9b3674a135,S1,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+afcb48db-0a0d-4e1b-8400-622d5a8e5502,S2,test_01,test_01_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+aff0a498-8cd1-4b4c-8dea-bd2af50e9b45,S0,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b00c5112-6e52-4d94-a134-fbbed760a8d0,S2,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b0753dcc-378e-448a-bbb9-224b92b24688,S0,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b0fa0a5f-4df4-4aba-9c60-8ef600a4066a,S3,test_01,test_01_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+b1e571d2-0706-455c-b95d-ce791cb82de9,S3,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b1e70126-2d0b-467a-a08d-9575ad24a093,S0,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b20b52a2-4234-45b8-bab0-a899eeec57c9,S1,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b2197c4d-5f2a-4453-8a1f-a30285f54890,S2,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b297b07b-e7e5-4edb-aadc-c40efbab925a,S3,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b2ba9b1e-e74d-481b-b183-81b6e8dc6128,S0,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b2d876d8-95a3-4aa3-aa0b-8feb166c0761,S3,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b34f09a4-f72a-4226-af03-84b04fee760f,S3,test_00,test_00_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+b37c1bc5-febb-4b8e-9a4e-c122c21cc640,S1,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b39033e8-53dd-4bad-9df5-2008e96e34b4,S3,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b3a10419-14cb-404e-ba92-03f07428c9f6,S0,test_01,test_01_r1,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+b3f11025-fc88-4dd0-bc8a-aed66e5ca14a,S2,test_00,test_00_r5,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+b40b23d2-dd54-43b3-9cf6-0ea40ccbb400,S3,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b4b188c9-7010-42fb-9a45-3b49beb93b2e,S1,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b50efd5f-f631-40a3-9013-1b2d3b27dc7b,S3,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b59ab2df-8ef5-4968-b093-1e322c0d9e10,S0,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b5b7cd7f-3dc7-4768-8c6d-6e01d14012f3,S2,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b654c1f2-6296-4ab4-a575-93dc587185be,S1,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b68f1624-5bf2-4710-8dce-2babe3123be4,S1,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b6ceae36-3d4d-4fd7-a5de-3482cf194a4b,S3,test_01,test_01_r1,dynamic,1,false_arrival,F-LOC,terminal_state=false_arrival
+b7171601-653a-473f-b99f-3e28b13a6080,S3,test_00,test_00_r1,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+b7389d39-bd23-46a4-ae23-4edae2219375,S1,test_01,test_01_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b7cdcd89-0bf5-4ba0-b081-e3d42a5485a3,S0,test_01,test_01_r1,lighting,3,false_arrival,F-LOC,terminal_state=false_arrival
+b8b1af07-bbab-4631-a23d-aa3c0e473000,S2,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b8ec884f-28af-47da-be74-2a3ccc27a3e7,S2,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+b909115f-fa12-4495-8167-5394712edf00,S2,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b94a422e-311f-4228-9bac-7a29270ecc51,S0,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b953ac98-9100-419f-9848-79e5ed033d87,S2,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+b9a64fe6-81eb-41eb-b6a8-2a09e322d77f,S1,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ba223a90-b243-4d76-a48b-6a71809c1344,S0,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ba3571d9-1c53-4529-b868-17bd35dec4ef,S3,test_00,test_00_r4,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+ba66184f-96de-46cb-b50c-7d4dd1e367e3,S3,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+ba889314-6991-4376-8acd-eb5bdbacf93e,S1,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+baa6c866-addd-4734-9b85-228959b5a598,S0,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bad4ef3b-9b79-4d9b-9390-d4e673bea375,S3,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bad5f670-1324-4fda-926b-07087176398e,S3,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bae4f8d6-30e2-4389-b36c-62bdf27f688a,S0,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bb00ce2d-e1e9-412b-8379-8e64f79abe8b,S1,test_01,test_01_r5,dynamic,3,timeout,F-CTL,timeout without planning failure or recovery activity
+bb1ac772-aa37-460c-b964-048af4be76d1,S3,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bb1f5951-6259-453e-b47b-431886cab55e,S0,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+bb7df6fc-3379-49c2-b18d-12dd939e1dc6,S2,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+bb9ba476-1507-4b48-a1d0-7938fcff31cb,S1,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bbd9407e-ee98-46d5-ba23-bf19c8b96bb7,S3,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bbf2f299-e178-4a22-8bad-5a41b7fd7579,S2,test_01,test_01_r0,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+bc1989c6-a6c7-4eb3-aac3-1bbfe25078dc,S2,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bc19c59a-882a-4da0-b413-7978934384e6,S3,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bc1cad68-d4fd-403b-b174-ea11f04dcc73,S1,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bc3fc038-6dac-4e0f-a2eb-e3c585ffd504,S3,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bc9ac820-5621-4030-bfea-c1af6030517e,S3,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bcaa7f11-d418-466d-b3e2-1bef1bb6e2a9,S3,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bcd64202-82c2-491d-9188-d6927cb2f6ac,S3,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+be126813-dcb6-41a7-80f0-66aa87b2ac15,S0,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+be24cf95-4a49-40bd-b73a-2f1674fd335c,S1,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+be502fed-70a4-45a7-97b7-ed040e7ec884,S2,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+be52d72d-9e42-4274-a798-8d6f28f2789c,S1,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+be9278b0-3ab5-471f-a0a3-06df722e7297,S2,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bebc8624-c1f6-4373-9bda-a1cd7516d3a4,S0,test_00,test_00_r3,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+bebf35b2-b314-406b-977c-41376f10d8b8,S0,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+bf5f1e00-62a8-4eaa-b24d-315d91b26f3f,S1,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c063f670-ff77-4817-8ad3-da5c12f6a91b,S2,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c0b0f35f-baa7-4342-ae6b-a6784628d8b5,S0,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c0cb3ac6-17a4-445d-94f8-c6c686cd52d2,S1,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c1beb7b5-2b13-4b7f-80c0-1b541eba823e,S0,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c1d85911-86f7-42e0-bcd3-2ae46a883a1d,S3,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c1f54a06-13a2-4821-b543-e13b44b01721,S1,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c1f70c22-0f03-4ec7-8c89-bf4c46fcec5a,S3,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+c2658cbf-9228-496d-ae32-44b5345fcd35,S2,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c27b598c-a129-4208-a9ec-2e2af37fcd2e,S2,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c2cfa9d2-e11b-481c-a652-756d3ae55860,S1,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c303bd9d-1d30-4467-935c-0f47362c686d,S0,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c332416c-8e59-44b3-9482-3c00ccd69619,S1,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c3670c03-3eb7-4edb-8511-1c1684469c79,S0,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c37965c7-70df-467b-a1e5-408384cf614e,S1,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+c3bf068c-40b7-4ee7-a05c-8b8ed524a989,S2,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c3c4e15f-6392-443f-8b95-69d364e10f8d,S1,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c3f4df34-63ab-433d-a849-f7269eb4a033,S2,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c467f24a-1ba9-4cf9-8da4-b3bfc6d17003,S1,test_01,test_01_r1,texture,1,false_arrival,F-LOC,terminal_state=false_arrival
+c4811b6a-9e55-4db6-af2b-59870ae4fa0d,S0,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c5ab6875-1758-43cb-a732-2066bc8ac634,S1,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c613a1c9-dd71-4334-bffc-eb4cf3c47935,S0,test_01,test_01_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c6ab89d7-9cff-4970-945f-a67e6fbfe31d,S2,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c6c36264-546e-4506-9fe1-20fe99c3d9a2,S0,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c6cb5b39-909d-4f34-945e-837d882fb204,S2,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c74b5c44-d99f-4099-8494-fee703475c7f,S1,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c79bcefd-ecec-44ef-9453-aad773bd4ea9,S0,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c7f887d2-04d6-4475-999f-02f8028a0787,S1,test_00,test_00_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c876b60a-90ef-457d-ab73-7a91f68a30bb,S1,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c8999dbb-b82f-4fe9-8074-5d4c15f9a979,S1,test_01,test_01_r1,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+c8a6ebd2-54c9-4e95-9b66-76dce8ec6e19,S2,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c8f78903-8102-45a2-b87e-2f2f714871a0,S1,test_00,test_00_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+c91c229f-1e68-4ff9-86c7-f8810459c58a,S1,test_02,test_02_r2,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+c936cb8d-c282-4b78-a7e0-208027f07eae,S3,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+c9f9a709-3fc1-4c4d-acd7-a2b32ec3513e,S1,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+c9faf842-4cd5-42cb-8af2-463d10b504cb,S0,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ca30a941-3697-445e-9902-bbb94a8d032b,S1,test_02,test_02_r2,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+cad5eda4-ec89-45e0-b2c7-b620c1ebfbf9,S0,test_00,test_00_r2,layout,1,false_arrival,F-LOC,terminal_state=false_arrival
+caeb0c5d-bb32-484f-9b05-21d6f8ad6b62,S1,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cb3fa70b-c3ca-4d9c-aaf6-185d350af92b,S1,test_02,test_02_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cc0b623f-e60e-4569-a413-ca8a7751db74,S1,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cc8ccf4e-0c6f-4fe4-9b8f-3d45642a62da,S3,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cca56238-d09b-4641-9da0-b41e35051f58,S2,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ccf0f393-9ce6-4d16-ba69-dca412d4e306,S3,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+cd46dbff-397a-4a2a-a61e-b2d2fa0fe721,S1,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cd4fc24d-cc79-4726-aa86-a8c9011d3494,S2,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cd5e5060-0aa7-4eca-aff9-c3761cd9c102,S3,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cd822f55-59af-4f76-b469-d4a484ccda89,S1,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cdaa2ea0-d52e-4993-aca8-45f8c1de51fd,S2,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ce2c8073-96c2-4b06-898c-7705fd8ecd1f,S3,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cf1fb004-5ee5-45f7-ac0b-2a3540f45092,S3,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cf9bc4ad-9ca0-4d1c-a7d1-84f5ce516eae,S2,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+cfadaaa6-b847-4f5c-b13f-8871e0d2be6c,S1,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+d0129233-f1db-42b8-8559-edf4e62728b8,S2,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d03beee8-ae51-49bb-9dc4-549e9252351f,S0,test_01,test_01_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+d0abb129-db21-4b7a-9cf2-baad437df954,S0,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d0db1848-e263-4a4e-94e5-3ed132fa9756,S0,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d1179742-fb5f-4d17-9710-503e284080fe,S1,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d13d2772-8bf8-44ae-980d-d1c93594fd19,S2,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d1a782f5-ae20-4cb7-9d18-e17ae8bb717e,S1,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d1f9f0c7-1c45-48e1-82f7-56c6f78963da,S1,test_00,test_00_r4,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+d2035ca0-de36-48c8-be2c-60fbcd704939,S2,test_02,test_02_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+d23367b6-6c6f-4cdf-96a1-8cf75665914f,S0,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d23cc2f2-96d1-4caf-b0c0-d3a574180560,S2,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d24af3c4-3caf-4095-985b-e61e4c9a3e5a,S1,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d265fd0a-d0b5-400b-867e-16b39010f3e1,S0,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d295b10e-23ab-41f0-a423-d7963a0eb93f,S0,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d2b054e5-a414-4a1e-a2f2-b7868bc40eae,S3,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d2c5e6a8-223f-4d4c-8ba6-0d655aa2d35d,S1,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d3439dcc-2a60-4bfe-a941-fd8f10c30e58,S3,test_02,test_02_r4,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+d3db99c4-42b9-47a6-bcfb-ff3571abccb9,S2,test_02,test_02_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d3dea143-987f-4806-ae08-e09046f4c2b8,S2,test_00,test_00_r3,novelty,2,planner_failure,F-PLN,terminal_state=planner_failure
+d4341dc8-2a97-4f92-aa1a-ef9fdf50ad4c,S2,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d44129cb-feb4-40d2-82a5-67832ccb388a,S2,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d45a2d6f-b0d0-4e7f-93f8-3e09d34e12d2,S0,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d4851cf7-c943-45a5-8a3e-21886e8ccd33,S2,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d49095b2-ff96-448e-a119-2c66900d63d4,S0,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d4e0ffdb-4bfa-4177-9050-d722697c09fb,S2,test_02,test_02_r0,camera,2,false_arrival,F-LOC,terminal_state=false_arrival
+d51104fc-f1ad-4556-b593-07d7e89c187c,S3,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d52de82e-7527-4267-985d-953588e27e39,S0,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d66f2c4b-a8b7-41a8-aaf0-fbab0f73c338,S3,test_00,test_00_r4,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+d6b2e7e7-5124-4474-ab00-b64334e2c5ce,S3,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d7121567-3471-4ac5-b201-22125456d3c4,S1,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+d736c4fe-1c21-460f-a771-b3081d63acd2,S0,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d76f84cb-47fe-465d-a1b9-e1d22bf8df20,S3,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+d7e6c1da-7a72-4b0a-aacc-eb4694152b8f,S3,test_00,test_00_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+d81bb1ca-56b0-45bd-9d8b-c8da49f6e563,S1,test_00,test_00_r1,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+d8449a7f-be9b-4ded-becd-7410eeb2dfad,S1,test_01,test_01_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d85b901e-2d1d-44d6-8139-6e5f95769ed7,S2,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d85cba07-6d42-4d1f-84b8-622713188ca1,S0,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d8725b03-2e1c-4503-a31c-88ca4476e2e3,S1,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d8ad8e09-a571-4cf4-9606-9a6a3bc57dc7,S1,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d8bc830d-ecd4-4c47-ad7e-f60b38c0e115,S3,test_00,test_00_r2,texture,2,planner_failure,F-PLN,terminal_state=planner_failure
+d910025c-bada-49d4-985c-20c2fabb2289,S1,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d9590fba-eb07-48da-ba76-1b483e5ff08b,S3,test_01,test_01_r3_repl1,lighting,2,planner_failure,F-PLN,terminal_state=planner_failure
+d95b0ab9-5094-4775-816c-d2ff71046ff0,S1,test_00,test_00_r5,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+d96873af-4f5c-4106-bd97-506fc1fce015,S3,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d9847b37-1e82-47fe-bbd1-0cba645d69e4,S3,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d98895c4-fb43-4ae2-8d43-d5a52947cce5,S1,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+d9b06561-ad19-4817-aad9-970c62b5cede,S1,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+da39fb7c-2962-4461-8110-2a6319d5140d,S0,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+da578d72-12d7-47fc-9986-9f9590b1e8f0,S1,test_01,test_01_r4,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+daebfad5-e47f-4fbd-af94-cc23dce593a8,S1,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+db643b28-e3df-4f36-bae1-11c92fbf25f5,S0,test_01,test_01_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+db7b75b7-7163-4535-aa0e-1c577ae46230,S3,test_01,test_01_r4,camera,3,planner_failure,F-PLN,terminal_state=planner_failure
+dbc0c13f-4dc7-44e4-b5e6-91504895ee88,S0,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dbce7c58-ce76-4f8f-903a-ded385e8f095,S0,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dc015579-ef86-45bb-b580-57179e0cb522,S3,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dc1fecc2-cf31-4868-b757-e20636d00de9,S0,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dc2084bd-490a-4123-9963-3eedf0b75ed4,S0,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dc8b5660-8076-4f24-be60-02fab2c46860,S2,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dc9c1be3-eeff-46ca-9f51-476577abfc8d,S1,test_01,test_01_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dcb1a64e-f840-41cf-b99d-a28231526827,S1,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+dcd36a29-9fee-4d58-8b3b-56b7e8b20098,S2,test_01,test_01_r3_repl1,camera,2,timeout,F-CTL,timeout without planning failure or recovery activity
+dcdefca5-6a7c-4037-8427-8c530367b63d,S0,test_02,test_02_r3,camera,1,planner_failure,F-PLN,terminal_state=planner_failure
+dda658a1-c439-4248-945f-0ec8aa17eb86,S3,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ddddb474-ba0d-4a2a-9270-bcb0da191410,S2,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+de4dbe7f-20f2-445e-9558-b2d0b708b5a5,S1,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+de660086-3c9c-48e0-b735-1af4541d9c97,S3,test_02,test_02_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+de89fb56-d784-4837-98a8-c9401f609b2c,S3,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+de97fdeb-ac21-4539-8f21-367c3ecd907f,S3,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+df85c1ce-bd97-4532-9141-e9a5fa1b21c3,S3,test_02,test_02_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e04ac799-904d-4b73-af0d-a267b7dd3b2d,S1,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e0aa625f-ceca-461e-96aa-5eaf6dc07321,S0,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e0bcf927-262d-4bdd-9d67-62b9c2c094f8,S2,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e0f1710b-d5e1-4a8b-8382-ea948ed19900,S3,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+e15a12c5-282f-4191-a323-f48e451b5c75,S2,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e1b70780-b71b-4b3f-b519-a157c27048e7,S2,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e1d5e045-0e49-4c1d-9506-ddac7ab4ccf4,S3,test_01,test_01_r5,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e1e2ac1b-8826-4ec7-9a70-09ae0f21c154,S3,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e217fde7-9f38-4918-9633-7637e0839b91,S1,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e22b55eb-542a-45e6-97a8-9f738d1585f7,S0,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e30e1a6f-c3ff-4eeb-b7e5-0157fd9fe090,S1,test_00,test_00_r1,texture,3,false_arrival,F-LOC,terminal_state=false_arrival
+e37897f6-436f-4b68-9117-f15056b271a8,S1,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e39f9184-3991-449d-94fe-1814795a1000,S2,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e3b3923b-2786-414a-9c30-b48e240707c4,S0,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e3b6453d-10a9-4b32-aaf5-24f8cce4b8db,S0,test_00,test_00_r1,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+e492f7ce-fcfc-4111-bd52-d13aa07b56fd,S0,test_01,test_01_r3_repl1,dynamic,2,planner_failure,F-PLN,terminal_state=planner_failure
+e4a916b8-3a13-4fa5-85f7-289e2ed3663d,S2,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e55c99fb-9761-4873-bb29-1046ba0e07dd,S0,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e5889a3e-4988-4d0d-bc29-8724d500cbf3,S2,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e5986dd0-dac0-4c01-9902-d6707f6b7381,S0,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e5ab8e48-b43d-4a09-b752-beba7fd930b1,S2,test_01,test_01_r2,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+e5ac5feb-89bc-48db-9f36-8a4cf8341295,S3,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e5c264c1-c84e-41f4-87da-a6cdc86990c0,S3,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+e5f93d36-6ee4-4d5f-b1b5-ec5512caf213,S0,test_02,test_02_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e5fc9a91-ab83-4bb6-9375-9544f21c1abc,S3,test_00,test_00_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+e6841404-90b2-43a0-a66c-f415d626bae6,S2,test_02,test_02_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e68da5cb-b76e-48a1-9781-ca5e3c24c163,S3,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e6a22502-0a05-4d7a-a2e1-e6339eecb4c7,S1,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e706b69f-af6f-401f-b1c6-ae259ee08ea5,S2,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e7d7b272-3be7-4d1a-a1ad-ea6b9e1e3b5e,S1,test_01,test_01_r0,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+e7dbdf13-583b-4724-82f5-3263633ef63c,S0,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e811dd8d-9cb3-48a5-b360-ba85ec3ce15c,S1,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e83e2a42-4c6a-4535-82d0-1ceed48cd271,S3,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e866d5aa-d0f8-4a91-9630-3ea7897e814e,S1,test_01,test_01_r5,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e88420f8-9cfb-4f9b-b175-546aef4ebcd2,S3,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e890af0f-3874-47a2-8aff-f208ebe59893,S2,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e8a21331-6708-4ff0-89e5-153dfe2b4a7e,S1,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e8b7a969-d374-4c66-aba9-3d36c2598dd8,S2,test_00,test_00_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e92d341b-4641-4912-b6f8-319b7c7415f9,S2,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e96a4a84-6557-40f6-8ca5-92f2f01d87d8,S2,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e97a428d-f6fc-401a-b7c6-831ac5e6341c,S1,test_01,test_01_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+e9930d48-6adf-4f50-9532-51251766b6db,S1,test_00,test_00_r0,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+ea26d62f-67b4-4ceb-bff6-0f8cf4be2528,S2,test_00,test_00_r3,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ea3ee76e-36a8-43b8-890b-4a9c1c588986,S3,test_01,test_01_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+ea4cea68-85e5-4c13-bb6a-d418d362d58a,S2,test_02,test_02_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ea4f9981-647b-4414-a5c1-0897c8018c60,S2,test_01,test_01_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ea7dd1f7-6e48-4640-9f16-451548293c21,S0,test_00,test_00_r3,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+eb5a8d78-7cb8-4143-b62b-02cd0638845e,S2,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+eb6c5ad0-c040-4cfc-866a-b9a9447f1f24,S3,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ec00d630-ffc4-476c-950e-655b6627f418,S2,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ed0edb4d-8898-4c36-af70-a3745ffa06a8,S0,test_00,test_00_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ed1b2c1d-dcd9-432c-b124-21af583af34f,S1,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ed21932d-6107-4ba1-9823-45c85c73a406,S1,test_01,test_01_r3_repl1,lighting,2,planner_failure,F-PLN,terminal_state=planner_failure
+ed3c9a5b-b680-405d-9106-7a38fab5b4f3,S3,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ed709826-db34-4588-9e3b-6ea61b0c1e5d,S3,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+edbc1161-4682-4901-a746-8b554fddc43d,S3,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+edf43ad3-20b0-44af-9235-32adf5c5633c,S0,test_02,test_02_r3,camera,1,planner_failure,F-PLN,terminal_state=planner_failure
+ee332431-c742-4ae5-a578-8dfda01e161c,S0,test_00,test_00_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ee55e3a2-32dd-407c-8143-650a43963e47,S2,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ee5e4c4e-b744-429f-9d1a-65f9b92716e3,S1,test_01,test_01_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ee641f98-0a45-4786-8db6-f0915e7e837b,S1,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+eec182e1-e898-47ec-88c2-29d091b9b081,S2,test_00,test_00_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+eed0e18e-002c-4689-9d5d-e5737c38f9f5,S2,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ef41c7f7-0c8f-44b3-8f8b-9a016954f201,S2,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+efd03d5c-4847-41dd-8479-89813ede1b0d,S3,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f051aca1-7d31-4c5f-9a47-839c38108a9a,S0,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f0540baa-0071-4118-b6c5-5d998d6f0246,S1,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f0696d1b-4a89-45a6-b3ea-ed668e676295,S3,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f0e21e7c-9b88-4074-8558-8e912d181501,S1,test_02,test_02_r1,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+f0f5ffcc-c70c-443d-b6c1-61f3ddda73cb,S3,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+f2374ef8-2176-45c4-9d74-213d1859984f,S2,test_00,test_00_r4,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f25a4f0c-e3e1-4a4c-b445-714f43a63203,S3,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f2a5ca30-7192-4b5a-a461-d2009d79bd0d,S1,test_00,test_00_r4,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+f2c2112c-5d35-44a8-8a53-f80aac3440df,S1,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f2cd4fe0-5901-42f2-9f4d-7a88f89095d4,S3,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f2dedeaf-1b7c-4558-b03a-1433458723d7,S2,test_00,test_00_r1,dynamic,1,false_arrival,F-LOC,terminal_state=false_arrival
+f3175aa7-d221-4673-8f5c-5510cc44ecf7,S0,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f3599d55-3420-480c-b2d6-81d86a983050,S3,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f3a6b91c-bdab-4bdc-b2b3-782bba89f817,S0,test_00,test_00_r5,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f3affb24-1707-4842-953a-2e3face50bdb,S3,test_02,test_02_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f436c963-efe4-4acd-9617-8f1025eebf1d,S1,test_01,test_01_r0,dynamic,3,false_arrival,F-LOC,terminal_state=false_arrival
+f43afc46-1316-47f2-ac1b-d9f62cafd469,S0,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f4499205-89f7-4648-86bd-5d86a59e1227,S0,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f4756fa5-40ab-4e70-a1e9-1b15ecee0aa5,S3,test_00,test_00_r1,texture,2,false_arrival,F-LOC,terminal_state=false_arrival
+f48fad03-207b-4c5a-a448-40c888c3b724,S0,test_02,test_02_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f4abde3e-718a-4f11-8912-65bd04c6e67b,S1,test_02,test_02_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+f4b2e6ca-4f0c-457d-8527-4f622c36ab73,S0,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f4d19925-e6ff-476e-aa72-7f2d6fcc8d01,S3,test_00,test_00_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f4e6b8a8-84e8-4fb7-86d0-0dcca49ca958,S2,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f52ea92a-5866-4410-8972-daad0602e9db,S3,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f533f296-698e-4e2f-a6d7-8450f7cde58f,S1,test_01,test_01_r3_repl1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f54236c9-8088-4b93-a3a0-1663836ba1b8,S2,test_00,test_00_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f5495308-b68f-44de-b0e5-cde8ff1c5281,S1,test_01,test_01_r1,lighting,2,false_arrival,F-LOC,terminal_state=false_arrival
+f5cba6ba-0f50-4cc6-a11c-b9802d0cab85,S0,test_00,test_00_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f603e537-fd45-42f6-99fc-4c6fef9ec9fb,S3,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f66af679-806f-4727-9310-fdb3cef029c1,S3,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f6a78c07-9cc8-49c6-a836-b207870a56a1,S1,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f6d42a03-503e-4c89-aa8c-615709b0a2c1,S0,test_02,test_02_r2,layout,3,planner_failure,F-PLN,terminal_state=planner_failure
+f6fe284c-bf98-4be7-b004-0386eb5f144b,S1,test_00,test_00_r3,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f78781d3-9e9d-4cea-a71b-8b15eea4d4ab,S0,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f7e41d2f-c15a-4393-ab01-69ce8a29fceb,S1,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+f824d3eb-ed28-430d-b687-48595b13d334,S1,test_00,test_00_r3,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+f83a824d-1671-4929-a98e-241d9139fac7,S3,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f83dc69f-0ccc-4fcd-9cbe-e79b0d7a226a,S2,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+f83e66e2-75f8-4ed6-98de-b3b2792c50d0,S2,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f8458358-fd3d-4f27-b11f-d19f9699de4a,S1,test_01,test_01_r0,layout,2,false_arrival,F-LOC,terminal_state=false_arrival
+f88d2135-25a7-4787-8e7d-c6a42e837b7e,S1,test_00,test_00_r1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f8dbcbf5-7832-4d4f-be15-2751eec3c7e6,S3,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f8e22193-f0d6-4997-98db-22a5253a6ee6,S0,test_00,test_00_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f8eecd23-ae03-43a1-8021-920082b361c3,S0,test_01,test_01_r1,layout,1,false_arrival,F-LOC,terminal_state=false_arrival
+f94f7f87-df25-4403-bc32-a916998d4ffc,S0,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+f97ec2c4-70a9-43bc-9146-a0c0ecd82118,S3,test_02,test_02_r1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fa182e12-f0f1-43fa-8cf8-a96b0bcaaf85,S2,test_01,test_01_r0,dynamic,3,planner_failure,F-PLN,terminal_state=planner_failure
+fa338971-3807-4eaa-a650-d99aa3e68ed0,S2,test_01,test_01_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fa5d0346-6e10-4303-aad0-87a2ba248678,S3,test_02,test_02_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fa802148-2870-4666-a86a-bb01f36c7ae9,S1,test_00,test_00_r5,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+fab50c58-1dd4-4ec6-be5d-2021d179bf00,S1,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fadf7f3c-e24d-4062-858a-5e8a088dfc0d,S0,test_01,test_01_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+faf1fe8d-60a0-4fbc-9e8d-ec1fd3d95a78,S0,test_01,test_01_r3_repl1,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fb11f74c-f74a-4c05-a0c9-6a1d11af13bf,S1,test_00,test_00_r2,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fb4325b6-ad99-4523-a01f-38b361d0e3a2,S3,test_02,test_02_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fb5168f6-4eb4-4e08-ac12-f5ef904714f6,S0,test_01,test_01_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fb5d66ea-7ad3-407e-8a16-2cf35c5c8beb,S0,test_02,test_02_r0,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fbdfbb30-6454-4431-ba2a-3d50b7aafb36,S1,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fc317dde-82fe-4e88-8971-af9578ee6ac2,S0,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fc7408db-a101-4534-91d2-7f5d81d52fba,S3,test_00,test_00_r5,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fca0f1a8-8e68-479b-ac18-94f154b2a609,S1,test_01,test_01_r4,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fcf10690-5e60-47ca-9bd8-c57c9af42e8f,S0,test_01,test_01_r2,novelty,1,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fd5a5e52-84f2-472b-9ba8-317de6b90dae,S3,test_01,test_01_r3_repl1,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fe300092-c6ce-403b-8adf-96632c9ab9ac,S2,test_01,test_01_r1,camera,3,false_arrival,F-LOC,terminal_state=false_arrival
+fec5ee9f-7af4-47fd-bfd2-27c650b2b7de,S2,test_00,test_00_r0,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+fee8055d-d0d6-4400-8afd-a8b9632906c5,S3,test_01,test_01_r0,dynamic,2,false_arrival,F-LOC,terminal_state=false_arrival
+fef1f056-dd3a-4bd6-ac0c-845faded0d38,S2,test_01,test_01_r2,novelty,2,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ff2b8233-f4e0-473d-b44e-05dbd44ab36f,S2,test_02,test_02_r0,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ff759f18-3cf2-41b9-9a3e-2cf2b36c30b8,S3,test_00,test_00_r5,camera,2,planner_failure,F-PLN,terminal_state=planner_failure
+ff98e1c0-c625-4b10-b840-40f6a4942e7b,S2,test_00,test_00_r4,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure
+ffbff043-a9e1-453c-a51b-321902cb7d2f,S2,test_02,test_02_r1,novelty,3,collision,F-CTL,non-dynamic collision/contact-avoidance failure

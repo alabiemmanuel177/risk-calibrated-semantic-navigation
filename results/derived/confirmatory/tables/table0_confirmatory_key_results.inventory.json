@@ -1,0 +1,19 @@
+{
+  "analysis_sets": [
+    "balanced_replacement",
+    "originally_eligible",
+    "execution_integrity_sensitivity"
+  ],
+  "inputs": {
+    "analysis_scope.json": "39879494fb49c0a26784cda47ac205e7388a10e3aa05fcb362c2a6ad48e8039a",
+    "confirmatory_h1.json": "8610ac4c351800ef0774bec2aef57172530cdb5afe4a255f242e7f299f29f5e1",
+    "confirmatory_navigation.json": "ca87a1f4a0f5f042cc0ff13de5da9328359a71560ba54d9ab4169abf8f47bd49"
+  },
+  "manifest_sha256": "6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5",
+  "outputs": {
+    "table0_confirmatory_key_results.csv": "7086a9257bb7ab57a12445c9abb870d225d3f2d6a9f93e8c859ff31f634954c1",
+    "table0_confirmatory_key_results.md": "1d5507e0b03ec597eb1477e45bedcfb32a92636d44927d846d9fe014f4325be3",
+    "table0_confirmatory_key_results.tex": "ea6f6140975191eab1c0aa11820d342f1d74b9a68190ee838e009c9ad2ceb39a"
+  },
+  "rows": 15
+}
