@@ -11,6 +11,8 @@ setup(
         ("share/" + package_name, ["package.xml"]),
     ],
     install_requires=["setuptools", "numpy", "scipy", "pyyaml"],
+    tests_require=["pytest"],
+    test_suite="test",
     zip_safe=True,
     maintainer="Emmanuel Alabi Olasubomi",
     maintainer_email="alabiemmanuel177@gmail.com",

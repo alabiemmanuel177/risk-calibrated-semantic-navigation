@@ -156,6 +156,10 @@ def test_bridge_is_opt_in_and_never_consumes_segmentation_truth() -> None:
     assert "/semantic_observations" in node
     assert "/camera/segmentation" not in node
     assert not (ROOT / "src" / "research3_landmark_bridge").exists()
+    assert (
+        ROOT / "extensions" / "research3_landmark_bridge" /
+        "test" / "test_core_import.py"
+    ).is_file()
     schema = json.loads(
         (ROOT / "configs" / "landmark_bridge" / "landmark_scene.schema.json").read_text()
     )
