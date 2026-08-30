@@ -8,6 +8,11 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_TITLE = (
+    "Better Calibration Without Demonstrated Safety Gains: "
+    "Risk-Calibrated Semantic Navigation Under Distribution Shift"
+)
+DATASET_DOI = "10.5281/zenodo.22181941"
 
 REQUIRED = [
     "paper/manuscript.md", "paper/literature-review.md", "paper/disclosures.md",
@@ -37,8 +42,18 @@ def main() -> None:
         probe = subprocess.run(["gst-discoverer-1.0", str(video)], text=True, capture_output=True)
         if probe.returncode or "0:01:30." not in probe.stdout: problems.append("demo video is not 90 seconds")
     text = (ROOT / "paper/manuscript.md").read_text()
-    for phrase in ["H2 were supported", "H4 were supported", "establishes safer", "deep neural ensemble"]:
+    for phrase in [
+        "H2 were supported", "H4 were supported", "establishes safer",
+        "deep neural ensemble", "From Better Calibration to Unchanged Safety",
+    ]:
         if phrase.lower() in text.lower(): problems.append(f"prohibited/incorrect claim in manuscript: {phrase}")
+    if EXPECTED_TITLE not in text: problems.append("manuscript does not use the approved non-equivalence title")
+    scope_terms = ["simulation-only", "three protected Gazebo maps", "diagonal-Gaussian pixel classifier"]
+    readme = (ROOT / "README.md").read_text()
+    for term in scope_terms:
+        if term.lower() not in readme.lower(): problems.append(f"README omits scope qualification: {term}")
+    for path in ["README.md", "paper/manuscript.md", "release/PUBLICATION_RECORD.md"]:
+        if DATASET_DOI not in (ROOT / path).read_text(): problems.append(f"{path} omits the dataset DOI")
     if problems:
         raise SystemExit("Week 12 verification failed:\n- " + "\n- ".join(problems))
     status = subprocess.run(["git", "diff", "--check"], cwd=ROOT, text=True, capture_output=True)

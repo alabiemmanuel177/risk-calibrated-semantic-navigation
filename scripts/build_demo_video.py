@@ -49,7 +49,7 @@ def slide(title: str, body: str, image: str | None = None, accent: str = TEAL) -
 
 def main() -> None:
     slides = [
-        (8, "Calibration is not safety", "Does better uncertainty calibration make a mobile robot safer?", None, TEAL),
+        (8, "Better calibration", "Safety gains were not demonstrated in this simulation study.", None, TEAL),
         (9, "From perception to action", "Semantic risk enters standard Nav2 costmaps; LiDAR remains authoritative.", "paper/figures/fig1_architecture.png", BLUE),
         (10, "What the robot sees", "RGB becomes semantic prediction, ensemble disagreement, and planner-facing risk.", "paper/figures/fig2_qualitative_pipeline.png", BLUE),
         (9, "A frozen paired experiment", "4 systems × 18 routes × 19 conditions × 5 seeds = 6,840 planned episodes.", None, TEAL),

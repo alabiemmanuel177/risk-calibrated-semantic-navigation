@@ -16,7 +16,7 @@
 - [ ] Final venue-format and citation audit
 - [x] Git remote configured and Week 12 source commit pushed
 - [ ] Final source tag/release created after external review
-- [ ] Core dataset uploaded and DOI/URL verified
+- [x] Core dataset uploaded, remotely inventoried, and DOI/URL verified
 - [ ] Optional 1.01 TB bag corpus uploaded or declared unavailable
 - [ ] Preprint submitted and permanent URL recorded
 

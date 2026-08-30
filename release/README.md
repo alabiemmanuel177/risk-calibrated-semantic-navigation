@@ -42,12 +42,17 @@ corpus; that corpus remains governed by the frozen inventory.
 
 The source repository is published at
 <https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation>; local `main` and
-`origin/main` were verified at Week 12 content commit `da7a60f`. The `gh` API token remains
-invalid, so automated release/DOI creation is unavailable from this session. The remaining
-publication actions are to:
+`origin/main` were verified at the initial Week 12 content commit `da7a60f`. The compact
+confirmatory core dataset is published at <https://doi.org/10.5281/zenodo.22181941>; the
+published archive SHA-256 is
+`59c7205afb5b4919b711a7d30e8a08dadb5983271bf7e61a966490199efea6e0`.
 
-- choose an archival dataset host (Zenodo, OSF, institutional repository, or equivalent);
-- upload the core dataset and optional bag corpus;
-- record persistent identifiers and exact checksums in `release/PUBLICATION_RECORD.md`.
+The remaining publication actions are to:
 
-Do not place a fabricated DOI or placeholder repository URL in the paper.
+- complete external review and the final venue-format/citation audit;
+- create the final source tag/release after that review;
+- submit the preprint and record its permanent URL;
+- optionally archive the separately inventoried 1.01 TB bag corpus, or declare it unavailable.
+
+The core dataset is sufficient to regenerate the reported inference. The optional bag corpus
+is not required for the documented table and figure reproduction path.

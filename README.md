@@ -12,7 +12,9 @@ The experimental gates are complete. The Week 12 publication package is availabl
 [portfolio case study](portfolio/index.html), [90-second demo](paper/video/risk_calibrated_nav_demo_90s.mp4),
 and [tiered release specification](release/README.md). The source repository is published
 at [GitHub](https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation);
-external dataset deposit, preprint submission, and human review remain open. See the
+the confirmatory core dataset is archived at
+[Zenodo DOI 10.5281/zenodo.22181941](https://doi.org/10.5281/zenodo.22181941).
+Preprint submission and human review remain open. See the
 [publication checklist](release/RELEASE_CHECKLIST.md).
 
 ## Status
@@ -135,6 +137,10 @@ noninferiority are supported; H2 collision reduction and H4 severity interaction
 unsupported. Better component calibration did **not** establish safer navigation. See the
 [literature and novelty review](paper/literature-review.md), [matched case studies](paper/case-studies.md),
 and [complete research disclosures](paper/disclosures.md).
+
+The scope is simulation-only: three protected Gazebo maps and a lightweight
+diagonal-Gaussian pixel classifier. The work demonstrates a frozen experimental and systems
+pipeline, not production-grade semantic perception or physical-robot safety.
 
 ## Layout
 

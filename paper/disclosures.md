@@ -63,9 +63,15 @@ as an author.
 The protocol, amendments, immutable manifest, exact dependency lock, model/configuration
 hashes, analysis code, exclusion ledger, scheduling journal, and release inventory are
 versioned. `make analyse` is hard-scoped to `manifests/confirmatory.csv`. A clean-clone G7
-test reproduced H1-H4 JSON and key tables byte-for-byte with 249 tests passing. The 1 TB
-retained-bag corpus is packaged separately from the compact summary release; release users
-must verify every external file against the inventory before analysis.
+test reproduced H1-H4 JSON and key tables byte-for-byte with 249 tests passing. The current
+release suite passes 251 tests after adding recovery-guard regressions for minimal-PATH
+portability and fail-closed kernel-log scanning. The 1 TB retained-bag corpus is packaged
+separately from the compact summary release;
+release users must verify every external file against the inventory before analysis.
+
+The confirmatory core dataset is archived at
+<https://doi.org/10.5281/zenodo.22181941>. Its archive SHA-256 is
+`59c7205afb5b4919b711a7d30e8a08dadb5983271bf7e61a966490199efea6e0`.
 
 ## Conflicts and funding
 

@@ -6,6 +6,10 @@ authors:
   - given-names: Emmanuel
     family-names: Alabi Olasubomi
 repository-code: https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.22181941
+    description: Confirmatory core dataset
 license: MIT
 version: 1.0.0-rc.1
 date-released: 2026-08-30

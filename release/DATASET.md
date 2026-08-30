@@ -8,6 +8,8 @@
 - Analyzed rows: 6,820
 - Measurement contract: 3.0
 - License proposal: CC BY 4.0 for data; MIT for code
+- Published core dataset DOI: <https://doi.org/10.5281/zenodo.22181941>
+- Core archive SHA-256: `59c7205afb5b4919b711a7d30e8a08dadb5983271bf7e61a966490199efea6e0`
 
 ## Recommended archival layout
 

@@ -29,11 +29,38 @@ record_event() {
     "$recovery_utc" "$recovery_boot_id" "$action" "$reason" >>"$RCN_EVENTS_FILE"
 }
 
+if ! command -v grep >/dev/null 2>&1; then
+  rm -f "$RCN_ARMED_FILE"
+  record_event "suppressed" "recovery_dependency_missing_grep"
+  exit 1
+fi
+
+kernel_failure=""
+kernel_scan_status=0
 if [[ -n "${RCN_KERNEL_LOG_FILE:-}" ]]; then
-  kernel_failure="$(rg -i "$RCN_FATAL_PATTERN" "$RCN_KERNEL_LOG_FILE" 2>/dev/null || true)"
+  if kernel_failure="$(grep -E -i "$RCN_FATAL_PATTERN" "$RCN_KERNEL_LOG_FILE" 2>/dev/null)"; then
+    :
+  else
+    kernel_scan_status=$?
+  fi
 else
-  kernel_failure="$(journalctl -k -b --since="$RCN_KERNEL_SINCE" --no-pager -o cat 2>/dev/null | \
-    rg -i "$RCN_FATAL_PATTERN" || true)"
+  if ! kernel_log="$(journalctl -k -b --since="$RCN_KERNEL_SINCE" --no-pager -o cat 2>/dev/null)"; then
+    rm -f "$RCN_ARMED_FILE"
+    record_event "suppressed" "recovery_kernel_log_unavailable"
+    exit 1
+  fi
+  if kernel_failure="$(grep -E -i "$RCN_FATAL_PATTERN" <<<"$kernel_log")"; then
+    :
+  else
+    kernel_scan_status=$?
+  fi
+fi
+
+# grep returns 1 for a valid scan with no match and >1 for an actual scan error.
+if (( kernel_scan_status > 1 )); then
+  rm -f "$RCN_ARMED_FILE"
+  record_event "suppressed" "recovery_kernel_scan_failed"
+  exit 1
 fi
 
 if [[ -z "$kernel_failure" ]]; then

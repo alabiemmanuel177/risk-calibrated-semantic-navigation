@@ -1,5 +1,5 @@
 ---
-title: "From Better Calibration to Unchanged Safety: A Reproducible Study of Risk-Calibrated Semantic Navigation Under Distribution Shift"
+title: "Better Calibration Without Demonstrated Safety Gains: Risk-Calibrated Semantic Navigation Under Distribution Shift"
 author: "Emmanuel Alabi Olasubomi"
 date: "30 August 2026"
 ---
@@ -236,7 +236,14 @@ code review, orchestration, drafting, and asset generation; the human author app
 protocol changes and is responsible for claims and release. Full disclosures are provided
 in `paper/disclosures.md`.
 
-# 7. Conclusion
+# 7. Data and code availability
+
+Source code, protocol, manifests, and analysis are available at
+<https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation>. The confirmatory
+core dataset is archived at <https://doi.org/10.5281/zenodo.22181941>; its archive SHA-256
+is `59c7205afb5b4919b711a7d30e8a08dadb5983271bf7e61a966490199efea6e0`.
+
+# 8. Conclusion
 
 In 6,820 analyzed closed-loop episodes, calibrated semantic probabilities improved
 pixel-level ECE and NLL and preserved clean Nav2 efficiency, but did not establish the
