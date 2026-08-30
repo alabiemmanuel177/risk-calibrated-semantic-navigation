@@ -76,6 +76,30 @@ def selected_directory_inventory(root: pathlib.Path, names: list[str]) -> dict:
     }
 
 
+def selected_file_inventory(root: pathlib.Path, paths: list[pathlib.Path]) -> dict:
+    """Inventory an explicit set of files relative to one collection root."""
+    files = []
+    for path in sorted(paths):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"required release file is invalid: {path}")
+        files.append({
+            "path": path.relative_to(root).as_posix(),
+            "bytes": path.stat().st_size,
+            "sha256": sha256(path),
+        })
+    tree = hashlib.sha256()
+    for item in files:
+        tree.update(
+            f"{item['sha256']}  {item['bytes']}  {item['path']}\n".encode()
+        )
+    return {
+        "files": files,
+        "file_count": len(files),
+        "total_bytes": sum(item["bytes"] for item in files),
+        "tree_sha256": tree.hexdigest(),
+    }
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=pathlib.Path, required=True)
@@ -84,10 +108,13 @@ def main(argv=None) -> int:
     parser.add_argument("--exclusions", type=pathlib.Path, required=True)
     parser.add_argument("--logs", type=pathlib.Path, required=True)
     parser.add_argument("--bags", type=pathlib.Path, required=True)
+    parser.add_argument("--execution-deviations", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     args = parser.parse_args(argv)
 
-    result_paths = sorted(args.results.glob("*.csv"))
+    all_result_paths = sorted(args.results.glob("*.csv"))
+    result_paths = [path for path in all_result_paths if path.stat().st_size > 0]
+    empty_paths = [path for path in all_result_paths if path.stat().st_size == 0]
     run_ids = [path.stem for path in result_paths]
     if len(run_ids) != len(set(run_ids)):
         raise SystemExit("REFUSING: immutable-summary filenames are not unique")
@@ -98,8 +125,17 @@ def main(argv=None) -> int:
             "REFUSING: release inventory requires complete manifest coverage "
             f"({len(result_paths)}/{manifest_rows} summaries)"
         )
+    deviations = json.loads(args.execution_deviations.read_text())
+    if deviations.get("manifest_sha256") != sha256(args.manifest):
+        raise SystemExit("REFUSING: execution deviations do not match the manifest")
+    declared_empty = set(deviations.get("empty_csv_artifacts", []))
+    actual_empty = {path.name for path in empty_paths}
+    if actual_empty != declared_empty:
+        raise SystemExit(
+            "REFUSING: zero-byte recovery artifacts disagree with declaration"
+        )
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "manifest_rows": manifest_rows,
         "manifest_sha256": sha256(args.manifest),
         "manifest_bytes": args.manifest.stat().st_size,
@@ -108,7 +144,12 @@ def main(argv=None) -> int:
         "exclusions_sha256": sha256(args.exclusions),
         "exclusions_bytes": args.exclusions.stat().st_size,
         "collections": {
-            "immutable_summaries": inventory(args.results, "*.csv"),
+            "immutable_summaries": selected_file_inventory(
+                args.results, result_paths
+            ),
+            "zero_byte_recovery_artifacts": selected_file_inventory(
+                args.results, empty_paths
+            ),
             "process_logs": selected_directory_inventory(args.logs, run_ids),
             "retained_bags": inventory(args.bags),
         },

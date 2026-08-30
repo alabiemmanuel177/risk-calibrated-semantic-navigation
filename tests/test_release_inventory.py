@@ -77,6 +77,11 @@ def test_inventory_cli_refuses_incomplete_manifest(tmp_path):
     exclusions.write_text("")
     logs = tmp_path / "logs"
     bags = tmp_path / "bags"
+    deviations = tmp_path / "deviations.json"
+    deviations.write_text(json.dumps({
+        "manifest_sha256": inventory_module.sha256(manifest),
+        "empty_csv_artifacts": [],
+    }))
     logs.mkdir()
     bags.mkdir()
     import pytest
@@ -86,5 +91,15 @@ def test_inventory_cli_refuses_incomplete_manifest(tmp_path):
             "--manifest", str(manifest), "--results", str(results),
             "--journal", str(journal), "--exclusions", str(exclusions),
             "--logs", str(logs), "--bags", str(bags),
+            "--execution-deviations", str(deviations),
             "--out", str(tmp_path / "out.json"),
         ])
+
+
+def test_selected_file_inventory_keeps_empty_recovery_evidence(tmp_path):
+    empty = tmp_path / "torn.csv"
+    empty.write_bytes(b"")
+    report = inventory_module.selected_file_inventory(tmp_path, [empty])
+    assert report["file_count"] == 1
+    assert report["total_bytes"] == 0
+    assert report["files"][0]["path"] == "torn.csv"

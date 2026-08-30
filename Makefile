@@ -97,6 +97,7 @@ inventory:
 		--manifest $(CONFIRMATORY_MANIFEST) --results $(CONFIRMATORY_RESULTS) \
 		--journal $(CONFIRMATORY_JOURNAL) --exclusions $(CONFIRMATORY_EXCLUSIONS) \
 		--logs $(CONFIRMATORY_LOGS) --bags $(CONFIRMATORY_BAG_ARCHIVE) \
+		--execution-deviations $(CONFIRMATORY_EXECUTION_DEVIATIONS) \
 		--out $(CONFIRMATORY_DERIVED)/release_data_inventory.json
 
 test:
