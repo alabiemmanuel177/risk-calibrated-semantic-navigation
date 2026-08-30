@@ -64,3 +64,17 @@
 2026-08-27T23:19:18Z | fb642695-5266-4fb1-80e1-c94e6a9e1017 | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r5 seed=2
 2026-08-27T23:19:44Z | a7da5abd-0eb5-422f-9320-c1f78ea9e782 | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r5 seed=3
 2026-08-27T23:20:27Z | 4ce3b91d-7606-4506-8c92-b001fe04c309 | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r5 seed=0
+2026-08-28T03:32:49Z | 8edee07d-a7fc-429e-be21-af2fc2114af9 | missing_mandatory_topic_before_goal | eao | S3 test_00 test_00_r2 seed=0
+2026-08-29T03:13:14Z | 67db890f-2e47-4c41-ae24-6da21a3a1b9d | missing_mandatory_topic_before_goal | eao | S3 test_01 test_01_r4 seed=3
+2026-08-29T03:13:20Z | e2a6093a-e9f8-4bfd-9ba7-4e59a9baeef1 | missing_mandatory_topic_before_goal | eao | S3 test_01 test_01_r4 seed=4
+2026-08-29T03:13:50Z | be95503f-c644-4aea-93d8-bb0758174c7a | missing_mandatory_topic_before_goal | eao | S3 test_01 test_01_r4 seed=0
+2026-08-29T03:13:55Z | 9af930c0-e564-4162-8f42-fb7ffcbe8f38 | missing_mandatory_topic_before_goal | eao | S3 test_01 test_01_r4 seed=3
+2026-08-29T03:13:55Z | 4ac4ea85-2fca-4765-b6f0-87a3917f97e8 | missing_mandatory_topic_before_goal | eao | S3 test_01 test_01_r4 seed=1
+2026-08-29T03:13:55Z | f1f349c3-fba1-476f-9a24-febcfca64ee9 | missing_mandatory_topic_before_goal | eao | S3 test_01 test_01_r4 seed=2
+2026-08-29T21:40:40Z | 639b1bb7-e217-444e-8e6a-e18a6819f971 | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r3 seed=4
+2026-08-29T21:40:40Z | 95aace5a-7d62-43cc-87b5-4f8d90cebbcd | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r3 seed=0
+2026-08-29T21:40:40Z | 583336f7-cfca-4fb5-9c36-1d4bcf7799ea | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r3 seed=1
+2026-08-29T21:40:40Z | 5391401b-93c8-4326-814f-ba2c94ffb6fa | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r3 seed=2
+2026-08-29T21:41:24Z | 90095685-04fe-499d-8f4e-e558762b35f3 | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r3 seed=2
+2026-08-29T21:41:24Z | b8bc6497-116a-4fc9-b790-a02c2e41044b | missing_mandatory_topic_before_goal | eao | S0 test_02 test_02_r3 seed=3
+2026-08-30T12:39:33Z | 2bde9db1-d379-4535-95e5-be8db12035bf | missing_mandatory_topic_before_goal | eao | S3 test_02 test_02_r4 seed=0
