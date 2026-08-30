@@ -41,10 +41,10 @@ def fixtures():
     return {"sets": h1_sets}, {"analysis_sets": nav_sets}
 
 
-def test_table_contains_every_frozen_hypothesis_for_both_route_sets():
+def test_table_contains_every_frozen_hypothesis_for_all_required_sets():
     h1, navigation = fixtures()
     rows = table.build_rows(h1, navigation)
-    assert len(rows) == 10
+    assert len(rows) == 15
     assert {row["analysis_set"] for row in rows} == set(table.SET_ORDER)
     for name in table.SET_ORDER:
         assert {row["hypothesis"] for row in rows if row["analysis_set"] == name} \

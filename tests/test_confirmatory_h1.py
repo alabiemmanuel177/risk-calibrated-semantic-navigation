@@ -45,6 +45,7 @@ def _rows():
     return [{
         "run_id": f"{map_id}-{route_id}",
         "system_id": "S2", "map_id": map_id, "route_id": route_id,
+        "shift_family": "lighting", "severity": "1", "seed": "0",
         "terminal_state": "success", "measurement_version": "3.0",
         "perception_pixel_count": "10", "nll": ".3", "raw_nll": ".5",
         "calibration_bins_json": _bins(),
@@ -81,6 +82,21 @@ def test_hierarchical_h1_bootstrap_is_deterministic_and_applies_floors():
     assert first["primary_success"] is True
     assert first["sets"]["balanced_replacement"]["routes"] == 4
     assert first["sets"]["originally_eligible"]["routes"] == 3
+    assert first["sets"]["execution_integrity_sensitivity"]["routes"] == 4
+
+
+def test_execution_integrity_sensitivity_drops_the_declared_stratum():
+    rows = _rows()
+    route_ids = [row["route_id"] for row in rows]
+    route_sets = {
+        "balanced_replacement_set": {"test": route_ids},
+        "originally_eligible_sensitivity_set": {"test": route_ids},
+    }
+    dropped = {tuple(rows[0][name] for name in h1.STRATUM)}
+    report = h1.analyze(rows, route_sets, replicates=5, integrity_strata=dropped)
+    sensitivity = report["sets"]["execution_integrity_sensitivity"]
+    assert sensitivity["valid_s2_rows"] == len(rows) - 1
+    assert sensitivity["matched_strata_dropped"] == 1
 
 
 def test_declared_external_interruption_is_excluded_from_h1():

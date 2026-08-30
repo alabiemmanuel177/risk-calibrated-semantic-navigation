@@ -9,7 +9,11 @@ import pathlib
 
 import pandas as pd
 
-SET_ORDER = ("balanced_replacement", "originally_eligible")
+SET_ORDER = (
+    "balanced_replacement",
+    "originally_eligible",
+    "execution_integrity_sensitivity",
+)
 
 
 def _sha256(path: pathlib.Path) -> str:
@@ -139,7 +143,7 @@ def main(argv=None) -> int:
     (args.out / "table0_confirmatory_key_results.inventory.json").write_text(
         json.dumps(inventory, indent=2, sort_keys=True) + "\n"
     )
-    print(f"wrote {csv_path} ({len(frame)} rows, two prespecified route sets)")
+    print(f"wrote {csv_path} ({len(frame)} rows, three required analysis sets)")
     return 0
 
 

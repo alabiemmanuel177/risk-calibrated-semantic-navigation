@@ -74,11 +74,13 @@ analyse:
 	python3 analysis/14_confirmatory_h1.py --results $(CONFIRMATORY_RESULTS) \
 		--manifest $(CONFIRMATORY_MANIFEST) --g6-lock $(CONFIRMATORY_G6_LOCK) \
 		--exclusions $(CONFIRMATORY_EXCLUSIONS) \
+		--execution-deviations $(CONFIRMATORY_EXECUTION_DEVIATIONS) \
 		--route-sets $(CONFIRMATORY_ROUTE_SETS) \
 		--out $(CONFIRMATORY_DERIVED)/confirmatory_h1.json
 	python3 analysis/15_confirmatory_navigation.py \
 		--episodes $(CONFIRMATORY_DERIVED)/episodes.parquet \
 		--manifest $(CONFIRMATORY_MANIFEST) --g6-lock $(CONFIRMATORY_G6_LOCK) \
+		--execution-deviations $(CONFIRMATORY_EXECUTION_DEVIATIONS) \
 		--route-sets $(CONFIRMATORY_ROUTE_SETS) \
 		--out $(CONFIRMATORY_DERIVED)/confirmatory_navigation.json
 	python3 analysis/04_make_tables.py --derived $(CONFIRMATORY_DERIVED)

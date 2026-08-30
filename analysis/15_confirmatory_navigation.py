@@ -23,6 +23,17 @@ SYSTEM_LEVELS = ["S0", "S1", "S2", "S3"]
 FAMILY_LEVELS = ["lighting", "texture", "camera", "novelty", "dynamic", "layout"]
 SEVERITY_LEVELS = [1, 2, 3]
 SECONDARY_FDR_Q = 0.05
+STRATUM = ("map_id", "route_id", "shift_family", "severity", "seed")
+
+
+def execution_integrity_strata(path: pathlib.Path, manifest_hash: str) -> set[tuple[str, ...]]:
+    payload = json.loads(path.read_text())
+    if payload.get("manifest_sha256") != manifest_hash:
+        raise ValueError("execution deviations do not match the confirmatory manifest")
+    return {
+        tuple(str(item["key"][name]) for name in STRATUM)
+        for item in payload.get("reexecuted_keys", [])
+    }
 
 
 def benjamini_hochberg_adjusted(p_values: list[float]) -> list[float]:
@@ -255,22 +266,28 @@ def h3_spl(frame: pd.DataFrame, replicates: int = 10_000) -> dict:
 
 
 def analyze(frame: pd.DataFrame, route_sets: dict, posterior_draws: int = 10_000,
-            bootstrap_replicates: int = 10_000) -> dict:
+            bootstrap_replicates: int = 10_000,
+            integrity_strata: set[tuple[str, ...]] | None = None) -> dict:
     if not frame["map_id"].astype(str).str.startswith("test_").all():
         raise ValueError("confirmatory analysis requires protected test maps only")
     if "measurement_version" in frame and not (
         frame["measurement_version"].astype(str) == "3.0"
     ).all():
         raise ValueError("confirmatory analysis requires measurement_version 3.0")
+    balanced = set(route_sets["balanced_replacement_set"]["test"])
     definitions = {
-        "balanced_replacement": set(route_sets["balanced_replacement_set"]["test"]),
-        "originally_eligible": set(
+        "balanced_replacement": (balanced, set()),
+        "originally_eligible": (set(
             route_sets["originally_eligible_sensitivity_set"]["test"]
-        ),
+        ), set()),
+        "execution_integrity_sensitivity": (balanced, integrity_strata or set()),
     }
     report = {"hypotheses": ["H2", "H3", "H4"], "analysis_sets": {}}
-    for name, route_ids in definitions.items():
+    for name, (route_ids, dropped_strata) in definitions.items():
         subset = frame[frame["route_id"].isin(route_ids)].copy()
+        if dropped_strata:
+            keys = subset.loc[:, STRATUM].astype(str).apply(tuple, axis=1)
+            subset = subset.loc[~keys.isin(dropped_strata)].copy()
         model = fit_h2_h4(subset, posterior_draws)
         h3 = h3_spl(subset, bootstrap_replicates)
         raw_p_values = [
@@ -287,6 +304,7 @@ def analyze(frame: pd.DataFrame, route_sets: dict, posterior_draws: int = 10_000
         )
         report["analysis_sets"][name] = {
             "rows": len(subset), "routes": int(subset["route_id"].nunique()),
+            "matched_strata_dropped": len(dropped_strata),
             "terminal_states": {
                 str(key): int(value)
                 for key, value in subset["terminal_state"].value_counts().items()
@@ -318,6 +336,10 @@ def main(argv=None) -> int:
                         default=ROOT / "manifests/confirmatory.lock.json")
     parser.add_argument("--route-sets", type=pathlib.Path,
                         default=ROOT / "results/derived/route_analysis_sets_v1_1.json")
+    parser.add_argument(
+        "--execution-deviations", type=pathlib.Path,
+        default=ROOT / "manifests/confirmatory_execution_deviations_v2_2.json",
+    )
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--posterior-draws", type=int, default=10_000)
     parser.add_argument("--bootstrap-replicates", type=int, default=10_000)
@@ -330,8 +352,12 @@ def main(argv=None) -> int:
         raise SystemExit("REFUSING: G6 lock does not bind protocol v2.0 to this manifest")
     frame = pd.read_parquet(args.episodes)
     route_sets = json.loads(args.route_sets.read_text())
+    integrity_strata = execution_integrity_strata(
+        args.execution_deviations, manifest_hash
+    )
     report = analyze(
-        frame, route_sets, args.posterior_draws, args.bootstrap_replicates
+        frame, route_sets, args.posterior_draws, args.bootstrap_replicates,
+        integrity_strata,
     )
     report["manifest_sha256"] = manifest_hash
     report["episodes_sha256"] = hashlib.sha256(args.episodes.read_bytes()).hexdigest()

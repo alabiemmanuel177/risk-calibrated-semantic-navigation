@@ -19,6 +19,17 @@ PRIMARY_BINS = 15
 SENSITIVITY_BINS = (10, 20)
 ECE_FLOOR = 0.01
 NLL_FLOOR = 0.02
+STRATUM = ("map_id", "route_id", "shift_family", "severity", "seed")
+
+
+def execution_integrity_strata(path: pathlib.Path, manifest_hash: str) -> set[tuple[str, ...]]:
+    payload = json.loads(path.read_text())
+    if payload.get("manifest_sha256") != manifest_hash:
+        raise ValueError("execution deviations do not match the confirmatory manifest")
+    return {
+        tuple(str(item["key"][name]) for name in STRATUM)
+        for item in payload.get("reexecuted_keys", [])
+    }
 
 
 def ece(count: np.ndarray, confidence: np.ndarray,
@@ -38,13 +49,17 @@ def ece(count: np.ndarray, confidence: np.ndarray,
 
 
 def prepare(rows: list[dict], route_ids: set[str],
-            excluded_run_ids: set[str] | None = None) -> list[dict]:
+            excluded_run_ids: set[str] | None = None,
+            excluded_strata: set[tuple[str, ...]] | None = None) -> list[dict]:
     prepared = []
     excluded_run_ids = excluded_run_ids or set()
+    excluded_strata = excluded_strata or set()
     for row in rows:
         if row["system_id"] != "S2" or row["route_id"] not in route_ids:
             continue
         if row["terminal_state"] == "invalid" or row.get("run_id") in excluded_run_ids:
+            continue
+        if excluded_strata and tuple(str(row[name]) for name in STRATUM) in excluded_strata:
             continue
         if row.get("measurement_version") != "3.0":
             raise ValueError("H1 requires measurement_version 3.0 for every valid S2 row")
@@ -150,16 +165,19 @@ def hierarchical_bootstrap(rows: list[dict], bin_count: int,
 
 
 def analyze(rows: list[dict], route_sets: dict, replicates: int = 10_000,
-            excluded_run_ids: set[str] | None = None) -> dict:
+            excluded_run_ids: set[str] | None = None,
+            integrity_strata: set[tuple[str, ...]] | None = None) -> dict:
     report = {"hypothesis": "H1", "measurement_version": "3.0", "sets": {}}
+    balanced = set(route_sets["balanced_replacement_set"]["test"])
     definitions = {
-        "balanced_replacement": set(route_sets["balanced_replacement_set"]["test"]),
-        "originally_eligible": set(
+        "balanced_replacement": (balanced, set()),
+        "originally_eligible": (set(
             route_sets["originally_eligible_sensitivity_set"]["test"]
-        ),
+        ), set()),
+        "execution_integrity_sensitivity": (balanced, integrity_strata or set()),
     }
-    for name, route_ids in definitions.items():
-        prepared = prepare(rows, route_ids, excluded_run_ids)
+    for name, (route_ids, dropped_strata) in definitions.items():
+        prepared = prepare(rows, route_ids, excluded_run_ids, dropped_strata)
         estimates = {
             str(bin_count): hierarchical_bootstrap(prepared, bin_count, replicates)
             for bin_count in (PRIMARY_BINS, *SENSITIVITY_BINS)
@@ -169,6 +187,7 @@ def analyze(rows: list[dict], route_sets: dict, replicates: int = 10_000,
             "valid_s2_rows": len(prepared),
             "pixels": sum(row["pixels"] for row in prepared),
             "routes": len({row["route_id"] for row in prepared}),
+            "matched_strata_dropped": len(dropped_strata),
             "estimates": estimates,
             "reliability_15_bins": reliability(prepared, PRIMARY_BINS),
             "success": (
@@ -202,6 +221,10 @@ def main(argv=None) -> int:
                         default=ROOT / "results/derived/route_analysis_sets_v1_1.json")
     parser.add_argument("--exclusions", type=pathlib.Path,
                         default=ROOT / "results/exclusions.log")
+    parser.add_argument(
+        "--execution-deviations", type=pathlib.Path,
+        default=ROOT / "manifests/confirmatory_execution_deviations_v2_2.json",
+    )
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--replicates", type=int, default=10_000)
     args = parser.parse_args(argv)
@@ -216,7 +239,12 @@ def main(argv=None) -> int:
     relevant_run_ids = {row.get("run_id") for row in rows}
     excluded_run_ids = set(declared) & relevant_run_ids
     route_sets = json.loads(args.route_sets.read_text())
-    report = analyze(rows, route_sets, args.replicates, excluded_run_ids)
+    integrity_strata = execution_integrity_strata(
+        args.execution_deviations, manifest_hash
+    )
+    report = analyze(
+        rows, route_sets, args.replicates, excluded_run_ids, integrity_strata
+    )
     report["manifest_sha256"] = manifest_hash
     report["source_rows"] = len(rows)
     report["declared_exclusions_applied"] = sorted(excluded_run_ids)
