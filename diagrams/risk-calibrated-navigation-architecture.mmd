@@ -1,0 +1,33 @@
+flowchart LR
+  subgraph S[Perception]
+    direction TB
+    RGB[RGB image] --> E[5-member pixel ensemble]
+    E --> P[Class probabilities]
+    E --> U[Mutual information]
+    P --> T[Temperature scaling]
+    U --> N[Validation-scaled uncertainty]
+    T --> R[Semantic hazard cost]
+    N --> R
+  end
+  subgraph F[Projection and fusion]
+    direction TB
+    D[Depth + camera intrinsics] --> G[Rolling risk grid]
+    TF[ROS 2 transforms] --> G
+    R --> G
+    G --> C[Nav2 global + local costmaps]
+    L[LiDAR occupancy] --> C
+  end
+  subgraph A[Action and evaluation]
+    direction TB
+    C --> Q[Shared planner + controller]
+    Q --> O[Success, collision, SPL]
+    GT[Simulator ground truth] -. evaluation only .-> O
+  end
+  classDef sensor fill:#E8F1F5,stroke:#147D92,color:#102A43;
+  classDef model fill:#E6F5F2,stroke:#2A9D8F,color:#102A43;
+  classDef nav fill:#FFF3DB,stroke:#E9A23B,color:#102A43;
+  classDef eval fill:#FCEBEC,stroke:#C94C4C,color:#102A43;
+  class RGB,D,TF,L sensor;
+  class E,P,U,T,R,N,G model;
+  class C,Q nav;
+  class O,GT eval;

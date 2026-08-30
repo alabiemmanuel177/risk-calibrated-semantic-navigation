@@ -3,6 +3,26 @@
 All changes that can affect reported results must be recorded here.
 Format: `## [version] - date` then Added / Changed / Frozen / Fixed.
 
+## [1.0.0-rc.1] - 2026-08-30
+
+### Added
+- Week 12 technical preprint, literature/novelty review, matched qualitative case studies,
+  full research disclosures, and publication-quality figure pipeline.
+- Exact 90-second captioned demonstration video with storyboard and narration script.
+- Responsive portfolio case study, structured external-review packet, and review issue
+  template.
+- Tiered source/core-evidence/bag-corpus release specification, deterministic local archive
+  builder, SHA-256 verification, and a fail-fast Week 12 claim/artifact guard.
+
+### Completed
+- G0-G7 experimental gates and clean-clone release reproduction: H1 and H3 supported; H2
+  and H4 unsupported. The local dissemination package is complete.
+
+### Pending external action
+- Public source/data/preprint upload and persistent identifiers require repository and
+  archival-host credentials. Independent supervisor/external review requires a named,
+  authorized reviewer. This release candidate must not be represented as published.
+
 ## [0.1.0] - 2026-08-24
 ### Added
 - Initial repository scaffold created from protocol version 1.0.

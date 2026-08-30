@@ -32,3 +32,4 @@ results/derived/*_uncommitted_pilot.json
 *.ckpt
 *.onnx
 .DS_Store
+release/artifacts/

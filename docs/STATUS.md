@@ -10,6 +10,23 @@ result coverage is exact, but execution-attempt exact once is false for those ke
 Read this with `docs/protocol.md` (the research plan) and the dated files in
 `docs/lab-notes/` (what actually happened, including every dead end).
 
+## Week 12 dissemination status
+
+| Deliverable | State |
+| --- | --- |
+| Technical report/preprint | COMPLETE LOCALLY: Markdown and 16-page PDF in `paper/`. |
+| Literature review and novelty | COMPLETE DRAFT: narrow benchmark/evaluation claim; final venue search still required. |
+| Figures and qualitative cases | COMPLETE: six publication assets plus editable architecture diagram and three matched cases. |
+| Repository and external dataset | LOCAL PACKAGE READY; NOT PUBLISHED: no git remote, invalid GitHub credential, and no archival data host/DOI. |
+| 90-second demonstration video | COMPLETE: exact 90.0-second captioned MP4 plus storyboard and narration. |
+| Portfolio case study | COMPLETE LOCALLY: responsive, accessible static site in `portfolio/`. |
+| Limitations, ethics, AI and reproducibility | COMPLETE in `paper/disclosures.md` and manuscript. |
+| External/supervisor review | PACKET READY; REVIEW PENDING: requires a named reviewer and authorization/contact route. |
+
+The study is complete as an experiment and locally complete as a dissemination package.
+Research 1 should be called **publication-ready, not published** until the two external
+items above are resolved. Run `make week12-verify` before and after any editorial revision.
+
 ---
 
 ## Where the study is

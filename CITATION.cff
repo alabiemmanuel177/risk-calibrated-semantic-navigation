@@ -5,10 +5,15 @@ type: software
 authors:
   - given-names: Emmanuel
     family-names: Alabi Olasubomi
-repository-code: https://github.com/REPLACE_ME/risk-calibrated-nav
 license: MIT
-version: 0.1.0
-date-released: 2026-08-24
+version: 1.0.0-rc.1
+date-released: 2026-08-30
+abstract: >-
+  A manifest-scoped ROS 2 and Gazebo benchmark evaluating whether calibrated semantic
+  probabilities and ensemble disagreement improve closed-loop Nav2 outcomes under
+  controlled distribution shift. The confirmatory study supports calibration improvement
+  and clean-SPL noninferiority, but not the preregistered collision-reduction or severity-
+  interaction hypotheses.
 keywords:
   - robotics
   - semantic navigation

@@ -7,6 +7,12 @@ more cautious precisely when perception becomes unreliable.
 Full protocol: [`docs/protocol.md`](docs/protocol.md). Read it before writing code.
 Long-running campaign recovery and operator controls: [`docs/operations.md`](docs/operations.md).
 
+The experimental gates are complete. The Week 12 publication package is available as a
+[technical preprint](paper/risk-calibrated-semantic-navigation.pdf),
+[portfolio case study](portfolio/index.html), [90-second demo](paper/video/risk_calibrated_nav_demo_90s.mp4),
+and [tiered release specification](release/README.md). Public upload and external review
+remain external actions; see [the publication checklist](release/RELEASE_CHECKLIST.md).
+
 ## Status
 
 | Gate | Description | State |
@@ -54,6 +60,8 @@ make campaign MANIFEST=manifests/pilot_v1_6.csv WORKERS=3 DOMAIN_BASE=60
 make validate                      # check logs for missing/duplicate runs
 make analyse                       # regenerate every table and figure
 make inventory                     # checksum the external release dataset
+make publication-assets            # publication figures and exact 90-second video
+make week12-verify                 # validate every local Week 12 deliverable
 ```
 
 ## System variants
@@ -117,6 +125,14 @@ python3 scripts/verify_release_reproduction.py \
 
 The verifier requires byte-identical H1-H4 JSON and key-result tables. Paths and file
 timestamps are not treated as evidence.
+
+## Publication claims
+
+The confirmatory interpretation is intentionally bounded: H1 calibration and H3 clean-SPL
+noninferiority are supported; H2 collision reduction and H4 severity interaction are
+unsupported. Better component calibration did **not** establish safer navigation. See the
+[literature and novelty review](paper/literature-review.md), [matched case studies](paper/case-studies.md),
+and [complete research disclosures](paper/disclosures.md).
 
 ## Layout
 

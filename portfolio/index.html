@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible ROS 2 study testing whether calibrated semantic uncertainty improves navigation safety under distribution shift.">
+  <title>Risk-Calibrated Navigation — Research Case Study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="hero">
+    <nav aria-label="Case study navigation">
+      <span class="wordmark">RCN / 2026</span>
+      <div><a href="#result">Result</a><a href="#method">Method</a><a href="#integrity">Integrity</a></div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">ROS 2 · Gazebo · Nav2 · Confirmatory evaluation</p>
+        <h1>Better calibrated.<br><em>Not demonstrably safer.</em></h1>
+        <p class="dek">A 6,840-episode study that connects pixel uncertainty to closed-loop robot outcomes—and reports the negative result without sanding off its edges.</p>
+        <div class="actions"><a class="button" href="../paper/risk-calibrated-semantic-navigation.pdf">Read the preprint</a><a class="text-link" href="../README.md">Reproduce the study →</a></div>
+      </div>
+      <aside class="scorecard" aria-label="Study summary">
+        <div><strong>6,840</strong><span>planned episodes</span></div>
+        <div><strong>17.70B</strong><span>evaluated pixels</span></div>
+        <div><strong>H1, H3</strong><span>supported</span></div>
+        <div><strong>H2, H4</strong><span>unsupported</span></div>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="thesis" id="result">
+      <p class="eyebrow">The finding</p>
+      <h2>Component reliability and system safety are different claims.</h2>
+      <p>Temperature scaling improved ECE by <strong>0.0636</strong>, and S3 preserved clean navigation efficiency with a <strong>0.991</strong> S3/S0 SPL ratio. But the standardized S3−S1 collision-risk difference was only <strong>−0.00079</strong>, with an interval spanning no difference.</p>
+      <img src="assets/fig4_hypotheses.png" alt="Four confirmatory estimates showing H1 and H3 supported and H2 and H4 unsupported">
+    </section>
+
+    <section id="method" class="split">
+      <div class="sticky"><p class="eyebrow">The system</p><h2>Uncertainty becomes cost, not a new controller.</h2></div>
+      <div>
+        <img src="assets/fig1_architecture.png" alt="Architecture from RGB-D perception and LiDAR through Nav2 to evaluation outcomes">
+        <p>Four variants share routes, maps, localization, planner, controller, speed limits, and stopping rules. Only semantic calibration and uncertainty use change. Simulator ground truth is evaluation-only.</p>
+        <dl><div><dt>S0</dt><dd>LiDAR-only Nav2</dd></div><div><dt>S1</dt><dd>Raw semantic confidence</dd></div><div><dt>S2</dt><dd>Temperature-scaled confidence</dd></div><div><dt>S3</dt><dd>Five-member calibrated ensemble + disagreement cost</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="dark">
+      <p class="eyebrow">Inside one frame</p>
+      <h2>Appearance → prediction → disagreement → planner-facing risk.</h2>
+      <img src="assets/fig2_qualitative.png" alt="RGB, semantic ground truth, model prediction, mutual information, and semantic risk">
+      <p>The model is deliberately modest: a diagonal-Gaussian pixel ensemble. It verifies the experimental plumbing but is not presented as a production segmentation network.</p>
+    </section>
+
+    <section class="cases">
+      <p class="eyebrow">Resisting cherry-picking</p>
+      <h2>One favorable case. One counterexample. One routine agreement.</h2>
+      <img src="assets/fig6_cases.png" alt="Three matched outcome cases comparing S0 through S3">
+      <p>Selected episodes explain mechanisms; they do not decide hypotheses. The paired confirmatory model does.</p>
+    </section>
+
+    <section id="integrity" class="split integrity">
+      <div class="sticky"><p class="eyebrow">Release integrity</p><h2>Designed so a clean clone cannot silently analyze the wrong campaign.</h2></div>
+      <div class="checks">
+        <article><span>01</span><h3>Frozen scope</h3><p>Manifest, hypotheses, exclusions, thresholds, and code hashes were fixed before protected execution.</p></article>
+        <article><span>02</span><h3>Outcome-blind recovery</h3><p>Failures remain immutable. Three reboot-related reexecutions are disclosed and removed in a matched sensitivity analysis.</p></article>
+        <article><span>03</span><h3>Exact reproduction</h3><p>249 tests passed; a clean clone regenerated hypothesis JSON and key tables byte-for-byte.</p></article>
+        <article><span>04</span><h3>Tiered data</h3><p>Compact summaries and logs support inference; the 1.01 TB MCAP corpus is an optional, separately inventoried artifact.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Emmanuel Alabi Olasubomi · 2026</p><p>Simulation evidence, not a physical-robot safety certification.</p></footer>
+</body>
+</html>
