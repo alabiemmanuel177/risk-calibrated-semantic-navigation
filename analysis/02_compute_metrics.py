@@ -90,6 +90,11 @@ def hierarchical_bootstrap_ci(
     return (float(np.nanpercentile(boots, 2.5)), float(np.nanpercentile(boots, 97.5)))
 
 
+def nonempty_csv_files(root: pathlib.Path) -> list[pathlib.Path]:
+    """Return parseable row candidates; zero-byte recovery artifacts are not rows."""
+    return sorted(path for path in root.rglob("*.csv") if path.stat().st_size > 0)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results/raw")
@@ -103,7 +108,7 @@ def main() -> int:
     )
     args = ap.parse_args()
 
-    files = sorted(pathlib.Path(args.results).rglob("*.csv"))
+    files = nonempty_csv_files(pathlib.Path(args.results))
     if not files:
         print(f"No results in {args.results}. Run a campaign first.", file=sys.stderr)
         return 1

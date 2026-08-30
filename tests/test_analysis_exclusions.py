@@ -56,3 +56,9 @@ def test_hierarchical_bootstrap_resamples_routes_before_episode_rows():
     # Two routes are sampled as clusters, so their means can only be 0, 0.5 or 1.
     assert set(np.unique(draws)) <= {0.0, 0.5, 1.0}
     assert {0.0, 0.5, 1.0} <= set(np.unique(draws))
+
+
+def test_metrics_loader_ignores_zero_byte_recovery_artifacts(tmp_path):
+    (tmp_path / "empty.csv").write_bytes(b"")
+    (tmp_path / "row.csv").write_text("run_id\nr1\n")
+    assert [path.name for path in metrics.nonempty_csv_files(tmp_path)] == ["row.csv"]
