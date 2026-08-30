@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://zenodo.org/api"
 STATE = ROOT / "release/.zenodo-deposition-state.json"
 METADATA = ROOT / "release/zenodo_metadata.json"
+DEFAULT_TOKEN_FILE = Path.home() / ".config/risk-calibrated-nav/zenodo-token"
 FILES = [
     (ROOT / "release/artifacts/risk-calibrated-nav-confirmatory-core-v1.tar.zst",
      "risk-calibrated-nav-confirmatory-core-v1.tar.zst"),
@@ -72,7 +73,15 @@ def main() -> None:
         return
 
     token = os.environ.get("ZENODO_ACCESS_TOKEN", "")
-    if not token: raise SystemExit("ZENODO_ACCESS_TOKEN is not set")
+    if not token and DEFAULT_TOKEN_FILE.is_file():
+        if DEFAULT_TOKEN_FILE.stat().st_mode & 0o077:
+            raise SystemExit(f"token file must not be group/world accessible: {DEFAULT_TOKEN_FILE}")
+        token = DEFAULT_TOKEN_FILE.read_text().strip()
+    if not token:
+        raise SystemExit(
+            "ZENODO_ACCESS_TOKEN is not set and secure token file is absent: "
+            f"{DEFAULT_TOKEN_FILE}"
+        )
     headers = {"Authorization": f"Bearer {token}"}
     json_headers = {**headers, "Content-Type": "application/json"}
 
