@@ -33,3 +33,4 @@ results/derived/*_uncommitted_pilot.json
 *.onnx
 .DS_Store
 release/artifacts/
+release/.zenodo-deposition-state.json

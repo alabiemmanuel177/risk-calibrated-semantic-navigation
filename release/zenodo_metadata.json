@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Risk-Calibrated Semantic Navigation Under Distribution Shift: Confirmatory Core Dataset",
+    "description": "<p>Confirmatory core evidence for a preregistered ROS 2/Gazebo study of calibrated semantic navigation under controlled distribution shift. The archive contains the frozen 6,840-row manifest, 6,840 immutable episode summaries, process logs, exclusion and recovery records, derived analysis artifacts, and exact dependency lock needed to regenerate the reported H1-H4 results.</p><p>Twenty prespecified infrastructure-invalid rows leave 6,820 analyzed episodes. H1 calibration and H3 clean-SPL noninferiority are supported; H2 collision reduction and H4 severity interaction are unsupported. Protocol v2.2 discloses three automatic reexecutions after non-durable pre-reboot writes, with a mandatory matched-stratum sensitivity that leaves all decisions unchanged.</p><p>This is simulation evidence and not a physical-robot safety certification. The optional 1.01 TB retained MCAP corpus is not part of this core deposit.</p>",
+    "creators": [
+      {
+        "name": "Alabi Olasubomi, Emmanuel"
+      }
+    ],
+    "publication_date": "2026-08-30",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "robotics",
+      "semantic navigation",
+      "uncertainty calibration",
+      "distribution shift",
+      "ROS 2",
+      "Gazebo",
+      "Nav2",
+      "reproducibility"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation",
+        "relation": "isSupplementTo"
+      }
+    ],
+    "notes": "The complete release inventory remains inside the archive at results/derived/confirmatory/release_data_inventory.json. Verify the archive against CORE_SHA256SUMS before extraction.",
+    "prereserve_doi": true
+  }
+}
