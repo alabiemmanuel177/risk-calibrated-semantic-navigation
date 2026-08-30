@@ -40,12 +40,14 @@ corpus; that corpus remains governed by the frozen inventory.
 
 ## Publishing boundary
 
-No remote is configured and the current GitHub credential is invalid. The local package
-can be completed and verified, but “published” must remain unchecked until a human:
+The source repository is published at
+<https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation>; local `main` and
+`origin/main` were verified at Week 12 content commit `da7a60f`. The `gh` API token remains
+invalid, so automated release/DOI creation is unavailable from this session. The remaining
+publication actions are to:
 
-- authenticates `gh` and adds the intended repository remote;
-- chooses an archival dataset host (Zenodo, OSF, institutional repository, or equivalent);
-- uploads the core dataset and optional bag corpus;
-- records persistent identifiers and exact checksums in `release/PUBLICATION_RECORD.md`.
+- choose an archival dataset host (Zenodo, OSF, institutional repository, or equivalent);
+- upload the core dataset and optional bag corpus;
+- record persistent identifiers and exact checksums in `release/PUBLICATION_RECORD.md`.
 
 Do not place a fabricated DOI or placeholder repository URL in the paper.

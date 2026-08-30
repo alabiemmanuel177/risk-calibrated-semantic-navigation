@@ -14,7 +14,8 @@
 - [x] Local source/core-evidence archives built and SHA-256 verified
 - [ ] Independent technical/supervisor review received and disposition logged
 - [ ] Final venue-format and citation audit
-- [ ] Git remote configured and source tag pushed
+- [x] Git remote configured and Week 12 source commit pushed
+- [ ] Final source tag/release created after external review
 - [ ] Core dataset uploaded and DOI/URL verified
 - [ ] Optional 1.01 TB bag corpus uploaded or declared unavailable
 - [ ] Preprint submitted and permanent URL recorded

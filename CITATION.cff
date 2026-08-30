@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: Emmanuel
     family-names: Alabi Olasubomi
+repository-code: https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation
 license: MIT
 version: 1.0.0-rc.1
 date-released: 2026-08-30

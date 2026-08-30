@@ -10,8 +10,10 @@ Long-running campaign recovery and operator controls: [`docs/operations.md`](doc
 The experimental gates are complete. The Week 12 publication package is available as a
 [technical preprint](paper/risk-calibrated-semantic-navigation.pdf),
 [portfolio case study](portfolio/index.html), [90-second demo](paper/video/risk_calibrated_nav_demo_90s.mp4),
-and [tiered release specification](release/README.md). Public upload and external review
-remain external actions; see [the publication checklist](release/RELEASE_CHECKLIST.md).
+and [tiered release specification](release/README.md). The source repository is published
+at [GitHub](https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation);
+external dataset deposit, preprint submission, and human review remain open. See the
+[publication checklist](release/RELEASE_CHECKLIST.md).
 
 ## Status
 
