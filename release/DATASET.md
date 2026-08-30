@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Study: Risk-Calibrated Semantic Navigation Under Distribution Shift
+- Study: Better Calibration Without Demonstrated Safety Gains: Risk-Calibrated Semantic Navigation Under Distribution Shift
 - Confirmatory manifest SHA-256: `6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5`
 - Planned rows: 6,840
 - Analyzed rows: 6,820

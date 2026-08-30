@@ -1,4 +1,4 @@
-# Risk-Calibrated Semantic Navigation Under Distribution Shift
+# Better Calibration Without Demonstrated Safety Gains: Risk-Calibrated Semantic Navigation Under Distribution Shift
 
 A robot should not treat every semantic prediction as equally trustworthy. This study
 converts calibrated perception uncertainty into navigation cost so the planner becomes

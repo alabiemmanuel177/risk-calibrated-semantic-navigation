@@ -51,6 +51,16 @@ def main() -> None:
     if EXPECTED_TITLE not in text: problems.append("manuscript does not use the approved non-equivalence title")
     scope_terms = ["simulation-only", "three protected Gazebo maps", "diagonal-Gaussian pixel classifier"]
     readme = (ROOT / "README.md").read_text()
+    if readme.splitlines()[0] != f"# {EXPECTED_TITLE}":
+        problems.append("README H1 does not exactly match the approved study title")
+    citation = (ROOT / "CITATION.cff").read_text()
+    if f'title: "{EXPECTED_TITLE}"' not in citation:
+        problems.append("CITATION.cff does not exactly match the approved study title")
+    if "version: 1.0.0-rc.1" in citation or "date-released: 2026-08-30" in citation:
+        problems.append("CITATION.cff incorrectly presents post-RC main as v1.0.0-rc.1")
+    portfolio = (ROOT / "portfolio/index.html").read_text()
+    if f"<title>{EXPECTED_TITLE}</title>" not in portfolio:
+        problems.append("portfolio document title does not exactly match the approved study title")
     for term in scope_terms:
         if term.lower() not in readme.lower(): problems.append(f"README omits scope qualification: {term}")
     for path in ["README.md", "paper/manuscript.md", "release/PUBLICATION_RECORD.md"]:

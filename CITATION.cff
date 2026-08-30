@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: Risk-Calibrated Semantic Navigation Under Distribution Shift
+title: "Better Calibration Without Demonstrated Safety Gains: Risk-Calibrated Semantic Navigation Under Distribution Shift"
 message: If you use this software or benchmark, please cite it.
 type: software
 authors:
@@ -11,8 +11,8 @@ identifiers:
     value: 10.5281/zenodo.22181941
     description: Confirmatory core dataset
 license: MIT
-version: 1.0.0-rc.1
-date-released: 2026-08-30
+# Version and date are intentionally omitted on post-RC main. Add them when the
+# final source tag is created after external review.
 abstract: >-
   A manifest-scoped ROS 2 and Gazebo benchmark evaluating whether calibrated semantic
   probabilities and ensemble disagreement improve closed-loop Nav2 outcomes under

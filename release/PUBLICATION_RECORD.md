@@ -4,7 +4,8 @@ Status: **SOURCE AND CORE DATASET PUBLISHED; PREPRINT SUBMISSION PENDING**
 
 | Item | Value |
 | --- | --- |
-| Source tag | To be created after final review |
+| Final source tag | To be created after final review |
+| Historical release-candidate snapshot | `v1.0.0-rc.1` at commit `581ecc2ac9c0`; immutable and superseded by post-RC work on `main` |
 | Repository URL | `https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation` |
 | Published Week 12 content commit | `da7a60f` |
 | Source archive SHA-256 | To be recorded at publication |
@@ -17,3 +18,9 @@ Status: **SOURCE AND CORE DATASET PUBLISHED; PREPRINT SUBMISSION PENDING**
 | Release date | To be recorded at publication |
 
 Every placeholder must be replaced or explicitly marked unavailable before public release.
+
+The release-candidate tag is intentionally not moved. Its stable tree predates the dataset
+DOI, recovery-portability correction, title alignment, and later integration work. Links
+pinned to it therefore reproduce that historical snapshot, not the current publication
+package. After external review, create a new final tag from the reviewed `main` commit and
+restore matching `version` and `date-released` fields in `CITATION.cff`.

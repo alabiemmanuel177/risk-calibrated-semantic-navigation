@@ -47,6 +47,11 @@ confirmatory core dataset is published at <https://doi.org/10.5281/zenodo.221819
 published archive SHA-256 is
 `59c7205afb5b4919b711a7d30e8a08dadb5983271bf7e61a966490199efea6e0`.
 
+`v1.0.0-rc.1` is an immutable historical release-candidate snapshot. Post-RC `main`
+contains the DOI, recovery-portability correction, approved title, and subsequent
+integration work; stable links pinned to the RC do not contain those changes. Do not move
+or overwrite the tag. The reviewed final source release must use a new tag.
+
 The remaining publication actions are to:
 
 - complete external review and the final venue-format/citation audit;
