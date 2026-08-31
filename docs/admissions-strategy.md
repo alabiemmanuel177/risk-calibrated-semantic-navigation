@@ -11,32 +11,32 @@
 
 ### Dream programmes
 
-**Carnegie Mellon MS Robotics** — The strongest research-oriented option on the list. The robotics flagship must be complete before the **9 December 2026** deadline because CMU does not accept application updates afterward.
+**Carnegie Mellon MS Robotics:** The strongest research-oriented option on the list. The robotics flagship must be complete before the **9 December 2026** deadline because CMU does not accept application updates afterward.
 <https://www.ri.cmu.edu/education/academic-programs/master-of-science-robotics/>
 
-**University of Pennsylvania Robotics MSE** — Excellent fit for perception, planning, control, autonomous systems and robot learning through the GRASP Laboratory. A Software Engineering degree meets the named subject prerequisites. The previous cycle used 1 November for early applications and 1 February for regular applications; Fall 2027 dates still need confirmation.
+**University of Pennsylvania Robotics MSE:** Excellent fit for perception, planning, control, autonomous systems and robot learning through the GRASP Laboratory. A Software Engineering degree meets the named subject prerequisites. The previous cycle used 1 November for early applications and 1 February for regular applications; Fall 2027 dates still need confirmation.
 
-**University of Michigan MS Robotics** — Strong research access through directed study and optional advanced research. Michigan weighs academic performance, research, recommendations and the academic statement. Fall 2025 incoming MS average GPA was 3.81/4.0, so this is a serious reach. Master's deadline **15 January**.
+**University of Michigan MS Robotics:** Strong research access through directed study and optional advanced research. Michigan weighs academic performance, research, recommendations and the academic statement. Fall 2025 incoming MS average GPA was 3.81/4.0, so this is a serious reach. Master's deadline **15 January**.
 
 ### Strong reaches
 
-**Georgia Tech MS Robotics** — Possibly the best US balance between reputation, practical robotics and an engineering profile. Includes AI, controls, perception, an internship and a six-credit capstone. General minimum GPA 3.3.
+**Georgia Tech MS Robotics:** Possibly the best US balance between reputation, practical robotics and an engineering profile. Includes AI, controls, perception, an internship and a six-credit capstone. General minimum GPA 3.3.
 
-**Northwestern MS Robotics** — Extremely hands-on and well suited to an applicant with substantial systems experience. Main concern is a cohort of only 15 to 20 students. Requires three recommendations; **1 February** recommended deadline.
+**Northwestern MS Robotics:** Extremely hands-on and well suited to an applicant with substantial systems experience. Main concern is a cohort of only 15 to 20 students. Requires three recommendations; **1 February** recommended deadline.
 
-**Johns Hopkins MSE Robotics** — Strong robotics, computer vision, medical robotics, autonomy and perception environment. Published Fall deadline **15 January**.
+**Johns Hopkins MSE Robotics:** Strong robotics, computer vision, medical robotics, autonomy and perception environment. Published Fall deadline **15 January**.
 
 ### Competitive targets
 
-**Northeastern MS Robotics** — Strong for professional outcomes, research exposure and co-op experience. Combines algorithms, sensing, control and mechanisms, with access to the Institute for Experiential Robotics.
+**Northeastern MS Robotics:** Strong for professional outcomes, research exposure and co-op experience. Combines algorithms, sensing, control and mechanisms, with access to the Institute for Experiential Robotics.
 
-**WPI MS Robotics Engineering** — Respected specialist robotics school with project and thesis options. Published preparation expectations include calculus, differential equations, linear algebra, CS, mechanical engineering and electrical engineering, so mathematical remediation remains important.
+**WPI MS Robotics Engineering:** Respected specialist robotics school with project and thesis options. Published preparation expectations include calculus, differential equations, linear algebra, CS, mechanical engineering and electrical engineering, so mathematical remediation remains important.
 
 ### Optional professional target
 
-**University of Maryland MEng Robotics** — Good industry-oriented pathway covering modelling, control, perception, planning, robot learning and autonomous systems. Less research-oriented than CMU MSR or Michigan.
+**University of Maryland MEng Robotics:** Good industry-oriented pathway covering modelling, control, perception, planning, robot learning and autonomous systems. Less research-oriented than CMU MSR or Michigan.
 
-**Stanford MSCS** — Optional lottery application only, not part of the core list. It is not a dedicated robotics master's and would consume effort better invested in Penn, Michigan or Georgia Tech.
+**Stanford MSCS:** Optional lottery application only, not part of the core list. It is not a dedicated robotics master's and would consume effort better invested in Penn, Michigan or Georgia Tech.
 
 ---
 
@@ -88,7 +88,7 @@ One coherent research programme with three connected studies and one optional ex
 
 No set of projects guarantees CMU, Oxford or Cambridge admission. But publication-quality execution, strong academic references and visible mathematical depth make the applicant credible rather than aspirational.
 
-### Research 1 — Risk-Calibrated Semantic Navigation Under Distribution Shift *(flagship)*
+### Research 1: Risk-Calibrated Semantic Navigation Under Distribution Shift *(flagship)*
 
 **Question:** Can a mobile robot use calibrated perception uncertainty to navigate more safely when encountering environments different from its training environment?
 
@@ -100,7 +100,7 @@ Estimated first paper: **10 to 12 weeks.**
 
 ---
 
-### Research 2 — Learning to Predict Robotics Failures Before They Happen
+### Research 2: Learning to Predict Robotics Failures Before They Happen
 
 Reuses the robot, environments and logs from Research 1.
 
@@ -124,7 +124,7 @@ Estimated paper: **8 to 10 additional weeks**, with Research 1 supplying most of
 
 ---
 
-### Research 3 — Language as an Uncertain Sensor for Robot Navigation
+### Research 3: Language as an Uncertain Sensor for Robot Navigation
 
 Provides an embodied-AI and foundation-model angle without becoming a superficial "LLM controls a robot" project.
 
@@ -148,13 +148,13 @@ input or Research 1 extension, not unfinished Research 1 work.
 
 **Measure:** instruction completion rate; navigation success; hallucination-induced failure rate; calibration of language confidence; distance travelled; recovery from contradictory instructions; generalisation to unseen layouts and phrasing.
 
-The contribution must be a new benchmark, calibration method or uncertainty-aware planner — not simply calling an existing model.
+The contribution must be a new benchmark, calibration method or uncertainty-aware planner, not simply calling an existing model.
 
 Estimated paper: **10 to 14 weeks.**
 
 ---
 
-### Research 4 — Continual Adaptation Without Catastrophic Forgetting *(stretch)*
+### Research 4: Continual Adaptation Without Catastrophic Forgetting *(stretch)*
 
 Preferably with a low-cost physical robot.
 

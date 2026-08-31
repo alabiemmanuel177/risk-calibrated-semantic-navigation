@@ -13,6 +13,13 @@ EXPECTED_TITLE = (
     "Risk-Calibrated Semantic Navigation Under Distribution Shift"
 )
 DATASET_DOI = "10.5281/zenodo.22181941"
+# Preserve punctuation in frozen protocol evidence and append-only lab notes.
+EM_DASH_EXEMPT = {
+    "docs/protocol.md",
+    "docs/preregistration.md",
+    "docs/release_amendment_v2_1.md",
+    "docs/release_amendment_v2_2.md",
+}
 
 REQUIRED = [
     "paper/manuscript.md", "paper/literature-review.md", "paper/disclosures.md",
@@ -42,6 +49,15 @@ def main() -> None:
     if video.exists():
         probe = subprocess.run(["gst-discoverer-1.0", str(video)], text=True, capture_output=True)
         if probe.returncode or "0:01:30." not in probe.stdout: problems.append("demo video is not 90 seconds")
+    manuscript_pdf = ROOT / "paper/risk-calibrated-semantic-navigation.pdf"
+    if manuscript_pdf.exists():
+        extract = subprocess.run(
+            ["pdftotext", str(manuscript_pdf), "-"], text=True, capture_output=True
+        )
+        if extract.returncode:
+            problems.append("manuscript PDF text extraction failed")
+        elif chr(0x2014) in extract.stdout:
+            problems.append("manuscript PDF contains an em dash")
     text = (ROOT / "paper/manuscript.md").read_text()
     for phrase in [
         "H2 were supported", "H4 were supported", "establishes safer",
@@ -65,6 +81,19 @@ def main() -> None:
         if term.lower() not in readme.lower(): problems.append(f"README omits scope qualification: {term}")
     for path in ["README.md", "paper/manuscript.md", "release/PUBLICATION_RECORD.md"]:
         if DATASET_DOI not in (ROOT / path).read_text(): problems.append(f"{path} omits the dataset DOI")
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")
+    for raw_path in tracked:
+        if not raw_path:
+            continue
+        path = raw_path.decode()
+        if path in EM_DASH_EXEMPT or path.startswith("docs/lab-notes/"):
+            continue
+        try:
+            content = (ROOT / path).read_text()
+        except (UnicodeDecodeError, IsADirectoryError):
+            continue
+        if chr(0x2014) in content:
+            problems.append(f"current text contains an em dash: {path}")
     bridge = (ROOT / "docs/landmark-perception-bridge.md").read_text()
     for term in ["semantic-observation/v1", "entity_id", "region_id", "not a missing Research 1 deliverable"]:
         if term.lower() not in bridge.lower(): problems.append(f"landmark bridge omits boundary term: {term}")

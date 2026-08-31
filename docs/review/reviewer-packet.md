@@ -37,7 +37,7 @@ than deleting the original review.
 
 ## Invitation draft
 
-Subject: Request for technical review — calibrated uncertainty and navigation safety
+Subject: Request for technical review: calibrated uncertainty and navigation safety
 
 > I have completed a preregistered ROS 2/Gazebo study testing whether calibrated semantic
 > uncertainty improves closed-loop navigation under distribution shift. The main result is

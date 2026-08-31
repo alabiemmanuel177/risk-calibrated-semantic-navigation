@@ -6,14 +6,14 @@ silently omit failed or invalid runs.
 
 ## Release units
 
-1. **Source release** — repository files at the tagged commit, excluding generated build
+1. **Source release:** repository files at the tagged commit, excluding generated build
    trees and all external results.
-2. **Core evidence dataset** — 6,840 immutable episode summaries, exclusion ledger,
+2. **Core evidence dataset:** 6,840 immutable episode summaries, exclusion ledger,
    scheduling journal, process logs, frozen manifest, derived tables/figures, and the
    machine-readable inventory. This is sufficient to regenerate reported inference.
-3. **Retained-bag corpus** — approximately 1.01 TB of MCAP files. Publish as a separately
+3. **Retained-bag corpus:** approximately 1.01 TB of MCAP files. Publish as a separately
    versioned, checksum-addressed optional artifact because most reproducers do not need it.
-4. **G3 perception sample** — paired Gazebo RGB/depth/semantic scenes and model checkpoint,
+4. **G3 perception sample:** paired Gazebo RGB/depth/semantic scenes and model checkpoint,
    labeled as component evidence rather than a naturalistic benchmark.
 
 ## Local verification

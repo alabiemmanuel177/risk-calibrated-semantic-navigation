@@ -4,4 +4,4 @@ No review received yet.
 
 | ID | Reviewer comment | Severity | Response | Artifact changed | Status |
 | --- | --- | --- | --- | --- | --- |
-| — | Awaiting an authorized named reviewer | — | — | — | open |
+| Not assigned | Awaiting an authorized named reviewer | Not assigned | Not assigned | Not assigned | open |

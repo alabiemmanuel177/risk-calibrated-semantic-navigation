@@ -33,8 +33,8 @@ unreliable. A natural design is to calibrate class probabilities, estimate disag
 and convert both into cost. The difficult question is empirical: does this improve
 closed-loop outcomes when the test environment shifts?
 
-The literature gives strong component methods—temperature scaling [1], predictive
-ensembles [2], and semantic or learned traversability costs [5–8]—but component quality and
+The literature gives strong component methods, including temperature scaling [1], predictive
+ensembles [2], and semantic or learned traversability costs [5–8], but component quality and
 robot safety are different endpoints. Under dataset shift, uncertainty estimates can
 degrade precisely when they matter most [3]. In navigation, shared planning constraints,
 LiDAR geometry, ceiling effects, and catastrophic scenario difficulty can suppress or
@@ -83,7 +83,7 @@ merge them with a conventional 2D costmap for real-world navigation. These works
 a broad line of semantic and risk-aware navigation. Direct numerical comparison is
 inappropriate because sensors, environments, learning models, controllers, and outcome
 definitions differ. We instead use a within-stack ablation and contribute the frozen paired
-component-to-outcome evaluation—not the concept of semantic costmap fusion.
+component-to-outcome evaluation, not the concept of semantic costmap fusion.
 
 # 3. Methods
 
@@ -119,8 +119,8 @@ and clipped to [0,1].
 ## 3.3 Experimental design
 
 The protected confirmatory manifest contains three test maps with six eligible routes each.
-For every system, routes are crossed with clean conditions and six shift families—camera,
-lighting, texture, dynamic, layout, and novelty—at three severities, using five seeds:
+For every system, routes are crossed with clean conditions and six shift families (camera,
+lighting, texture, dynamic, layout, and novelty) at three severities, using five seeds:
 18 routes × (1 + 6×3 conditions) × 5 seeds × 4 systems = 6,840 episodes.
 
 Route eligibility used clean S0 only. A precommitted amendment allowed one deterministic
@@ -249,7 +249,7 @@ In 6,820 analyzed closed-loop episodes, calibrated semantic probabilities improv
 pixel-level ECE and NLL and preserved clean Nav2 efficiency, but did not establish the
 preregistered collision reduction or an increasing advantage with shift severity. The main
 contribution is a reproducible way to test whether better component uncertainty becomes
-better robot behavior—and evidence that, in this system, it did not.
+better robot behavior, alongside evidence that, in this system, it did not.
 
 # References
 

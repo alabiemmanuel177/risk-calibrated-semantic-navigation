@@ -37,4 +37,4 @@ Across the full campaign, raw S3 collision frequency was slightly lower than S0-
 the prespecified standardized S3-S1 risk difference was only -0.00079 with a 95% interval
 from -0.01006 to 0.00948. Case A is therefore a possible mechanism illustration, not
 evidence that H2 passed. Case B is not proof of harm. The balanced, originally eligible,
-and execution-integrity analyses—not selected episodes—govern the claims.
+and execution-integrity analyses, rather than selected episodes, govern the claims.
