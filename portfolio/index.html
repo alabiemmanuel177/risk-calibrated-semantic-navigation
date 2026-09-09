@@ -46,8 +46,9 @@
       <h2>The penalty changed behavior without demonstrating a safety benefit.</h2>
       <p>A separate 2,592-episode study on 48 new maps held the calibrated five-member ensemble fixed. Disagreement produced <strong>194/864 collisions</strong> versus <strong>179/864 without the penalty</strong>: a paired map difference of +1.736 percentage points (95% working interval +0.002 to +3.470). The frozen five-point benefit criterion was not met.</p>
       <img src="../paper/figures/fig7_followup_publication.png" alt="Collision rates on 48 new maps and paired map differences for disagreement, no-penalty and generic-cost ensemble arms">
-      <p>Final costs, speeds and trajectories changed. The result does not support explaining the negative finding as an inactive penalty. All recordings were valid; collisions, planner failures, false arrivals and timeouts remain in the analysis. Independent model fits also converged, while prior sensitivity and limited simulated interval coverage remain. These additions are local and unpublished pending human review.</p>
-      <p>Reviewer-requested sensitivities give a map sign-flip p-value of 0.0667 and a map-bootstrap collision interval of [+0.116, +3.472] percentage points. Other failures preserve the descriptive arm ordering, with an interval crossing zero. The differing inferential checks reinforce restraint about general harm. A response to the supplied Minor Revision review is prepared; reassessment is pending.</p>
+      <p>Final costs, speeds and trajectories changed. The result does not support explaining the negative finding as an inactive penalty. All recordings were valid; collisions, planner failures, false arrivals and timeouts remain in the analysis. Independent model fits also converged, while prior sensitivity and limited simulated interval coverage remain. The manuscript, source and compact review evidence are available in the GitHub repository.</p>
+      <p>Reviewer-requested sensitivities give a map sign-flip p-value of 0.0667 and a map-bootstrap collision interval of [+0.116, +3.472] percentage points. Other failures preserve the descriptive arm ordering, with an interval crossing zero. The differing inferential checks reinforce restraint about general harm. The supplied second-round anonymous review recommends Accept and considers the first-round concerns resolved. This recommendation is distinct from journal editorial acceptance.</p>
+    <p><a href="../release/human-review-2026-09-09.zip">Download the complete review package</a> · <a href="../docs/review/review-disposition.md">Read the review disposition</a></p>
     </section>
 
     <section id="method" class="split">
@@ -78,7 +79,7 @@
       <div class="checks">
         <article><span>01</span><h3>Frozen scope</h3><p>Manifest, hypotheses, exclusions, thresholds, and code hashes were fixed before protected execution.</p></article>
         <article><span>02</span><h3>Outcome-blind recovery</h3><p>Failures remain immutable. Three reboot-related reexecutions are disclosed and removed in a matched sensitivity analysis.</p></article>
-        <article><span>03</span><h3>Exact reproduction</h3><p>283 tests pass for the local revision; the original clean-clone check regenerated archived hypothesis JSON and key tables byte-for-byte.</p></article>
+        <article><span>03</span><h3>Exact reproduction</h3><p>283 tests pass for the research revision; the original clean-clone check regenerated archived hypothesis JSON and key tables byte-for-byte.</p></article>
         <article><span>04</span><h3>Tiered data</h3><p>Compact summaries and logs support inference; the 1.01 TB MCAP corpus is an optional, separately inventoried artifact.</p></article>
       </div>
     </section>

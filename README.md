@@ -182,8 +182,8 @@ the penalty: +1.736 percentage points (95% working interval +0.002 to +3.470), f
 the frozen benefit criterion. Costs and behavior changed without demonstrated safety
 benefit. See [the completed supplement](paper/limitations-resolution.md) and
 [the evidence and reproduction map](docs/review/limitations-resolution-completion.md).
-Use `requirements-followup.txt` for the isolated analysis environment. Human reviewer
-work remains the next stage. This source revision includes the paper and compact
+Use `requirements-followup.txt` for the isolated analysis environment. The supplied second-round anonymous review recommends Accept;
+its disposition is recorded in `docs/review/review-disposition.md`. This source revision includes the paper and compact
 follow-up evidence; the full new raw-data archive has not been externally deposited.
 
 This local revision has not updated the existing external dataset or release archives.

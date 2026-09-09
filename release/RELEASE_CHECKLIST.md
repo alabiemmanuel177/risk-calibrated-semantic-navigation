@@ -12,7 +12,8 @@
 - [x] Portfolio case study
 - [x] Tiered external dataset specification
 - [x] Local source/core-evidence archives built and SHA-256 verified
-- [ ] Independent technical/supervisor review received and disposition logged
+- [x] Supplied anonymous reviews and disposition logged; second round recommends Accept
+- [ ] Reviewer identity/independence or venue provenance independently verified
 - [ ] Final venue-format and citation audit
 - [x] Git remote configured and Week 12 source commit pushed
 - [ ] Final source tag/release created after external review
@@ -21,3 +22,15 @@
 - [ ] Preprint submitted and permanent URL recorded
 
 Unchecked external actions must not be represented as complete.
+
+## Personal website handoff
+
+The author will publish the preprint on their personal website. The GitHub source
+includes `paper/risk-calibrated-semantic-navigation.pdf`, `portfolio/` (HTML, CSS and
+figures), `paper/video/risk_calibrated_nav_demo_90s.mp4`, and the complete compact
+review packet at `release/human-review-2026-09-09.zip`. Keep repository-relative paths
+when copying the portfolio, or update its links to the PDF, figures, README and review
+materials. Website deployment and its final URL are handled by the author.
+
+Large raw recordings and posterior draws remain separately archived as documented
+in `release/human-review/README.md`; they are not included in GitHub or the ZIP.
