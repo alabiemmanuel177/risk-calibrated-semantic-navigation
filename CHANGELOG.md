@@ -1,3 +1,13 @@
+## Reviewer-response revision - 2026-09-09
+
+- Preserve the supplied anonymous Minor Revision review and add a point-by-point response.
+- Add exact paired map/scenario sensitivities and an exact empirical map bootstrap,
+  separately from the unchanged frozen primary result.
+- Add aggregate terminal failures, stack-specific NavFn/MPPI interpretation, explicit
+  quasi-complete separation and bounded simulation-coverage/generalization statements.
+- Pin the small NumPy/SciPy review environment and include reproducible checks in the packet.
+- Reassessment remains pending; implementation does not imply reviewer acceptance.
+
 ## Human-review preparation - 2026-09-09
 
 - Prepare a review guide, blank feedback form, unsent invitation and portable ZIP.

@@ -1,7 +1,7 @@
 ---
 title: "Better Calibration Without Demonstrated Safety Gains: Risk-Calibrated Semantic Navigation Under Distribution Shift"
 author: "Emmanuel Alabi Olasubomi"
-date: "9 September 2026, completed follow-up revision"
+date: "9 September 2026, reviewer-response revision"
 ---
 
 # Abstract
@@ -15,20 +15,21 @@ LiDAR-only Nav2 (S0), uncalibrated semantic risk (S1), temperature-scaled semant
 The preregistered confirmatory manifest contains 6,840 paired simulation episodes across
 three protected test maps, 18 routes, 19 conditions, and five seeds. Twenty prespecified
 infrastructure-invalid rows leave 6,820 analyzed episodes. Calibration improved: raw-minus-
-calibrated ECE was 0.0636 (95% bootstrap interval 0.0608–0.0661), and raw-minus-calibrated
-NLL was 0.846 (0.752–0.966). The ratio of median clean SPL, S3/S0, was
-0.991 (0.982–1.003), exceeding the 0.90 noninferiority margin. The original secondary
+calibrated ECE was 0.0636 (95% bootstrap interval [+0.0608, +0.0661]), and raw-minus-calibrated
+NLL was 0.846 [+0.752, +0.966]. The ratio of median clean SPL, S3/S0, was
+0.991 [0.982, 1.003], exceeding the 0.90 noninferiority margin. The original secondary
 FDR claim is withdrawn because its inputs were not validated p-values. However,
-the original variational estimate of the standardized shifted S3−S1 collision-risk difference was −0.00079 (−0.0101–0.00948),
+the original variational estimate of the standardized shifted S3−S1 collision-risk difference was −0.00079 [-0.0101, +0.00948],
 far from the preregistered five-point improvement, and the S3−S2 severity slope was
-+0.00332 (−0.00677–0.0139). H1 was supported and H3 met its unadjusted interval criterion;
++0.00332 [-0.00677, +0.0139]. H1 was supported and H3 met its unadjusted interval criterion;
 H2 and H4 were unsupported. A post-hoc full-posterior fit widened the H2 interval to
-approximately −0.0235 to 0.0256 without supporting a safety benefit. All 834 collisions occurred in novelty conditions, with
+approximately [-0.0235, +0.0256] without supporting a safety benefit. All 834 collisions occurred in novelty conditions, with
 none in the other five shifted families. A separately frozen follow-up on 48 new maps
 completed 2,592 episodes with the same calibrated ensemble and controlled uncertainty
 penalty. Disagreement produced 194/864 collisions versus 179/864 without the penalty:
-an equal-map difference of +1.736 percentage points (95% working interval +0.002 to
-+3.470), failing the prospective benefit criterion. Costs and behavior changed, but
+an equal-map difference of +1.736 percentage points (95% working interval [+0.002, +3.470]), failing the prospective benefit criterion. A post-review map sign-flip
+sensitivity gives p=0.0667, reinforcing restraint about the near-zero boundary.
+Costs and behavior changed, but
 those changes did not establish improved safety. The result
 demonstrates a component-to-system gap: substantially better calibration did not establish
 safer navigation. We release the protocol, manifest-scoped analysis, integrity audit,
@@ -186,7 +187,7 @@ collisions, 129 planner failures, 121 false arrivals, and 25 timeouts.
 ## 4.1 Calibration improved (H1 supported)
 
 Across 17,702,246,400 S2 pixels, raw-minus-calibrated ECE was 0.06356 with a 95% bootstrap
-interval of 0.06082–0.06612. Raw-minus-calibrated NLL was 0.84594 (0.75155–0.96596).
+interval of [+0.06082, +0.06612]. Raw-minus-calibrated NLL was 0.84594 [+0.75155, +0.96596].
 Both exceeded their frozen improvement floors. Absolute pooled 15-bin ECE remained high:
 approximately 0.269 raw and 0.206 calibrated. The result is relative improvement, not good
 absolute calibration.
@@ -196,7 +197,7 @@ absolute calibration.
 ## 4.2 No preregistered collision benefit (H2 unsupported)
 
 Under the original variational approximation, standardized shifted risk was approximately 0.1467 for S1 and 0.1460 for S3. Their
-difference was −0.00079 with a 95% interval from −0.01006 to 0.00948. The upper bound was
+difference was −0.00079 with a 95% credible interval [-0.01006, +0.00948]. The upper bound was
 not below zero, and the center was far from the minimum practically important reduction of
 −0.05. H2 therefore failed. These are approximate posterior intervals; section 4.7
 reports wider full-posterior uncertainty.
@@ -204,7 +205,7 @@ reports wider full-posterior uncertainty.
 ## 4.3 Clean median efficiency met the unadjusted H3 interval criterion
 
 Across 84 complete pairs from 90 planned clean cells, the ratio of median SPL,
-median(S3)/median(S0), was 0.99063 with a bootstrap interval of 0.98233–1.00340.
+median(S3)/median(S0), was 0.99063 with a bootstrap interval of [0.98233, 1.00340].
 The interval remained above the 0.90 noninferiority margin. This is an unadjusted
 interval result; the previously reported BH-adjusted value is withdrawn as a p-value.
 The result concerns median path efficiency, not unchanged duration, success probability,
@@ -212,8 +213,8 @@ or tail performance. The median of individual paired ratios is a different estim
 
 ## 4.4 No increasing S3 advantage with severity (H4 unsupported)
 
-The S3−S2 collision-risk slope was +0.00332 per severity level, with interval
-−0.00677–0.01388. This was neither credibly below zero nor centered in the predicted
+The S3−S2 collision-risk slope was +0.00332 per severity level, with credible interval
+[-0.00677, +0.01388]. This was neither credibly below zero nor centered in the predicted
 direction. H4 failed. The GEE sensitivity produced non-finite estimates and is treated as
 non-estimable rather than supportive evidence.
 
@@ -245,7 +246,7 @@ collide while S1 and S2 succeed, and a routine camera-shift cell has all systems
 
 A separately labeled supplement reproduces the original estimates and tests prior
 sensitivity. Fixed-effect prior SDs 1, 2, and 4 produce H2 intervals of approximately
-(-0.0221, 0.0231), (-0.0101, 0.0095), and (-0.0081, 0.0070); none supports H2. The
+[-0.0221, +0.0231], [-0.0101, +0.0095], and [-0.0081, +0.0070]; none supports H2. The
 Laplace alternative failed its covariance check. Conditional replicated counts showed
 no group outside its 95% interval, but this does not establish posterior accuracy.
 In 50 pilot-based simulations at a true five-point reduction, the actual H2 rule passed
@@ -263,7 +264,7 @@ reproduction commands.
 ## 4.7 Full-posterior and prospective clock validation
 
 A further post-hoc check fit the same collision model with four-chain NUTS. Under
-the original priors, the H2 95% interval widened to approximately (-0.0235, 0.0256),
+the original priors, the H2 95% credible interval widened to approximately [-0.0235, +0.0256],
 with median 0.0006; H4 also crossed zero. Rank R-hat was below 1.003, minimum
 bulk and tail ESS exceeded 2,500, and there were no divergences. A tighter
 fixed-effect prior passed the same diagnostics with a similar interval. The broader
@@ -283,7 +284,7 @@ retained failed attempts, numerical checks and reproduction details.
 
 ## 4.8 Independent estimation and simulation coverage
 
-An independent Pólya–Gamma sampler subsequently resolved the computational failures
+An independent Pólya–Gamma sampler subsequently resolved the sampling-convergence failures
 without changing the likelihood, priors or standardized estimands. All three original-data
 prior settings and all ten simulated datasets passed the unchanged rank R-hat (<1.01)
 and bulk/tail ESS (at least 400) checks. Four chains retained 32,000 draws each, except
@@ -291,17 +292,28 @@ the original-data SD-4 fit, which required 128,000. Earlier failed attempts rema
 The original-prior coefficient and log-SD means agreed with converged NUTS within
 2.19 combined Monte Carlo standard errors across all 40 coordinates.
 
-For fixed-effect prior SDs 1, 2 and 4, the H2 95% intervals were respectively
-(-0.0250, 0.0261), (-0.0235, 0.0257) and (-0.00985, 0.01045). All include zero;
+For fixed-effect prior SDs 1, 2 and 4, the H2 95% credible intervals were respectively
+[-0.0250, +0.0261], [-0.0235, +0.0257] and [-0.00985, +0.01045]. All include zero;
 the wider fixed-effect prior changes random-effect variance allocation and narrows
 the marginal interval. Computational convergence therefore does not remove prior
 sensitivity. Conditional predictive checks contained all 45 observed group counts
 at every prior setting, but these in-sample checks do not validate generalization.
 
+The five zero-collision families create quasi-complete separation in a conventional
+family-indicator logistic representation: they contain only non-events, while novelty
+contains events and non-events. This leaves some likelihood directions weakly bounded
+and helps explain unstable conventional estimates and sensitivity to prior scale.
+The non-finite GEE result is consistent with this problem, although it does not identify
+separation as its sole numerical cause. Passing sampler diagnostics resolves a
+computational problem; it does not add information to separated cells or establish
+statistical calibration. See the [statsmodels discussion of separation and convergence](https://www.statsmodels.org/stable/pitfalls.html).
+
 Only seven of ten simulated true-five-point-reduction datasets had intervals covering
-the true effect (Wilson 95% interval 39.7–89.2%), although all ten passed the original
+the true effect (Wilson 95% interval [39.7%, 89.2%]), although all ten passed the original
 point-and-interval rule. Bias persists. Ten datasets are insufficient for a reliable
 power estimate, and these results do not restore the original 84.18% power claim.
+This small diagnostic experiment flags possible coverage and bias problems; it does
+not precisely characterize the estimator's repeated-sampling coverage.
 The following prospective comparison addresses the original design's limited map
 coverage and confounded system comparison separately from these model diagnostics.
 
@@ -353,6 +365,52 @@ clock window were counted separately. The appended prospective supplement includ
 Figure 7, complete terminal counts, fusion-stage and clearance summaries, design
 checks, retained development failures, and reproduction details.
 
+## 4.10 Reviewer-requested inferential and terminal-failure sensitivities
+
+These post-review checks use the same 48 maps and 864 scenario pairs without changing
+the frozen primary analysis. Twenty-five maps have zero net collision difference;
+23 have nonzero differences. An exact map-wise sign-flip test gives two-sided
+p=0.0667. It swaps all paired arm labels together within a map and requires map-wise
+arm exchangeability or symmetric null differences. It is not an assumption-free test,
+and the maps were not assigned to different arms.
+
+A separate exact within-scenario label-swap check gives p=0.0315. Conditional on the
+generic arm's position, the frozen uniform arm-order randomization permits swapping
+the other two labels under a sharp no-arm-effect null and no between-run interference
+or carryover. Its 43 discordant pairs comprise 29 worsenings and 14 improvements.
+This conditional sharp-null check differs from population inference about a mean
+effect across maps; random arm order alone does not establish stochastic independence.
+
+The map-cluster percentile bootstrap samples 48 entire maps with replacement, keeping
+all 18 scenarios and paired arms together within each selected map. Integer convolution
+computes the complete empirical resampling distribution, with no Monte Carlo error.
+Its inverse-CDF 2.5% and 97.5% limits are [+0.116, +3.472] percentage points. Exact
+resampling computation does not guarantee exact nominal population coverage.
+
+| Collision analysis | Estimate, pp | 95% interval, pp | Two-sided p |
+|---|---:|---|---:|
+| Frozen paired-map Student-t | +1.736 | [+0.002, +3.470] | Not the prespecified decision rule |
+| Post-review map percentile bootstrap | +1.736 | [+0.116, +3.472] | Not calculated |
+| Post-review map sign-flip | +1.736 | Not inverted | 0.0667 |
+| Post-review within-scenario label swap | +1.736 | Not inverted | 0.0315 |
+
+The nonparametric checks do not provide a uniform significance verdict at 0.05.
+Their different nulls, exchangeability assumptions and discrete resampling distributions
+matter. All p-values are unadjusted secondary sensitivities, not tests of the five-point
+benefit or a new multiplicity-controlled claim. The primary benefit criterion remains
+unmet; the supported description is adverse observed direction without a robust general
+harm claim. No bootstrap tail fraction has been repurposed as a p-value.
+
+An aggregate system-failure sensitivity counts collision, planner failure, false arrival
+and timeout equally as unsuccessful terminal outcomes. Failures were 235/864 (27.20%)
+without the penalty, 247/864 (28.59%) with disagreement and 267/864 (30.90%) with generic
+cost. The paired disagreement-minus-zero difference is +1.389 pp, with map-bootstrap
+95% interval [-0.463, +3.356], map sign-flip p=0.2043 and scenario label-swap p=0.1753.
+There are 39 worsenings and 27 improvements. Thus the descriptive ordering does not
+depend on treating other terminal failures as non-collisions, although this composite
+does not equate the severity of different failures or establish statistically significant
+worsening. It remains secondary and does not replace the collision endpoint.
+
 # 5. Discussion
 
 The study finds a component-to-system gap within this limited benchmark. Temperature scaling improved
@@ -369,6 +427,43 @@ projected risk, final costs, speeds and trajectories, while failing to improve c
 outcomes. Final costs equal to post-semantic costs do not independently prove causal
 penalty survival because inflation can impose the same costs.
 
+The recorded stack uses NavFn in Dijkstra mode for global planning and MPPI for local
+control. The uncertainty penalty is applied in the perception risk grid before its
+projection and quantization; the costmap plugin's separate lambda_u is zero to avoid
+adding it twice. The semantic layer converts the received grid to soft costs capped at
+252 and fuses them by maximum with existing costs, preserving reserved values 253-255.
+It precedes inflation in both costmaps; the configured inflation radius is 0.7 m.
+Inflation spreads costs from geometric obstacle seeds. Raising ordinary semantic soft
+costs is not the same operation and does not guarantee a distance-to-hazard gradient.
+
+NavFn routes through a potential derived from the traversability costs. MPPI scores
+sampled candidate trajectories using cost, path-following/alignment, goal, motion
+constraint and forward-preference critics, then updates the control sequence using
+cost-weighted samples. In the recorded configuration, CostCritic and PathAlignCritic
+weights are 3.81 and 14.0; the weights alone cannot establish which term dominated,
+since critic scales differ. The same settings and per-episode configuration files are
+retained in the frozen evidence. These roles follow the Nav2
+[NavFn implementation](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_navfn_planner/src/navfn.cpp),
+[MPPI documentation](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_mppi_controller/README.md)
+and [inflation implementation](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_costmap_2d/plugins/inflation_layer.cpp).
+
+The measured mean hazard-circle clearance proxy decreased by 0.0090 m with disagreement
+(0.0106 m among both-successful pairs), while mean LiDAR clearance increased by only
+0.0008 m across all pairs. These are different measurements: the first uses the staged
+hazard box and configured radius, while LiDAR can miss low hazards. The proxy is not
+full-body physical clearance. Slightly slower commanded motion therefore did not
+coincide with greater measured clearance from these hazards.
+
+The generic control's 215 collisions and 267 total failures, compared with 179 and
+235 without added uncertainty cost, make it especially informative. An equal nominal
+image-space budget does not imply equal projected or final costs. Nevertheless, these
+descriptive outcomes show why adding traversable-space cost should not be identified
+with useful risk information or simply "more caution." The proposed mechanism is that
+spatially uneven costs change relative route and trajectory scores, sometimes favoring
+less useful clearance. The telemetry is compatible with that hypothesis but does not
+identify the causal sequence behind each contact. Controller oscillation, trajectory
+twitching and corner-hugging were not directly quantified and are not reported findings.
+
 LiDAR already captures most geometric hazards;
 semantic cost can influence a route only when appearance adds useful information. The novelty family was extremely difficult for all systems, while clean navigation was near
 ceiling. A lightweight pixel model can validate the wiring without providing the
@@ -381,6 +476,14 @@ estimate is small, intervals include no difference, and the practical threshold 
 The additional maps and mechanism measurements address specific weaknesses of the
 original design; they do not supply the missing safety benefit. Stronger perception,
 broader hazards and physical validation remain directions beyond this study's scope.
+
+This conclusion concerns the tested diagonal-Gaussian pixel ensemble and perception-
+planning architecture. Modern segmentation backbones, spatially regularized uncertainty,
+conformal sets and other structured representations can produce different spatial cost
+fields and may interact differently with planning. They were not tested here. The result
+does not establish that calibrated uncertainty or uncertainty-aware planning is broadly
+ineffective; upstream uncertainty metrics remain insufficient evidence of downstream
+safety without closed-loop evaluation.
 
 # 6. Limitations, ethics, and transparency
 

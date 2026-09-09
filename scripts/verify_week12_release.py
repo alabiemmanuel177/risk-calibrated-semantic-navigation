@@ -20,6 +20,8 @@ EM_DASH_EXEMPT = {
     "docs/release_amendment_v2_1.md",
     "docs/release_amendment_v2_2.md",
     "docs/review/posterior-clock-validation-plan.md",
+    # Supplied external correspondence is preserved verbatim, including punctuation.
+    "docs/review/received/anonymous-review-2026-09-09.md",
 }
 
 REQUIRED = [

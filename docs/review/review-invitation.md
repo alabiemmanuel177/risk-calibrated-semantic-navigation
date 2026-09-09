@@ -17,7 +17,7 @@ benefit. The follow-up also shows that the uncertainty penalty changed deployed
 costs and behavior, so the negative result needs more than a small-disagreement explanation.
 
 I would value criticism of claim wording, statistical procedures, development/prospective
-separation, mechanism interpretation and reproducibility. The packet contains the 24-page
+separation, mechanism interpretation and reproducibility. The packet contains the 28-page
 paper, disclosures, a reading guide, compact episode data and a blank review form.
 Raw recordings and posterior traces are retained locally and can be arranged for a deeper
 audit; they are not included in the small attachment.

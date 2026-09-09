@@ -5,12 +5,15 @@ import hashlib
 import json
 import math
 import statistics
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from scipy.stats import t
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from rcn.review_sensitivity import exact_sign_flip, exact_map_bootstrap
 D = ROOT / 'results/derived/limitations_resolution_2026_09_08'
 
 
@@ -52,7 +55,22 @@ def main():
         assert math.isclose(actual, target, rel_tol=0, abs_tol=1e-12)
     assert expected['threshold_pass'] == bool(mean <= -.05 and mean+margin < 0)
     assert dict(terminals) == {(r['arm'], r['terminal_state']):r['episodes'] for r in report['terminal_outcomes']}
+    sensitivity=json.loads((ROOT/'results/derived/reviewer_revision_2026_09_09/sensitivity.json').read_text())
+    for filename, expected_hash in {**sensitivity['inputs'], **sensitivity['source_hashes']}.items():
+        assert hashlib.sha256((ROOT/filename).read_bytes()).hexdigest()==expected_hash,filename
+    for endpoint in ['collision','any_failure']:
+        lookup={tuple(r[k] for k in ['map_id','route_id','shift_family','severity','seed','arm']):
+                int(r['collision']) if endpoint=='collision' else 1-int(r['success']) for r in rows}
+        groups=defaultdict(list)
+        for key,value in lookup.items():
+            if key[-1]=='s3_u025':groups[key[0]].append(value-lookup[(*key[:-1],'s3_u0')])
+        counts=[sum(v) for _,v in sorted(groups.items())];differences=[v for values in groups.values() for v in values]
+        saved=sensitivity['results'][endpoint]
+        assert saved['map_sign_flip']==exact_sign_flip(counts)
+        assert saved['scenario_label_swap']==exact_sign_flip(differences)
+        assert saved['map_bootstrap']==exact_map_bootstrap(counts,18)
     print(f'Compact review package verified: 2,592 rows, 48 maps, RD {100*mean:.6f} pp; 95% CI [{100*(mean-margin):.6f}, {100*(mean+margin):.6f}] pp')
+    print('Both reviewer-requested endpoint sensitivities and their input/source hashes verified.')
     print('This verifies compact published data and arithmetic, not raw sensors, posterior traces, or human scientific judgment.')
 
 

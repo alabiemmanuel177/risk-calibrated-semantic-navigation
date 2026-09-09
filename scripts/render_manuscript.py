@@ -95,22 +95,22 @@ def main():
                   Paragraph(escape(meta['author']), body), Paragraph(escape(meta['date']), caption), Spacer(1, 18)])
     add_markdown(content, PAPER)
     for name in ['supplementary-review.md', 'posterior-clock-validation.md',
-                 'limitations-resolution.md']:
+                 'limitations-resolution.md', 'reviewer-revision.md']:
         supplement = PAPER/name
         if supplement.exists():
             story.append(PageBreak())
-            if name != 'limitations-resolution.md':
+            if name in ['supplementary-review.md', 'posterior-clock-validation.md']:
                 story.append(Paragraph(
                     'Historical supplement, preserved from 8 September 2026. Statements about '
                     'unfinished sampling or future experiments describe that stage. The completed '
-                    'independent sampler and 48-map study appear in sections 4.8-4.9 and the final supplement.',
+                    'independent sampler and 48-map study appear in sections 4.8-4.9 and the prospective supplement.',
                     caption))
             add_markdown(supplement.read_text(), PAPER)
 
     def footer(canvas, doc):
         canvas.setFont('Body', 7)
         canvas.setFillColor(colors.HexColor('#627D98'))
-        canvas.drawString(48, 26, 'Risk-calibrated navigation | Local follow-up revision, 9 September 2026')
+        canvas.drawString(48, 26, 'Risk-calibrated navigation | Reviewer-response revision, 9 September 2026')
         canvas.drawRightString(A4[0]-48, 26, str(doc.page))
 
     doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=48, rightMargin=48,

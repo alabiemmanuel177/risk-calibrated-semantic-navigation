@@ -44,12 +44,17 @@ def main():
         'paper/risk-calibrated-semantic-navigation.pdf', 'paper/manuscript.md',
         'paper/disclosures.md', 'paper/literature-review.md', 'paper/supplementary-review.md',
         'paper/posterior-clock-validation.md', 'paper/limitations-resolution.md',
+        'paper/reviewer-revision.md', 'requirements-review.txt',
         'docs/preregistration.md', 'docs/protocol.md', 'docs/release_amendment_v3_0.md',
         'docs/release_amendment_v2_1.md', 'docs/release_amendment_v2_2.md',
         'docs/review/reviewer-packet.md', 'docs/review/human-review-form.md',
         'docs/review/review-invitation.md', 'docs/review/review-disposition.md',
         'docs/review/limitations-resolution-completion.md',
         'docs/review/remaining-limitations-plan.md',
+        'docs/review/reviewer-revision-plan.md', 'docs/review/response-to-reviewer.md',
+        'docs/review/received/anonymous-review-2026-09-09.md',
+        'analysis/39_reviewer_sensitivity.py', 'analysis/40_make_reviewer_report.py',
+        'rcn/__init__.py', 'rcn/review_sensitivity.py',
         'scripts/verify_human_review_package.py',
         'release/human-review/README.md', 'release/human-review/followup_episodes.csv',
         'results/derived/confirmatory/tables/table0_confirmatory_key_results.md',
@@ -62,10 +67,12 @@ def main():
         'polya_gamma/validation_summary.json', 'polya_gamma/independent_agreement.json',
         'polya_gamma/original_fe1.json', 'polya_gamma/original_fe2.json', 'polya_gamma/original_fe4.json',
     ]]
+    paths += [ROOT/'results/derived/reviewer_revision_2026_09_09'/name
+              for name in ['sensitivity.json', 'nav2_mechanism_audit.json', 'review_receipt.json', 'verification.json']]
     entries = {str(p.relative_to(ROOT)): {'sha256': digest(p), 'bytes': p.stat().st_size} for p in paths}
     inventory = OUT / 'package-manifest.json'
     inventory.write_text(json.dumps({
-        'status': 'Prepared for independent human review; no human assessment included',
+        'status': 'Revised following the supplied anonymous Minor Revision review; reassessment pending',
         'scope': 'Compact review attachment; raw recordings and posterior draws are retained locally, not included',
         'original_data_doi': '10.5281/zenodo.22181941',
         'followup_archive_doi': None,

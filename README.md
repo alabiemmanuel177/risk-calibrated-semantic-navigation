@@ -21,8 +21,10 @@ Preprint submission and human review remain open. See the
 [downloadable packet](release/human-review-2026-09-09.zip),
 [blank feedback form](docs/review/human-review-form.md) and
 [invitation draft](docs/review/review-invitation.md) are prepared. The packet includes
-all 2,592 follow-up episode summaries and a standalone arithmetic verifier. No human
-review has been received or invitation sent. See the
+all 2,592 follow-up episode summaries and a standalone arithmetic verifier. A supplied
+anonymous review recommended Minor Revision; the [response](docs/review/response-to-reviewer.md)
+adds exact paired sensitivities, a map bootstrap, aggregate failures and mechanism
+clarification. Reassessment is pending; acceptance is not claimed. See the
 [data availability guide](release/human-review/README.md) for what is in GitHub and
 what still requires access to the local raw archive.
 

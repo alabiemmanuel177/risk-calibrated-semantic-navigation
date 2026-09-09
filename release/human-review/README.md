@@ -2,16 +2,27 @@
 
 Start with [the review guide](../../docs/review/reviewer-packet.md). The downloadable
 ZIP preserves repository-relative paths; extract it and run commands from its root.
-It includes the 24-page paper, disclosures, historical and prospective plans,
-review form, invitation draft, compact result JSON and a 2,592-row episode CSV.
+It includes the revised paper, disclosures, historical and prospective plans,
+review form, supplied anonymous review, point-by-point response, compact result JSON
+and a 2,592-row episode CSV. The new sensitivities remain separate from frozen results.
 
 ## Independent arithmetic check
 
-With Python 3 and SciPy available:
+The compact environment is explicitly pinned in `requirements-review.txt` (NumPy
+2.4.4 and SciPy 1.18.0), tested with Python 3.12.3. It needs neither ROS nor the full
+posterior-sampling environment. Create it from the extracted packet or checkout:
 
 ```bash
-python3 scripts/verify_human_review_package.py
+python3 -m venv .venv-review
+source .venv-review/bin/activate
+python -m pip install -r requirements-review.txt
+python scripts/verify_human_review_package.py
 ```
+
+On Windows, activate with `.venv-review\Scripts\activate` instead. SciPy computes the
+Student-t critical value; it is not hard-coded. To reproduce the new post-review
+sensitivities, run `python analysis/39_reviewer_sensitivity.py`. This writes only the
+separate reviewer-results directory and leaves the primary study unchanged.
 
 The verifier checks attachment hashes, unique episodes and manifest cell identity,
 terminal outcomes, 864 pairs and 48 map clusters. It independently reconstructs the
@@ -54,6 +65,8 @@ source; it does not imply a new raw-data deposit or peer-reviewed publication.
 
 ## Feedback
 
-Complete docs/review/human-review-form.md. The reviewer chooses scope and conclusion;
-no findings or approvals have been pre-filled. The invitation is a draft for the
-author to send, not evidence that anyone has been contacted.
+Complete docs/review/human-review-form.md for reassessment or a further review. The
+blank form has no pre-filled findings or approval. The supplied anonymous review
+recommended Minor Revision; its identity and provenance have not been independently
+verified. The response documents implementation, not acceptance. The invitation
+remains an unsent draft for another reviewer if useful.

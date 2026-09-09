@@ -98,9 +98,18 @@ release users must verify every external file against the inventory before analy
 
 The follow-up adds isolated analysis dependencies, immutable runtime snapshots, raw
 recordings, per-attempt clock checks, complete outcome reconciliation, independent
-sampler diagnostics and evidence checksums. The current suite has 280 passing tests.
+sampler diagnostics and evidence checksums. The current suite has 283 passing tests.
 The original frozen estimates and published DOI are unchanged; the new follow-up and
 reporting artifacts remain local and unpublished pending human review.
+
+The subsequent reviewer response adds explicitly post-hoc paired-label/sign-flip and
+map-bootstrap sensitivities, including an all-failure endpoint. Their assumptions,
+unadjusted status and differing significance conclusions are reported separately.
+Quasi-complete separation and prior dependence remain despite sampling convergence;
+seven-of-ten coverage is only a small diagnostic. A supplied anonymous review recommends
+Minor Revision, but reviewer identity/provenance are not independently verified and
+acceptance of these revisions has not been received. The earlier local-stage source
+and publication inventories remain historical, not the manifest of this response.
 
 The confirmatory core dataset is archived at
 <https://doi.org/10.5281/zenodo.22181941>. Its archive SHA-256 is

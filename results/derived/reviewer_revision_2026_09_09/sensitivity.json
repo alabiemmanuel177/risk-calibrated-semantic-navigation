@@ -1,0 +1,221 @@
+{
+  "arm_outcomes": [
+    {
+      "arm": "s3_generic",
+      "episodes": 864,
+      "failures": 267,
+      "terminal_counts": {
+        "collision": 215,
+        "false_arrival": 19,
+        "planner_failure": 25,
+        "success": 597,
+        "timeout": 8
+      }
+    },
+    {
+      "arm": "s3_u0",
+      "episodes": 864,
+      "failures": 235,
+      "terminal_counts": {
+        "collision": 179,
+        "false_arrival": 22,
+        "planner_failure": 24,
+        "success": 629,
+        "timeout": 10
+      }
+    },
+    {
+      "arm": "s3_u025",
+      "episodes": 864,
+      "failures": 247,
+      "terminal_counts": {
+        "collision": 194,
+        "false_arrival": 23,
+        "planner_failure": 24,
+        "success": 617,
+        "timeout": 6
+      }
+    }
+  ],
+  "bootstrap_assumption": "Independent maps representative of the targeted generator; exact empirical resampling is not exact nominal population coverage",
+  "inputs": {
+    "docs/review/reviewer-revision-plan.md": "4d8fe388c69eaa2ffd890271f90f8bcd04ca7a34728948a2c311780bc9e6d6ce",
+    "release/human-review/followup_episodes.csv": "2385e7e0efa03eba000e8dd10a041fb34cf4af2db994d3c3d76e3cb96d61d7e9",
+    "results/derived/limitations_resolution_2026_09_08/prospective_manifest.json": "c3b0cd54e632e8c4aa9c94dc1dfd7f0659b1ba91a5bc341be35e8e7d59094622",
+    "results/derived/limitations_resolution_2026_09_08/prospective_outcomes.json": "b9887c9717e6c9df1035e68f975e2cbd93b0dbd3b5008c35dd598d5392aaffc2"
+  },
+  "map_test_assumption": "Map-wise arm exchangeability or symmetric null differences; not randomized map treatment allocation",
+  "multiplicity": "Unadjusted secondary sensitivity p-values; no new confirmatory family, FDR claim, or five-point benefit test",
+  "results": {
+    "any_failure": {
+      "map_bootstrap": {
+        "interval": [
+          -0.004629629629629629,
+          0.03356481481481482
+        ],
+        "maps": 48,
+        "method": "Whole-map empirical percentile bootstrap, exact integer convolution; inverse-CDF quantiles",
+        "monte_carlo_error": false,
+        "ordered_resamples": "500702078263459319174537025249570888246709955377400223021257741084821677152403456",
+        "population_coverage_exact": false,
+        "scenarios_per_map": 18,
+        "support_points": 241
+      },
+      "map_count_differences": {
+        "test_62000": 0,
+        "test_62001": 0,
+        "test_62002": 0,
+        "test_62003": 0,
+        "test_62004": 0,
+        "test_62005": -1,
+        "test_62006": 0,
+        "test_62007": 1,
+        "test_62008": 0,
+        "test_62009": 0,
+        "test_62010": 0,
+        "test_62011": 3,
+        "test_62012": 1,
+        "test_62013": 1,
+        "test_62014": 0,
+        "test_62015": 0,
+        "test_62016": 0,
+        "test_62017": 0,
+        "test_62018": -2,
+        "test_62019": -1,
+        "test_62020": 0,
+        "test_62021": 2,
+        "test_62022": -1,
+        "test_62023": 3,
+        "test_62024": 3,
+        "test_62025": 1,
+        "test_62026": 0,
+        "test_62027": 1,
+        "test_62028": 1,
+        "test_62029": 1,
+        "test_62030": 0,
+        "test_62031": 3,
+        "test_62032": 0,
+        "test_62033": -1,
+        "test_62034": 0,
+        "test_62035": 1,
+        "test_62036": -2,
+        "test_62037": 0,
+        "test_62038": -1,
+        "test_62039": 0,
+        "test_62040": -2,
+        "test_62041": 0,
+        "test_62042": 1,
+        "test_62043": 0,
+        "test_62044": 2,
+        "test_62045": 0,
+        "test_62046": -2,
+        "test_62047": 0
+      },
+      "map_sign_flip": {
+        "assignments": "16777216",
+        "nonzero_units": 24,
+        "p_two_sided": 0.20433175563812256,
+        "tail_assignments": "3428118",
+        "zero_units": 24
+      },
+      "mean_difference": 0.013888888888888888,
+      "pair_improvements": 27,
+      "pair_worsenings": 39,
+      "scenario_label_swap": {
+        "assignments": "73786976294838206464",
+        "nonzero_units": 66,
+        "p_two_sided": 0.1752857944430353,
+        "tail_assignments": "12933808759390127400",
+        "zero_units": 798
+      }
+    },
+    "collision": {
+      "map_bootstrap": {
+        "interval": [
+          0.0011574074074074073,
+          0.034722222222222224
+        ],
+        "maps": 48,
+        "method": "Whole-map empirical percentile bootstrap, exact integer convolution; inverse-CDF quantiles",
+        "monte_carlo_error": false,
+        "ordered_resamples": "500702078263459319174537025249570888246709955377400223021257741084821677152403456",
+        "population_coverage_exact": false,
+        "scenarios_per_map": 18,
+        "support_points": 241
+      },
+      "map_count_differences": {
+        "test_62000": 0,
+        "test_62001": 0,
+        "test_62002": 0,
+        "test_62003": 0,
+        "test_62004": 0,
+        "test_62005": -1,
+        "test_62006": 0,
+        "test_62007": 1,
+        "test_62008": 0,
+        "test_62009": 0,
+        "test_62010": 0,
+        "test_62011": 3,
+        "test_62012": 1,
+        "test_62013": 1,
+        "test_62014": 0,
+        "test_62015": 1,
+        "test_62016": 0,
+        "test_62017": 1,
+        "test_62018": -2,
+        "test_62019": -1,
+        "test_62020": 0,
+        "test_62021": 1,
+        "test_62022": -1,
+        "test_62023": 3,
+        "test_62024": 2,
+        "test_62025": 1,
+        "test_62026": 0,
+        "test_62027": 1,
+        "test_62028": 1,
+        "test_62029": 1,
+        "test_62030": 1,
+        "test_62031": 3,
+        "test_62032": 0,
+        "test_62033": 0,
+        "test_62034": 0,
+        "test_62035": 1,
+        "test_62036": -2,
+        "test_62037": 0,
+        "test_62038": 0,
+        "test_62039": 0,
+        "test_62040": 0,
+        "test_62041": 0,
+        "test_62042": 1,
+        "test_62043": 0,
+        "test_62044": 0,
+        "test_62045": 0,
+        "test_62046": -2,
+        "test_62047": 0
+      },
+      "map_sign_flip": {
+        "assignments": "8388608",
+        "nonzero_units": 23,
+        "p_two_sided": 0.0666968822479248,
+        "tail_assignments": "559494",
+        "zero_units": 25
+      },
+      "mean_difference": 0.017361111111111112,
+      "pair_improvements": 14,
+      "pair_worsenings": 29,
+      "scenario_label_swap": {
+        "assignments": "8796093022208",
+        "nonzero_units": 43,
+        "p_two_sided": 0.03153949735315109,
+        "tail_assignments": "277424352592",
+        "zero_units": 821
+      }
+    }
+  },
+  "scenario_test_assumption": "Sharp no-arm-effect null with paired label exchangeability, conditional on generic-arm position; no between-run interference/carryover",
+  "source_hashes": {
+    "analysis/39_reviewer_sensitivity.py": "e52e221e92be96d049b8357c30173edae5e9b4bdc3b18bfb1ede4e37ac19430a",
+    "rcn/review_sensitivity.py": "2c5eba513f2a728f888d3dc69a358f4d78278255a28edef2e3d45278294cbebe"
+  },
+  "stage": "Reviewer-requested post-hoc sensitivity; frozen primary decision unchanged"
+}

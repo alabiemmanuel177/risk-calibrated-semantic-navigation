@@ -1,5 +1,15 @@
 # Status and handoff
 
+## Reviewer response, 9 September 2026
+
+The supplied anonymous review recommends Minor Revision. The text is preserved in
+`docs/review/received/`; identity and venue provenance are not independently verified.
+The response adds exact map/scenario sign-flip checks, exact empirical map bootstrap,
+aggregate terminal failures, stack-specific mechanism discussion and pinned review
+dependencies. See [the response](review/response-to-reviewer.md). Implemented changes
+await reassessment; no reviewer acceptance or publication decision is recorded.
+The prior preparation/status paragraphs below describe earlier stages.
+
 ## Human-review preparation, 9 September 2026
 
 The [review packet](review/reviewer-packet.md), blank form, invitation draft and

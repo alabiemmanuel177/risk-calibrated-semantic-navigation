@@ -1,5 +1,13 @@
 {
   "files": {
+    "analysis/39_reviewer_sensitivity.py": {
+      "bytes": 4404,
+      "sha256": "e52e221e92be96d049b8357c30173edae5e9b4bdc3b18bfb1ede4e37ac19430a"
+    },
+    "analysis/40_make_reviewer_report.py": {
+      "bytes": 6621,
+      "sha256": "5d61240cfc098a6f381c29ea28dd93089f5e5384c4d9d642f5ff4c797d383b0c"
+    },
     "docs/preregistration.md": {
       "bytes": 7286,
       "sha256": "5e312165e95806fe6b3055de209fce629a3eb951926f15cce6672b928cf8b344"
@@ -28,25 +36,37 @@
       "bytes": 7255,
       "sha256": "24b8250c6c81e10c0c19fcfb84076dcaf1ecd5fac6292282989bd1ba4740a4ca"
     },
+    "docs/review/received/anonymous-review-2026-09-09.md": {
+      "bytes": 17524,
+      "sha256": "7c08603c7da707aff0c18628b2fcf21f257a3fe8e7b1cfa158a7035506a68b6f"
+    },
     "docs/review/remaining-limitations-plan.md": {
       "bytes": 8905,
       "sha256": "31f22e2016b0fc13883f5d4746f98cd4ecdf7f2407f0de93417e72e34e659ee3"
     },
+    "docs/review/response-to-reviewer.md": {
+      "bytes": 5929,
+      "sha256": "4723b3f270a4851f05f3a192bb39a31bb55dcf2c1ad60eb4f7250693a19cee62"
+    },
     "docs/review/review-disposition.md": {
-      "bytes": 279,
-      "sha256": "c8e1afec770f28209cecf18f6275500fc1bb194be22a0eca2d2d06b2eb8933f7"
+      "bytes": 3060,
+      "sha256": "63959b90014dd61e7de8adadb4e8a077fe5bd1a1975dedad1746cc1ac9d59764"
     },
     "docs/review/review-invitation.md": {
       "bytes": 1694,
-      "sha256": "c210cad86a5c8dbbc4685425776d82560965e801e13eb8dd9c2723c215bfea97"
+      "sha256": "cfc5111039ae460760fd2eaba5b5b0648c1c7167d21eafd5e2d2e2ae8d9464dc"
     },
     "docs/review/reviewer-packet.md": {
-      "bytes": 5563,
-      "sha256": "6c172beb368439ed2197527fba1a5b17ae82bd4bbd8933c0be9a8061fc7d63c0"
+      "bytes": 6205,
+      "sha256": "b2a71765e43dbe43e4afe904d26f1ff6a94561c511eb7daa90011e6af66fd1be"
+    },
+    "docs/review/reviewer-revision-plan.md": {
+      "bytes": 2706,
+      "sha256": "4d8fe388c69eaa2ffd890271f90f8bcd04ca7a34728948a2c311780bc9e6d6ce"
     },
     "paper/disclosures.md": {
-      "bytes": 7281,
-      "sha256": "35c4aef7272b86c1fb9a263ff77905db917038458e5d30a7fd249f975ab3ca6c"
+      "bytes": 7955,
+      "sha256": "946782cf18e61c07adce8656eef81b26f1c6324155fce55b634e30621fb28f78"
     },
     "paper/figures/fig1_architecture.png": {
       "bytes": 72825,
@@ -85,28 +105,44 @@
       "sha256": "4067bff31f1f1c51bf95d40a6043eba4c01d7de822effcca52b3bcefa1e5adcf"
     },
     "paper/manuscript.md": {
-      "bytes": 29377,
-      "sha256": "4a5c2d3339239c7849d92b83021102ebce561a2bdfd26e9ed6541becc6391e44"
+      "bytes": 37012,
+      "sha256": "c1c76b5fe6fab630ba8a80dc56a00eb2233cc96d27f76f7eb54e990c24875041"
     },
     "paper/posterior-clock-validation.md": {
       "bytes": 11224,
       "sha256": "f0525edcb95cbd4884cd18e1246c224efeeeb2ec2507d34cbdb4ffbd38bc6b45"
     },
+    "paper/reviewer-revision.md": {
+      "bytes": 5581,
+      "sha256": "2be8665c8c3948495564b81e5a164f087c5e4cdbe8cefb3c74b902fe65ed6b91"
+    },
     "paper/risk-calibrated-semantic-navigation.pdf": {
-      "bytes": 1614204,
-      "sha256": "b44c378ddf76ebe3b2b6d6dad1e22284e353a64d9c62115145a8d9186af42686"
+      "bytes": 1627728,
+      "sha256": "199eabb9c5ba9ff229025aa14b3b36af1d49785bfc2aabae9709517327c56a58"
     },
     "paper/supplementary-review.md": {
       "bytes": 11652,
       "sha256": "8ef5b0b90467ee287eee085589e9024d37525d15b898f345b24901ad8192a8ad"
     },
+    "rcn/__init__.py": {
+      "bytes": 154,
+      "sha256": "163927d29a2cc96af7fb2dc17276823d6dcadfdbac95367881ca99a62e1c986c"
+    },
+    "rcn/review_sensitivity.py": {
+      "bytes": 3088,
+      "sha256": "2c5eba513f2a728f888d3dc69a358f4d78278255a28edef2e3d45278294cbebe"
+    },
     "release/human-review/README.md": {
-      "bytes": 3266,
-      "sha256": "3c52d7b7fe4cdc37b7f87cda63c3b13efb4a8b562ba1fc14bb65bf2b6909c85f"
+      "bytes": 4169,
+      "sha256": "4d70aaa8cbbc74083ec599d848f0eb67ac4e32fc3a5f10da54b9101a15baf45a"
     },
     "release/human-review/followup_episodes.csv": {
       "bytes": 965010,
       "sha256": "2385e7e0efa03eba000e8dd10a041fb34cf4af2db994d3c3d76e3cb96d61d7e9"
+    },
+    "requirements-review.txt": {
+      "bytes": 189,
+      "sha256": "af13a9ad129f88a10fef4aacd18e0574e7ef1781e6cadc60ad6dc0e17deb0e38"
     },
     "results/derived/confirmatory/tables/table0_confirmatory_key_results.md": {
       "bytes": 3672,
@@ -152,17 +188,33 @@
       "bytes": 102907,
       "sha256": "96a68fad4d31457d814623fb2bc43c6bfcccf0c95cf2e636c021c38d41ac2900"
     },
+    "results/derived/reviewer_revision_2026_09_09/nav2_mechanism_audit.json": {
+      "bytes": 437254,
+      "sha256": "3ecd118d666ad8f4cc7fcec68392a17ec027d1299149a3bc6048598c7208de45"
+    },
+    "results/derived/reviewer_revision_2026_09_09/review_receipt.json": {
+      "bytes": 558,
+      "sha256": "c24f2aedf6034fdd0a4804c283604fd1aa4e9928323ae9f2fffb4a764121c0fd"
+    },
+    "results/derived/reviewer_revision_2026_09_09/sensitivity.json": {
+      "bytes": 6925,
+      "sha256": "5b62838456933ca9f5d88c9c81f3efab0ff9114a7eb21a2b0e6998e45b29b65e"
+    },
+    "results/derived/reviewer_revision_2026_09_09/verification.json": {
+      "bytes": 1066,
+      "sha256": "09ee91434bdb6fe3c93ddb6d4acf12297ee863d1e0f7584dac311423a5b8bf5e"
+    },
     "results/derived/supplementary_2026_09_08/corrected_navigation_reporting.json": {
       "bytes": 23751,
       "sha256": "fbff6d63acebf262e378aa65e7f00162d053d83ab6a0402e96df82f468e563f7"
     },
     "scripts/verify_human_review_package.py": {
-      "bytes": 3294,
-      "sha256": "44c27f5518a0191ef2f51fc891c8a9f55f98e191cc1060a9505ca41865025e1b"
+      "bytes": 4604,
+      "sha256": "a1e5199efc50f9d5fb03a4deb00d4323f941a084c5b8012172ca90051a27e4d6"
     }
   },
   "followup_archive_doi": null,
   "original_data_doi": "10.5281/zenodo.22181941",
   "scope": "Compact review attachment; raw recordings and posterior draws are retained locally, not included",
-  "status": "Prepared for independent human review; no human assessment included"
+  "status": "Revised following the supplied anonymous Minor Revision review; reassessment pending"
 }

@@ -1,8 +1,12 @@
 # Human review packet
 
-Prepared 9 September 2026. **Awaiting independent human review.** Automated checks
-and AI-assisted revisions are not human review. No invitation has been sent.
-The author can send [the invitation draft](review-invitation.md) with the
+Revised 9 September 2026 after the supplied anonymous **Minor Revision** review.
+See [the point-by-point response](response-to-reviewer.md),
+[received review](received/anonymous-review-2026-09-09.md) and
+[provenance record](../../results/derived/reviewer_revision_2026_09_09/review_receipt.json).
+The revisions await reassessment; reviewer acceptance is not claimed. Automated
+checks and AI-assisted revisions are not human review. The author can use the
+invitation draft for another reviewer or return this response with the
 [downloadable packet](../../release/human-review-2026-09-09.zip).
 
 ## What is being reviewed
@@ -27,10 +31,10 @@ and broad naturalistic hazard coverage remain untested.
 
 ## Suggested reading order
 
-1. Read the [24-page manuscript](../../paper/risk-calibrated-semantic-navigation.pdf),
-   especially the abstract, sections 3.4, 4.6-4.9 and discussion. The first two appended
-   supplements are preserved historical stages; the final supplement reports the
-   completed independent-estimation and prospective study.
+1. Read the [revised manuscript](../../paper/risk-calibrated-semantic-navigation.pdf),
+   especially the abstract, sections 3.4, 4.6-4.10 and discussion. The first two appended
+   supplements are preserved historical stages; subsequent supplements report the
+   completed prospective study and the new reviewer-requested sensitivities.
 2. Read [disclosures](../../paper/disclosures.md) and the
    [six-concern completion map](limitations-resolution-completion.md).
 3. Inspect the original [preregistration](../preregistration.md),
@@ -43,6 +47,11 @@ and broad naturalistic hazard coverage remain untested.
    60-90 minutes; statistical or raw-data reproduction may require substantially longer.
 
 ## Questions requiring human judgment
+
+For reassessment, focus on section 4.10: map sign-flip p=0.0667, conditional scenario
+label-swap p=0.0315, and map-bootstrap collision interval [+0.116, +3.472] pp.
+The aggregate-failure interval crosses zero. The supplied response explains why
+these checks have different assumptions and do not strengthen a general harm claim.
 
 1. **Claims:** Are H1, unadjusted H3, unsupported original H2/H4 and the adverse-direction
    follow-up kept distinct? Is the near-zero interval boundary treated appropriately?

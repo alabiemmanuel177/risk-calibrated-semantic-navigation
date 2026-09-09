@@ -1,0 +1,34 @@
+{
+  "acceptance_received": false,
+  "archived_evidence": {
+    "files_verified": 125529,
+    "inventory_sha256": "7c1088623f749d836498efa8d134fd8be8a1606a815f772b4203ce404aa0bd7d",
+    "unchanged": true
+  },
+  "episode_csv_unchanged_from_git_head": true,
+  "git_diff_check": "passed",
+  "pdf": {
+    "pages": 28,
+    "path": "paper/risk-calibrated-semantic-navigation.pdf",
+    "sha256": "199eabb9c5ba9ff229025aa14b3b36af1d49785bfc2aabae9709517327c56a58",
+    "text_bounds": "10449 words within page bounds",
+    "visual_inspection": "All 28 pages inspected"
+  },
+  "review_date": "2026-09-09",
+  "standalone_environment": {
+    "fresh_install": true,
+    "numpy": "2.4.4",
+    "python": "3.12.3",
+    "scipy": "1.18.0",
+    "sensitivity_and_report_regeneration": "byte-identical",
+    "zip_verifier_passed": true
+  },
+  "status": "Reviewer-response revision verified locally; reassessment pending",
+  "tests": {
+    "duration_seconds": 25.59,
+    "failed": 0,
+    "passed": 283
+  },
+  "unrelated_user_edits_preserved": true,
+  "week12_release_verifier": "passed"
+}

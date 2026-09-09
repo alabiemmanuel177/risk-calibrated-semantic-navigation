@@ -1,3 +1,5 @@
+> Current status, 9 September 2026: the supplied Minor Revision review has been addressed in a separate reviewer-response revision. See [response-to-reviewer.md](response-to-reviewer.md). Reassessment is pending. The completion record below describes the pre-review snapshot.
+
 # Completed limitation-resolution work
 
 The six agreed pre-review improvements are complete within the simulation-study scope.

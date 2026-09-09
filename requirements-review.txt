@@ -1,0 +1,4 @@
+# Compact review verification and reviewer sensitivities; tested with Python 3.12.3.
+# Full ROS/sampler reproduction uses the separate requirements-followup.txt.
+numpy==2.4.4
+scipy==1.18.0

@@ -1,0 +1,11 @@
+{
+  "received_via": "User supplied text in this conversation",
+  "attributed_author": "Anonymous peer reviewer",
+  "review_date": "2026-09-09",
+  "recommendation": "Minor Revision",
+  "identity_and_independence": "Not independently verified",
+  "reviewer_acceptance_of_revisions": "Not received",
+  "source_path": "docs/review/received/anonymous-review-2026-09-09.md",
+  "source_sha256": "7c08603c7da707aff0c18628b2fcf21f257a3fe8e7b1cfa158a7035506a68b6f",
+  "preservation": "Review text copied as supplied; separate response does not overwrite the review"
+}
