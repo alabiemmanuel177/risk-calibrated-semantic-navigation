@@ -1,13 +1,12 @@
 # Human review packet
 
-Revised 9 September 2026 after the supplied anonymous **Minor Revision** review.
-See [the point-by-point response](response-to-reviewer.md),
-[received review](received/anonymous-review-2026-09-09.md) and
-[provenance record](../../results/derived/reviewer_revision_2026_09_09/review_receipt.json).
-The revisions await reassessment; reviewer acceptance is not claimed. Automated
-checks and AI-assisted revisions are not human review. The author can use the
-invitation draft for another reviewer or return this response with the
-[downloadable packet](../../release/human-review-2026-09-09.zip).
+The supplied [second-round review](received/anonymous-review-round2-2026-09-09.md)
+recommends **Accept** and resolves the first-round concerns. See the
+[disposition](review-disposition.md) and preserved [response](response-to-reviewer.md).
+This records the supplied reviewer recommendation, not editorial acceptance or
+independently verified reviewer provenance. The manuscript and analyses are unchanged
+from revision `f56cf3e`. The [downloadable packet](../../release/human-review-2026-09-09.zip)
+now includes both review rounds and their receipt records.
 
 ## What is being reviewed
 

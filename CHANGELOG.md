@@ -1,3 +1,9 @@
+# Second-round review receipt, 9 September 2026
+
+Archived the supplied Accept recommendation and updated the disposition and compact
+packet. The manuscript, analyses and frozen evidence remain unchanged; no editorial
+acceptance is asserted.
+
 ## Reviewer-response revision - 2026-09-09
 
 - Preserve the supplied anonymous Minor Revision review and add a point-by-point response.

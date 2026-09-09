@@ -14,7 +14,9 @@ and [tiered release specification](release/README.md). The source repository is 
 at [GitHub](https://github.com/alabiemmanuel177/risk-calibrated-semantic-navigation);
 the confirmatory core dataset is archived at
 [Zenodo DOI 10.5281/zenodo.22181941](https://doi.org/10.5281/zenodo.22181941).
-Preprint submission and human review remain open. See the
+The supplied second-round anonymous review recommends **Accept**; see the
+[review disposition](docs/review/review-disposition.md). Editorial acceptance is not
+recorded. See the
 [publication checklist](release/RELEASE_CHECKLIST.md).
 
 **Human review:** the [review guide](docs/review/reviewer-packet.md),
@@ -24,7 +26,7 @@ Preprint submission and human review remain open. See the
 all 2,592 follow-up episode summaries and a standalone arithmetic verifier. A supplied
 anonymous review recommended Minor Revision; the [response](docs/review/response-to-reviewer.md)
 adds exact paired sensitivities, a map bootstrap, aggregate failures and mechanism
-clarification. Reassessment is pending; acceptance is not claimed. See the
+clarification. The supplied second-round review now recommends Accept; editorial acceptance is not claimed. See the
 [data availability guide](release/human-review/README.md) for what is in GitHub and
 what still requires access to the local raw archive.
 

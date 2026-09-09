@@ -1,5 +1,13 @@
 # Status and handoff
 
+## Second-round review, 9 September 2026
+
+The supplied anonymous second-round review recommends **Accept**, with all first-round
+concerns resolved and no further substantive revision requested. See the
+[review disposition](review/review-disposition.md). This records the supplied
+recommendation, not editorial acceptance. Manuscript and analyses remain unchanged.
+The records below describe earlier stages.
+
 ## Reviewer response, 9 September 2026
 
 The supplied anonymous review recommends Minor Revision. The text is preserved in

@@ -1,0 +1,15 @@
+{
+  "attributed_author": "Anonymous peer reviewer",
+  "editorial_acceptance": "Not provided",
+  "first_round_comments": "Resolved according to the supplied second-round review",
+  "identity_and_independence": "Not independently verified",
+  "manuscript_or_analysis_changes_required": false,
+  "received_via": "User supplied text in this conversation",
+  "recommendation": "Accept",
+  "review_date": "2026-09-09",
+  "reviewed_revision": "f56cf3e3a0c12a275a5e9b2b3307988ca8032466",
+  "revision_link_basis": "Revision delivered immediately before this review; review text does not independently identify a commit",
+  "round": 2,
+  "source_path": "docs/review/received/anonymous-review-round2-2026-09-09.md",
+  "source_sha256": "d4f917de4ef0e2ae86db58ca19f9c11d6e12e802033dc4e5f8dd4864d5f758e1"
+}

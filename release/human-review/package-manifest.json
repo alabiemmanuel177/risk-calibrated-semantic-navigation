@@ -40,6 +40,10 @@
       "bytes": 17524,
       "sha256": "7c08603c7da707aff0c18628b2fcf21f257a3fe8e7b1cfa158a7035506a68b6f"
     },
+    "docs/review/received/anonymous-review-round2-2026-09-09.md": {
+      "bytes": 13177,
+      "sha256": "d4f917de4ef0e2ae86db58ca19f9c11d6e12e802033dc4e5f8dd4864d5f758e1"
+    },
     "docs/review/remaining-limitations-plan.md": {
       "bytes": 8905,
       "sha256": "31f22e2016b0fc13883f5d4746f98cd4ecdf7f2407f0de93417e72e34e659ee3"
@@ -49,16 +53,16 @@
       "sha256": "4723b3f270a4851f05f3a192bb39a31bb55dcf2c1ad60eb4f7250693a19cee62"
     },
     "docs/review/review-disposition.md": {
-      "bytes": 3060,
-      "sha256": "63959b90014dd61e7de8adadb4e8a077fe5bd1a1975dedad1746cc1ac9d59764"
+      "bytes": 3481,
+      "sha256": "ae59165901b8b573501b814db1c6337ec9e28da5da5d843c06b1700c405c655e"
     },
     "docs/review/review-invitation.md": {
       "bytes": 1694,
       "sha256": "cfc5111039ae460760fd2eaba5b5b0648c1c7167d21eafd5e2d2e2ae8d9464dc"
     },
     "docs/review/reviewer-packet.md": {
-      "bytes": 6205,
-      "sha256": "b2a71765e43dbe43e4afe904d26f1ff6a94561c511eb7daa90011e6af66fd1be"
+      "bytes": 6171,
+      "sha256": "3d54ba74377d34a936df8c9f05f16226edfbd8eac36e951e97fe92a46093f122"
     },
     "docs/review/reviewer-revision-plan.md": {
       "bytes": 2706,
@@ -133,8 +137,8 @@
       "sha256": "2c5eba513f2a728f888d3dc69a358f4d78278255a28edef2e3d45278294cbebe"
     },
     "release/human-review/README.md": {
-      "bytes": 4169,
-      "sha256": "4d70aaa8cbbc74083ec599d848f0eb67ac4e32fc3a5f10da54b9101a15baf45a"
+      "bytes": 4294,
+      "sha256": "ea239ddf9054b25ddc84986180599a08ddd79463599002465f66c1764cfb2235"
     },
     "release/human-review/followup_episodes.csv": {
       "bytes": 965010,
@@ -196,6 +200,10 @@
       "bytes": 558,
       "sha256": "c24f2aedf6034fdd0a4804c283604fd1aa4e9928323ae9f2fffb4a764121c0fd"
     },
+    "results/derived/reviewer_revision_2026_09_09/review_receipt_round2.json": {
+      "bytes": 793,
+      "sha256": "c00fb8a85c7471d7cedb85cfab033981b207ff62bebd4dcab37bf9a420b0c98e"
+    },
     "results/derived/reviewer_revision_2026_09_09/sensitivity.json": {
       "bytes": 6925,
       "sha256": "5b62838456933ca9f5d88c9c81f3efab0ff9114a7eb21a2b0e6998e45b29b65e"
@@ -216,5 +224,5 @@
   "followup_archive_doi": null,
   "original_data_doi": "10.5281/zenodo.22181941",
   "scope": "Compact review attachment; raw recordings and posterior draws are retained locally, not included",
-  "status": "Revised following the supplied anonymous Minor Revision review; reassessment pending"
+  "status": "Supplied second-round anonymous review recommends Accept; editorial acceptance not recorded"
 }

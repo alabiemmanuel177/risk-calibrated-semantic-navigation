@@ -3,7 +3,7 @@
 Start with [the review guide](../../docs/review/reviewer-packet.md). The downloadable
 ZIP preserves repository-relative paths; extract it and run commands from its root.
 It includes the revised paper, disclosures, historical and prospective plans,
-review form, supplied anonymous review, point-by-point response, compact result JSON
+review form, both supplied anonymous reviews, point-by-point response, compact result JSON
 and a 2,592-row episode CSV. The new sensitivities remain separate from frozen results.
 
 ## Independent arithmetic check
@@ -65,8 +65,9 @@ source; it does not imply a new raw-data deposit or peer-reviewed publication.
 
 ## Feedback
 
-Complete docs/review/human-review-form.md for reassessment or a further review. The
-blank form has no pre-filled findings or approval. The supplied anonymous review
-recommended Minor Revision; its identity and provenance have not been independently
-verified. The response documents implementation, not acceptance. The invitation
-remains an unsent draft for another reviewer if useful.
+The supplied second-round anonymous review recommends **Accept** and considers the
+first-round concerns resolved. Both review texts and receipt records are included;
+identity and provenance have not been independently verified. This is not a journal
+editorial decision. The first-round response and verification record preserve their
+then-pending status as historical records. The manuscript and analyses are unchanged
+from the reviewed revision. The blank form remains available for any further review.
