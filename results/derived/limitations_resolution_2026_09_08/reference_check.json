@@ -1,0 +1,96 @@
+{
+  "checked_on": "2026-09-08",
+  "scope": "Metadata and claim-support check against primary records; not an exhaustive systematic review",
+  "references": [
+    {
+      "number": 1,
+      "authors": "Guo et al.",
+      "year": 2017,
+      "source": "https://proceedings.mlr.press/v70/guo17a.html",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 2,
+      "authors": "Lakshminarayanan et al.",
+      "year": 2017,
+      "source": "https://papers.nips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 3,
+      "authors": "Ovadia et al.",
+      "year": 2019,
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 4,
+      "authors": "de Jorge et al.",
+      "year": 2023,
+      "source": "https://openaccess.thecvf.com/content/CVPR2023/html/de_Jorge_Reliability_in_Semantic_Segmentation_Are_We_on_the_Right_Track_CVPR_2023_paper.html",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 5,
+      "authors": "Fan et al.",
+      "year": 2021,
+      "source": "https://arxiv.org/abs/2107.11722",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 6,
+      "authors": "Cai et al.",
+      "year": 2022,
+      "source": "https://arxiv.org/abs/2203.13429",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 7,
+      "authors": "Meng et al.",
+      "year": 2023,
+      "source": "https://roboticsproceedings.org/rss19/p103.html",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 8,
+      "authors": "Roth et al.",
+      "year": 2023,
+      "source": "https://arxiv.org/abs/2310.00982",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 9,
+      "authors": "Weber et al.",
+      "year": 2024,
+      "source": "https://publikationen.reutlingen-university.de/frontdoor/index/index/docId/5425",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 10,
+      "authors": "Zhang et al.",
+      "year": 2025,
+      "source": "https://www.roboticsproceedings.org/rss21/p136.html",
+      "status": "metadata_verified"
+    },
+    {
+      "number": 11,
+      "authors": "Liao et al.",
+      "year": 2026,
+      "source": "https://arxiv.org/abs/2607.16956",
+      "status": "metadata_verified"
+    }
+  ],
+  "corrections": [
+    "Corrected G2-Nav title and added authors; identified it as a submitted arXiv preprint.",
+    "Expanded abbreviated manuscript titles and added direct primary-source links.",
+    "Distinguished arXiv first-posted years from later revisions.",
+    "Narrowed the segmentation-reliability paraphrase to the claim supported by the source."
+  ],
+  "additional_searches": [
+    "calibrated semantic navigation costmap 2025 2026",
+    "uncertainty Nav2 costmap",
+    "ensemble calibration robot navigation benchmark"
+  ],
+  "additional_related_scope": "A 2025 uncertainty-aware MPC/Nav2 obstacle-prediction paper concerns dynamic motion prediction, not the same semantic-calibration ablation; no first-in-category claim is made.",
+  "additional_related_source": "https://arxiv.org/abs/2504.19193"
+}

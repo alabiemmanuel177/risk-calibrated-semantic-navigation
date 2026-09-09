@@ -1,0 +1,439 @@
+{
+  "admission_sha256": "fe6965d0ed9046747d9ff03922658786f411068140a7b58e0a38d141430ccc6a",
+  "cases": [
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": 0.00011296296296296302,
+      "coupling": 0.0,
+      "coverage": 0.9464,
+      "coverage_wilson95": [
+        0.9398074424904064,
+        0.9523071532130467
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.0064,
+      "pass_wilson95": [
+        0.004537188108410646,
+        0.00902068725174975
+      ],
+      "rejection_wilson95": [
+        0.02065752018768066,
+        0.02927241082167966
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.0
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": 3.981481481481544e-05,
+      "coupling": 0.0,
+      "coverage": 0.9476,
+      "coverage_wilson95": [
+        0.9410727099250614,
+        0.9534400432937234
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.0986,
+      "pass_wilson95": [
+        0.09064215265544256,
+        0.10717415846604927
+      ],
+      "rejection_wilson95": [
+        0.23543995533014261,
+        0.25934819477327836
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.025
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -2.962962962962945e-05,
+      "coupling": 0.0,
+      "coverage": 0.9442,
+      "coverage_wilson95": [
+        0.9374900221191309,
+        0.9502279514728804
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.4962,
+      "pass_wilson95": [
+        0.4823495996445745,
+        0.5100562348902079
+      ],
+      "rejection_wilson95": [
+        0.7221844654382967,
+        0.7466553288090825
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.05
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": 2.9398148148146452e-05,
+      "coupling": 0.0,
+      "coverage": 0.946,
+      "coverage_wilson95": [
+        0.9393858810432103,
+        0.9519293288217987
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.9006,
+      "pass_wilson95": [
+        0.8919967378086769,
+        0.9085881793929432
+      ],
+      "rejection_wilson95": [
+        0.9672680036457926,
+        0.9764069786372955
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.075
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -1.157407407407407e-06,
+      "coupling": 0.5,
+      "coverage": 0.954,
+      "coverage_wilson95": [
+        0.9478367139692659,
+        0.9594662126646222
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.0,
+      "pass_wilson95": [
+        0.0,
+        0.0007677019450571248
+      ],
+      "rejection_wilson95": [
+        0.016652988614443108,
+        0.024483698172033712
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.0
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -0.00017916666666666775,
+      "coupling": 0.5,
+      "coverage": 0.9522,
+      "coverage_wilson95": [
+        0.945931477658468,
+        0.9577742127024225
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.0372,
+      "pass_wilson95": [
+        0.032299593797888555,
+        0.04281099112245632
+      ],
+      "rejection_wilson95": [
+        0.39803221895632657,
+        0.4253035107475597
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.025
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -0.00018842592592591828,
+      "coupling": 0.5,
+      "coverage": 0.9566,
+      "coverage_wilson95": [
+        0.9505930439591347,
+        0.9619058906246393
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.4916,
+      "pass_wilson95": [
+        0.47775468495301965,
+        0.5054582124396574
+      ],
+      "rejection_wilson95": [
+        0.9238480264127613,
+        0.9378899074298215
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.05
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -5.370370370370858e-05,
+      "coupling": 0.5,
+      "coverage": 0.9562,
+      "coverage_wilson95": [
+        0.9501686465740613,
+        0.9615309021712688
+      ],
+      "heterogeneity": "moderate",
+      "maps": 48,
+      "pass_probability": 0.9562,
+      "pass_wilson95": [
+        0.9501686465740613,
+        0.9615309021712688
+      ],
+      "rejection_wilson95": [
+        0.9988679109191605,
+        0.9999646942165608
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.075
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -1.967592592592603e-05,
+      "coupling": 0.0,
+      "coverage": 0.9482,
+      "coverage_wilson95": [
+        0.9417056781071299,
+        0.9540061538693211
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.0006,
+      "pass_wilson95": [
+        0.00020407465419434642,
+        0.0017627060485287094
+      ],
+      "rejection_wilson95": [
+        0.02157299196762935,
+        0.03035540363784086
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.0
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -5.254629629629359e-05,
+      "coupling": 0.0,
+      "coverage": 0.9498,
+      "coverage_wilson95": [
+        0.9433947174802964,
+        0.9555146578499303
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.0574,
+      "pass_wilson95": [
+        0.05128593705566525,
+        0.06419363270609933
+      ],
+      "rejection_wilson95": [
+        0.32481942132579855,
+        0.351029621185178
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.025
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -5.416666666666764e-05,
+      "coupling": 0.0,
+      "coverage": 0.9442,
+      "coverage_wilson95": [
+        0.9374900221191309,
+        0.9502279514728804
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.49,
+      "pass_wilson95": [
+        0.47615672849574286,
+        0.5038586255431584
+      ],
+      "rejection_wilson95": [
+        0.8630712996611306,
+        0.881556608849413
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.05
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": -8.564814814815414e-05,
+      "coupling": 0.0,
+      "coverage": 0.9416,
+      "coverage_wilson95": [
+        0.9347547986326759,
+        0.9477671670094499
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.9354,
+      "pass_wilson95": [
+        0.9282465394943835,
+        0.9418849456518608
+      ],
+      "rejection_wilson95": [
+        0.9933466185850587,
+        0.9970924352470009
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.075
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": 0.00010949074074074072,
+      "coupling": 0.5,
+      "coverage": 0.9486,
+      "coverage_wilson95": [
+        0.9421277832433311,
+        0.9543834345715637
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.0,
+      "pass_wilson95": [
+        0.0,
+        0.0007677019450571248
+      ],
+      "rejection_wilson95": [
+        0.020840470557508064,
+        0.029489153371074234
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.0
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": 0.00015324074074074198,
+      "coupling": 0.5,
+      "coverage": 0.9522,
+      "coverage_wilson95": [
+        0.945931477658468,
+        0.9577742127024225
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.0158,
+      "pass_wilson95": [
+        0.01269663591166846,
+        0.019646806651924864
+      ],
+      "rejection_wilson95": [
+        0.5247579621638424,
+        0.5523827712459991
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.025
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": 2.5000000000004186e-05,
+      "coupling": 0.5,
+      "coverage": 0.9502,
+      "coverage_wilson95": [
+        0.9438172390328634,
+        0.9558915221358073
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.4856,
+      "pass_wilson95": [
+        0.47176307968417397,
+        0.4994590301318438
+      ],
+      "rejection_wilson95": [
+        0.9752977033100844,
+        0.983165916984217
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.05
+    },
+    {
+      "baseline_risks": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "bias": 0.0001166666666666677,
+      "coupling": 0.5,
+      "coverage": 0.9464,
+      "coverage_wilson95": [
+        0.9398074424904064,
+        0.9523071532130467
+      ],
+      "heterogeneity": "high",
+      "maps": 48,
+      "pass_probability": 0.965,
+      "pass_wilson95": [
+        0.9595384550571616,
+        0.9697475821339353
+      ],
+      "rejection_wilson95": [
+        0.9988679109191605,
+        0.9999646942165608
+      ],
+      "replicates": 5000,
+      "true_reduction": 0.075
+    }
+  ],
+  "passed": true,
+  "scope": "Plug-in development baseline risks with moderate/high latent heterogeneity and independent scenario seeds across visual conditions; conditional simulation assurance, not guaranteed real-world power"
+}

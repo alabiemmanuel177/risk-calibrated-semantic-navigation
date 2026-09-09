@@ -1,0 +1,15 @@
+{
+  "chain_method_for_resumed_runs": "parallel",
+  "jax_x64": true,
+  "packages": {
+    "arviz-stats": "1.3.2",
+    "jax": "0.11.1",
+    "jaxlib": "0.11.1",
+    "numpy": "2.4.4",
+    "numpyro": "0.21.0",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "statsmodels": "0.14.6"
+  },
+  "python": "3.12.3"
+}

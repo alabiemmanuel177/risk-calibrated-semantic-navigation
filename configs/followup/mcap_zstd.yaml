@@ -1,0 +1,3 @@
+compression: Zstd
+compressionLevel: Fast
+forceCompression: true

@@ -12,13 +12,27 @@
   robotics vision dataset.
 - Absolute confirmatory calibration remained poor despite relative improvement: pooled
   15-bin ECE was approximately 0.269 before and 0.206 after temperature scaling.
-- Mean mutual information was only 0.00192, limiting the practical contribution of the
-  uncertainty term after scaling.
+- Mean validation mutual information was 0.00192, but normalized mean disagreement was
+  0.1992, corresponding to mean additive risk 0.0498 and p95 risk 0.25 before final clipping.
+  Raw disagreement magnitude does not establish negligible deployed influence.
 - The generated navigation worlds contain walls and conventional obstacles. The novelty
   treatment supplies the protocol's semantic hazard, but the base worlds do not offer a
   broad ecology of transparent or below-scan-plane hazards.
-- Clean navigation had a ceiling effect and the novelty family had a floor effect. These
-  conditions reduce power to distinguish systems even with paired execution.
+- All 834 collisions occurred in novelty; the other five shifted families had zero.
+  Novelty collision rates were approximately 76-81%. The six-family pooled endpoint
+  mixes observed zero-event conditions with one very difficult family. Only three
+  independent protected maps were evaluated in the original confirmatory campaign.
+- The reported 84.18% pilot power used a proxy t test, not the final H2 estimator and
+  complete decision rule. The post-hoc actual-rule simulation is reported separately.
+- The original H3/H4 BH inputs were not validated p-values. The FDR claim is withdrawn;
+  H3 retains its unadjusted ratio-of-medians interval result.
+- S2 versus S3 changes ensemble size, temperature, and uncertainty cost together. It
+  cannot identify the independent causal contribution of disagreement.
+- The main model uses mean-field variational inference. Supplementary prior and
+  estimation checks do not constitute proof of posterior interval coverage.
+  The subsequent independent Pólya–Gamma sampler converged for all three original
+  prior settings and ten simulated datasets. Prior sensitivity remains; simulated
+  interval coverage was only 7/10, with substantial bias despite 10/10 criterion passes.
 - S4 was withdrawn before the confirmatory freeze because no distinct recovery controller
   met admission requirements. The campaign compares S0-S3 only.
 - The GEE sensitivity fit returned non-finite estimates, consistent with numerical
@@ -26,6 +40,19 @@
   remains the primary model.
 - The campaign ran on one workstation. Although routes, shifts, and seeds are replicated,
   hardware and simulator implementation are not.
+
+A separately frozen 48-map, 2,592-episode follow-up is complete. Its three arms hold
+the calibrated five-member ensemble fixed and vary only the disagreement penalty or
+its spatially uniform generic-cost control. All three visual conditions contain low
+unmapped physical hazards. This targeted extension is not broad naturalistic validation
+or physical-robot transfer. All attempts have valid recordings without replacements
+or exclusions, but navigation failures remain: the zero-penalty/disagreement/generic
+arms had 179/194/215 collisions and 629/617/597 successes out of 864 episodes each.
+The remaining 56/53/52 outcomes were planner failure, false arrival or timeout.
+The primary difference was +1.736 percentage points (95% working interval +0.002 to
++3.470), failing the frozen benefit criterion. Its near-zero lower bound should not
+be converted into a robust general harm claim. Stage measurements and paired behavior
+show the deployed penalty was active; they do not establish safety benefit.
 
 ## Integrity deviations
 
@@ -63,11 +90,17 @@ as an author.
 The protocol, amendments, immutable manifest, exact dependency lock, model/configuration
 hashes, analysis code, exclusion ledger, scheduling journal, and release inventory are
 versioned. `make analyse` is hard-scoped to `manifests/confirmatory.csv`. A clean-clone G7
-test reproduced H1-H4 JSON and key tables byte-for-byte with 249 tests passing. The current
-release suite passes 258 tests after adding recovery-guard regressions and the separately
-scoped Research 3 bridge checks. The 1 TB retained-bag corpus is packaged separately from
+test reproduced H1-H4 JSON and key tables byte-for-byte with 249 tests passing. A prior release suite passed 258 tests after recovery-guard and separately
+scoped Research 3 bridge checks. The earlier local reporting revision passed 266 tests, including
+supplementary estimator reproduction and mechanism-audit checks. The 1 TB retained-bag corpus is packaged separately from
 the compact summary release;
 release users must verify every external file against the inventory before analysis.
+
+The follow-up adds isolated analysis dependencies, immutable runtime snapshots, raw
+recordings, per-attempt clock checks, complete outcome reconciliation, independent
+sampler diagnostics and evidence checksums. The current suite has 280 passing tests.
+The original frozen estimates and published DOI are unchanged; the new follow-up and
+reporting artifacts remain local and unpublished pending human review.
 
 The confirmatory core dataset is archived at
 <https://doi.org/10.5281/zenodo.22181941>. Its archive SHA-256 is

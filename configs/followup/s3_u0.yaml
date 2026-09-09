@@ -1,0 +1,6 @@
+extends: configs/systems/s3.yaml
+system_id: S3
+description: Development-only five-member S3 with disagreement penalty disabled.
+followup_arm: S3_U0
+risk:
+  lambda_u: 0.0

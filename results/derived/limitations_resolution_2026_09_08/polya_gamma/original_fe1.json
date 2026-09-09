@@ -1,0 +1,25 @@
+{
+  "diagnostics": {
+    "max_rank_rhat": 1.00320673862187,
+    "min_bulk_ess": 2194.5991373129336,
+    "min_tail_ess": 4588.907432736347
+  },
+  "draws_per_chain": 32000,
+  "fixed_prior_sd": 1.0,
+  "h2_interval": [
+    -0.0249547215441483,
+    0.0006193429724637557,
+    0.026099941765983334
+  ],
+  "h2_threshold_pass": false,
+  "h4_interval": [
+    -0.021454550078347373,
+    0.005960246707548926,
+    0.03580095059978794
+  ],
+  "hamiltonian_divergences": "not_applicable",
+  "label": "original_fe1",
+  "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+  "status": "fit",
+  "warmup_per_chain": 2000
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>research1_mechanism_audit</name>
+  <version>0.1.0</version>
+  <description>Opt-in pre/post semantic costmap measurement for post-hoc development experiments.</description>
+  <maintainer email="alabiemmanuel177@gmail.com">Emmanuel Alabi Olasubomi</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>risk_costmap_layer</depend>
+  <depend>nav2_msgs</depend>
+  <depend>pluginlib</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

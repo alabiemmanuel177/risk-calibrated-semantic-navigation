@@ -8,6 +8,7 @@ cannot change the frozen hypothesis decisions.
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -83,12 +84,12 @@ def hypothesis_summary(h1: dict, nav: dict) -> None:
     rows = [
         ("H1  ECE improvement", h1e["ece_raw_minus_calibrated"], *h1e["ece_bootstrap_95_interval"], "supported"),
         ("H2  S3−S1 collision risk", h2["risk_difference_interval"][1], h2["risk_difference_interval"][0], h2["risk_difference_interval"][2], "unsupported"),
-        ("H3  clean SPL ratio", h3["median_s3_s0_spl_ratio"], *h3["bootstrap_95_interval"], "supported"),
+        ("H3  ratio of median SPL", h3["median_s3_s0_spl_ratio"], *h3["bootstrap_95_interval"], "unadjusted criterion met"),
         ("H4  S3−S2 severity slope", h4["slope_interval"][1], h4["slope_interval"][0], h4["slope_interval"][2], "unsupported"),
     ]
     fig, axes = plt.subplots(1, 4, figsize=(12.2, 3.2))
     for ax, (label, est, lo, hi, decision) in zip(axes, rows):
-        color = TEAL if decision == "supported" else RED
+        color = TEAL if decision == "supported" else (ORANGE if decision == "unadjusted criterion met" else RED)
         null = .9 if label.startswith("H3") else 0
         ax.axvline(null, color="#BCCCDC", ls="--", lw=1.2)
         ax.errorbar(est, 0, xerr=[[est-lo], [hi-est]], fmt="o", color=color,
@@ -97,7 +98,7 @@ def hypothesis_summary(h1: dict, nav: dict) -> None:
         ax.set_title(label, loc="left", fontsize=10.5, pad=10)
         ax.set_xlabel(f"{est:.4f}\n{decision}", color=color, fontweight="bold")
         ax.grid(axis="x", color="#E6EEF3", lw=.8)
-    fig.suptitle("Confirmatory decisions: better calibration did not establish safer navigation",
+    fig.suptitle("Revised reporting: H3 interval criterion met; secondary FDR claim withdrawn",
                  x=.04, ha="left", fontsize=14, color=NAVY, fontweight="bold")
     fig.subplots_adjust(top=.72, wspace=.42)
     save(fig, "fig4_hypotheses_publication")
@@ -114,12 +115,12 @@ def family_collisions(episodes: pd.DataFrame) -> None:
         ax.bar(x + (i-1.5)*width, 100*rates[sid], width, color=SYSTEM[sid], label=sid)
     ax.set_xticks(x, [s.title() for s in rates.index])
     ax.set_ylabel("Collision episodes (%)")
-    ax.set_title("Raw collision rates are dominated by the novelty-hazard family", loc="left",
+    ax.set_title("All 834 collisions occurred in the novelty-hazard family", loc="left",
                  color=NAVY, fontweight="bold")
     ax.legend(ncol=4, frameon=False, loc="upper left")
     ax.grid(axis="y", color="#E6EEF3", lw=.8)
-    ax.text(.99, .96, "Descriptive rates; confirmatory inference uses\nthe frozen hierarchical model",
-            transform=ax.transAxes, ha="right", va="top", color=GREY, fontsize=9)
+    ax.text(.02, .50, "Descriptive rates; confirmatory inference uses\nthe frozen hierarchical model",
+            transform=ax.transAxes, ha="left", va="top", color=GREY, fontsize=9)
     save(fig, "fig5_collision_by_family_publication")
 
 
@@ -192,6 +193,7 @@ def main() -> None:
     episodes = pd.read_parquet(DERIVED / "episodes.parquet")
     reliability(h1); hypothesis_summary(h1, nav); family_collisions(episodes)
     qualitative(); case_studies(episodes)
+    shutil.copy2(OUT / "fig4_hypotheses_publication.png", ROOT / "portfolio/assets/fig4_hypotheses.png")
     print(f"wrote publication assets to {OUT}")
 
 

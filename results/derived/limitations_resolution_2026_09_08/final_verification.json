@@ -1,0 +1,20 @@
+{
+  "verified_at_utc": "2026-09-09T07:01:52.695598+00:00",
+  "checks": {
+    "limitations_final_tests.log": "280 passed in 14.82s",
+    "limitations_complete_verification.log": "All 13 independent posterior fits, development evidence and 2,592 prospective episodes verified",
+    "limitations_release_verification.log": "Week 12 local release verification passed",
+    "limitations_prior_supplement_check.log": "Supplementary verification passed: frozen inputs intact, 200 actual-rule simulations, 8 audited development episodes",
+    "limitations_prior_validation_check.log": "Validation verified: 13 posterior fits with retained attempts, 10 paired simulations, two clock-corrected episodes, intact hashes"
+  },
+  "pdf": {
+    "path": "paper/risk-calibrated-semantic-navigation.pdf",
+    "sha256": "b44c378ddf76ebe3b2b6d6dad1e22284e353a64d9c62115145a8d9186af42686",
+    "pages": 24,
+    "visual_inspection": "All 24 final rendered pages inspected; no clipping, overlap or missing figures found; historical-supplement notices distinguish earlier stages",
+    "text_bounds": "No extracted word bounds outside page"
+  },
+  "portfolio": "All local image and link targets resolve",
+  "human_review": "Not performed or solicited",
+  "scope": "Completed local simulation study; external validity and posterior coverage limitations remain"
+}

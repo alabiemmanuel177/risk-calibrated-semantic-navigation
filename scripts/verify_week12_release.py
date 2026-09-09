@@ -19,6 +19,7 @@ EM_DASH_EXEMPT = {
     "docs/preregistration.md",
     "docs/release_amendment_v2_1.md",
     "docs/release_amendment_v2_2.md",
+    "docs/review/posterior-clock-validation-plan.md",
 }
 
 REQUIRED = [
@@ -59,6 +60,20 @@ def main() -> None:
         elif chr(0x2014) in extract.stdout:
             problems.append("manuscript PDF contains an em dash")
     text = (ROOT / "paper/manuscript.md").read_text()
+    for term in ["FDR-controlled secondary claim", "all 834 collisions", "power for a proxy",
+                 "ratio of median SPL", "0.0498", "4.6 Post-hoc"]:
+        if term.lower() not in text.lower():
+            problems.append(f"revised manuscript omits correction: {term}")
+    corrected_path = ROOT / "results/derived/supplementary_2026_09_08/corrected_navigation_reporting.json"
+    if corrected_path.exists():
+        corrected = json.loads(corrected_path.read_text(), parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
+        for entry in corrected["analysis_sets"].values():
+            if entry["secondary_multiplicity"]["status"] != "withdrawn":
+                problems.append("corrected report does not withdraw invalid secondary FDR claim")
+            if entry["model"]["gee_sensitivity"]["status"] != "non_estimable":
+                problems.append("corrected GEE status is not non-estimable")
+    else:
+        problems.append("missing corrected reporting JSON")
     for phrase in [
         "H2 were supported", "H4 were supported", "establishes safer",
         "deep neural ensemble", "From Better Calibration to Unchanged Safety",

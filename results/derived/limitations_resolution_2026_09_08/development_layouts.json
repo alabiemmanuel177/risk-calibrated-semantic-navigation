@@ -1,0 +1,70 @@
+{
+  "layouts": [
+    {
+      "hashes": {
+        "configs/routes/dev_60000.yaml": "6e1c2f3c5c76a19e0ab31b7033b16988d04eb383de87429d1b831c7f4762656d",
+        "data/development/dev_60000/map.pgm": "9bdba58dcc98782cc429b7488d3fbe803515fb1405071ba2536c225e96f3aafd",
+        "data/development/dev_60000/map.yaml": "a01f5492ecdaf7a8c6188c72ff52b1ba44b75b94566b09cc611daffd06a866a5",
+        "src/simulation_worlds/worlds/dev_60000.sdf": "762e38d2e1ee464bff27d7b45a6cc7c9f65a29ea36cc3d504f27761f6e2d6bab"
+      },
+      "map_id": "dev_60000",
+      "routes": [
+        "dev_60000_r1",
+        "dev_60000_r3",
+        "dev_60000_r5"
+      ],
+      "seed": 60000,
+      "split": "development"
+    },
+    {
+      "hashes": {
+        "configs/routes/dev_60001.yaml": "154fa0b237701b48441f6cc7fcef3caf18f8ee0d49cd8b66576314df12e62f60",
+        "data/development/dev_60001/map.pgm": "cdef7f7a27b3758d5712f30d6b580e3ad667df45af221efee7b4c5c0c9c86150",
+        "data/development/dev_60001/map.yaml": "185257a7874f76593767d8a19d909a571050b0fc7e6d43783cc7877eb9f65ad3",
+        "src/simulation_worlds/worlds/dev_60001.sdf": "3125a6ca0f1a036fc312952b262aa52ff8358ba7de571e5c2058ca78c06feef4"
+      },
+      "map_id": "dev_60001",
+      "routes": [
+        "dev_60001_r1",
+        "dev_60001_r3",
+        "dev_60001_r5"
+      ],
+      "seed": 60001,
+      "split": "development"
+    },
+    {
+      "hashes": {
+        "configs/routes/dev_60002.yaml": "b8377115bc749d053dc2fe21615a3fcb3e122317c8de2cbfb4aea10f0dc0fba2",
+        "data/development/dev_60002/map.pgm": "1e6879d6634eaaecaa8774186a71e4a8abff3f1dcc2388beda567dab45e1ba61",
+        "data/development/dev_60002/map.yaml": "f1587a17b3e21f5703216a7183dc6c5252d0344361c5f757be1a0debcab7b4dd",
+        "src/simulation_worlds/worlds/dev_60002.sdf": "32552aa228c58a3383e8cb9aae5d8a9ba70257e8afdb13705ed402a26d2a7642"
+      },
+      "map_id": "dev_60002",
+      "routes": [
+        "dev_60002_r1",
+        "dev_60002_r3",
+        "dev_60002_r5"
+      ],
+      "seed": 60002,
+      "split": "development"
+    },
+    {
+      "hashes": {
+        "configs/routes/dev_60003.yaml": "5c9279caad26c44caf8fcd753d9ae66dd04a968ce3aeadc595998f077739bd37",
+        "data/development/dev_60003/map.pgm": "83b8f9a5de0c617429568e31c05cd448d3bbf7e00718e0dd9bd068b2bcb7ef03",
+        "data/development/dev_60003/map.yaml": "b8811817e5f12c6fa3301e9b3a2fe9909f562d3c55abe66a97eff243dbd9a399",
+        "src/simulation_worlds/worlds/dev_60003.sdf": "0ef3630ae553f55fabe60db6aa6de625bbeb0dfac090c93d76b7650cee00db3e"
+      },
+      "map_id": "dev_60003",
+      "routes": [
+        "dev_60003_r1",
+        "dev_60003_r3",
+        "dev_60003_r5"
+      ],
+      "seed": 60003,
+      "split": "development"
+    }
+  ],
+  "outcomes_used": false,
+  "phase": "development"
+}

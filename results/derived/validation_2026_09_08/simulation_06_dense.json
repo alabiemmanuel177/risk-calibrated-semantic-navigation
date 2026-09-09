@@ -1,0 +1,55 @@
+{
+  "attempts": [
+    {
+      "accepted": false,
+      "divergences": 2672,
+      "draws_per_chain": 4000,
+      "max_rank_rhat": 1.3557582691814056,
+      "min_bulk_ess": 9.090699066196503,
+      "min_tail_ess": 12.757852531507938,
+      "tree_depth_hits": 0,
+      "warmup": 3000
+    }
+  ],
+  "chain_method": "parallel",
+  "density_max_abs_error": 0.0,
+  "fallback_for": "simulation_06",
+  "fixed_prior_sd": 2.0,
+  "h2_interval": [
+    -0.12074954434912312,
+    -0.06357155250931756,
+    -0.04229540505315213
+  ],
+  "h2_mean_mcse": 0.0004798654849788775,
+  "h2_original_rule_pass": false,
+  "h2_threshold_rule_pass_160_nodes": true,
+  "h2_threshold_rule_pass_20_nodes": true,
+  "h4_interval": [
+    -0.015121696449755332,
+    0.002866968939992748,
+    0.021603876306754873
+  ],
+  "label": "simulation_06_dense",
+  "mass_matrix": "dense",
+  "quadrature": {
+    "20": {
+      "h2_interval": [
+        -0.12112796375246826,
+        -0.06769422644597946,
+        -0.042284653204345816
+      ],
+      "max_abs_draw_difference_from_160": 0.03956837402037067,
+      "median_abs_draw_difference_from_160": 1.841854560577505e-05
+    },
+    "80": {
+      "h2_interval": [
+        -0.12074963800572595,
+        -0.06414001512072026,
+        -0.042289609935565395
+      ],
+      "max_abs_draw_difference_from_160": 0.009249679397044776,
+      "median_abs_draw_difference_from_160": 3.743542975609415e-09
+    }
+  },
+  "status": "diagnostics_failed"
+}

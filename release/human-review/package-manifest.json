@@ -1,0 +1,168 @@
+{
+  "files": {
+    "docs/preregistration.md": {
+      "bytes": 7286,
+      "sha256": "5e312165e95806fe6b3055de209fce629a3eb951926f15cce6672b928cf8b344"
+    },
+    "docs/protocol.md": {
+      "bytes": 114983,
+      "sha256": "3fe5e4de316eb809334aa104eeaa60b17ac79d17aac856ce7b509597850fa6a7"
+    },
+    "docs/release_amendment_v2_1.md": {
+      "bytes": 4017,
+      "sha256": "9504ef2f7cc5e80bf2cbe2d31e3e3258dd0fb1b050f02ca3c55f83209ad5d7bc"
+    },
+    "docs/release_amendment_v2_2.md": {
+      "bytes": 2768,
+      "sha256": "055f77cb37e37e70567d28fc622fc728354e86a819ddd71a481511fea1bd2dcf"
+    },
+    "docs/release_amendment_v3_0.md": {
+      "bytes": 3374,
+      "sha256": "55224f8b10ffb5628bed61c0aad8692a66b231ff87b8580cacfd5ba93a5a6ca6"
+    },
+    "docs/review/human-review-form.md": {
+      "bytes": 1241,
+      "sha256": "3b03184ce6ba5babcc8c4a3a48eec1fd73820a478a30158d9628e73e0619776f"
+    },
+    "docs/review/limitations-resolution-completion.md": {
+      "bytes": 7255,
+      "sha256": "24b8250c6c81e10c0c19fcfb84076dcaf1ecd5fac6292282989bd1ba4740a4ca"
+    },
+    "docs/review/remaining-limitations-plan.md": {
+      "bytes": 8905,
+      "sha256": "31f22e2016b0fc13883f5d4746f98cd4ecdf7f2407f0de93417e72e34e659ee3"
+    },
+    "docs/review/review-disposition.md": {
+      "bytes": 279,
+      "sha256": "c8e1afec770f28209cecf18f6275500fc1bb194be22a0eca2d2d06b2eb8933f7"
+    },
+    "docs/review/review-invitation.md": {
+      "bytes": 1694,
+      "sha256": "c210cad86a5c8dbbc4685425776d82560965e801e13eb8dd9c2723c215bfea97"
+    },
+    "docs/review/reviewer-packet.md": {
+      "bytes": 5563,
+      "sha256": "6c172beb368439ed2197527fba1a5b17ae82bd4bbd8933c0be9a8061fc7d63c0"
+    },
+    "paper/disclosures.md": {
+      "bytes": 7281,
+      "sha256": "35c4aef7272b86c1fb9a263ff77905db917038458e5d30a7fd249f975ab3ca6c"
+    },
+    "paper/figures/fig1_architecture.png": {
+      "bytes": 72825,
+      "sha256": "5fdb7460cceb6650eaaac0173dc0e6ef06a3c5e08c36c2892bf3cdc007eaa48e"
+    },
+    "paper/figures/fig2_qualitative_pipeline.png": {
+      "bytes": 556135,
+      "sha256": "4259d2939054ef6b20ab65871dc409dbcdab3909f17c607ed856c2f74129a6b1"
+    },
+    "paper/figures/fig3_reliability_publication.png": {
+      "bytes": 176323,
+      "sha256": "47f4a1e09e00a9793b2672151d7628364c67c745ce846cd3b7b6d6da114a1198"
+    },
+    "paper/figures/fig4_hypotheses_publication.png": {
+      "bytes": 128444,
+      "sha256": "c71f45e2546e79a4911ab1fd334cd33544bf9b29f6270f07e6f4145acc80600d"
+    },
+    "paper/figures/fig5_collision_by_family_publication.png": {
+      "bytes": 119252,
+      "sha256": "072133e9ebc8259ccdcc190a2913a3e6331b132ebb9b757fc153eafec34ba398"
+    },
+    "paper/figures/fig6_matched_case_studies.png": {
+      "bytes": 169941,
+      "sha256": "f5fed17eb4b7046a2ec19a4aa6966eda2ff881274b95ca11cdd6e935a70233f7"
+    },
+    "paper/figures/fig7_followup_publication.png": {
+      "bytes": 157936,
+      "sha256": "fe56014f0ec5386e5ef86a208c6cd16f4557d9d7712b1d5cdad79896656bd0c9"
+    },
+    "paper/limitations-resolution.md": {
+      "bytes": 14072,
+      "sha256": "8083f609dde48dcbc13d7ed3bd30767607cc9c7a84f8c9bbdf353b0e2ab888cc"
+    },
+    "paper/literature-review.md": {
+      "bytes": 6492,
+      "sha256": "4067bff31f1f1c51bf95d40a6043eba4c01d7de822effcca52b3bcefa1e5adcf"
+    },
+    "paper/manuscript.md": {
+      "bytes": 29377,
+      "sha256": "4a5c2d3339239c7849d92b83021102ebce561a2bdfd26e9ed6541becc6391e44"
+    },
+    "paper/posterior-clock-validation.md": {
+      "bytes": 11224,
+      "sha256": "f0525edcb95cbd4884cd18e1246c224efeeeb2ec2507d34cbdb4ffbd38bc6b45"
+    },
+    "paper/risk-calibrated-semantic-navigation.pdf": {
+      "bytes": 1614204,
+      "sha256": "b44c378ddf76ebe3b2b6d6dad1e22284e353a64d9c62115145a8d9186af42686"
+    },
+    "paper/supplementary-review.md": {
+      "bytes": 11652,
+      "sha256": "8ef5b0b90467ee287eee085589e9024d37525d15b898f345b24901ad8192a8ad"
+    },
+    "release/human-review/README.md": {
+      "bytes": 3266,
+      "sha256": "3c52d7b7fe4cdc37b7f87cda63c3b13efb4a8b562ba1fc14bb65bf2b6909c85f"
+    },
+    "release/human-review/followup_episodes.csv": {
+      "bytes": 965010,
+      "sha256": "2385e7e0efa03eba000e8dd10a041fb34cf4af2db994d3c3d76e3cb96d61d7e9"
+    },
+    "results/derived/confirmatory/tables/table0_confirmatory_key_results.md": {
+      "bytes": 3672,
+      "sha256": "1d5507e0b03ec597eb1477e45bedcfb32a92636d44927d846d9fe014f4325be3"
+    },
+    "results/derived/limitations_resolution_2026_09_08/development_admission.json": {
+      "bytes": 88559,
+      "sha256": "fe6965d0ed9046747d9ff03922658786f411068140a7b58e0a38d141430ccc6a"
+    },
+    "results/derived/limitations_resolution_2026_09_08/final_verification.json": {
+      "bytes": 1336,
+      "sha256": "36e621280777886ad9706d822420b362476fec6b63cf953d8e7616481fdc7e16"
+    },
+    "results/derived/limitations_resolution_2026_09_08/polya_gamma/independent_agreement.json": {
+      "bytes": 1208,
+      "sha256": "49da15c94c5edb28d7dae0a1a03e7a6bd4dab55e9b803313c24813276f11540e"
+    },
+    "results/derived/limitations_resolution_2026_09_08/polya_gamma/original_fe1.json": {
+      "bytes": 619,
+      "sha256": "d87d669a3cda7a1e583ef5fbadc7bc26797fde402f41d56b15b5a944468a1cf3"
+    },
+    "results/derived/limitations_resolution_2026_09_08/polya_gamma/original_fe2.json": {
+      "bytes": 621,
+      "sha256": "f436f3bd0fc1b9a2bf66da38260cdba79fb1208b9a2d1f1b620c49e16f284dba"
+    },
+    "results/derived/limitations_resolution_2026_09_08/polya_gamma/original_fe4.json": {
+      "bytes": 627,
+      "sha256": "377067c3ae859dea7fe483f93a3d90458f929e7590c25e1c60a532d8ee591bf4"
+    },
+    "results/derived/limitations_resolution_2026_09_08/polya_gamma/validation_summary.json": {
+      "bytes": 66554,
+      "sha256": "68705d5e5c6476187a2360a85112b2562970ea8acc43c4a82c2c05fb16290823"
+    },
+    "results/derived/limitations_resolution_2026_09_08/prospective_manifest.json": {
+      "bytes": 786265,
+      "sha256": "c3b0cd54e632e8c4aa9c94dc1dfd7f0659b1ba91a5bc341be35e8e7d59094622"
+    },
+    "results/derived/limitations_resolution_2026_09_08/prospective_outcomes.json": {
+      "bytes": 35616,
+      "sha256": "b9887c9717e6c9df1035e68f975e2cbd93b0dbd3b5008c35dd598d5392aaffc2"
+    },
+    "results/derived/limitations_resolution_2026_09_08/same_frame_penalty.json": {
+      "bytes": 102907,
+      "sha256": "96a68fad4d31457d814623fb2bc43c6bfcccf0c95cf2e636c021c38d41ac2900"
+    },
+    "results/derived/supplementary_2026_09_08/corrected_navigation_reporting.json": {
+      "bytes": 23751,
+      "sha256": "fbff6d63acebf262e378aa65e7f00162d053d83ab6a0402e96df82f468e563f7"
+    },
+    "scripts/verify_human_review_package.py": {
+      "bytes": 3294,
+      "sha256": "44c27f5518a0191ef2f51fc891c8a9f55f98e191cc1060a9505ca41865025e1b"
+    }
+  },
+  "followup_archive_doi": null,
+  "original_data_doi": "10.5281/zenodo.22181941",
+  "scope": "Compact review attachment; raw recordings and posterior draws are retained locally, not included",
+  "status": "Prepared for independent human review; no human assessment included"
+}

@@ -54,8 +54,8 @@ def main() -> None:
         (10, "What the robot sees", "RGB becomes semantic prediction, ensemble disagreement, and planner-facing risk.", "paper/figures/fig2_qualitative_pipeline.png", BLUE),
         (9, "A frozen paired experiment", "4 systems × 18 routes × 19 conditions × 5 seeds = 6,840 planned episodes.", None, TEAL),
         (12, "H1 supported", "Temperature scaling improved ECE by 0.0636 across 17.70 billion pixels.", "paper/figures/fig3_reliability_publication.png", TEAL),
-        (10, "Two passes, two failures", "Calibration improved and clean SPL was noninferior. Collision reduction and severity interaction were unsupported.", "paper/figures/fig4_hypotheses_publication.png", RED),
-        (10, "Where failures concentrated", "The novelty-hazard family dominates raw collisions. The bars are descriptive; frozen models govern inference.", "paper/figures/fig5_collision_by_family_publication.png", RED),
+        (10, "Revised interpretation", "H1 supported; H3 meets its unadjusted interval margin. Secondary FDR claim withdrawn; no demonstrated safety gain.", "paper/figures/fig4_hypotheses_publication.png", RED),
+        (10, "All collisions were in novelty", "All 834 collisions occurred in novelty. The other five shifted families had zero recorded collisions.", "paper/figures/fig5_collision_by_family_publication.png", RED),
         (12, "Matched cases resist a simple story", "S3 uniquely succeeds, uniquely fails, and often agrees with all systems. Selected cases never decide the claim.", "paper/figures/fig6_matched_case_studies.png", BLUE),
         (10, "The result", "Better calibration did not establish safer navigation. Code, protocol, exact analysis, and a tiered data inventory are release-ready.", None, TEAL),
     ]

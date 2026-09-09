@@ -1,6 +1,42 @@
 # Status and handoff
 
-Last updated: 2026-08-31. The protected confirmatory campaign and G7 release sequence
+## Human-review preparation, 9 September 2026
+
+The [review packet](review/reviewer-packet.md), blank form, invitation draft and
+downloadable attachment are prepared for the author to send. A compact 2,592-row
+episode table supports a GitHub-only arithmetic check without ROS or raw bags.
+The source revision contains the completed paper and compact evidence; raw recordings
+and posterior traces remain locally retained, with availability disclosed.
+No independent human review, reviewer contact or venue submission has occurred.
+Earlier local-stage inventory and publication statements below are historical;
+see [the version boundaries](../release/human-review/README.md).
+
+## Additional limitation-resolution study (complete locally, 9 September 2026)
+
+The independent sampler, design simulations, baseline admission and separately frozen
+2,592-episode, 48-map follow-up are complete. All protected attempts have valid evidence,
+with no invalid, excluded or replaced attempts. Disagreement produced 194/864 collisions
+versus 179/864 without its penalty; the primary difference was +1.736 percentage points
+(95% working interval +0.002 to +3.470), failing the benefit criterion. Measured costs
+and behavior changed. All 13 posterior fits pass sampling diagnostics, but prior
+sensitivity and simulation coverage concerns remain. See the
+[completed supplement](../paper/limitations-resolution.md) and
+[completion and reproduction record](review/limitations-resolution-completion.md).
+Earlier statements below describe prior release and validation stages. Human review
+remains the next stage, and the new artifacts are local and unpublished. All 280 tests,
+the complete evidence verifier and prior-result preservation checks pass; the revised
+24-page PDF has been visually inspected. Checksums bind the retained evidence and
+final source/publication files. No reviewer has been contacted.
+
+**8 September reporting revision:** see [amendment 3.0](release_amendment_v3_0.md).
+The secondary FDR claim is withdrawn; H3 retains its unadjusted interval result.
+The earlier gate history below describes the archived release. New supplementary
+diagnostics, eight development mechanism episodes, full-posterior validation and
+two fresh clock-corrected episodes are separate from that campaign. See
+[the validation report](../paper/posterior-clock-validation.md). Reviewer work is deferred
+in this historical validation stage; the additional work is recorded above.
+
+Historical release status, 2026-08-31. The protected confirmatory campaign and G7 release sequence
 are complete. The archive has 6,840/6,840 unique schema-valid rows, 20 reconciled
 infrastructure-invalid rows and 6,820 analyzed rows. Clean-clone regeneration produced
 byte-identical H1-H4 JSON and key-result tables. Protocol v2.2 discloses three
@@ -14,9 +50,9 @@ Read this with `docs/protocol.md` (the research plan) and the dated files in
 
 | Deliverable | State |
 | --- | --- |
-| Technical report/preprint | COMPLETE LOCALLY: Markdown and 16-page PDF in `paper/`. |
-| Literature review and novelty | COMPLETE DRAFT: narrow benchmark/evaluation claim; final venue search still required. |
-| Figures and qualitative cases | COMPLETE: six publication assets plus editable architecture diagram and three matched cases. |
+| Technical report/preprint | COMPLETE LOCALLY: Markdown and revised PDF in `paper/`. |
+| Literature review and novelty | COMPLETE CURRENT DRAFT: primary-source citations checked 8 September 2026; bounded benchmark/evaluation claim. |
+| Figures and qualitative cases | COMPLETE: original six publication assets and cases, plus Figure 7 for the 48-map follow-up. |
 | Repository and external dataset | COMPLETE: source is public on GitHub; the verified 142.6 MB core dataset is public at DOI `10.5281/zenodo.22181941`. The optional 1.01 TB MCAP corpus remains a separate non-required artifact. |
 | 90-second demonstration video | COMPLETE: exact 90.0-second captioned MP4 plus storyboard and narration. |
 | Portfolio case study | COMPLETE LOCALLY: responsive, accessible static site in `portfolio/`. |

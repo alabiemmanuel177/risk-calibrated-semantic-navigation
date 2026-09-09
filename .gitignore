@@ -34,3 +34,10 @@ results/derived/*_uncommitted_pilot.json
 .DS_Store
 release/artifacts/
 release/.zenodo-deposition-state.json
+
+# Large draws and generated geometry remain in the sealed local evidence archive.
+# Compact diagnostics, scenario specifications and checksums are published.
+results/derived/validation_2026_09_08/**/*.npz
+results/derived/limitations_resolution_2026_09_08/**/*.npz
+results/derived/limitations_resolution_2026_09_08/geometry*/**/*.sdf
+results/derived/limitations_resolution_2026_09_08/geometry*/**/*.json

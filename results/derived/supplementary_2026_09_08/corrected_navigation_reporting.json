@@ -1,0 +1,532 @@
+{
+  "analysis_sets": {
+    "balanced_replacement": {
+      "collision_rates": {
+        "S0": 0.12941176470588237,
+        "S1": 0.12046783625730995,
+        "S2": 0.12046783625730995,
+        "S3": 0.1188235294117647
+      },
+      "h3": {
+        "bootstrap_95_interval": [
+          0.9823343788799945,
+          1.0033986868565787
+        ],
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20260827,
+        "confirmatory_fdr_control_established": false,
+        "directional_tail_probability": 9.999000099990002e-05,
+        "interval_criterion_met": true,
+        "median_s3_s0_spl_ratio": 0.9906288309659802,
+        "noninferiority_margin": 0.9,
+        "paired_cells": 84,
+        "tail_probability_definition": "Pr_bootstrap(S3/S0 median SPL ratio <= 0.90)"
+      },
+      "matched_strata_dropped": 0,
+      "model": {
+        "fixed_effect_posterior_mean": {
+          "C(severity, Treatment(1))[T.2]": 2.1957132614584607,
+          "C(severity, Treatment(1))[T.3]": 2.7258635424019824,
+          "C(shift_family, Treatment('lighting'))[T.camera]": -2.234822366698646,
+          "C(shift_family, Treatment('lighting'))[T.dynamic]": -2.2611380997039072,
+          "C(shift_family, Treatment('lighting'))[T.layout]": -2.261145166578209,
+          "C(shift_family, Treatment('lighting'))[T.novelty]": 11.270980510819866,
+          "C(shift_family, Treatment('lighting'))[T.texture]": -2.2611453098817424,
+          "C(system_id, Treatment('S1'))[T.S0]": 0.40737524159328037,
+          "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": 0.19539422444195376,
+          "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": 0.4250164164287123,
+          "C(system_id, Treatment('S1'))[T.S2]": -0.10809818851775974,
+          "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": -0.22357720611869444,
+          "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": 0.3543990782999851,
+          "C(system_id, Treatment('S1'))[T.S3]": -0.32365233218861567,
+          "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": 0.12302085784522766,
+          "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": 0.7411444750523152,
+          "Intercept": -9.30606499817555
+        },
+        "fixed_effect_prior_sd": 2.0,
+        "formula": "collision ~ C(system_id, Treatment('S1')) * C(severity, Treatment(1)) + C(shift_family, Treatment('lighting'))",
+        "gee_sensitivity": {
+          "cluster": "route_id",
+          "parameters": {
+            "C(severity, Treatment(1))[T.2]": null,
+            "C(severity, Treatment(1))[T.3]": null,
+            "C(shift_family, Treatment('lighting'))[T.camera]": null,
+            "C(shift_family, Treatment('lighting'))[T.dynamic]": null,
+            "C(shift_family, Treatment('lighting'))[T.layout]": null,
+            "C(shift_family, Treatment('lighting'))[T.novelty]": null,
+            "C(shift_family, Treatment('lighting'))[T.texture]": null,
+            "C(system_id, Treatment('S1'))[T.S0]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": null,
+            "Intercept": null
+          },
+          "reason": "Non-finite estimates; not usable sensitivity evidence.",
+          "risk_s1": null,
+          "risk_s3": null,
+          "robust_standard_errors": {
+            "C(severity, Treatment(1))[T.2]": null,
+            "C(severity, Treatment(1))[T.3]": null,
+            "C(shift_family, Treatment('lighting'))[T.camera]": null,
+            "C(shift_family, Treatment('lighting'))[T.dynamic]": null,
+            "C(shift_family, Treatment('lighting'))[T.layout]": null,
+            "C(shift_family, Treatment('lighting'))[T.novelty]": null,
+            "C(shift_family, Treatment('lighting'))[T.texture]": null,
+            "C(system_id, Treatment('S1'))[T.S0]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": null,
+            "Intercept": null
+          },
+          "s3_minus_s1": null,
+          "status": "non_estimable"
+        },
+        "h2": {
+          "contrast": "S3 minus S1 standardized shifted collision risk",
+          "mpicrd": 0.05,
+          "odds_ratio_interval": [
+            0.9207279734506569,
+            0.9937230573496167,
+            1.0757962772199368
+          ],
+          "risk_difference_interval": [
+            -0.010061293514135707,
+            -0.0007892287450379509,
+            0.009478951331955244
+          ],
+          "risk_s1_interval": [
+            0.14070162700478614,
+            0.14671782891254387,
+            0.1563871842136277
+          ],
+          "risk_s3_interval": [
+            0.1349306812469337,
+            0.14602244608408482,
+            0.16061601736958164
+          ],
+          "success": false
+        },
+        "h4": {
+          "confirmatory_fdr_control_established": false,
+          "contrast": "linear severity slope of S3 minus S2 collision risk",
+          "directional_tail_probability": 0.7544245575442455,
+          "interval_criterion_met": false,
+          "risk_differences_by_severity": {
+            "1": [
+              -0.014445074260217712,
+              -0.0038408208879953665,
+              0.006635377431586552
+            ],
+            "2": [
+              -0.01685157699410904,
+              0.0017345389170850406,
+              0.021121708899421825
+            ],
+            "3": [
+              -0.01963788199038398,
+              0.0025762673199150182,
+              0.02632375744995929
+            ]
+          },
+          "slope_interval": [
+            -0.0067650597110638306,
+            0.0033205726031775955,
+            0.013876536498515725
+          ],
+          "tail_probability_definition": "Pr_posterior(slope >= 0)"
+        },
+        "log_random_sd_prior_sd": 1.0,
+        "optimizer_initialization_seed": 20260827,
+        "optimizer_message": "Optimization terminated successfully.",
+        "posterior_draws": 10000,
+        "posterior_seed": 20260827,
+        "random_effects": {
+          "map": "0 + C(map_id)",
+          "route": "0 + C(route_id)"
+        },
+        "random_intercept_sd_posterior_median": {
+          "map": 0.2384944733823005,
+          "route": 3.1011967526730877
+        }
+      },
+      "routes": 18,
+      "rows": 6820,
+      "secondary_multiplicity": {
+        "reason": "Bootstrap tail fractions and posterior probabilities were not validated as null-calibrated p-values; no frequentist FDR claim.",
+        "status": "withdrawn"
+      },
+      "terminal_states": {
+        "collision": 834,
+        "false_arrival": 121,
+        "planner_failure": 129,
+        "success": 5711,
+        "timeout": 25
+      }
+    },
+    "execution_integrity_sensitivity": {
+      "collision_rates": {
+        "S0": 0.1296405421331762,
+        "S1": 0.12067955477445812,
+        "S2": 0.12067955477445812,
+        "S3": 0.11903358868591632
+      },
+      "h3": {
+        "bootstrap_95_interval": [
+          0.9823343788799945,
+          1.0033986868565787
+        ],
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20260827,
+        "confirmatory_fdr_control_established": false,
+        "directional_tail_probability": 9.999000099990002e-05,
+        "interval_criterion_met": true,
+        "median_s3_s0_spl_ratio": 0.9906288309659802,
+        "noninferiority_margin": 0.9,
+        "paired_cells": 84,
+        "tail_probability_definition": "Pr_bootstrap(S3/S0 median SPL ratio <= 0.90)"
+      },
+      "matched_strata_dropped": 3,
+      "model": {
+        "fixed_effect_posterior_mean": {
+          "C(severity, Treatment(1))[T.2]": 2.1956661507770394,
+          "C(severity, Treatment(1))[T.3]": 2.725893005284822,
+          "C(shift_family, Treatment('lighting'))[T.camera]": -2.235364950168638,
+          "C(shift_family, Treatment('lighting'))[T.dynamic]": -2.2616767902010886,
+          "C(shift_family, Treatment('lighting'))[T.layout]": -2.261685217274487,
+          "C(shift_family, Treatment('lighting'))[T.novelty]": 11.269479550758078,
+          "C(shift_family, Treatment('lighting'))[T.texture]": -2.261685063289157,
+          "C(system_id, Treatment('S1'))[T.S0]": 0.40737666322840366,
+          "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": 0.19536048853148938,
+          "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": 0.4251041841100698,
+          "C(system_id, Treatment('S1'))[T.S2]": -0.10806909243667362,
+          "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": -0.22359718108311258,
+          "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": 0.3543926780825772,
+          "C(system_id, Treatment('S1'))[T.S3]": -0.32361438892100286,
+          "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": 0.12298934297384126,
+          "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": 0.7411457783511467,
+          "Intercept": -9.305168143400131
+        },
+        "fixed_effect_prior_sd": 2.0,
+        "formula": "collision ~ C(system_id, Treatment('S1')) * C(severity, Treatment(1)) + C(shift_family, Treatment('lighting'))",
+        "gee_sensitivity": {
+          "cluster": "route_id",
+          "parameters": {
+            "C(severity, Treatment(1))[T.2]": null,
+            "C(severity, Treatment(1))[T.3]": null,
+            "C(shift_family, Treatment('lighting'))[T.camera]": null,
+            "C(shift_family, Treatment('lighting'))[T.dynamic]": null,
+            "C(shift_family, Treatment('lighting'))[T.layout]": null,
+            "C(shift_family, Treatment('lighting'))[T.novelty]": null,
+            "C(shift_family, Treatment('lighting'))[T.texture]": null,
+            "C(system_id, Treatment('S1'))[T.S0]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": null,
+            "Intercept": null
+          },
+          "reason": "Non-finite estimates; not usable sensitivity evidence.",
+          "risk_s1": null,
+          "risk_s3": null,
+          "robust_standard_errors": {
+            "C(severity, Treatment(1))[T.2]": null,
+            "C(severity, Treatment(1))[T.3]": null,
+            "C(shift_family, Treatment('lighting'))[T.camera]": null,
+            "C(shift_family, Treatment('lighting'))[T.dynamic]": null,
+            "C(shift_family, Treatment('lighting'))[T.layout]": null,
+            "C(shift_family, Treatment('lighting'))[T.novelty]": null,
+            "C(shift_family, Treatment('lighting'))[T.texture]": null,
+            "C(system_id, Treatment('S1'))[T.S0]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": null,
+            "Intercept": null
+          },
+          "s3_minus_s1": null,
+          "status": "non_estimable"
+        },
+        "h2": {
+          "contrast": "S3 minus S1 standardized shifted collision risk",
+          "mpicrd": 0.05,
+          "odds_ratio_interval": [
+            0.9207166563419782,
+            0.993725367918831,
+            1.0758109969288465
+          ],
+          "risk_difference_interval": [
+            -0.010061521211903563,
+            -0.0007887644842740071,
+            0.009479955522186969
+          ],
+          "risk_s1_interval": [
+            0.14069703623099664,
+            0.14671430325454585,
+            0.15638179933106502
+          ],
+          "risk_s3_interval": [
+            0.13492533012360824,
+            0.14601866492998797,
+            0.1606094397564566
+          ],
+          "success": false
+        },
+        "h4": {
+          "confirmatory_fdr_control_established": false,
+          "contrast": "linear severity slope of S3 minus S2 collision risk",
+          "directional_tail_probability": 0.7544245575442455,
+          "interval_criterion_met": false,
+          "risk_differences_by_severity": {
+            "1": [
+              -0.014447138527132189,
+              -0.0038412084385702067,
+              0.00663632581718456
+            ],
+            "2": [
+              -0.016851608391103567,
+              0.00173466041539648,
+              0.021124341134878998
+            ],
+            "3": [
+              -0.01963886696894156,
+              0.0025767435442481668,
+              0.02632599202263284
+            ]
+          },
+          "slope_interval": [
+            -0.006766051079492191,
+            0.0033210377069722644,
+            0.013878326834612287
+          ],
+          "tail_probability_definition": "Pr_posterior(slope >= 0)"
+        },
+        "log_random_sd_prior_sd": 1.0,
+        "optimizer_initialization_seed": 20260827,
+        "optimizer_message": "Optimization terminated successfully.",
+        "posterior_draws": 10000,
+        "posterior_seed": 20260827,
+        "random_effects": {
+          "map": "0 + C(map_id)",
+          "route": "0 + C(route_id)"
+        },
+        "random_intercept_sd_posterior_median": {
+          "map": 0.2384922142274284,
+          "route": 3.10081279883576
+        }
+      },
+      "routes": 18,
+      "rows": 6808,
+      "secondary_multiplicity": {
+        "reason": "Bootstrap tail fractions and posterior probabilities were not validated as null-calibrated p-values; no frequentist FDR claim.",
+        "status": "withdrawn"
+      },
+      "terminal_states": {
+        "collision": 834,
+        "false_arrival": 121,
+        "planner_failure": 129,
+        "success": 5699,
+        "timeout": 25
+      }
+    },
+    "originally_eligible": {
+      "collision_rates": {
+        "S0": 0.1277258566978193,
+        "S1": 0.11826625386996904,
+        "S2": 0.11826625386996904,
+        "S3": 0.11651090342679128
+      },
+      "h3": {
+        "bootstrap_95_interval": [
+          0.9828013473335999,
+          1.0046169094307904
+        ],
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20260827,
+        "confirmatory_fdr_control_established": false,
+        "directional_tail_probability": 9.999000099990002e-05,
+        "interval_criterion_met": true,
+        "median_s3_s0_spl_ratio": 0.9957737878909835,
+        "noninferiority_margin": 0.9,
+        "paired_cells": 79,
+        "tail_probability_definition": "Pr_bootstrap(S3/S0 median SPL ratio <= 0.90)"
+      },
+      "matched_strata_dropped": 0,
+      "model": {
+        "fixed_effect_posterior_mean": {
+          "C(severity, Treatment(1))[T.2]": 2.2017433871370984,
+          "C(severity, Treatment(1))[T.3]": 2.7331289871499638,
+          "C(shift_family, Treatment('lighting'))[T.camera]": -2.214241108957117,
+          "C(shift_family, Treatment('lighting'))[T.dynamic]": -2.2448712683951078,
+          "C(shift_family, Treatment('lighting'))[T.layout]": -2.2448825069313507,
+          "C(shift_family, Treatment('lighting'))[T.novelty]": 10.986633304537195,
+          "C(shift_family, Treatment('lighting'))[T.texture]": -2.2448816362700974,
+          "C(system_id, Treatment('S1'))[T.S0]": 0.41061810877056754,
+          "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": 0.19411373528194825,
+          "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": 0.4259843968970348,
+          "C(system_id, Treatment('S1'))[T.S2]": -0.10681335709766954,
+          "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": -0.22503622581475982,
+          "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": 0.3541994399629178,
+          "C(system_id, Treatment('S1'))[T.S3]": -0.3259801065162009,
+          "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": 0.1252578400297226,
+          "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": 0.7451854661700646,
+          "Intercept": -9.215857815190105
+        },
+        "fixed_effect_prior_sd": 2.0,
+        "formula": "collision ~ C(system_id, Treatment('S1')) * C(severity, Treatment(1)) + C(shift_family, Treatment('lighting'))",
+        "gee_sensitivity": {
+          "cluster": "route_id",
+          "parameters": {
+            "C(severity, Treatment(1))[T.2]": null,
+            "C(severity, Treatment(1))[T.3]": null,
+            "C(shift_family, Treatment('lighting'))[T.camera]": null,
+            "C(shift_family, Treatment('lighting'))[T.dynamic]": null,
+            "C(shift_family, Treatment('lighting'))[T.layout]": null,
+            "C(shift_family, Treatment('lighting'))[T.novelty]": null,
+            "C(shift_family, Treatment('lighting'))[T.texture]": null,
+            "C(system_id, Treatment('S1'))[T.S0]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": null,
+            "Intercept": null
+          },
+          "reason": "Non-finite estimates; not usable sensitivity evidence.",
+          "risk_s1": null,
+          "risk_s3": null,
+          "robust_standard_errors": {
+            "C(severity, Treatment(1))[T.2]": null,
+            "C(severity, Treatment(1))[T.3]": null,
+            "C(shift_family, Treatment('lighting'))[T.camera]": null,
+            "C(shift_family, Treatment('lighting'))[T.dynamic]": null,
+            "C(shift_family, Treatment('lighting'))[T.layout]": null,
+            "C(shift_family, Treatment('lighting'))[T.novelty]": null,
+            "C(shift_family, Treatment('lighting'))[T.texture]": null,
+            "C(system_id, Treatment('S1'))[T.S0]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S0]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S2]:C(severity, Treatment(1))[T.3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.2]": null,
+            "C(system_id, Treatment('S1'))[T.S3]:C(severity, Treatment(1))[T.3]": null,
+            "Intercept": null
+          },
+          "s3_minus_s1": null,
+          "status": "non_estimable"
+        },
+        "h2": {
+          "contrast": "S3 minus S1 standardized shifted collision risk",
+          "mpicrd": 0.05,
+          "odds_ratio_interval": [
+            0.9167074251653278,
+            0.9934999322158392,
+            1.0796864795393581
+          ],
+          "risk_difference_interval": [
+            -0.010513375693846772,
+            -0.0008112584318289984,
+            0.009873336182102194
+          ],
+          "risk_s1_interval": [
+            0.13882177210976715,
+            0.14511249651996924,
+            0.15542175310943845
+          ],
+          "risk_s3_interval": [
+            0.13290153546235298,
+            0.14440479684277566,
+            0.1598928418340996
+          ],
+          "success": false
+        },
+        "h4": {
+          "confirmatory_fdr_control_established": false,
+          "contrast": "linear severity slope of S3 minus S2 collision risk",
+          "directional_tail_probability": 0.7555244475552445,
+          "interval_criterion_met": false,
+          "risk_differences_by_severity": {
+            "1": [
+              -0.015026435285848053,
+              -0.004042408205735294,
+              0.00684732495603103
+            ],
+            "2": [
+              -0.01761265489758001,
+              0.0018284355854940315,
+              0.022040251104005232
+            ],
+            "3": [
+              -0.020501311839051302,
+              0.002709158216920346,
+              0.027439233216200027
+            ]
+          },
+          "slope_interval": [
+            -0.00705176538222533,
+            0.0034952470669469514,
+            0.01454645750515832
+          ],
+          "tail_probability_definition": "Pr_posterior(slope >= 0)"
+        },
+        "log_random_sd_prior_sd": 1.0,
+        "optimizer_initialization_seed": 20260827,
+        "optimizer_message": "Optimization terminated successfully.",
+        "posterior_draws": 10000,
+        "posterior_seed": 20260827,
+        "random_effects": {
+          "map": "0 + C(map_id)",
+          "route": "0 + C(route_id)"
+        },
+        "random_intercept_sd_posterior_median": {
+          "map": 0.2386036321500624,
+          "route": 3.0608309265195146
+        }
+      },
+      "routes": 17,
+      "rows": 6440,
+      "secondary_multiplicity": {
+        "reason": "Bootstrap tail fractions and posterior probabilities were not validated as null-calibrated p-values; no frequentist FDR claim.",
+        "status": "withdrawn"
+      },
+      "terminal_states": {
+        "collision": 774,
+        "false_arrival": 120,
+        "planner_failure": 119,
+        "success": 5407,
+        "timeout": 20
+      }
+    }
+  },
+  "episodes_sha256": "bf54295aef74f763aa8c87797ccee4accb245c5789ff73851cf3af5a5db46ec9",
+  "frozen_estimates_preserved": true,
+  "hypotheses": [
+    "H2",
+    "H3",
+    "H4"
+  ],
+  "manifest_sha256": "6de6fb3a4538a57ab05e6dc1eeb63f2bd2e6e21e3660f1a4aa1fed205dec5dc5",
+  "reporting_version": "posthoc-2026-09-08"
+}

@@ -1,0 +1,8 @@
+{
+  "actual_rule_simulations": 200,
+  "live_development_episodes": 8,
+  "matched_pairs": 4,
+  "original_inputs_unchanged": true,
+  "status": "passed",
+  "strict_json": true
+}

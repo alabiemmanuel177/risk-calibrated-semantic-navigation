@@ -1,0 +1,197 @@
+{
+  "reason": "Isolate prospective route files from the original G6 folder-wide test-route discovery; frozen experiment paths and file contents unchanged",
+  "files": {
+    "configs/routes/test_62000.yaml": {
+      "current_path": "configs/followup/routes/test_62000.yaml",
+      "sha256": "a6ac91edd9dd2ed44d828e0289553c491091a78bc78fc51d568f889bbcd52804"
+    },
+    "configs/routes/test_62001.yaml": {
+      "current_path": "configs/followup/routes/test_62001.yaml",
+      "sha256": "1c46365896e7bb503df8441cc5c812b2d846a2e3647f316b26084079026a1463"
+    },
+    "configs/routes/test_62002.yaml": {
+      "current_path": "configs/followup/routes/test_62002.yaml",
+      "sha256": "254ecf676ea7d0a0cb9f37556aaae1b85324ac3fa76cbe0227cd57741fdf0487"
+    },
+    "configs/routes/test_62003.yaml": {
+      "current_path": "configs/followup/routes/test_62003.yaml",
+      "sha256": "ba79c4cd303326b808dcc8e868290fa3865eda1d98e29fba7a0d415353178ae2"
+    },
+    "configs/routes/test_62004.yaml": {
+      "current_path": "configs/followup/routes/test_62004.yaml",
+      "sha256": "3b73acda33e643bdd3812406e829c00ba6a2bbaee0ec97609b1bd354f45e4457"
+    },
+    "configs/routes/test_62005.yaml": {
+      "current_path": "configs/followup/routes/test_62005.yaml",
+      "sha256": "04157bfaad4e0d1eb48330c157f0b28c1becdc1564b917e4df0da1e2534813b7"
+    },
+    "configs/routes/test_62006.yaml": {
+      "current_path": "configs/followup/routes/test_62006.yaml",
+      "sha256": "5aa57c1ef479532a4561fc5c5dd07c9964edc32d58fe6cd899e22078b067be0c"
+    },
+    "configs/routes/test_62007.yaml": {
+      "current_path": "configs/followup/routes/test_62007.yaml",
+      "sha256": "68837279f60175f310e0f3cab60907cec04b4c7b66c3c6e721a848a97d116b01"
+    },
+    "configs/routes/test_62008.yaml": {
+      "current_path": "configs/followup/routes/test_62008.yaml",
+      "sha256": "b0d803bc1fced818b53e78e27e6e24a65588691078111fb622ede5e825ecf326"
+    },
+    "configs/routes/test_62009.yaml": {
+      "current_path": "configs/followup/routes/test_62009.yaml",
+      "sha256": "901ca1843b7e1a900791a9b8a7c8c72f09139bfe42958d9d5b91f0eaed56b706"
+    },
+    "configs/routes/test_62010.yaml": {
+      "current_path": "configs/followup/routes/test_62010.yaml",
+      "sha256": "3d5ce9202a238bc40e06fa9ebe47acb517c555e7e8bf5124a782cd2088a9fcaf"
+    },
+    "configs/routes/test_62011.yaml": {
+      "current_path": "configs/followup/routes/test_62011.yaml",
+      "sha256": "998d7309b1abc4afcf19ef078110d3b3705c6fda003f8a1ea8c12d3922b43ff8"
+    },
+    "configs/routes/test_62012.yaml": {
+      "current_path": "configs/followup/routes/test_62012.yaml",
+      "sha256": "50f26f310107caf7258f6f59387c18947a19c7ac59def72c8229aa682ba539dd"
+    },
+    "configs/routes/test_62013.yaml": {
+      "current_path": "configs/followup/routes/test_62013.yaml",
+      "sha256": "c6c3d3523f6246153943cbbecb6e8bde9c56b7bab553d367edfef8dac82bcc71"
+    },
+    "configs/routes/test_62014.yaml": {
+      "current_path": "configs/followup/routes/test_62014.yaml",
+      "sha256": "92f88c81192e0597a7a7c4500964476de1b0a87633ffc12f67760173a13f16d1"
+    },
+    "configs/routes/test_62015.yaml": {
+      "current_path": "configs/followup/routes/test_62015.yaml",
+      "sha256": "9a5983314ecb18852d74fb8f9804609b9ba2b9e509211bf86bd3981b60438456"
+    },
+    "configs/routes/test_62016.yaml": {
+      "current_path": "configs/followup/routes/test_62016.yaml",
+      "sha256": "71a687161961f59f7b10511bb18cae3ffd1ced1b65ebb9686c50fe80afd89e9d"
+    },
+    "configs/routes/test_62017.yaml": {
+      "current_path": "configs/followup/routes/test_62017.yaml",
+      "sha256": "ceef381f354afdc944d6f558162f7e63b1c6db1468790d49f8befabd3f53f6a3"
+    },
+    "configs/routes/test_62018.yaml": {
+      "current_path": "configs/followup/routes/test_62018.yaml",
+      "sha256": "d600dc7c20a54511b5b1511224aff469af9a38c5341a23400823c1fd59163faf"
+    },
+    "configs/routes/test_62019.yaml": {
+      "current_path": "configs/followup/routes/test_62019.yaml",
+      "sha256": "80dd7ae9447068a6eff1e66923c572ec8d3423f3e9b094d9b85bffedce5b0814"
+    },
+    "configs/routes/test_62020.yaml": {
+      "current_path": "configs/followup/routes/test_62020.yaml",
+      "sha256": "706750966bdeeff8903ea6cbb93418734ba8ed21186845c383aa3e8fcb301d8f"
+    },
+    "configs/routes/test_62021.yaml": {
+      "current_path": "configs/followup/routes/test_62021.yaml",
+      "sha256": "32ed9f54c95408803c9e6b406a84a854a6696c788b0527ba79feb135125eb6a7"
+    },
+    "configs/routes/test_62022.yaml": {
+      "current_path": "configs/followup/routes/test_62022.yaml",
+      "sha256": "522f7ac42de39a92997af087837c8b2da6ba710467adba6d0f477d24ddf0431f"
+    },
+    "configs/routes/test_62023.yaml": {
+      "current_path": "configs/followup/routes/test_62023.yaml",
+      "sha256": "5530f840a9fb4e80456de073e4942d9dc5ac66cd5c45436ec2ea0d1880560856"
+    },
+    "configs/routes/test_62024.yaml": {
+      "current_path": "configs/followup/routes/test_62024.yaml",
+      "sha256": "e9eb646b0bddddd7e7ecfdf7d28c9e0d84940955b311f8f850a60644b75ee3ea"
+    },
+    "configs/routes/test_62025.yaml": {
+      "current_path": "configs/followup/routes/test_62025.yaml",
+      "sha256": "d28f29859320fb4296fd269f5ed64b52b517150656f6eee7f565291098671a51"
+    },
+    "configs/routes/test_62026.yaml": {
+      "current_path": "configs/followup/routes/test_62026.yaml",
+      "sha256": "0f1d226a1d8419d9f6a556ab438147b73799e41f6817016cad2b5606ff4ef3b1"
+    },
+    "configs/routes/test_62027.yaml": {
+      "current_path": "configs/followup/routes/test_62027.yaml",
+      "sha256": "8ff1f6cdb902b809b9a661c77fb90420f2ef5286478f66e0bc94b672b2a3f3ef"
+    },
+    "configs/routes/test_62028.yaml": {
+      "current_path": "configs/followup/routes/test_62028.yaml",
+      "sha256": "4320423103298569f83e4374f2777a24edc06412a025ad2352a023e6081ce7fb"
+    },
+    "configs/routes/test_62029.yaml": {
+      "current_path": "configs/followup/routes/test_62029.yaml",
+      "sha256": "b38908f84ec301b55d067275a31b424a13053c38891a7beb21231585fbd2fdf8"
+    },
+    "configs/routes/test_62030.yaml": {
+      "current_path": "configs/followup/routes/test_62030.yaml",
+      "sha256": "5aa753478aef87f63ee74e7db05fb2465cf0c81a154fe703c21cf40863b88861"
+    },
+    "configs/routes/test_62031.yaml": {
+      "current_path": "configs/followup/routes/test_62031.yaml",
+      "sha256": "f8a565ddd6e290ce50290bb1fbad40fb02c0cad55278ad2d888786104d7b40da"
+    },
+    "configs/routes/test_62032.yaml": {
+      "current_path": "configs/followup/routes/test_62032.yaml",
+      "sha256": "11fe367be9b2c1ce70dac39dfad8e919d988023d1e02edfedf32cafc9c136a26"
+    },
+    "configs/routes/test_62033.yaml": {
+      "current_path": "configs/followup/routes/test_62033.yaml",
+      "sha256": "f2b807907577e7cc4a7b2213425539a7b0b6080e53c139d1e033566ac75295fb"
+    },
+    "configs/routes/test_62034.yaml": {
+      "current_path": "configs/followup/routes/test_62034.yaml",
+      "sha256": "b770b04406f8a8971610cef5a89fff43155f4ae7bf362d9a75ee4a338c46055b"
+    },
+    "configs/routes/test_62035.yaml": {
+      "current_path": "configs/followup/routes/test_62035.yaml",
+      "sha256": "95aabae81d0c6677d503dc186dcf5946949572f631136521264acbab50f8a08b"
+    },
+    "configs/routes/test_62036.yaml": {
+      "current_path": "configs/followup/routes/test_62036.yaml",
+      "sha256": "ada62fde4a55dbc3de3c15c6f17b087ff94ea1c693f28c5fbbae374a9133fe8d"
+    },
+    "configs/routes/test_62037.yaml": {
+      "current_path": "configs/followup/routes/test_62037.yaml",
+      "sha256": "85d766d1987e5f79dcf6e40b220de1650915cafe9dcd44a39015ee629d8540a1"
+    },
+    "configs/routes/test_62038.yaml": {
+      "current_path": "configs/followup/routes/test_62038.yaml",
+      "sha256": "1bf982cd8b70d2647e96b7dd75ef0163d450791d2860d83530781eea51aaa920"
+    },
+    "configs/routes/test_62039.yaml": {
+      "current_path": "configs/followup/routes/test_62039.yaml",
+      "sha256": "2e7dc2f4d2139fd5bf6741aee54488fbdf3343dae8b7d6e09eef5a8a18aaf0bc"
+    },
+    "configs/routes/test_62040.yaml": {
+      "current_path": "configs/followup/routes/test_62040.yaml",
+      "sha256": "4dfb30b639e3041e02723ca2b4b430f7c152de82d9b920cf519d4b4dd6b6c5d1"
+    },
+    "configs/routes/test_62041.yaml": {
+      "current_path": "configs/followup/routes/test_62041.yaml",
+      "sha256": "38c11861d6e268fbd46114d8b0536b14c4b04a2498e546cf1d9c4aadaf5e6460"
+    },
+    "configs/routes/test_62042.yaml": {
+      "current_path": "configs/followup/routes/test_62042.yaml",
+      "sha256": "141bd20d8278a91db8816831ca828108fd41e03831078064eccd661b55e0e432"
+    },
+    "configs/routes/test_62043.yaml": {
+      "current_path": "configs/followup/routes/test_62043.yaml",
+      "sha256": "d05a2abbcbc5511398096d214151ebe38a270e397a77fafa19b688e0c297b3f0"
+    },
+    "configs/routes/test_62044.yaml": {
+      "current_path": "configs/followup/routes/test_62044.yaml",
+      "sha256": "95bd23ff4f7f9e4e08de37966efe4b678c34466be2de21f162f7735fac66d38d"
+    },
+    "configs/routes/test_62045.yaml": {
+      "current_path": "configs/followup/routes/test_62045.yaml",
+      "sha256": "f5606aed075ea0eb369b98c95e4ca1820f3685e2342adef75140d4125a44f36b"
+    },
+    "configs/routes/test_62046.yaml": {
+      "current_path": "configs/followup/routes/test_62046.yaml",
+      "sha256": "8a14a025d01235fb5d16e324fc43983ae8f895de6dd64d006c89dfc897dadda4"
+    },
+    "configs/routes/test_62047.yaml": {
+      "current_path": "configs/followup/routes/test_62047.yaml",
+      "sha256": "6cda45d046ed6c7910e9dc830c038cb56abc31e51947015e0049265d5520d53c"
+    }
+  }
+}

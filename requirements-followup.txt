@@ -1,0 +1,3 @@
+# Independent sampler, alongside the separately pinned posterior environment.
+-r requirements-posterior.txt
+polyagamma==2.0.2

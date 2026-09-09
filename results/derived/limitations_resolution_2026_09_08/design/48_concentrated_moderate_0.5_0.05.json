@@ -1,0 +1,32 @@
+{
+  "baseline_marginal_risk": 0.18833997575351813,
+  "bias": -0.00022453703703703004,
+  "conditions": 3,
+  "coupling": 0.5,
+  "coverage": 0.95,
+  "coverage_wilson95": [
+    0.9395558910656041,
+    0.9587187663812682
+  ],
+  "heterogeneity": "moderate",
+  "map_sd": 0.35,
+  "maps": 48,
+  "mean_interval_width": 0.041347228103908625,
+  "pass_probability": 0.503,
+  "pass_wilson95": [
+    0.4811025929143192,
+    0.5248859048019933
+  ],
+  "profile": "concentrated",
+  "rejection_wilson95": [
+    0.9941608466835673,
+    0.9989316912715861
+  ],
+  "replicates": 2000,
+  "route_sd": 0.8,
+  "routes_per_map": 3,
+  "seeds": 2,
+  "true_reduction": 0.05,
+  "upper_interval_below_zero_probability": 0.9975,
+  "zero_variance_replicates": 0
+}

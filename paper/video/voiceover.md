@@ -7,14 +7,14 @@ Our pipeline turns RGB-D semantic probabilities and five-model disagreement into
 cost. LiDAR obstacles remain authoritative, and simulator ground truth is used only for
 evaluation.
 
-Four systems isolate the treatment: classical LiDAR Nav2, raw semantic confidence,
+Four systems compare treatments: classical LiDAR Nav2, uncalibrated semantic risk,
 temperature-scaled confidence, and a calibrated ensemble with disagreement cost.
 
 The confirmatory manifest contains six thousand eight hundred and forty paired episodes:
 eighteen routes, nineteen clean and shifted conditions, five seeds, and four systems.
 
 Calibration clearly improved across seventeen point seven billion pixels. Clean navigation
-efficiency also remained noninferior.
+median efficiency met its unadjusted interval margin; the secondary FDR claim is withdrawn.
 
 But the safety hypothesis did not pass. The standardized S3 versus S1 collision-risk
 difference was minus zero point zero eight percentage points, with an interval spanning no

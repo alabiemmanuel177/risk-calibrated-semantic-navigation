@@ -21,6 +21,22 @@ MPLCONFIGDIR ?= /tmp/rcn-matplotlib-cache
 export MPLCONFIGDIR
 
 .PHONY: help setup build smoke manifest campaign validate analyse inventory test clean gates publication-assets week12-verify week12-package research3-handoff
+.PHONY: supplementary supplementary-power mechanism-analysis manuscript supplementary-report
+
+supplementary:
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 analysis/18_supplementary_review.py
+
+supplementary-power:
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 analysis/19_actual_rule_power.py
+
+mechanism-analysis:
+	python3 analysis/20_mechanism_bags.py
+
+manuscript:
+	python3 scripts/render_manuscript.py
+
+supplementary-report:
+	python3 analysis/21_make_supplement.py
 
 help:
 	@echo "setup     install Gazebo Harmonic, Nav2, ros_gz (needs sudo)"
@@ -126,3 +142,16 @@ research3-handoff:
 
 clean:
 	rm -rf build install log
+
+# Run posterior targets in the optional isolated requirements-posterior environment.
+.PHONY: posterior-validation posterior-fallback numerical-validation clock-validation validation-report
+posterior-validation:
+	python3 analysis/22_posterior_validation.py
+posterior-fallback:
+	python3 analysis/26_dense_posterior_fallback.py
+numerical-validation:
+	python3 analysis/24_numerical_validation.py
+clock-validation:
+	python3 analysis/23_validate_clock_bags.py
+validation-report:
+	python3 analysis/25_make_validation_report.py

@@ -25,7 +25,7 @@
       <aside class="scorecard" aria-label="Study summary">
         <div><strong>6,840</strong><span>planned episodes</span></div>
         <div><strong>17.70B</strong><span>evaluated pixels</span></div>
-        <div><strong>H1, H3</strong><span>supported</span></div>
+        <div><strong>H1 / H3</strong><span>supported / unadjusted criterion met</span></div>
         <div><strong>H2, H4</strong><span>unsupported</span></div>
       </aside>
     </div>
@@ -35,8 +35,18 @@
     <section class="thesis" id="result">
       <p class="eyebrow">The finding</p>
       <h2>Component reliability and system safety are different claims.</h2>
-      <p>Temperature scaling improved ECE by <strong>0.0636</strong>, and S3 preserved clean navigation efficiency with a <strong>0.991</strong> S3/S0 SPL ratio. But the standardized S3−S1 collision-risk difference was only <strong>−0.00079</strong>, with an interval spanning no difference.</p>
-      <img src="assets/fig4_hypotheses.png" alt="Four confirmatory estimates showing H1 and H3 supported and H2 and H4 unsupported">
+      <p>Temperature scaling improved ECE by <strong>0.0636</strong>, and S3 met its unadjusted clean median-efficiency margin with a <strong>0.991</strong> S3/S0 SPL ratio. But the standardized S3−S1 collision-risk difference was only <strong>−0.00079</strong>, with an interval spanning no difference.</p>
+      <img src="assets/fig4_hypotheses.png" alt="Revised estimates: H1 supported, H3 unadjusted interval criterion met, no demonstrated safety gain">
+    </section>
+
+    <p>The September reporting revision withdraws the secondary FDR claim and corrects the original power interpretation. All 834 collisions occurred in novelty; the other five shift families had zero. See the revised paper for diagnostics and limitations.</p>
+
+    <section class="thesis" id="followup">
+      <p class="eyebrow">Completed prospective follow-up · 9 September</p>
+      <h2>The penalty changed behavior without demonstrating a safety benefit.</h2>
+      <p>A separate 2,592-episode study on 48 new maps held the calibrated five-member ensemble fixed. Disagreement produced <strong>194/864 collisions</strong> versus <strong>179/864 without the penalty</strong>: a paired map difference of +1.736 percentage points (95% working interval +0.002 to +3.470). The frozen five-point benefit criterion was not met.</p>
+      <img src="../paper/figures/fig7_followup_publication.png" alt="Collision rates on 48 new maps and paired map differences for disagreement, no-penalty and generic-cost ensemble arms">
+      <p>Final costs, speeds and trajectories changed. The result does not support explaining the negative finding as an inactive penalty. All recordings were valid; collisions, planner failures, false arrivals and timeouts remain in the analysis. Independent model fits also converged, while prior sensitivity and limited simulated interval coverage remain. These additions are local and unpublished pending human review.</p>
     </section>
 
     <section id="method" class="split">
@@ -44,7 +54,7 @@
       <div>
         <img src="assets/fig1_architecture.png" alt="Architecture from RGB-D perception and LiDAR through Nav2 to evaluation outcomes">
         <p>Four variants share routes, maps, localization, planner, controller, speed limits, and stopping rules. Only semantic calibration and uncertainty use change. Simulator ground truth is evaluation-only.</p>
-        <dl><div><dt>S0</dt><dd>LiDAR-only Nav2</dd></div><div><dt>S1</dt><dd>Raw semantic confidence</dd></div><div><dt>S2</dt><dd>Temperature-scaled confidence</dd></div><div><dt>S3</dt><dd>Five-member calibrated ensemble + disagreement cost</dd></div></dl>
+        <dl><div><dt>S0</dt><dd>LiDAR-only Nav2</dd></div><div><dt>S1</dt><dd>Uncalibrated semantic risk</dd></div><div><dt>S2</dt><dd>Temperature-scaled confidence</dd></div><div><dt>S3</dt><dd>Five-member calibrated ensemble + disagreement cost</dd></div></dl>
       </div>
     </section>
 
@@ -67,7 +77,7 @@
       <div class="checks">
         <article><span>01</span><h3>Frozen scope</h3><p>Manifest, hypotheses, exclusions, thresholds, and code hashes were fixed before protected execution.</p></article>
         <article><span>02</span><h3>Outcome-blind recovery</h3><p>Failures remain immutable. Three reboot-related reexecutions are disclosed and removed in a matched sensitivity analysis.</p></article>
-        <article><span>03</span><h3>Exact reproduction</h3><p>258 tests now pass; a clean clone regenerated hypothesis JSON and key tables byte-for-byte.</p></article>
+        <article><span>03</span><h3>Exact reproduction</h3><p>280 tests pass for the local revision; the original clean-clone check regenerated archived hypothesis JSON and key tables byte-for-byte.</p></article>
         <article><span>04</span><h3>Tiered data</h3><p>Compact summaries and logs support inference; the 1.01 TB MCAP corpus is an optional, separately inventoried artifact.</p></article>
       </div>
     </section>

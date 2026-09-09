@@ -1,0 +1,5 @@
+<library path="research1_mechanism_audit">
+  <class type="research1_mechanism_audit::AuditLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Identical risk fusion plus synchronized raw pre/post stage snapshots.</description>
+  </class>
+</library>

@@ -1,0 +1,4496 @@
+{
+  "assumptions": [
+    "S0 and S2 have S1 baseline risk",
+    "Shared map/route intercepts; conditionally independent system/seed outcomes",
+    "Pilot point parameters treated as fixed; no infrastructure exclusions"
+  ],
+  "decision": "Frozen VB model, upper 95% RD bound < 0 AND median RD <= -0.05",
+  "effects": {
+    "0.0": {
+      "attempts": [
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.017489120429193938,
+            -0.007478086509110415,
+            0.002307456242877895
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.00752488491619123,
+            0.0017704775130575614,
+            0.010921469816485237
+          ],
+          "h4_posterior_probability_negative": 0.3537,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 0,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01884009631775966,
+            -0.008046824496916398,
+            0.002656989677848471
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.02718995359654372,
+            -0.016848816538293947,
+            -0.006663291974826822
+          ],
+          "h4_posterior_probability_negative": 0.9993,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 1,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.021093804627570965,
+            -0.009706869670245963,
+            0.001819237035031982
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01658209677234149,
+            -0.00514104657449148,
+            0.005943566105041696
+          ],
+          "h4_posterior_probability_negative": 0.8258,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 2,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.009646218122745732,
+            0.0013437511343391897,
+            0.011884328974047273
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01668315823360432,
+            -0.0065508201194627354,
+            0.0035299293702541652
+          ],
+          "h4_posterior_probability_negative": 0.9005,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 3,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.010320481283116504,
+            0.002307212834003994,
+            0.01579492938711088
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.016968403111538993,
+            -0.003974730488075021,
+            0.008910032542911542
+          ],
+          "h4_posterior_probability_negative": 0.7325,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 4,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.012899455433089176,
+            -0.0019998598185517885,
+            0.009194639184954159
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.024063438137121564,
+            -0.012887658933234668,
+            -0.0025477331548430836
+          ],
+          "h4_posterior_probability_negative": 0.9924,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 5,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.023694733476785957,
+            -0.011963265089423906,
+            0.00011286930200254113
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0002066820779168349,
+            0.011131846191005459,
+            0.022362165248182506
+          ],
+          "h4_posterior_probability_negative": 0.0268,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 6,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.013021649786394168,
+            -0.0020298341917585616,
+            0.008436423663458628
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.030357623367265954,
+            -0.020089983724423957,
+            -0.010357798441286831
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 7,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.014810716353084652,
+            -0.004646815465079716,
+            0.0055525400786774
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.00823274196511055,
+            0.0012941816926749822,
+            0.01065429388456128
+          ],
+          "h4_posterior_probability_negative": 0.3928,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 8,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.017992008827971088,
+            -0.005726272196951654,
+            0.007057468485425403
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007564105547519131,
+            0.0043261792459973625,
+            0.016245364090138187
+          ],
+          "h4_posterior_probability_negative": 0.2326,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 9,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.007474880366677138,
+            0.0033118786571864345,
+            0.014654694098541119
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007275486446463163,
+            0.002874029754889237,
+            0.013235794760730167
+          ],
+          "h4_posterior_probability_negative": 0.2873,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 10,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.010417049635979246,
+            -9.706707256121327e-05,
+            0.010179560236952863
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.013778545135306616,
+            -0.0035590614694408574,
+            0.006295892742054108
+          ],
+          "h4_posterior_probability_negative": 0.7629,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 11,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.012426260176926695,
+            -0.0013224306381643194,
+            0.009498671741685984
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007404106148914036,
+            0.002850909674504668,
+            0.012958887717708744
+          ],
+          "h4_posterior_probability_negative": 0.2904,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 12,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.019391380086047905,
+            -0.008236086316186143,
+            0.0026784657349946898
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.005878054386900241,
+            0.0044688368833588595,
+            0.014710716119623707
+          ],
+          "h4_posterior_probability_negative": 0.1972,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 13,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01020839271662419,
+            0.0007839460361311681,
+            0.011992547369201335
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.011567869398733447,
+            -0.0010258850202356147,
+            0.009466311309818193
+          ],
+          "h4_posterior_probability_negative": 0.5752,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 14,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.008647012294266771,
+            0.0018557212248057828,
+            0.012254227826583402
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.02753127765424487,
+            -0.017353569957552537,
+            -0.007406167388311509
+          ],
+          "h4_posterior_probability_negative": 0.9997,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 15,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0015895842090056455,
+            0.009464053830861775,
+            0.020744240014412895
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01188311561678986,
+            -0.0012933587057488653,
+            0.009405350605139752
+          ],
+          "h4_posterior_probability_negative": 0.5958,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 16,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.014910447846896482,
+            -0.0042470543202588334,
+            0.006074206538077187
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.00018803476500532835,
+            0.00983389169160709,
+            0.019785216335360616
+          ],
+          "h4_posterior_probability_negative": 0.0275,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 17,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01510234424153501,
+            -0.004632280230885091,
+            0.006546854524285403
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            0.0005763462930623795,
+            0.010468764616969455,
+            0.02184930876659777
+          ],
+          "h4_posterior_probability_negative": 0.0193,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 18,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.005143911169326014,
+            0.005777816073418041,
+            0.01714351834800172
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.006623895304406697,
+            0.0037087562366087965,
+            0.01426610204994136
+          ],
+          "h4_posterior_probability_negative": 0.2409,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 19,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0174697733805683,
+            -0.005821970011678765,
+            0.006029784169003004
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.019136581161172617,
+            -0.007073027723339675,
+            0.0043416082247221275
+          ],
+          "h4_posterior_probability_negative": 0.8922,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 20,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.019661301891041937,
+            -0.008343225301244303,
+            0.0021224257839146973
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.02048545041882718,
+            -0.009301841011856032,
+            0.0006297398122678623
+          ],
+          "h4_posterior_probability_negative": 0.9663,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 21,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.012218616597306093,
+            -0.0008013489757068976,
+            0.010491771958947441
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.011389978385459338,
+            -0.00048561932421881115,
+            0.01038069009086444
+          ],
+          "h4_posterior_probability_negative": 0.5368,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 22,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01587150578117253,
+            -0.004618383413084286,
+            0.006717812129083641
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            0.002249696497072247,
+            0.012925374565967838,
+            0.023525742237040966
+          ],
+          "h4_posterior_probability_negative": 0.0097,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 23,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.017956666228818488,
+            -0.007373545442188843,
+            0.0030647943195700584
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.005639760061324346,
+            0.0042014650559604886,
+            0.014042933194412662
+          ],
+          "h4_posterior_probability_negative": 0.2002,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 24,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            0.004749993631555344,
+            0.0163891751726329,
+            0.02877933272336893
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.004070434757762297,
+            0.006843912963302813,
+            0.017901564490800156
+          ],
+          "h4_posterior_probability_negative": 0.1085,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 25,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.012396518093533402,
+            -0.0011292841333089138,
+            0.010559086318096102
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.004078677235255066,
+            0.006810723963924188,
+            0.01743633795861523
+          ],
+          "h4_posterior_probability_negative": 0.1089,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 26,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.008198314264461552,
+            0.003788550097320431,
+            0.016881420592679355
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.014127013586405182,
+            -0.0021408421453057336,
+            0.009641967106016329
+          ],
+          "h4_posterior_probability_negative": 0.6448,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 27,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.013258531940392022,
+            -0.0023440379097509484,
+            0.008786674483366352
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.016508113128493696,
+            -0.005656872583678427,
+            0.005185234319900641
+          ],
+          "h4_posterior_probability_negative": 0.8545,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 28,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.015382816549437595,
+            -0.003154794185321025,
+            0.009625857783539159
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0294856870879811,
+            -0.016963558592542997,
+            -0.0050287352469617855
+          ],
+          "h4_posterior_probability_negative": 0.9968,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 29,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.008335230821337351,
+            0.003139713650002318,
+            0.015296544981541076
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01653913927350606,
+            -0.004826304611657389,
+            0.006894646753899009
+          ],
+          "h4_posterior_probability_negative": 0.7978,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 30,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.002873691943617455,
+            0.008006800478699734,
+            0.0192317751270625
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01654927595659675,
+            -0.005491488962028909,
+            0.0046893532467090545
+          ],
+          "h4_posterior_probability_negative": 0.8594,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 31,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01451743836286446,
+            0.0001598054400015203,
+            0.015633092964844237
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.00724036684214738,
+            0.007333496469932246,
+            0.0219575756430072
+          ],
+          "h4_posterior_probability_negative": 0.1602,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 32,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01562352011820553,
+            -0.0041353625012659,
+            0.007742326877944677
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.020141606183384654,
+            -0.008269087129420863,
+            0.0032184055477528944
+          ],
+          "h4_posterior_probability_negative": 0.9245,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 33,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.019103124365236136,
+            -0.008342432320120802,
+            0.0023672116835614172
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.018569042022031884,
+            -0.008223717779364129,
+            0.0019270628512730544
+          ],
+          "h4_posterior_probability_negative": 0.9471,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 34,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01848598202813457,
+            -0.0073923815047791455,
+            0.0034684462596244296
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0028891357322771353,
+            0.007327736414003983,
+            0.017445292700792148
+          ],
+          "h4_posterior_probability_negative": 0.0798,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 35,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.02268563197005023,
+            -0.011241660813334976,
+            0.0005303646942563308
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0011372740884476665,
+            0.010144719477474605,
+            0.02122598631286122
+          ],
+          "h4_posterior_probability_negative": 0.0367,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 36,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.019470060130764175,
+            -0.00844212451773256,
+            0.0028067059316866177
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.010651824964260738,
+            0.00017260833851917047,
+            0.010855711039143621
+          ],
+          "h4_posterior_probability_negative": 0.4869,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 37,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0021975105018950053,
+            0.009265569485598125,
+            0.021961900965761165
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007187047927261232,
+            0.004023614183505671,
+            0.015327611815404074
+          ],
+          "h4_posterior_probability_negative": 0.2369,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 38,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01801777715216417,
+            -0.006055611654527518,
+            0.006237168218942635
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.014611494924014572,
+            -0.0009457836727085188,
+            0.012430138165132533
+          ],
+          "h4_posterior_probability_negative": 0.5568,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 39,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.012828294712339913,
+            -0.0014957250954107382,
+            0.009696108703896103
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.016277485162007808,
+            -0.005498668572303189,
+            0.005152194911911655
+          ],
+          "h4_posterior_probability_negative": 0.8518,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 40,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.013281997706846441,
+            -0.0023826024286026787,
+            0.008274949415160824
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.017535553260504058,
+            -0.007320555649994685,
+            0.0028065477684748514
+          ],
+          "h4_posterior_probability_negative": 0.9256,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 41,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0031606516250141394,
+            0.009480861114985736,
+            0.023379955315707576
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.010343519622821462,
+            0.002123763485752249,
+            0.014765922145703915
+          ],
+          "h4_posterior_probability_negative": 0.3672,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 42,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.008195079845697,
+            0.002762238038088706,
+            0.013917993437988838
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.008704019374792154,
+            0.0017279108477276596,
+            0.01196636201618028
+          ],
+          "h4_posterior_probability_negative": 0.3695,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 43,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.023332825324376208,
+            -0.011008693164309177,
+            0.001740702024032861
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.010055122821809152,
+            0.002863248410189965,
+            0.015335257796960123
+          ],
+          "h4_posterior_probability_negative": 0.3314,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 44,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.013489738092330377,
+            -0.0026379957050816916,
+            0.0077553155784923986
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0106629168741067,
+            -0.0007335400686504811,
+            0.009063032230051683
+          ],
+          "h4_posterior_probability_negative": 0.5607,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 45,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01405191249959038,
+            -0.0029292986079638636,
+            0.008558241403525242
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            0.0017381605636689868,
+            0.012384055471584682,
+            0.022945355090276953
+          ],
+          "h4_posterior_probability_negative": 0.0114,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 46,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.01122578002796254,
+            -0.0006309565214282151,
+            0.010503035467494815
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.023440233229067423,
+            -0.01261765103567131,
+            -0.002100365608248552
+          ],
+          "h4_posterior_probability_negative": 0.9902,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 47,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            0.0008637028666085121,
+            0.012132821815115942,
+            0.024394552339917715
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0019393309921637407,
+            0.008892282659738862,
+            0.020004620144153676
+          ],
+          "h4_posterior_probability_negative": 0.0515,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 48,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.013040924973028375,
+            -0.0018459200285267444,
+            0.009689646060372157
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.012820975421481003,
+            -0.0020890085411889303,
+            0.008525547865775833
+          ],
+          "h4_posterior_probability_negative": 0.6535,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 49,
+          "status": "fit"
+        }
+      ],
+      "summary": {
+        "attempts": 50,
+        "conditional_on_estimable_probability": 0.0,
+        "empirical_95_interval_coverage": 0.96,
+        "estimable": 50,
+        "fit_failures": 0,
+        "mean_estimated_risk_difference": -0.0016458037033654038,
+        "monte_carlo_95_wilson_interval": [
+          0.0,
+          0.07134759913335874
+        ],
+        "pass_probability_failures_count_as_nonpass": 0.0,
+        "passes": 0,
+        "risk_difference_bias": -0.0016458037033654038
+      }
+    },
+    "0.025": {
+      "attempts": [
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03961800236876886,
+            -0.029305578310182427,
+            -0.019256745459732307
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.013512121620425688,
+            -0.003785231529668342,
+            0.005521871280673756
+          ],
+          "h4_posterior_probability_negative": 0.7915,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 0,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03998357654895219,
+            -0.029179722232509975,
+            -0.018394894888919697
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.02051208574730001,
+            -0.01011858481463171,
+            5.107566835352452e-05
+          ],
+          "h4_posterior_probability_negative": 0.9741,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 1,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.045317192978228234,
+            -0.033856383678362946,
+            -0.022877668279072335
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.022011842920754605,
+            -0.010628932983218198,
+            9.708066100839155e-05
+          ],
+          "h4_posterior_probability_negative": 0.9741,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 2,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.042885719494334264,
+            -0.031583259427745654,
+            -0.02063902559458402
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.022772868689526007,
+            -0.01244716529709419,
+            -0.0022595187923736986
+          ],
+          "h4_posterior_probability_negative": 0.9912,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 3,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.046045338874103024,
+            -0.03359552000391826,
+            -0.021633719944982744
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.015015604341823058,
+            -0.0020046105041464056,
+            0.010148196981253427
+          ],
+          "h4_posterior_probability_negative": 0.6224,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 4,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.045820498292851,
+            -0.03452749296759843,
+            -0.02365483224244206
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.021135633819380644,
+            -0.00962567578342766,
+            0.0008138420541631124
+          ],
+          "h4_posterior_probability_negative": 0.9659,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 5,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04797242076694291,
+            -0.036688431568755155,
+            -0.024876186690803583
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.002606163072424417,
+            0.00859354609406359,
+            0.019549311366475808
+          ],
+          "h4_posterior_probability_negative": 0.0633,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 6,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0418423162893641,
+            -0.030513833676038306,
+            -0.019639689693774793
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.02705140562292433,
+            -0.016800980421069034,
+            -0.0067730690697698475
+          ],
+          "h4_posterior_probability_negative": 0.9993,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 7,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.036009304624184085,
+            -0.02557079917939567,
+            -0.015200054116414558
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.00987286873013697,
+            2.3483873977075097e-05,
+            0.009501139722769168
+          ],
+          "h4_posterior_probability_negative": 0.4984,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 8,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.05067841955966338,
+            -0.03736297798990281,
+            -0.02534501586903931
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.017503940946211785,
+            -0.005663053538749047,
+            0.005146186723629205
+          ],
+          "h4_posterior_probability_negative": 0.8517,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 9,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03229766525644402,
+            -0.021610676490166528,
+            -0.01147608546752673
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -8.639525876936573e-05,
+            0.009454134202592708,
+            0.018896273695321354
+          ],
+          "h4_posterior_probability_negative": 0.0259,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 10,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03731895166264326,
+            -0.027079210849336434,
+            -0.0168718400525771
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.02269792133672445,
+            -0.012170674263422027,
+            -0.0022431310899380824
+          ],
+          "h4_posterior_probability_negative": 0.9907,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 11,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.037257094846665575,
+            -0.026010770971306087,
+            -0.015031850578739233
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.013711852946606564,
+            -0.0034851326809605433,
+            0.006568885096868585
+          ],
+          "h4_posterior_probability_negative": 0.756,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 12,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04209505710473124,
+            -0.030477018770871576,
+            -0.01947236156406537
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.005798323713094737,
+            0.004520485448837334,
+            0.014693871672397862
+          ],
+          "h4_posterior_probability_negative": 0.199,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 13,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03493591533137193,
+            -0.024090872372096242,
+            -0.013101079907573535
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.008739049052055548,
+            0.0016721960332035527,
+            0.01179378376248998
+          ],
+          "h4_posterior_probability_negative": 0.3757,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 14,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04181683941902145,
+            -0.031192362756006613,
+            -0.02069254601980921
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.03402246597949316,
+            -0.02394003550791801,
+            -0.014002611975895583
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 15,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.019935288165767555,
+            -0.009055934088523655,
+            0.0018224155176343394
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.017874406700724717,
+            -0.007301374208557901,
+            0.0031711336426450236
+          ],
+          "h4_posterior_probability_negative": 0.9197,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 16,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04184901331063455,
+            -0.030856745725086683,
+            -0.02013030639033209
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007485596499366157,
+            0.002586861062945758,
+            0.012725627516133594
+          ],
+          "h4_posterior_probability_negative": 0.3078,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 17,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04569001761964371,
+            -0.03462303284909872,
+            -0.024509010640774032
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007621676726349696,
+            0.0027224499320672854,
+            0.011945437936630172
+          ],
+          "h4_posterior_probability_negative": 0.2995,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 18,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03693279510024071,
+            -0.026222567773704165,
+            -0.015426485391481526
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.010426368371147335,
+            9.21808950097077e-05,
+            0.010254050236349531
+          ],
+          "h4_posterior_probability_negative": 0.4932,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 19,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.05011945415178139,
+            -0.03730509784593073,
+            -0.02585859530357448
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.022430120261960902,
+            -0.010036668830083096,
+            0.0007932899508171772
+          ],
+          "h4_posterior_probability_negative": 0.9664,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 20,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04819611975363642,
+            -0.036836161937852725,
+            -0.026111281231761787
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01838380036550721,
+            -0.006792668300629056,
+            0.003776109403669803
+          ],
+          "h4_posterior_probability_negative": 0.8963,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 21,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04195484991086768,
+            -0.031185663026690253,
+            -0.02023528756278887
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01901691418421413,
+            -0.008523985782440933,
+            0.002125946571422155
+          ],
+          "h4_posterior_probability_negative": 0.9457,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 22,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.037663010680067624,
+            -0.02663957526375698,
+            -0.015498289523697032
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.005021979808114622,
+            0.005442697028086466,
+            0.015836908473729483
+          ],
+          "h4_posterior_probability_negative": 0.1544,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 23,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.041330494700794196,
+            -0.03081392676231664,
+            -0.020482406884167983
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0072507338000115315,
+            0.0026778447815559844,
+            0.012367999724789374
+          ],
+          "h4_posterior_probability_negative": 0.2975,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 24,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.018718382393257085,
+            -0.007665253127840672,
+            0.003622895720256869
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.0013465524511768274,
+            0.009573075324046821,
+            0.02035274141495348
+          ],
+          "h4_posterior_probability_negative": 0.0409,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 25,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.039000885934014205,
+            -0.027426355615725526,
+            -0.015666912591738563
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.014647892145231222,
+            -0.003455441086943089,
+            0.0072239028724295305
+          ],
+          "h4_posterior_probability_negative": 0.7382,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 26,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04196749083744565,
+            -0.02982671559287623,
+            -0.0182222678431171
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01086240674373411,
+            0.0014265411165478815,
+            0.012545196225535175
+          ],
+          "h4_posterior_probability_negative": 0.4066,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 27,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03664812614858737,
+            -0.026419428357319516,
+            -0.016005688739187025
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01577454720973533,
+            -0.0051341361663185345,
+            0.005280711591727723
+          ],
+          "h4_posterior_probability_negative": 0.8381,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 28,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.05088224911552245,
+            -0.038185614112947075,
+            -0.02597123715967417
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.03584567700480263,
+            -0.023364548407645805,
+            -0.011778005172597597
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 29,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.034550860829126416,
+            -0.02316749529303809,
+            -0.011920883112996866
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.025963599135637973,
+            -0.014246019857203432,
+            -0.003259932532881835
+          ],
+          "h4_posterior_probability_negative": 0.9938,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 30,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03290745753723402,
+            -0.02203995453560391,
+            -0.01144716101067111
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.013360377698013197,
+            -0.0016305844293092904,
+            0.008615923562087624
+          ],
+          "h4_posterior_probability_negative": 0.6224,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 31,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.060675091465040486,
+            -0.04559123496746271,
+            -0.030872955641524976
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.015737061897277478,
+            -0.0013193501688280474,
+            0.0129469772911518
+          ],
+          "h4_posterior_probability_negative": 0.5742,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 32,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04037999938724099,
+            -0.029642844340378206,
+            -0.018853635985583848
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.015440234493873075,
+            -0.004037687198069752,
+            0.0068998581139607836
+          ],
+          "h4_posterior_probability_negative": 0.7692,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 33,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.037020338323264,
+            -0.026301765490097863,
+            -0.015605154892220623
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.011876306541251864,
+            -0.0013711996308713613,
+            0.008707071262637997
+          ],
+          "h4_posterior_probability_negative": 0.6062,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 34,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04582307447897972,
+            -0.034731036334511106,
+            -0.023908240578263913
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.005661279728991502,
+            0.004877867919364678,
+            0.014994850569000117
+          ],
+          "h4_posterior_probability_negative": 0.1826,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 35,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04665609041881795,
+            -0.03513686352911434,
+            -0.02378071454291551
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.009604569733051257,
+            0.001565681881437759,
+            0.012341583158563997
+          ],
+          "h4_posterior_probability_negative": 0.39,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 36,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0469368515598386,
+            -0.03533019606013903,
+            -0.024323227367053023
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.017983585776621725,
+            -0.0071005806248935835,
+            0.003046346692626866
+          ],
+          "h4_posterior_probability_negative": 0.9187,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 37,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.027823804903937745,
+            -0.016429166164310713,
+            -0.005180799003160946
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007215873532163314,
+            0.004795218627882076,
+            0.015671209991120448
+          ],
+          "h4_posterior_probability_negative": 0.214,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 38,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.042128971398442606,
+            -0.030963114278704816,
+            -0.02061020000493998
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01905969995980425,
+            -0.0064259567557366165,
+            0.005127763779297295
+          ],
+          "h4_posterior_probability_negative": 0.8661,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 39,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03679511386222188,
+            -0.025744221006430354,
+            -0.014869344793681391
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.017706518606357184,
+            -0.007163623531972359,
+            0.003189274730261167
+          ],
+          "h4_posterior_probability_negative": 0.9146,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 40,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03870306792003339,
+            -0.027736127152565702,
+            -0.01690073252532618
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.014058518042456458,
+            -0.0037345709979527617,
+            0.006576741873456791
+          ],
+          "h4_posterior_probability_negative": 0.7644,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 41,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.036183148979697016,
+            -0.02379606924930959,
+            -0.011325276124777033
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.02351347926123027,
+            -0.01119900013962007,
+            0.0007428536881222615
+          ],
+          "h4_posterior_probability_negative": 0.97,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 42,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.038601070954467916,
+            -0.02771150108732931,
+            -0.01700007203173703
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.007111378701794588,
+            0.003945993240240522,
+            0.014147495565342479
+          ],
+          "h4_posterior_probability_negative": 0.2415,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 43,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.05154135056803673,
+            -0.038254903083564086,
+            -0.025857989137630325
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.024294829277660013,
+            -0.011371720605228048,
+            0.0006854617316845702
+          ],
+          "h4_posterior_probability_negative": 0.9688,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 44,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04159626071158121,
+            -0.030701114176915123,
+            -0.02011321007518551
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.008766385665229684,
+            0.0011451999348342495,
+            0.010771398728812845
+          ],
+          "h4_posterior_probability_negative": 0.412,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 45,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.043211010257841374,
+            -0.031629873331515686,
+            -0.019709638105538028
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.005870546153980787,
+            0.005005821804274192,
+            0.01567667685639408
+          ],
+          "h4_posterior_probability_negative": 0.1835,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 46,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03781118430476454,
+            -0.027585199006657117,
+            -0.016874542546349628
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.03189633350469471,
+            -0.021066399424392236,
+            -0.010711523368318892
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 47,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.03470923959840864,
+            -0.023307581405195434,
+            -0.011813086817096669
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.006563569208716912,
+            0.0044065746455871375,
+            0.015015419029612068
+          ],
+          "h4_posterior_probability_negative": 0.2139,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 48,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.04315947683903526,
+            -0.03186040130782043,
+            -0.020538459519096743
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.016220648860663916,
+            -0.005436106642697964,
+            0.004988306221831365
+          ],
+          "h4_posterior_probability_negative": 0.8527,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 49,
+          "status": "fit"
+        }
+      ],
+      "summary": {
+        "attempts": 50,
+        "conditional_on_estimable_probability": 0.0,
+        "empirical_95_interval_coverage": 0.84,
+        "estimable": 50,
+        "fit_failures": 0,
+        "mean_estimated_risk_difference": -0.02926735290249053,
+        "monte_carlo_95_wilson_interval": [
+          0.0,
+          0.07134759913335874
+        ],
+        "pass_probability_failures_count_as_nonpass": 0.0,
+        "passes": 0,
+        "risk_difference_bias": -0.004267352902490529
+      }
+    },
+    "0.05": {
+      "attempts": [
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07114519175732803,
+            -0.06001358887266198,
+            -0.04918483938576063
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.010020966669280509,
+            -0.0001714163381499774,
+            0.009536305498686837
+          ],
+          "h4_posterior_probability_negative": 0.5132,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 0,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06625257266525382,
+            -0.055206990209688736,
+            -0.04411399272047219
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.03171919818882947,
+            -0.021352763908410777,
+            -0.011037712200881239
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 1,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.1585351113711538,
+            -0.12606218070792263,
+            -0.09767485615400573
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.052285016541341316,
+            -0.029012131150357792,
+            -0.0075457764410309285
+          ],
+          "h4_posterior_probability_negative": 0.996,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 2,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07074289475468536,
+            -0.059335188319838646,
+            -0.048130084375681226
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.025917960786157157,
+            -0.016027920597919913,
+            -0.006060923801550946
+          ],
+          "h4_posterior_probability_negative": 0.999,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 3,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07965756314366945,
+            -0.0671747015972802,
+            -0.055897635762147346
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.029687872691936987,
+            -0.016672030226973285,
+            -0.005030623642780762
+          ],
+          "h4_posterior_probability_negative": 0.9975,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 4,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06910497007971915,
+            -0.05779437598973701,
+            -0.04704468517056357
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.020470507627469468,
+            -0.008955779978931442,
+            0.001625666833659537
+          ],
+          "h4_posterior_probability_negative": 0.9543,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 5,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06568182499955189,
+            -0.05508660858585993,
+            -0.044152849042608
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.008922571497114394,
+            0.0015577202145094261,
+            0.011974382169466877
+          ],
+          "h4_posterior_probability_negative": 0.3842,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 6,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0631150629384748,
+            -0.05171326932073353,
+            -0.04022457388380541
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02967846029581669,
+            -0.019740793917393522,
+            -0.009821593351580034
+          ],
+          "h4_posterior_probability_negative": 0.9999,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 7,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07094823412445755,
+            -0.06000981865624047,
+            -0.04907029519000932
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.013382467719652492,
+            -0.003151299740113243,
+            0.006931477130071339
+          ],
+          "h4_posterior_probability_negative": 0.7363,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 8,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07740517048985109,
+            -0.06334730673239505,
+            -0.050958598297105855
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02142017159055277,
+            -0.009283587571040213,
+            0.0017453325296315542
+          ],
+          "h4_posterior_probability_negative": 0.9524,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 9,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06602687013614336,
+            -0.05542409878189061,
+            -0.045066851625988245
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.0017481051453459306,
+            0.008185650290170828,
+            0.017798975671712392
+          ],
+          "h4_posterior_probability_negative": 0.0509,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 10,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06331572830395499,
+            -0.05281575088117667,
+            -0.04243615661146001
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.023720784972509935,
+            -0.013350790686195694,
+            -0.0031778137663280082
+          ],
+          "h4_posterior_probability_negative": 0.9942,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 11,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06721702143840651,
+            -0.055911876688118194,
+            -0.04466174701933953
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.008191956252496295,
+            0.0019870458812577332,
+            0.012358596821921442
+          ],
+          "h4_posterior_probability_negative": 0.353,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 12,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06933489845077136,
+            -0.057622472828381746,
+            -0.046205054942612754
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.014955648462822678,
+            -0.0049080042819381175,
+            0.005379768128516201
+          ],
+          "h4_posterior_probability_negative": 0.8306,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 13,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06237802722309727,
+            -0.05163552395395732,
+            -0.040639402043376474
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.005735819317033315,
+            0.004556161159239304,
+            0.01474886586150975
+          ],
+          "h4_posterior_probability_negative": 0.196,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 14,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06680522019595633,
+            -0.05612685880507251,
+            -0.04534319813121376
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.039262744900101704,
+            -0.029536238411796728,
+            -0.0198333979884856
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 15,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.05263187720657166,
+            -0.04208943815045873,
+            -0.03154450108887224
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01738527165862664,
+            -0.007033774208137076,
+            0.0032045027962591013
+          ],
+          "h4_posterior_probability_negative": 0.9139,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 16,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06630606214690649,
+            -0.05611741822269541,
+            -0.0453765239814967
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.01416595276530425,
+            -0.003921306587789674,
+            0.0064924756171004586
+          ],
+          "h4_posterior_probability_negative": 0.7701,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 17,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08030827917168191,
+            -0.06942621964476267,
+            -0.05888456298382472
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.011002777621054649,
+            0.00029456713396679504,
+            0.010479361193817382
+          ],
+          "h4_posterior_probability_negative": 0.4796,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 18,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06524548370846782,
+            -0.05485099993679881,
+            -0.0443698107726033
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02238046282804669,
+            -0.012461876176920702,
+            -0.002531986097550091
+          ],
+          "h4_posterior_probability_negative": 0.9926,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 19,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08201629972915142,
+            -0.06833266842761183,
+            -0.056599596621381545
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02265690084522998,
+            -0.009716093063071352,
+            0.0017079028604998676
+          ],
+          "h4_posterior_probability_negative": 0.9542,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 20,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08199851811777767,
+            -0.07057688671540635,
+            -0.05923913250540361
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.023176158963047002,
+            -0.011789842356888404,
+            -0.0011155863490465298
+          ],
+          "h4_posterior_probability_negative": 0.9842,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 21,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06807125970964972,
+            -0.058481685830086005,
+            -0.04806043330307837
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.021915742019713278,
+            -0.011567124535447856,
+            -0.001089470124159157
+          ],
+          "h4_posterior_probability_negative": 0.9841,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 22,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06482495233410122,
+            -0.05446437016505339,
+            -0.04389788667776823
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.002760770134456455,
+            0.007409262307472769,
+            0.01760036101146899
+          ],
+          "h4_posterior_probability_negative": 0.0743,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 23,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0722923540315779,
+            -0.06190004955041894,
+            -0.051618276957320894
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.00340153862596141,
+            0.006498635018360238,
+            0.01630913395616448
+          ],
+          "h4_posterior_probability_negative": 0.0971,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 24,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.05257139878252838,
+            -0.04220329447152174,
+            -0.03186042479247428
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.015108391202309933,
+            -0.005083502951484893,
+            0.004951122842676663
+          ],
+          "h4_posterior_probability_negative": 0.8479,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 25,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.057514632434753625,
+            -0.04609641585632246,
+            -0.034519120963210775
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.01978134626549662,
+            -0.008488539028460394,
+            0.00244444306501628
+          ],
+          "h4_posterior_probability_negative": 0.9382,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 26,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07282312783671907,
+            -0.060610298097106594,
+            -0.04928080527103275
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.0191088719181262,
+            -0.006475063385414778,
+            0.004882362936582767
+          ],
+          "h4_posterior_probability_negative": 0.8678,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 27,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06172291419657417,
+            -0.05193998149924521,
+            -0.04196940594826242
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.026168050235492873,
+            -0.015703759769755028,
+            -0.005586437795105678
+          ],
+          "h4_posterior_probability_negative": 0.9989,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 28,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08147628050585028,
+            -0.06733640414948745,
+            -0.05508698999268216
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.03476641766680113,
+            -0.02265642090402383,
+            -0.011465129939485962
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 29,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07518091117687872,
+            -0.06270283014183106,
+            -0.05121223944612183
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.041226314819881385,
+            -0.02900636945683975,
+            -0.018088940009513835
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 30,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.058652141501357447,
+            -0.04759357424771653,
+            -0.03684260039648832
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.015698770907998056,
+            -0.003347529029114985,
+            0.00773144247486706
+          ],
+          "h4_posterior_probability_negative": 0.7221,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 31,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09551714803366623,
+            -0.07992890231079798,
+            -0.06456204721839859
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.01749940910717345,
+            -0.0037501383055994243,
+            0.009569377603420843
+          ],
+          "h4_posterior_probability_negative": 0.7094,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 32,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0580257919180778,
+            -0.04786643106678448,
+            -0.03774975663694471
+          ],
+          "h2_original_rule_pass": false,
+          "h4_interval": [
+            -0.019290475179052257,
+            -0.008068550605992172,
+            0.002668805230700448
+          ],
+          "h4_posterior_probability_negative": 0.9317,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 33,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.061531768565386565,
+            -0.0509316593064037,
+            -0.040347812342438234
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.014721172394038641,
+            -0.004301943272134187,
+            0.005981146286527458
+          ],
+          "h4_posterior_probability_negative": 0.799,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 34,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07522265211462169,
+            -0.0637473799614465,
+            -0.052690780204590476
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.0090641087634465,
+            0.0011906167364739654,
+            0.01132847907004941
+          ],
+          "h4_posterior_probability_negative": 0.4134,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 35,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07102625465071954,
+            -0.05966781998841281,
+            -0.048347470993569425
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.010639911182842835,
+            0.0006245577804820362,
+            0.011458086644257019
+          ],
+          "h4_posterior_probability_negative": 0.4556,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 36,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0769139769694243,
+            -0.06437657797169247,
+            -0.05286305392473939
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.021682767556591494,
+            -0.01054377304403367,
+            -7.2754591465482e-05
+          ],
+          "h4_posterior_probability_negative": 0.976,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 37,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06154204047980945,
+            -0.05053858985248857,
+            -0.03989990704192489
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.017856335440350927,
+            -0.00549909929959147,
+            0.0054457368679791856
+          ],
+          "h4_posterior_probability_negative": 0.8368,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 38,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07753620749452717,
+            -0.06530270279981631,
+            -0.055213622960517426
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.023457475727474073,
+            -0.010793932462474988,
+            0.0002898037831083095
+          ],
+          "h4_posterior_probability_negative": 0.9719,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 39,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07392241188451117,
+            -0.06323085619202772,
+            -0.052567933211974595
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.021619036273257012,
+            -0.011601463730622145,
+            -0.001510725384106816
+          ],
+          "h4_posterior_probability_negative": 0.9862,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 40,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0616726461933272,
+            -0.05102655312314236,
+            -0.04005661407896184
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.024730448909373447,
+            -0.014668083922665828,
+            -0.0045168083677900326
+          ],
+          "h4_posterior_probability_negative": 0.9976,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 41,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06750492804313309,
+            -0.05513553650743215,
+            -0.04346338227416373
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.021688970551356414,
+            -0.009962852214892652,
+            0.0014208806868905106
+          ],
+          "h4_posterior_probability_negative": 0.9591,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 42,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06699568242420263,
+            -0.05595138140572555,
+            -0.04536547051951844
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.013606085145541994,
+            -0.0027934911819685986,
+            0.007483006035320114
+          ],
+          "h4_posterior_probability_negative": 0.7059,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 43,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0846535133325449,
+            -0.07009344939258653,
+            -0.05759942045019023
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.022862896340574982,
+            -0.010255897261178676,
+            0.0015764204364424482
+          ],
+          "h4_posterior_probability_negative": 0.9564,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 44,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07384703332447726,
+            -0.06236488970303776,
+            -0.05110098026934285
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.012776026820070912,
+            -0.0027149092016207996,
+            0.007402272962158616
+          ],
+          "h4_posterior_probability_negative": 0.7007,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 45,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06605341073234543,
+            -0.05454794524581943,
+            -0.04267224021640223
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.006644005343197635,
+            0.00393906594558208,
+            0.014646929374986092
+          ],
+          "h4_posterior_probability_negative": 0.2348,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 46,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.061837806068215914,
+            -0.05202364105930705,
+            -0.041722382270706494
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.03494550770042904,
+            -0.024290039343796137,
+            -0.014075042798239146
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 47,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06381224288926492,
+            -0.052496510929545055,
+            -0.04115902892910157
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.0081201073320537,
+            0.0026473904021293813,
+            0.01315502255991431
+          ],
+          "h4_posterior_probability_negative": 0.3134,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 48,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.06822962823980465,
+            -0.057148742335096425,
+            -0.04595236950879453
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.014206038790109756,
+            -0.0034182479558375195,
+            0.007005876649460054
+          ],
+          "h4_posterior_probability_negative": 0.7447,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 49,
+          "status": "fit"
+        }
+      ],
+      "summary": {
+        "attempts": 50,
+        "conditional_on_estimable_probability": 0.9,
+        "empirical_95_interval_coverage": 0.68,
+        "estimable": 50,
+        "fit_failures": 0,
+        "mean_estimated_risk_difference": -0.05912765430378082,
+        "monte_carlo_95_wilson_interval": [
+          0.7863976856252034,
+          0.9565242350681095
+        ],
+        "pass_probability_failures_count_as_nonpass": 0.9,
+        "passes": 45,
+        "risk_difference_bias": -0.009127654303780819
+      }
+    },
+    "0.075": {
+      "attempts": [
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09782233766690628,
+            -0.0867742960762387,
+            -0.07527644936747575
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.01990823805054277,
+            -0.010548025417534121,
+            -0.0006182973655180027
+          ],
+          "h4_posterior_probability_negative": 0.9805,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 0,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09201202876355963,
+            -0.08269768549377912,
+            -0.07270688548947277
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.03712124508109347,
+            -0.027234553564157347,
+            -0.017135497150195116
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 1,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09610445294962966,
+            -0.08511850616357058,
+            -0.07496431744753888
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.022494560312354417,
+            -0.011818340404083399,
+            -0.0016413899636001526
+          ],
+          "h4_posterior_probability_negative": 0.9876,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 2,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0952842820773951,
+            -0.08545555480642608,
+            -0.07500338262158648
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.023090224728166766,
+            -0.012898902671862292,
+            -0.002302387420034063
+          ],
+          "h4_posterior_probability_negative": 0.9906,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 3,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.1058920050986382,
+            -0.09287755090863631,
+            -0.08199431247672875
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.033954584718782786,
+            -0.021215663290402968,
+            -0.009822099032630233
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 4,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10436438622379778,
+            -0.09334402630015903,
+            -0.08269457643680395
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02530345100688179,
+            -0.014077662715841346,
+            -0.003438738755650571
+          ],
+          "h4_posterior_probability_negative": 0.9942,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 5,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08871046528394924,
+            -0.07946902558705685,
+            -0.07001306658105427
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.012042969943296133,
+            -0.002176623472059056,
+            0.007563603100446134
+          ],
+          "h4_posterior_probability_negative": 0.6726,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 6,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08670912102568236,
+            -0.07741944185489494,
+            -0.06687922032390914
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.033801324913652606,
+            -0.024233419679945245,
+            -0.01387239190808062
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 7,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10161770218418441,
+            -0.09170208153016471,
+            -0.08108642499505656
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.021407552034613985,
+            -0.012068218480340273,
+            -0.0025467300278028105
+          ],
+          "h4_posterior_probability_negative": 0.992,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 8,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10646008086422135,
+            -0.09342901067228541,
+            -0.08252851814233317
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.015727207212062944,
+            -0.003808333692229913,
+            0.007210136787510812
+          ],
+          "h4_posterior_probability_negative": 0.7501,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 9,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09719034400642326,
+            -0.0867266891426087,
+            -0.07654768345480235
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.010142274613642912,
+            -0.0007175350173940949,
+            0.00862029535462004
+          ],
+          "h4_posterior_probability_negative": 0.5617,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 10,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08622828059010874,
+            -0.07631385770745631,
+            -0.06579202848757236
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.029922524208276888,
+            -0.01994647021155211,
+            -0.009932865987219385
+          ],
+          "h4_posterior_probability_negative": 0.9999,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 11,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09298952730912899,
+            -0.08308103112680643,
+            -0.07249263191351975
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.016682842465294157,
+            -0.00712204205769474,
+            0.0029487347649870196
+          ],
+          "h4_posterior_probability_negative": 0.9217,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 12,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09359408468249346,
+            -0.08326974691367514,
+            -0.07236762297611232
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.018764431911230398,
+            -0.008778671030247735,
+            0.0016541531706643878
+          ],
+          "h4_posterior_probability_negative": 0.9531,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 13,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08431262920996688,
+            -0.07469405967258458,
+            -0.06452965131441195
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.014673392128092306,
+            -0.004760560744529888,
+            0.005328040289654805
+          ],
+          "h4_posterior_probability_negative": 0.8328,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 14,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08250667095554012,
+            -0.07363241346469848,
+            -0.06377513389657463
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.03865220347628133,
+            -0.029316394275139383,
+            -0.019601114416758728
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 15,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08195299851689057,
+            -0.07158436745109997,
+            -0.060751546802965246
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.023659423692192517,
+            -0.013848857262313065,
+            -0.0037118417622740243
+          ],
+          "h4_posterior_probability_negative": 0.9963,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 16,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08778786558376128,
+            -0.07940546191353279,
+            -0.07018252434273044
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.026062855870050364,
+            -0.017014657352466777,
+            -0.007346231631003465
+          ],
+          "h4_posterior_probability_negative": 0.9995,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 17,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.11670861490951252,
+            -0.10634974947304171,
+            -0.0957326768638384
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.018799776406168027,
+            -0.007835607522266547,
+            0.002392892812781812
+          ],
+          "h4_posterior_probability_negative": 0.936,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 18,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08562965886817715,
+            -0.07540778270981319,
+            -0.06492715186806068
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.014937187886313142,
+            -0.005021369775374131,
+            0.005022034568624637
+          ],
+          "h4_posterior_probability_negative": 0.8419,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 19,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.11367386829436528,
+            -0.09973107504196399,
+            -0.08815031092921759
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02520066076319001,
+            -0.01202421011789467,
+            -0.00027842407280466143
+          ],
+          "h4_posterior_probability_negative": 0.9774,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 20,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10529579111200382,
+            -0.09499409784189544,
+            -0.08361497735406596
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.0328224705993378,
+            -0.022367163940830295,
+            -0.011846446469781165
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 21,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08437845042413983,
+            -0.07585523538898087,
+            -0.06651224990578192
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.031090058283856668,
+            -0.021632556478478015,
+            -0.011954508193982982
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 22,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09073019244286606,
+            -0.08139761795320255,
+            -0.07167510297371725
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.013255724086559086,
+            -0.003806784694696714,
+            0.00570493200270984
+          ],
+          "h4_posterior_probability_negative": 0.7929,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 23,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09821671115403861,
+            -0.08804827836886424,
+            -0.07716677621472219
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.010942101241898537,
+            -0.0014510631483883284,
+            0.008415468154800841
+          ],
+          "h4_posterior_probability_negative": 0.6179,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 24,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08050911334975173,
+            -0.07115055159736468,
+            -0.061589376256453957
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.018047535397722064,
+            -0.008412226769417422,
+            0.001123365821265217
+          ],
+          "h4_posterior_probability_negative": 0.9585,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 25,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08645150199971699,
+            -0.07678821808826802,
+            -0.06693822869127075
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.03211970873480148,
+            -0.02176657775000846,
+            -0.012118601059010652
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 26,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.1097039774661751,
+            -0.0984706975501083,
+            -0.08804317052658714
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.025900101168160067,
+            -0.013602434217192285,
+            -0.002681782400832772
+          ],
+          "h4_posterior_probability_negative": 0.9922,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 27,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.20232594953841956,
+            -0.16754719546519287,
+            -0.13062306460528
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.046577051833416476,
+            -0.020615150520693497,
+            0.003858286585971822
+          ],
+          "h4_posterior_probability_negative": 0.9484,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 28,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.11144654460308477,
+            -0.09412200225566489,
+            -0.08120321266158723
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.04488955826645984,
+            -0.03215453188641333,
+            -0.020608470015123677
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 29,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10434248493928143,
+            -0.0905810561290823,
+            -0.07882970713932369
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.04268893541710592,
+            -0.030614414311380796,
+            -0.019903281527095106
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 30,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09890170277973924,
+            -0.08810677439148781,
+            -0.07707681342020584
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.019546130835069262,
+            -0.008169045768560257,
+            0.0025898555451863412
+          ],
+          "h4_posterior_probability_negative": 0.9342,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 31,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.12465085040661887,
+            -0.107032684675401,
+            -0.0909926129825589
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.022081989916257917,
+            -0.008778361812762533,
+            0.003972019283772326
+          ],
+          "h4_posterior_probability_negative": 0.9148,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 32,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.07762592314466887,
+            -0.06771669210502695,
+            -0.05825581527293664
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02262723692923232,
+            -0.01180555288491597,
+            -0.0016214459858328052
+          ],
+          "h4_posterior_probability_negative": 0.9874,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 33,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09109867193022889,
+            -0.08137194366908532,
+            -0.07117871716112652
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02421172068793699,
+            -0.014340458905566145,
+            -0.004399108286458928
+          ],
+          "h4_posterior_probability_negative": 0.9976,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 34,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10236715977118507,
+            -0.09175681462123886,
+            -0.08089712438013938
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.005099003040865669,
+            0.005070572365286009,
+            0.015705354719169402
+          ],
+          "h4_posterior_probability_negative": 0.1695,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 35,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09611228927378196,
+            -0.08528659527253434,
+            -0.07487382890789832
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.01685049420151851,
+            -0.005968167152112517,
+            0.00452940391620183
+          ],
+          "h4_posterior_probability_negative": 0.8735,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 36,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09928764689723242,
+            -0.08669608265469542,
+            -0.0752043764837024
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02796482277373579,
+            -0.016903563518853686,
+            -0.006468980026473992
+          ],
+          "h4_posterior_probability_negative": 0.999,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 37,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08640182010140048,
+            -0.07561599228436838,
+            -0.06509948283948432
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.015402513752696767,
+            -0.0038009521384702663,
+            0.006872371431647259
+          ],
+          "h4_posterior_probability_negative": 0.7603,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 38,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10623839066405727,
+            -0.09294645198111709,
+            -0.08248094584828003
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.030160700481216992,
+            -0.01743395051574944,
+            -0.006232545161318624
+          ],
+          "h4_posterior_probability_negative": 0.9989,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 39,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10045994291349024,
+            -0.09132256063066077,
+            -0.08134954697503581
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.026543371825988274,
+            -0.017016729713044985,
+            -0.007185454048790398
+          ],
+          "h4_posterior_probability_negative": 0.9997,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 40,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08126583025106049,
+            -0.0723830345627716,
+            -0.06270215237825164
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.028284024217662546,
+            -0.01853241427464631,
+            -0.008513956855810344
+          ],
+          "h4_posterior_probability_negative": 0.9998,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 41,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09665682448010429,
+            -0.08340474883641893,
+            -0.0727347966460145
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02542395389441391,
+            -0.01388266896413733,
+            -0.0032304167912575988
+          ],
+          "h4_posterior_probability_negative": 0.9944,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 42,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09752218262010329,
+            -0.08675658108550303,
+            -0.07610083477169839
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.01826349291168218,
+            -0.008539170264881806,
+            0.00110457120030024
+          ],
+          "h4_posterior_probability_negative": 0.9607,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 43,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.11658945415915764,
+            -0.10047350372754599,
+            -0.0884743378352596
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.033005239000410275,
+            -0.02020510198292303,
+            -0.00865708904676738
+          ],
+          "h4_posterior_probability_negative": 0.9998,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 44,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.10164926925991184,
+            -0.09155093175917367,
+            -0.08055467147983195
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.02516427726854309,
+            -0.015451772694893468,
+            -0.005042821528833087
+          ],
+          "h4_posterior_probability_negative": 0.9976,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 45,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08851851696551873,
+            -0.07862898665412249,
+            -0.06822736923588318
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.011708864801962732,
+            -0.002164758872671823,
+            0.0076196484847841795
+          ],
+          "h4_posterior_probability_negative": 0.6711,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 46,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.0803068432150636,
+            -0.07039048181381283,
+            -0.06023657674507004
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.037512064569668976,
+            -0.027061173151389298,
+            -0.016995118921111236
+          ],
+          "h4_posterior_probability_negative": 1.0,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 47,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.08691163284703006,
+            -0.07625751716458676,
+            -0.06544763843349423
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.014241376049484514,
+            -0.0036914981538457674,
+            0.006819352977444673
+          ],
+          "h4_posterior_probability_negative": 0.7592,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 48,
+          "status": "fit"
+        },
+        {
+          "fixed_prior_sd": 2.0,
+          "h2_interval": [
+            -0.09186937444608674,
+            -0.0814243013374159,
+            -0.07049253824268491
+          ],
+          "h2_original_rule_pass": true,
+          "h4_interval": [
+            -0.021115064791554086,
+            -0.011292086684163156,
+            -0.001213694875800326
+          ],
+          "h4_posterior_probability_negative": 0.9855,
+          "log_random_sd_prior_sd": 1.0,
+          "method": "vb",
+          "optimizer_message": "Optimization terminated successfully.",
+          "optimizer_success": true,
+          "posterior_draws": 10000,
+          "replicate": 49,
+          "status": "fit"
+        }
+      ],
+      "summary": {
+        "attempts": 50,
+        "conditional_on_estimable_probability": 1.0,
+        "empirical_95_interval_coverage": 0.52,
+        "estimable": 50,
+        "fit_failures": 0,
+        "mean_estimated_risk_difference": -0.08653122087752169,
+        "monte_carlo_95_wilson_interval": [
+          0.9286524008666412,
+          1.0
+        ],
+        "pass_probability_failures_count_as_nonpass": 1.0,
+        "passes": 50,
+        "risk_difference_bias": -0.011531220877521689
+      }
+    }
+  },
+  "maps": 3,
+  "pilot_parameters_sha256": "6f3b80e0f9bbb37db428442570a4dae7fe82c0db20499511bdddfd41b10e1fed",
+  "posterior_draws_per_fit": 10000,
+  "precision_note": "Finite Monte Carlo design check, not replacement preregistration or precise prospective power.",
+  "protected_outcomes_used_as_inputs": false,
+  "replicates_per_effect": 50,
+  "routes_per_map": 6,
+  "seeds": 5,
+  "simulation_seed": 20260908,
+  "status": "post_hoc_design_sensitivity"
+}

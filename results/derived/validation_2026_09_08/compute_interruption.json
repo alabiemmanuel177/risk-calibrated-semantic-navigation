@@ -1,0 +1,20 @@
+{
+  "reason": "Switch remaining chains from vectorized single CPU to four parallel CPU devices",
+  "retained_complete_simulations": [
+    0
+  ],
+  "interrupted_before_retained_trace": "simulation_01 attempt 0",
+  "no_outcome_selection": true,
+  "session_resume": {
+    "temporary_environment_cleared": true,
+    "complete_diagonal_datasets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "interrupted_attempt": "simulation_05 attempt 1",
+    "completed_trace_reuse": true
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "cell": 0,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 1,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 2,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 3,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 4,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 5,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 6,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 7,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 8,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 9,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 10,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 11,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 12,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 13,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 14,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 15,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 16,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 17,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 18,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 19,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 20,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 21,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 22,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    },
+    {
+      "cell": 23,
+      "clearance_radius_m": 0.3,
+      "identical_original_scenario_fields": true
+    }
+  ],
+  "passed": true,
+  "scenario_source_sha256": "03f8b78dfaa112726ce9b66efd6fbf05eeec516a4a14e2ff9ea6ecaa7cb1f9bb"
+}

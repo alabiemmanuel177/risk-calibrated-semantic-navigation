@@ -1,0 +1,5 @@
+extends: configs/systems/s3.yaml
+system_id: S3
+description: Prospective ensemble control with spatially uniform frame-mean normalized disagreement.
+followup_arm: S3_GENERIC
+followup_penalty_mode: frame_mean_normalized_disagreement

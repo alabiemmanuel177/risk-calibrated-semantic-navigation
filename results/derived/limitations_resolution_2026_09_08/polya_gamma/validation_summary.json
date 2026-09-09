@@ -1,0 +1,2273 @@
+{
+  "original": {
+    "1": {
+      "diagnostic_draw_selection": "1,000 equally spaced draws per chain; full traces used for inference",
+      "fit": {
+        "diagnostics": {
+          "max_rank_rhat": 1.00320673862187,
+          "min_bulk_ess": 2194.5991373129336,
+          "min_tail_ess": 4588.907432736347
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 1.0,
+        "h2_interval": [
+          -0.0249547215441483,
+          0.0006193429724637557,
+          0.026099941765983334
+        ],
+        "h2_threshold_pass": false,
+        "h4_interval": [
+          -0.021454550078347373,
+          0.005960246707548926,
+          0.03580095059978794
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "original_fe1",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      "predictive_checks": {
+        "groups": [
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.797,
+            "severity": "1",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              5.0
+            ],
+            "replicated_probability_zero": 0.2565,
+            "severity": "2",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              3.0,
+              7.0
+            ],
+            "replicated_probability_zero": 0.078,
+            "severity": "3",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.935,
+            "severity": "1",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.6795,
+            "severity": "2",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              4.0
+            ],
+            "replicated_probability_zero": 0.485,
+            "severity": "3",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.931,
+            "severity": "1",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 357,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.6735,
+            "severity": "2",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 354,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              4.0
+            ],
+            "replicated_probability_zero": 0.5005,
+            "severity": "3",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 356,
+            "observed_collisions": 217,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              202.0,
+              221.0,
+              239.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "1",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 298,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              278.975,
+              293.0,
+              307.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "2",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 319,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              298.0,
+              310.0,
+              322.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "3",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9355,
+            "severity": "1",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 359,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "replicated_probability_zero": 0.6665,
+            "severity": "2",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              4.0
+            ],
+            "replicated_probability_zero": 0.481,
+            "severity": "3",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.947,
+            "severity": "1",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.674,
+            "severity": "2",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              4.0
+            ],
+            "replicated_probability_zero": 0.4885,
+            "severity": "3",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              5.0
+            ],
+            "replicated_probability_zero": 0.2155,
+            "shift_family": "lighting",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "replicated_probability_zero": 0.6315,
+            "shift_family": "texture",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 264,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.6465,
+            "shift_family": "camera",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 220,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              203.0,
+              216.0,
+              228.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "replicated_probability_zero": 0.631,
+            "shift_family": "dynamic",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.6485,
+            "shift_family": "layout",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              3.0
+            ],
+            "replicated_probability_zero": 0.4365,
+            "shift_family": "lighting",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.788,
+            "shift_family": "texture",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7705,
+            "shift_family": "camera",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 206,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              191.0,
+              205.0,
+              218.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.77,
+            "shift_family": "dynamic",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.791,
+            "shift_family": "layout",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              4.0
+            ],
+            "replicated_probability_zero": 0.386,
+            "shift_family": "lighting",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.762,
+            "shift_family": "texture",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7695,
+            "shift_family": "camera",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 206,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              191.0,
+              204.0,
+              217.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7545,
+            "shift_family": "dynamic",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.777,
+            "shift_family": "layout",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              4.0
+            ],
+            "replicated_probability_zero": 0.357,
+            "shift_family": "lighting",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7415,
+            "shift_family": "texture",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 267,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7625,
+            "shift_family": "camera",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 266,
+            "observed_collisions": 202,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              186.0,
+              200.0,
+              213.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 269,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7375,
+            "shift_family": "dynamic",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7415,
+            "shift_family": "layout",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 2159,
+            "map_id": "test_00",
+            "observed_collisions": 308,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              290.0,
+              308.0,
+              325.0
+            ],
+            "replicated_probability_zero": 0.0
+          },
+          {
+            "episodes": 2154,
+            "map_id": "test_01",
+            "observed_collisions": 274,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              259.0,
+              274.0,
+              290.0
+            ],
+            "replicated_probability_zero": 0.0
+          },
+          {
+            "episodes": 2153,
+            "map_id": "test_02",
+            "observed_collisions": 252,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              235.0,
+              252.0,
+              267.0
+            ],
+            "replicated_probability_zero": 0.0
+          }
+        ],
+        "replicates": 2000,
+        "scope": "conditional on the observed maps/routes; in-sample diagnostic, not a calibrated test"
+      },
+      "quadrature": {
+        "1280": {
+          "h2_interval": [
+            -0.024428446370805608,
+            0.0006856452891015469,
+            0.025866789987882048
+          ],
+          "h4_interval": [
+            -0.0213723789385914,
+            0.006307275460072223,
+            0.035404625762906795
+          ],
+          "max_abs_h2_change": 0.0003798749007120289
+        },
+        "160": {
+          "h2_interval": [
+            -0.024428448872437933,
+            0.0006878757190874299,
+            0.025867178553126202
+          ],
+          "h4_interval": [
+            -0.0213723999764888,
+            0.006301422153730826,
+            0.03540464695323303
+          ]
+        },
+        "640": {
+          "h2_interval": [
+            -0.024428446370782148,
+            0.0006824026791014342,
+            0.02586678999240215
+          ],
+          "h4_interval": [
+            -0.02137237893769823,
+            0.0063073482635860115,
+            0.035404625762897594
+          ],
+          "max_abs_h2_change": 0.002319281981489828
+        }
+      },
+      "random_sd_intervals": {
+        "map": [
+          3.565882710564977,
+          6.779581029171124,
+          14.868963759700211
+        ],
+        "route": [
+          1.8384758283335985,
+          2.6249470401827266,
+          4.106999156164864
+        ]
+      }
+    },
+    "2": {
+      "diagnostic_draw_selection": "1,000 equally spaced draws per chain; full traces used for inference",
+      "fit": {
+        "diagnostics": {
+          "max_rank_rhat": 1.008878547993709,
+          "min_bulk_ess": 846.4503170873074,
+          "min_tail_ess": 1461.790464954834
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.023512452456230758,
+          0.0009365354102121458,
+          0.025694360474667954
+        ],
+        "h2_threshold_pass": false,
+        "h4_interval": [
+          -0.020823019190328255,
+          0.007155798538983964,
+          0.03813259308024394
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "original_fe2",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      "predictive_checks": {
+        "groups": [
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9565,
+            "severity": "1",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "replicated_probability_zero": 0.6285,
+            "severity": "2",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              1.0,
+              5.0
+            ],
+            "replicated_probability_zero": 0.363,
+            "severity": "3",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.9915,
+            "severity": "1",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.898,
+            "severity": "2",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.772,
+            "severity": "3",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.983,
+            "severity": "1",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 357,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.88,
+            "severity": "2",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 354,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.775,
+            "severity": "3",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 356,
+            "observed_collisions": 217,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              201.0,
+              218.0,
+              235.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "1",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 298,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              283.0,
+              296.5,
+              310.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "2",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 319,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              304.0,
+              316.0,
+              327.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "3",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.9875,
+            "severity": "1",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 359,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9035,
+            "severity": "2",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.773,
+            "severity": "3",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.9885,
+            "severity": "1",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.893,
+            "severity": "2",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.772,
+            "severity": "3",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "replicated_probability_zero": 0.5365,
+            "shift_family": "lighting",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.8475,
+            "shift_family": "texture",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 264,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.8535,
+            "shift_family": "camera",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 220,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              206.0,
+              219.0,
+              229.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.855,
+            "shift_family": "dynamic",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.862,
+            "shift_family": "layout",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7305,
+            "shift_family": "lighting",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.931,
+            "shift_family": "texture",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9155,
+            "shift_family": "camera",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 206,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              193.0,
+              206.0,
+              218.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9355,
+            "shift_family": "dynamic",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.934,
+            "shift_family": "layout",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7075,
+            "shift_family": "lighting",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.93,
+            "shift_family": "texture",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.923,
+            "shift_family": "camera",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 206,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              192.0,
+              206.0,
+              218.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.919,
+            "shift_family": "dynamic",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9285,
+            "shift_family": "layout",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.6835,
+            "shift_family": "lighting",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9065,
+            "shift_family": "texture",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 267,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.912,
+            "shift_family": "camera",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 266,
+            "observed_collisions": 202,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              188.0,
+              201.0,
+              213.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 269,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.914,
+            "shift_family": "dynamic",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.902,
+            "shift_family": "layout",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 2159,
+            "map_id": "test_00",
+            "observed_collisions": 308,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              293.0,
+              308.0,
+              323.0
+            ],
+            "replicated_probability_zero": 0.0
+          },
+          {
+            "episodes": 2154,
+            "map_id": "test_01",
+            "observed_collisions": 274,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              259.0,
+              274.0,
+              289.0
+            ],
+            "replicated_probability_zero": 0.0
+          },
+          {
+            "episodes": 2153,
+            "map_id": "test_02",
+            "observed_collisions": 252,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              237.0,
+              252.0,
+              266.0
+            ],
+            "replicated_probability_zero": 0.0
+          }
+        ],
+        "replicates": 2000,
+        "scope": "conditional on the observed maps/routes; in-sample diagnostic, not a calibrated test"
+      },
+      "quadrature": {
+        "1280": {
+          "h2_interval": [
+            -0.02377996006370717,
+            0.0013094641680769163,
+            0.02611451181579106
+          ],
+          "h4_interval": [
+            -0.021400828112778963,
+            0.007420937750920693,
+            0.0386138356895106
+          ],
+          "max_abs_h2_change": 0.0005337045037746135
+        },
+        "160": {
+          "h2_interval": [
+            -0.023779664219135584,
+            0.001297177932374398,
+            0.026113539444086436
+          ],
+          "h4_interval": [
+            -0.02140300732391608,
+            0.007399623299473387,
+            0.038614203966122126
+          ]
+        },
+        "640": {
+          "h2_interval": [
+            -0.02377996006505942,
+            0.0013023137464673006,
+            0.02611451187437126
+          ],
+          "h4_interval": [
+            -0.021400828101267422,
+            0.007420904230440603,
+            0.03861383568943431
+          ],
+          "max_abs_h2_change": 0.0029237813106847395
+        }
+      },
+      "random_sd_intervals": {
+        "map": [
+          1.8327231409673839,
+          7.209981991841536,
+          16.566715567344378
+        ],
+        "route": [
+          2.2267356148279096,
+          3.2212877049929487,
+          4.987855075572768
+        ]
+      }
+    },
+    "4": {
+      "diagnostic_draw_selection": "1,000 equally spaced draws per chain; full traces used for inference",
+      "fit": {
+        "diagnostics": {
+          "max_rank_rhat": 1.0065267330366787,
+          "min_bulk_ess": 946.7535059246485,
+          "min_tail_ess": 1509.3413778298627
+        },
+        "draws_per_chain": 128000,
+        "fixed_prior_sd": 4.0,
+        "h2_interval": [
+          -0.009850512100537548,
+          -0.0001601617220197674,
+          0.010453763625645192
+        ],
+        "h2_threshold_pass": false,
+        "h4_interval": [
+          -0.008570171674768671,
+          0.0033332791532237984,
+          0.017083610614108596
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "original_fe4",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      "predictive_checks": {
+        "groups": [
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.987,
+            "severity": "1",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.83,
+            "severity": "2",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              3.0
+            ],
+            "replicated_probability_zero": 0.5995,
+            "severity": "3",
+            "shift_family": "lighting"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.9945,
+            "severity": "1",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9625,
+            "severity": "2",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9065,
+            "severity": "3",
+            "shift_family": "texture"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.993,
+            "severity": "1",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 357,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.943,
+            "severity": "2",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 354,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.8835,
+            "severity": "3",
+            "shift_family": "camera"
+          },
+          {
+            "episodes": 356,
+            "observed_collisions": 217,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              201.0,
+              218.0,
+              235.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "1",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 298,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              283.975,
+              298.0,
+              311.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "2",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 319,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              306.0,
+              318.0,
+              328.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "severity": "3",
+            "shift_family": "novelty"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.9975,
+            "severity": "1",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 359,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.961,
+            "severity": "2",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0249999999998636
+            ],
+            "replicated_probability_zero": 0.8955,
+            "severity": "3",
+            "shift_family": "dynamic"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "replicated_probability_zero": 0.9975,
+            "severity": "1",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9555,
+            "severity": "2",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 360,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.902,
+            "severity": "3",
+            "shift_family": "layout"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.7305,
+            "shift_family": "lighting",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.938,
+            "shift_family": "texture",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 264,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.925,
+            "shift_family": "camera",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 220,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              208.0,
+              219.0,
+              230.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.936,
+            "shift_family": "dynamic",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9355,
+            "shift_family": "layout",
+            "system_id": "S0"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.8645,
+            "shift_family": "lighting",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9725,
+            "shift_family": "texture",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.958,
+            "shift_family": "camera",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 206,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              194.0,
+              206.0,
+              218.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9725,
+            "shift_family": "dynamic",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              0.024999999999863576
+            ],
+            "replicated_probability_zero": 0.975,
+            "shift_family": "layout",
+            "system_id": "S1"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.8705,
+            "shift_family": "lighting",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9725,
+            "shift_family": "texture",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.967,
+            "shift_family": "camera",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 206,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              193.0,
+              206.0,
+              218.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9695,
+            "shift_family": "dynamic",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9675,
+            "shift_family": "layout",
+            "system_id": "S2"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              2.0
+            ],
+            "replicated_probability_zero": 0.846,
+            "shift_family": "lighting",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.9635,
+            "shift_family": "texture",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 267,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.955,
+            "shift_family": "camera",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 266,
+            "observed_collisions": 202,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              189.0,
+              202.0,
+              213.0
+            ],
+            "replicated_probability_zero": 0.0,
+            "shift_family": "novelty",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 269,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.961,
+            "shift_family": "dynamic",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 270,
+            "observed_collisions": 0,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "replicated_probability_zero": 0.959,
+            "shift_family": "layout",
+            "system_id": "S3"
+          },
+          {
+            "episodes": 2159,
+            "map_id": "test_00",
+            "observed_collisions": 308,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              293.0,
+              308.0,
+              322.02499999999986
+            ],
+            "replicated_probability_zero": 0.0
+          },
+          {
+            "episodes": 2154,
+            "map_id": "test_01",
+            "observed_collisions": 274,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              261.0,
+              274.0,
+              288.0
+            ],
+            "replicated_probability_zero": 0.0
+          },
+          {
+            "episodes": 2153,
+            "map_id": "test_02",
+            "observed_collisions": 252,
+            "observed_outside_95_interval": false,
+            "replicated_count_95_interval": [
+              239.0,
+              253.0,
+              266.0
+            ],
+            "replicated_probability_zero": 0.0
+          }
+        ],
+        "replicates": 2000,
+        "scope": "conditional on the observed maps/routes; in-sample diagnostic, not a calibrated test"
+      },
+      "quadrature": {
+        "1280": {
+          "h2_interval": [
+            -0.009511687836986776,
+            -0.000269347945280737,
+            0.009644627417758136
+          ],
+          "h4_interval": [
+            -0.008507403652684905,
+            0.0035696666133399843,
+            0.016878979814768127
+          ],
+          "max_abs_h2_change": 2.8637669777240374e-05
+        },
+        "160": {
+          "h2_interval": [
+            -0.00951168803209532,
+            -0.000269347574590445,
+            0.009644627399830033
+          ],
+          "h4_interval": [
+            -0.008507403652188652,
+            0.0035705423683010844,
+            0.016879426340086167
+          ]
+        },
+        "640": {
+          "h2_interval": [
+            -0.009511687836986785,
+            -0.0002693479452807266,
+            0.009644627417758152
+          ],
+          "h4_interval": [
+            -0.008507403652684901,
+            0.003569659539209606,
+            0.016878979813833576
+          ],
+          "max_abs_h2_change": 0.002097707383119596
+        }
+      },
+      "random_sd_intervals": {
+        "map": [
+          0.12677365839557475,
+          0.8053505921717728,
+          7.168389678723401
+        ],
+        "route": [
+          2.4210283338640712,
+          3.475315230408822,
+          5.289720073326658
+        ]
+      }
+    }
+  },
+  "scope": "post-hoc estimation and ten-dataset computational calibration pilot",
+  "simulation": {
+    "completed": 10,
+    "coverage_among_usable": 0.7,
+    "coverage_wilson95": [
+      0.39677814746114537,
+      0.8922087325936989
+    ],
+    "interpretation": "Ten replicates are insufficient to establish nominal 95% coverage or a reliable power estimate.",
+    "operational_rule_pass_fraction": 1.0,
+    "planned": 10,
+    "results": [
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.0025514361336092,
+          "min_bulk_ess": 1675.9795762687895,
+          "min_tail_ess": 3427.0889599591774
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.14187941403944956,
+          -0.06630973879516588,
+          -0.04838722911992026
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.022633464107638567,
+          -0.0012848391618076934,
+          0.018734378738220366
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_00",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.001201185430487,
+          "min_bulk_ess": 1339.0421047069017,
+          "min_tail_ess": 2326.163899719102
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.1482980294520369,
+          -0.08650140204065002,
+          -0.046360415233464514
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.06770583114441164,
+          -0.03006973375620188,
+          -0.007620104644195319
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_01",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.001457522737379,
+          "min_bulk_ess": 1553.5522772890884,
+          "min_tail_ess": 2892.9625783802844
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.1573233873251619,
+          -0.10439333837418263,
+          -0.05290634673494283
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.051983609093096815,
+          -0.021120833085878116,
+          0.0025374114548766583
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_02",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.003547878597511,
+          "min_bulk_ess": 887.1457296695895,
+          "min_tail_ess": 1458.6450323861784
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.1464402057708163,
+          -0.07310938508393813,
+          -0.04829611398810297
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.05178569909847195,
+          -0.01959374360411916,
+          -0.001270627348326595
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_03",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.0016899980665663,
+          "min_bulk_ess": 2381.4833338030803,
+          "min_tail_ess": 3211.381981610395
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.1420227185372227,
+          -0.07967692477757861,
+          -0.05234482665829067
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.04553938433447989,
+          -0.019965225411704215,
+          -0.0007946082639875559
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_04",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.0030262536785977,
+          "min_bulk_ess": 1496.3927680559093,
+          "min_tail_ess": 2504.9064454591867
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.14052703979402376,
+          -0.08070096516068627,
+          -0.04691468086849521
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.03783085530773868,
+          -0.011876848544863797,
+          0.010699420752570937
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_05",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.00787337439692,
+          "min_bulk_ess": 907.4823081041037,
+          "min_tail_ess": 1393.0298928464294
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.12475961774296515,
+          -0.06294406693596694,
+          -0.0416522356526304
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.01633079885198046,
+          0.001984723370416209,
+          0.023263222803331138
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_06",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.0060279823599538,
+          "min_bulk_ess": 832.3869967614193,
+          "min_tail_ess": 1452.8271595666226
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.13016887287885656,
+          -0.07727399331020623,
+          -0.04110413229031335
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.06887037669191588,
+          -0.029183658898898276,
+          -0.005175462547488044
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_07",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.0046674738733856,
+          "min_bulk_ess": 2407.695819772625,
+          "min_tail_ess": 5363.0015183148225
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.13996580008571516,
+          -0.06620554977163928,
+          -0.04760373160407989
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.025099832698522714,
+          -0.004500599100707077,
+          0.013834992108530075
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_08",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      },
+      {
+        "diagnostics": {
+          "max_rank_rhat": 1.000735067247036,
+          "min_bulk_ess": 2443.954587553414,
+          "min_tail_ess": 4800.182275847668
+        },
+        "draws_per_chain": 32000,
+        "fixed_prior_sd": 2.0,
+        "h2_interval": [
+          -0.14138463104568488,
+          -0.08124413352546747,
+          -0.05062571317943832
+        ],
+        "h2_threshold_pass": true,
+        "h4_interval": [
+          -0.037984899715826165,
+          -0.012650924120922996,
+          0.00706091207087009
+        ],
+        "hamiltonian_divergences": "not_applicable",
+        "label": "simulation_09",
+        "method": "collapsed Polya-Gamma Gibbs with log-SD slice updates",
+        "status": "fit",
+        "warmup_per_chain": 2000
+      }
+    ],
+    "usable": 10
+  }
+}

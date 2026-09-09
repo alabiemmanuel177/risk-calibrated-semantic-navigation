@@ -1,0 +1,38 @@
+{
+  "results/raw/clock_validation_2026_09_08/attempts.jsonl": {
+    "sha256": "8789205028fbe0f00b97f954e4ba4a2129323863542920d98b4faff71e5c67fc",
+    "bytes": 1051
+  },
+  "results/raw/clock_validation_2026_09_08/logs/fb4cb590-57d7-46a6-86b7-95829202eb77/controller.log": {
+    "sha256": "3d80892f2f424f2e129fa18a8b5c41b48965238cf3b0f2bb4848ea2fbe8e4dce",
+    "bytes": 118
+  },
+  "results/raw/clock_validation_2026_09_08/logs/fb4cb590-57d7-46a6-86b7-95829202eb77/nav2.log": {
+    "sha256": "47d124857cf132f38a25df17440069b3226b43bb738c51c2fcf3501141b44478",
+    "bytes": 37156
+  },
+  "results/raw/clock_validation_2026_09_08/logs/fb4cb590-57d7-46a6-86b7-95829202eb77/nav2_params.yaml": {
+    "sha256": "395645635593806c3b5f5f9a39163ff7966b7decfe8bf09142d55d4bebcd2f8c",
+    "bytes": 12746
+  },
+  "results/raw/clock_validation_2026_09_08/logs/fb4cb590-57d7-46a6-86b7-95829202eb77/shifted_world.sdf": {
+    "sha256": "0e4c32690d478e2ab573c76a2de3a8f33a4967d09d8dfc99f65929ed78e16cb0",
+    "bytes": 2345
+  },
+  "results/raw/clock_validation_2026_09_08/logs/fb4cb590-57d7-46a6-86b7-95829202eb77/sim.log": {
+    "sha256": "9bb25faed12bb2433cdd0813449346565a2e67b86798dc45b830562b7a85e60e",
+    "bytes": 6643
+  },
+  "results/raw/clock_validation_2026_09_08/pilot.json": {
+    "sha256": "9c3e01e4c90201fe8dea0d0d9fb724996da012b6867982ce6aa6a9aec922c679",
+    "bytes": 719
+  },
+  "results/raw/clock_validation_2026_09_08/snapshot_sources.json": {
+    "sha256": "30bdc0412caa6e36727d9fc46d0dde71dbf718361ff7b130241353a69c94432c",
+    "bytes": 33652
+  },
+  "results/raw/clock_validation_2026_09_08/source.bundle": {
+    "sha256": "b05b3761c7dfaf60b1b9a5da5802b09307189f4ad059f8ff0f0fefca4d7da85d",
+    "bytes": 310464
+  }
+}

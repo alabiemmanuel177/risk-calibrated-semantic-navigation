@@ -1,0 +1,45 @@
+map_id: test_62002
+seed: 62002
+generated_by: scripts/make_followup_scenarios.py
+frozen: true
+map_hash: f1587a17b3e21f5703216a7183dc6c5252d0344361c5f757be1a0debcab7b4dd
+goal_tolerance_m: 0.25
+goal_tolerance_rad: 0.5
+episode_timeout_s: 180
+routes:
+- route_id: test_62002_r1
+  start:
+    x: -1.875
+    y: 0.425
+    yaw: -2.919943
+  goal:
+    x: -5.425
+    y: -0.375
+  shortest_path_m: 7.075
+  length_class: short
+  tags: []
+  s0_clean_verified: false
+- route_id: test_62002_r3
+  start:
+    x: -1.875
+    y: 0.425
+    yaw: -0.070849
+  goal:
+    x: 5.875
+    y: -0.125
+  shortest_path_m: 11.366
+  length_class: medium
+  tags: []
+  s0_clean_verified: false
+- route_id: test_62002_r5
+  start:
+    x: -1.875
+    y: 0.425
+    yaw: -0.651869
+  goal:
+    x: 5.725
+    y: -5.375
+  shortest_path_m: 16.554
+  length_class: long
+  tags: []
+  s0_clean_verified: false

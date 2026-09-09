@@ -1,0 +1,4 @@
+# Optional local PDF generation only; separate from frozen analysis dependencies.
+reportlab==5.0.1
+Markdown==3.10.3
+beautifulsoup4>=4.12,<5

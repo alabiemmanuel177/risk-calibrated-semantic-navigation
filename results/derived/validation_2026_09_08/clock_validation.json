@@ -1,0 +1,221 @@
+{
+  "all_pass": true,
+  "attempt_journal_sha256": "3a2419901ab948ab95ce1b2c5f0a2f27143e144e12467c57606abcc6543b860e",
+  "episodes": [
+    {
+      "arm": "s3_u0",
+      "episode_id": "b125fa77-fac5-434b-a4b5-af594ab9f7fb",
+      "parameter_readback": {
+        "complete": true,
+        "nodes": [
+          {
+            "node": "map_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "amcl",
+            "use_sim_time": true
+          },
+          {
+            "node": "controller_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "smoother_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "planner_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "route_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "behavior_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "velocity_smoother",
+            "use_sim_time": true
+          },
+          {
+            "node": "collision_monitor",
+            "use_sim_time": true
+          },
+          {
+            "node": "bt_navigator",
+            "use_sim_time": true
+          },
+          {
+            "node": "waypoint_follower",
+            "use_sim_time": true
+          },
+          {
+            "node": "docking_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "lifecycle_manager_localization",
+            "use_sim_time": true
+          },
+          {
+            "node": "lifecycle_manager_navigation",
+            "use_sim_time": true
+          },
+          {
+            "node": "global_costmap/global_costmap",
+            "use_sim_time": true
+          },
+          {
+            "node": "local_costmap/local_costmap",
+            "use_sim_time": true
+          }
+        ]
+      },
+      "seed": 1302,
+      "streams": {
+        "/global_costmap/global_costmap/audit_after": {
+          "header_seconds_range": [
+            14.61,
+            25.608
+          ],
+          "max_abs_header_minus_nearest_clock_s": 0.0030000000000001137,
+          "messages": 12,
+          "p95_abs_difference_s": 0.0030000000000001137,
+          "passes": true
+        },
+        "/local_costmap/local_costmap/audit_after": {
+          "header_seconds_range": [
+            14.556000000000001,
+            26.754
+          ],
+          "max_abs_header_minus_nearest_clock_s": 0.0030000000000001137,
+          "messages": 62,
+          "p95_abs_difference_s": 0.0030000000000001137,
+          "passes": true
+        },
+        "/plan": {
+          "header_seconds_range": [
+            16.212,
+            24.414
+          ],
+          "max_abs_header_minus_nearest_clock_s": 0.0030000000000001137,
+          "messages": 9,
+          "p95_abs_difference_s": 0.0030000000000001137,
+          "passes": true
+        }
+      },
+      "terminal_state": "success"
+    },
+    {
+      "arm": "s3_u025",
+      "episode_id": "1c41372c-f09f-4a50-b82c-70b6d4d2edf4",
+      "parameter_readback": {
+        "complete": true,
+        "nodes": [
+          {
+            "node": "map_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "amcl",
+            "use_sim_time": true
+          },
+          {
+            "node": "controller_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "smoother_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "planner_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "route_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "behavior_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "velocity_smoother",
+            "use_sim_time": true
+          },
+          {
+            "node": "collision_monitor",
+            "use_sim_time": true
+          },
+          {
+            "node": "bt_navigator",
+            "use_sim_time": true
+          },
+          {
+            "node": "waypoint_follower",
+            "use_sim_time": true
+          },
+          {
+            "node": "docking_server",
+            "use_sim_time": true
+          },
+          {
+            "node": "lifecycle_manager_localization",
+            "use_sim_time": true
+          },
+          {
+            "node": "lifecycle_manager_navigation",
+            "use_sim_time": true
+          },
+          {
+            "node": "global_costmap/global_costmap",
+            "use_sim_time": true
+          },
+          {
+            "node": "local_costmap/local_costmap",
+            "use_sim_time": true
+          }
+        ]
+      },
+      "seed": 1302,
+      "streams": {
+        "/global_costmap/global_costmap/audit_after": {
+          "header_seconds_range": [
+            15.456,
+            26.457
+          ],
+          "max_abs_header_minus_nearest_clock_s": 0.0030000000000001137,
+          "messages": 12,
+          "p95_abs_difference_s": 0.0030000000000001137,
+          "passes": true
+        },
+        "/local_costmap/local_costmap/audit_after": {
+          "header_seconds_range": [
+            15.402,
+            27.603
+          ],
+          "max_abs_header_minus_nearest_clock_s": 0.0030000000000001137,
+          "messages": 62,
+          "p95_abs_difference_s": 0.0030000000000001137,
+          "passes": true
+        },
+        "/plan": {
+          "header_seconds_range": [
+            17.04,
+            25.251
+          ],
+          "max_abs_header_minus_nearest_clock_s": 0.0030000000000001137,
+          "messages": 9,
+          "p95_abs_difference_s": 0.0030000000000001137,
+          "passes": true
+        }
+      },
+      "terminal_state": "success"
+    }
+  ],
+  "scope": "two clean development episodes; clock repair only"
+}

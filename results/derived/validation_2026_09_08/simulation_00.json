@@ -1,0 +1,62 @@
+{
+  "attempts": [
+    {
+      "accepted": false,
+      "divergences": 1729,
+      "draws_per_chain": 2000,
+      "max_rank_rhat": 1.4447356727672025,
+      "min_bulk_ess": 7.908440784454012,
+      "min_tail_ess": 11.794654790207849,
+      "tree_depth_hits": 0,
+      "warmup": 1500
+    },
+    {
+      "accepted": true,
+      "divergences": 0,
+      "draws_per_chain": 4000,
+      "max_rank_rhat": 1.0007568135245162,
+      "min_bulk_ess": 2878.4524860207566,
+      "min_tail_ess": 6233.957305927109,
+      "tree_depth_hits": 0,
+      "warmup": 3000
+    }
+  ],
+  "density_max_abs_error": 9.094947017729282e-13,
+  "fixed_prior_sd": 2.0,
+  "h2_interval": [
+    -0.14319138404703388,
+    -0.06640622179285005,
+    -0.04840969467759689
+  ],
+  "h2_mean_mcse": 0.00042729732009143945,
+  "h2_original_rule_pass": true,
+  "h2_threshold_rule_pass_160_nodes": true,
+  "h2_threshold_rule_pass_20_nodes": true,
+  "h4_interval": [
+    -0.023053320521086308,
+    -0.0012965539788130833,
+    0.01885025946520166
+  ],
+  "label": "simulation_00",
+  "quadrature": {
+    "20": {
+      "h2_interval": [
+        -0.14298443603499236,
+        -0.06631604160562561,
+        -0.04799798134983026
+      ],
+      "max_abs_draw_difference_from_160": 0.04944659677474801,
+      "median_abs_draw_difference_from_160": 2.5334300452900527e-06
+    },
+    "80": {
+      "h2_interval": [
+        -0.14318845007622338,
+        -0.06641038766810273,
+        -0.04843527159598571
+      ],
+      "max_abs_draw_difference_from_160": 0.01570640317648808,
+      "median_abs_draw_difference_from_160": 4.6683372445510685e-11
+    }
+  },
+  "status": "fit"
+}

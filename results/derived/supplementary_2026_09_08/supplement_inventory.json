@@ -1,0 +1,18 @@
+{
+  "files": {
+    "analysis/18_supplementary_review.py": "293defc4626cbf8481a43868e0ed736e90aa9b1827913efbe54488dfbf52506d",
+    "analysis/19_actual_rule_power.py": "db20e8cc7a5e09beabd209caf77f7c1ec6feaf49bed406187824b42cb66a03ff",
+    "analysis/20_mechanism_bags.py": "94b0cc32c94ba4dad48547bc1c8e82aa49fea18d5e796e7e9e2be7aa9d4d4fec",
+    "analysis/21_make_supplement.py": "73b78c32a57de2a033f84483e8412d10dd8939a69ec0bc62a7c6971d4bfe73fc",
+    "rcn/supplementary.py": "a39efdd4d1ac82a4c9809730779d404e82a007684e087bd1ddfe0e8a91148194",
+    "results/derived/supplementary_2026_09_08/actual_rule_power.json": "3ab23a6e016a5b810a664150d6e181ca63df01694456fc706ff37c1be9564665",
+    "results/derived/supplementary_2026_09_08/corrected_navigation_reporting.json": "fbff6d63acebf262e378aa65e7f00162d053d83ab6a0402e96df82f468e563f7",
+    "results/derived/supplementary_2026_09_08/diagnostics.json": "222fe43655086d120994eb349b9d068bb5848fd1d48c24df4b7a0bb4ee6db2ed",
+    "results/derived/supplementary_2026_09_08/mechanism.json": "8abf768dd8c0c7dfc0dc8ebd6b2926d07c8b25d1837b409e7030739712f220c0",
+    "results/derived/supplementary_2026_09_08/mechanism_data_inventory.json": "d04b744799a701266bdf3f414a05c85b48030f6a30e9617808db1ee7b4f0a837",
+    "results/derived/supplementary_2026_09_08/mechanism_source_inventory.json": "d6921631eb689a24bee38d8db829b7e12ac405bdc9ded89a27e74e250609c244",
+    "results/derived/supplementary_2026_09_08/native_build_inventory.json": "33f13bb3958e8276376035e96f425634a4b3fa9f2c569b54c091f5a91ceb9548",
+    "results/derived/supplementary_2026_09_08/verification.json": "1de3837ab4b859aebe6d7c79b33c3485d7cddf3844a752ce81998511eecc92f6"
+  },
+  "status": "local_unpublished_revision"
+}

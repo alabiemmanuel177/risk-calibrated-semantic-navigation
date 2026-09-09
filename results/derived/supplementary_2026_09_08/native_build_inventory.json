@@ -1,0 +1,14 @@
+{
+  "libraries": [
+    {
+      "name": "librisk_costmap_layer.so",
+      "sha256": "5b887fb3a8867f7687ae00e01beb3cb3a62727ba21b27ef87251dd9fa9e007e7"
+    },
+    {
+      "name": "libresearch1_mechanism_audit.so",
+      "sha256": "8345a0094e31332e6323baf818df6000b62326f6560170438aaf62f845629c53"
+    }
+  ],
+  "source_bundle_sha256": "9bcf0df09cf45e53075a7e23ff817ec1b3111e8926aa2a456a5fc958598e4377",
+  "source_snapshot_commit": "ce964e623a8b35379acb2b7c25ac082bafda2f65"
+}

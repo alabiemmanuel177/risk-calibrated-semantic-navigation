@@ -1,3 +1,36 @@
+## Human-review preparation - 2026-09-09
+
+- Prepare a review guide, blank feedback form, unsent invitation and portable ZIP.
+- Export 2,592 outcome rows with source/evidence hashes and a standalone primary-contrast check.
+- Include compact research evidence in the GitHub source revision while retaining
+  large raw recordings and posterior traces in the local checksum archive.
+- Preserve the pre-review local publication snapshot and exclude unrelated Research 3 edits.
+
+## Completed local follow-up - 2026-09-09
+
+- Complete all 2,592 episodes on 48 independent maps with matched zero-penalty,
+  disagreement and generic-cost ensemble arms; retain every terminal outcome.
+- Report an adverse primary difference of +1.736 percentage points (95% working
+  interval +0.002 to +3.470), failing the frozen practical-benefit criterion.
+- Resolve sampling failures with independent Pólya–Gamma estimation for all 13 fits;
+  retain prior sensitivity, simulation bias and 7/10 coverage as limitations.
+- Add final-costmap, projected-risk, speed, trajectory and clearance measurements,
+  exact same-frame penalty checks, Figure 7 and the complete prospective supplement.
+- Preserve frozen source/configuration hashes, development failures, geometry revisions,
+  all raw recordings and sampler attempts; add final evidence/source inventories.
+- Integrate the local manuscript, disclosures, literature corrections and portfolio.
+  Original confirmatory artifacts and published identifiers remain unchanged.
+
+## Local reporting revision - 2026-09-08
+
+- Preserve frozen confirmatory artifacts while withdrawing unsupported secondary FDR interpretation.
+- Correct power, collision concentration, ablation attribution, and normalized-disagreement explanations.
+- Add actual-rule simulations, prior/predictive/estimation diagnostics, and strict corrected reporting JSON.
+- Add an opt-in costmap audit and complete eight development-only zero/0.25-penalty ensemble episodes.
+- Add full-posterior validation with retained sampling failures, high-order integration checks, and paired simulation diagnostics.
+- Verify the prospective costmap clock repair in two fresh development episodes while retaining the interrupted infrastructure attempt.
+- Regenerate revised publication assets and provide a separately labeled reproducible supplement.
+
 # Changelog
 
 All changes that can affect reported results must be recorded here.

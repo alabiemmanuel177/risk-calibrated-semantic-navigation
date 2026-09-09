@@ -1,0 +1,63 @@
+{
+  "attempts": [
+    {
+      "accepted": false,
+      "divergences": 11,
+      "draws_per_chain": 2000,
+      "max_rank_rhat": 1.0022607838390805,
+      "min_bulk_ess": 1714.0679502923228,
+      "min_tail_ess": 2533.3907268910557,
+      "tree_depth_hits": 0,
+      "warmup": 1500
+    },
+    {
+      "accepted": true,
+      "divergences": 0,
+      "draws_per_chain": 4000,
+      "max_rank_rhat": 1.000764240606652,
+      "min_bulk_ess": 2745.7995283273985,
+      "min_tail_ess": 3740.5014347541237,
+      "tree_depth_hits": 0,
+      "warmup": 3000
+    }
+  ],
+  "chain_method": "parallel",
+  "density_max_abs_error": 0.0,
+  "fixed_prior_sd": 2.0,
+  "h2_interval": [
+    -0.14904304719181452,
+    -0.08718611717417357,
+    -0.04666915598668853
+  ],
+  "h2_mean_mcse": 0.00042038530621906807,
+  "h2_original_rule_pass": true,
+  "h2_threshold_rule_pass_160_nodes": true,
+  "h2_threshold_rule_pass_20_nodes": true,
+  "h4_interval": [
+    -0.06774817560828697,
+    -0.03021852212446932,
+    -0.007346160813138169
+  ],
+  "label": "simulation_01",
+  "quadrature": {
+    "20": {
+      "h2_interval": [
+        -0.1492122145814861,
+        -0.08772267076212298,
+        -0.045162292356405516
+      ],
+      "max_abs_draw_difference_from_160": 0.052000944534576904,
+      "median_abs_draw_difference_from_160": 3.609497931134423e-05
+    },
+    "80": {
+      "h2_interval": [
+        -0.14904327845345045,
+        -0.0871752809728044,
+        -0.046652215317286305
+      ],
+      "max_abs_draw_difference_from_160": 0.02072802476825291,
+      "median_abs_draw_difference_from_160": 2.7181824104050012e-08
+    }
+  },
+  "status": "fit"
+}
